@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:id="@+id/aa"
+
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+android:gravity="center"
+android:orientation="vertical"
+tools:context=".AshkenazArvit">
+
+<!--    <Button-->
+<!--        android:id="@+id/Play"-->
+<!--        android:layout_width="57dp"-->
+<!--        android:layout_height="57dp"-->
+<!--        android:background="@drawable/play" />-->
+
+<!--    <Button-->
+<!--        android:layout_width="57dp"-->
+<!--        android:layout_height="57dp"-->
+<!--        android:background="@drawable/pause"-->
+<!--        android:onClick="pause" />-->
+
+<!--    <Button-->
+<!--        android:layout_width="57dp"-->
+<!--        android:layout_height="57dp"-->
+<!--        android:background="@drawable/stop"-->
+<!--        android:onClick="stop" />-->
+
+</LinearLayout>
+
+
+
+
+
+
+

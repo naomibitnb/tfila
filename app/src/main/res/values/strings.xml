@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">tfila</string>
+    <string name="arvit">ערבית</string>
+    <string name="mincha">מנחה</string>
+    <string name="shachrit">שחרית</string>
+    <string name="txtCredits">www.google.com</string>
+    <string name="item_2">Item 2</string>
+    <string name="item_1">Item 1</string>
+    <string name="item_3">Item 3</string>
+    <string name="item_4">Item 4</string>
+    <string name="explain_sound">ההקלטה מתחילה מתחילת התפילה להשמעה מקטע מסויים יש לבחור קטע
+        בתפריט</string>
+    <string name="brachot">ברכות</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="hashmaa">תפילת יחיד עם השמעה של התפילה</string>
+
+</resources>

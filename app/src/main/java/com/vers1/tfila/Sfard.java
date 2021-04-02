@@ -1,0 +1,55 @@
+package com.vers1.tfila;
+
+import android.content.Intent;
+import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Toast;
+
+public class Sfard extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main3);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        setTitle("ספרד                                   ");
+        OpeningMenu.wich_nosach = "ספרד";
+        findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                OpeningMenu.wich_tfila = "שחרית";
+                OpeningMenu.wich_nosach = "ספרד";
+                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף שמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(Sfard.this, ChooseMinyanYahid.class);
+                startActivity(intent);
+            }
+        });
+        findViewById(R.id.מנחה).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                OpeningMenu.wich_tfila = "מנחה";
+                OpeningMenu.wich_nosach = "ספרד";
+
+                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף שמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(Sfard.this, ChooseMinyanYahid.class);
+                startActivity(intent);
+            }
+        });
+        findViewById(R.id.ערבית).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                OpeningMenu.wich_tfila = "ערבית";
+                OpeningMenu.wich_nosach = "ספרד";
+
+                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף שמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(Sfard.this, ChooseMinyanYahid.class);
+                startActivity(intent);
+            }
+        });
+        findViewById(R.id.ברכות).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                OpeningMenu.wich_tfila = "ברכות";
+                Intent intent = new Intent(Sfard.this, ChooseBrachot.class);
+                startActivity(intent);
+            }
+        });
+    }
+}

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".NosachMenu">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:textColor="@color/textColor"
+        app:layout_constraintEnd_toEndOf="parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:orientation="vertical"
+            tools:layout_editor_absoluteX="0dp"
+            tools:layout_editor_absoluteY="0dp">
+            <Button
+                android:id="@+id/אשכנז"
+                style="@android:style/Widget.Button.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="אשכנז" />
+
+            <Button
+                android:id="@+id/ספרד"
+                style="@android:style/Widget.Button.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="ספרד" />
+            <Button
+                android:id="@+id/עדות_המזרח"
+                style="@android:style/Widget.Button.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="עדות המזרח"
+                />
+            <Button
+                android:id="@+id/מרוקאי"
+                style="@android:style/Widget.Button.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="מרוקאי"
+                />
+        </LinearLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+<!--        <Button-->
+<!--            android:id="@+id/אשכנז"-->
+<!--            android:layout_width="127dp"-->
+<!--            android:layout_height="138dp"-->
+<!--            android:layout_marginStart="140dp"-->
+<!--            android:layout_marginLeft="140dp"-->
+<!--            android:layout_marginTop="208dp"-->
+<!--            android:background="@drawable/gefilte"-->
+<!--            android:shadowColor="#3F51B5"-->
+<!--            android:text="אשכנז"-->
+<!--            android:textColor="@color/colorPrimaryDark"-->
+<!--            android:textSize="36sp"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toTopOf="parent" />-->
+
+<!--        <Button-->
+<!--            android:id="@+id/ספרד"-->
+<!--            android:layout_width="127dp"-->
+<!--            android:layout_height="138dp"-->
+<!--            android:layout_marginStart="140dp"-->
+<!--            android:layout_marginLeft="140dp"-->
+<!--            android:layout_marginTop="364dp"-->
+<!--            android:background="@drawable/chasidroked"-->
+<!--            android:shadowColor="#3F51B5"-->
+<!--            android:text="ספרד"-->
+<!--            android:textColor="@color/colorPrimaryDark"-->
+<!--            android:textColorHint="@color/colorPrimaryDark"-->
+<!--            android:textSize="36sp"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toTopOf="parent" />-->
+
+<!--        <Button-->
+<!--            android:id="@+id/עדות_המזרח"-->
+<!--            android:layout_width="127dp"-->
+<!--            android:layout_height="138dp"-->
+<!--            android:layout_marginStart="140dp"-->
+<!--            android:layout_marginLeft="140dp"-->
+<!--            android:layout_marginTop="524dp"-->
+<!--            android:background="@drawable/safertora"-->
+<!--            android:shadowColor="#3F51B5"-->
+<!--            android:text="עדות המזרח"-->
+<!--            android:textColor="@color/colorPrimaryDark"-->
+<!--            android:textSize="36sp"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toTopOf="parent" />-->
+
+<!--        <Button-->
+<!--            android:id="@+id/מרוקאי"-->
+<!--            android:layout_width="127dp"-->
+<!--            android:layout_height="138dp"-->
+<!--            android:layout_marginStart="140dp"-->
+<!--            android:layout_marginLeft="140dp"-->
+<!--            android:layout_marginTop="60dp"-->
+<!--            android:background="@drawable/maroco"-->
+<!--            android:shadowColor="#3F51B5"-->
+<!--            android:text="מרוקאי"-->
+<!--            android:textColor="@color/colorPrimaryDark"-->
+<!--            android:textSize="36sp"-->
+<!--            app:layout_constraintStart_toStartOf="parent"-->
+<!--            app:layout_constraintTop_toTopOf="parent"-->
+<!--            android:layout_alignParentBottom="true"/>-->
+
+<!--    </androidx.constraintlayout.widget.ConstraintLayout>-->
+<!--</androidx.constraintlayout.widget.ConstraintLayout>-->

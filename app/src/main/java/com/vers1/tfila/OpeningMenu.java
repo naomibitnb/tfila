@@ -1,0 +1,411 @@
+//to add buttons of go aheadand back
+package com.vers1.tfila;
+import android.content.Intent;
+import android.graphics.Color;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Toast;
+
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+import java.util.concurrent.TimeUnit;
+
+public class OpeningMenu extends AppCompatActivity {
+    static String wich_tfila = "";
+    static String wich_nosach = "";
+    static String date_str;
+    static String day_of_week;
+    static String hebrew_month;
+    static Integer hebrew_date;
+    static Integer sfirat_haomer;
+    static String special_day;
+    static String next_day_special_day = "";
+    static String no_tachanoon;
+    static String kriat_hatora;
+    static Boolean aseret_yemei_tshova;
+    static Boolean yom_tov = false;
+    static Date shmini_acheret;
+    static Date seven_cheshvan;
+    static Date yom_rishon_shel_pessach;
+    static Boolean tal_matar;
+    static Boolean arvit_tal_matar;
+    static Boolean mashiv_haroach;
+    static Boolean rosh_hodesh;
+    static String mincha_no_tachanoon;
+    static String wich_purim = "purim_non_yerushalaim";
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_opening_menu);
+        setTitle("אני תפילתי                                ");
+         this.date_str = ChangeDates.chosen_date;
+//        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH);
+        Date firstDate = null;
+        try {
+            firstDate = sdf.parse("01/01/21");
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        Date secondDate = null;
+        try {
+            secondDate = sdf.parse(this.date_str);
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        assert firstDate != null;
+        Calendar c = Calendar.getInstance();
+        assert secondDate != null;
+        c.setTime(secondDate);
+        Calendar f = Calendar.getInstance();
+        f.setTime(firstDate);
+        String[] strDays = new String[] { "sunday", "monday", "tuesday","wednesday",
+                "thursday","friday", "saturday" };
+        ChangeDates.dayOfWeek = strDays[c.get(c.DAY_OF_WEEK)-1];
+        assert firstDate != null;
+//                long diffInMillies =
+//                        Math.abs(secondDate.getTime() - firstDate.getTime());
+//                final long diff = TimeUnit.DAYS.convert(diffInMillies, TimeUnit.MILLISECONDS);
+        final int diff = ChangeDates.daysBetween(f,c);
+        InputStream is = getResources().openRawResource(R.raw.dates_added);
+        BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
+        String line = "";
+        int line_index = 0;
+        while (true) {
+            try {
+                line_index++;
+                if (((line = reader.readLine()) == null)||(line_index==diff+5))
+                {
+                    break;
+                }
+                if(line_index==2)
+                {
+                    String[] tokens = line.split(",");
+                    this.shmini_acheret = sdf.parse(tokens[0]);
+                }
+                if(line_index==3)
+                {
+                    String[] tokens = line.split(",");
+                    this.seven_cheshvan = sdf.parse(tokens[0]);
+
+                }
+                if(line_index==4)
+                {
+                    String[] tokens = line.split(",");
+                    this.yom_rishon_shel_pessach = sdf.parse(tokens[0]);
+                    this.tal_matar = tal_matar(sdf.parse(this.date_str));
+                    this.arvit_tal_matar = arvit_tal_matar(sdf.parse(this.date_str));
+                    this.mashiv_haroach = mashiv_haroach(sdf.parse(this.date_str));
+
+                }
+            } catch (IOException | ParseException e) {
+                e.printStackTrace();
+            }
+        }
+        String[] tokens = line.split(",");
+        day_of_week= tokens[5].toLowerCase();
+        hebrew_month = tokens[1];
+        hebrew_date = Integer.parseInt(tokens[2]);
+        kriat_hatora = tokens.length<=6?"":tokens[6];
+        aseret_yemei_tshova = this.hebrew_month.equals("tishrei") && this.hebrew_date
+                <= 10 && this.hebrew_date >= 1;
+        rosh_hodesh =
+                hebrew_date == 30 || hebrew_date == 1;
+        sfirat_haomer = check_sfirat_haomer(hebrew_date);
+
+
+        special_day = tokens[3].equals("")?this.speical_day(hebrew_month, hebrew_date):tokens[3];
+        no_tachanoon = this.no_tahanoon( hebrew_month, hebrew_date, special_day);
+        if (special_day.equals("purim_non_yerushalaim"))
+        {
+            if(OpeningMenu.wich_purim.equals("purim_non_yerushalaim"))
+            {
+                special_day = "purim";
+            }
+            else{
+                special_day = "";
+                if (day_of_week.equals("friday")){
+                    special_day = "megilat ester";
+                }
+            }
+        }
+        if (special_day.equals("purim_yerushalaim"))
+        {
+            if(OpeningMenu.wich_purim.equals("purim_yerushalaim"))
+            {
+                special_day = "purim";
+            }
+            else{
+                special_day = "";
+            }
+        }
+        try {
+            if (((line = reader.readLine())!=null)){//check what with 31 december get new excel
+                // maybe add the 1/1 of next year also to the end of previous year for connivance
+                 this.mincha_no_tachanoon = this.no_tachanoon;
+//                 if (mincha_no_tachanoon.equals(""))
+                if(true)
+                 {
+                     String[] next_day_tokens = line.split(",");
+                     this.next_day_special_day = next_day_tokens[3].equals("") ?
+                             this.speical_day(next_day_tokens[1],
+                                     Integer.parseInt(next_day_tokens[2])):
+                             next_day_tokens[3];
+                     if (next_day_special_day.equals("purim_non_yerushalaim"))
+                     {
+                         if(OpeningMenu.wich_purim.equals("purim_non_yerushalaim"))
+                         {
+                             next_day_special_day = "purim";
+                         }
+                         else{
+                             next_day_special_day = "";
+                             if (day_of_week.equals("thursday")){
+                                 next_day_special_day = "megilat ester";
+                             }
+                         }
+                     }
+                     if (next_day_special_day.equals("purim_yerushalaim"))
+                     {
+                         if(OpeningMenu.wich_purim.equals("purim_yerushalaim"))
+                         {
+                             next_day_special_day = "purim";
+                         }
+                         else{
+                             next_day_special_day = "";
+                         }
+                     }
+                     String next_day_no_tachanoon = next_day_tokens[4].equals("") ?
+                             this.no_tahanoon(next_day_tokens[1],
+                                     Integer.parseInt(next_day_tokens[2]), next_day_special_day):next_day_tokens[4];
+                     this.mincha_no_tachanoon = next_day_no_tachanoon;
+                     if(next_day_special_day.equals("erev rosh hashana") || next_day_special_day.equals("erev " +
+                             "yom kippur") || next_day_special_day.equals("pessach sheni"))
+                     {
+                         this.mincha_no_tachanoon = "";
+                     }
+
+                 }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Toast.makeText(getApplicationContext(), MessageReminder(),
+                        Toast.LENGTH_LONG).show();
+                Intent intent = new Intent(OpeningMenu.this, NosachMenu.class);
+                startActivity(intent);
+            }
+        });
+        findViewById(R.id.button2).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(OpeningMenu.this, ChangeDates.class);
+                startActivity(intent);
+            }
+        });
+        findViewById(R.id.button3).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(OpeningMenu.this, MainActivity7.class);
+                startActivity(intent);
+            }
+        });
+    }
+    public String MessageReminder()
+    {
+        if (sfirat_haomer>0){
+            return "לא לשכוח לספור ספירת העומר";
+        }
+        if (hebrew_month.equals("nissan"))
+        {
+            return "לא לשכוח לברך ברכת האילנות החודש";
+        }
+        if (special_day.equals("erev yom kippur"))
+        {
+            return "לא לשכוח לעשות כפרות";
+        }
+        if(hebrew_month.equals("adar")&&hebrew_date==14)
+        {
+            return "תזכורת מחצית השקל";
+        }
+        return "לעילוי נשמת מזל בת אסתר";
+    }
+    public String no_tahanoon(String hebrew_month, Integer hebrew_date, String special_day)//check
+    // yehuda did
+    // pessach2 adar katan .and what happens when purin is reskejual with tahanoon in origin day
+    // check what with taniot chibor make sure mincha befure kippur and rosh are no tahanoon
+    {
+        if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
+            return "";//this is the place to put all the speical days that there is a need to say
+            // tahanoon
+        }
+        if(!(special_day.equals(""))){//check if there is a special day we do say tahanoon
+            return "yes";
+        }
+        if(day_of_week.equals("saturday")){
+            return "yes";
+        }
+        if(rosh_hodesh){
+            return "yes";
+        }
+        if(hebrew_month.equals("nissan")) {
+            return "yes";
+        }
+        if(hebrew_month.equals("thisrei") && 11<=hebrew_date) {
+            return "yes";
+        }
+        if(hebrew_month.equals("sivan") && hebrew_date<=12 && 1<=hebrew_date) {
+            return "yes";
+        }
+        return "";
+    }
+
+    public String speical_day(String hebrew_month, Integer hebrew_date)
+    {
+        if(hebrew_month.equals("nissan") && hebrew_date==14) {
+            return  "erev pessach";
+        }
+        if(hebrew_month.equals("nissan") && hebrew_date==15) {
+            yom_tov = true;
+            return  "leil haseder";
+        }
+        if(hebrew_month.equals("iyar") && hebrew_date==14) {
+            return  "pessach sheni";
+        }
+        if(hebrew_month.equals("nissan") && hebrew_date<=20 && 16<=hebrew_date) {
+            return "hol hamoed pessach";
+        }
+        if(hebrew_month.equals("nissan") && hebrew_date==21) {
+            yom_tov = true;
+            return "shvi shelpessach";
+        }
+        if(hebrew_month.equals("sivan") && hebrew_date==5) {
+            return "erev shavoot";
+        }
+        if(hebrew_month.equals("sivan") && hebrew_date==6) {
+            yom_tov = true;
+            return "shavoot";
+        }
+        if(hebrew_month.equals("sivan") && hebrew_date==7) {
+            yom_tov = true;
+            return "isrochag shavoot";
+        }
+        if(hebrew_month.equals("nissan") && hebrew_date==7) {
+            return "isrochag pessach";
+        }
+        if(hebrew_month.equals("av") && hebrew_date==15) {
+            return  "to beav";
+        }
+        if(hebrew_month.equals("elul") && hebrew_date==29) {
+            return  "erev rosh hashana";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date<=2 && 1<=hebrew_date) {
+            yom_tov = true;
+            return "rosh hashana";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date==9) {
+            return "erev yom kippur";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date==10) {
+            yom_tov = true;
+            return "yom kippur";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date==14) {
+            return "erev sukkot";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date==15) {
+            yom_tov = true;
+            return  "sukkot chag rishon";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date<=20 && 16<=hebrew_date) {
+            return "hol hamoed sukkot";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date==21) {
+            return "hoshana rba";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date==22) {
+            yom_tov = true;
+            return "simhat tora";
+        }
+        if(hebrew_month.equals("tishrei") && hebrew_date==23) {
+            return "isrohag sukkot";
+        }
+        if(hebrew_month.equals("shvat") && hebrew_date==15) {
+            return "to beshvat";
+        }
+        return "";
+    }
+
+    /***
+     *
+     * @param hebrew_date number of hebrew date
+     * @return number of sfirat haomer 0 if not sfirat haomer
+     */
+    public Integer check_sfirat_haomer(Integer hebrew_date)
+    {
+        if (hebrew_month.equals("nissan") &&hebrew_date>=15)
+        {
+            return hebrew_date-14;
+        }
+        else if(hebrew_month.equals("iyar"))
+        {
+            return hebrew_date+15;
+        }
+        else if(hebrew_month.equals("sivan") && hebrew_date<6)
+        {
+            return hebrew_date+44;
+        }
+        return 0;
+    }
+    public boolean tal_matar(Date date)
+    {
+        return !((date.before(this.seven_cheshvan)) && (date.after(this.yom_rishon_shel_pessach)));
+    }
+    public boolean arvit_tal_matar(Date date)
+    {
+        return !(date.before(new Date(this.seven_cheshvan.getTime() - (1000 * 60 * 60 * 24))) && (date.after(this.yom_rishon_shel_pessach))||(date.equals(this.yom_rishon_shel_pessach)));
+    }
+    public boolean mashiv_haroach(Date date)
+    {
+        return !((date.before(this.shmini_acheret)) && (date.after(this.yom_rishon_shel_pessach)||date.equals(this.yom_rishon_shel_pessach)));
+    }
+    public static void startBlue(ByteArrayOutputStream byteArrayOutputStream) {
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write(' ');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('t');
+        byteArrayOutputStream.write('y');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('=');
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('c');
+        byteArrayOutputStream.write('o');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('o');
+        byteArrayOutputStream.write('r');
+        byteArrayOutputStream.write(':');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('u');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('>');
+    }
+}

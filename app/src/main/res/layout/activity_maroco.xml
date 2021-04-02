@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+    android:background="@color/background"
+    android:textColor="@color/textColor"
+    tools:context="com.vers1.tfila.Maroco">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:textColor="@color/textColor"
+        android:orientation="vertical"
+        tools:layout_editor_absoluteX="0dp"
+        tools:layout_editor_absoluteY="0dp">
+        <Button
+            android:id="@+id/שחרית"
+            style="@android:style/Widget.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:text="@string/shachrit" />
+
+        <Button
+            android:id="@+id/מנחה"
+            style="@android:style/Widget.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:text="@string/mincha" />
+        <Button
+            android:id="@+id/ערבית"
+            style="@android:style/Widget.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:text="@string/arvit" />
+        <Button
+            android:id="@+id/ברכות"
+            style="@android:style/Widget.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:text="@string/brachot" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+<!--<Button-->
+<!--    android:id="@+id/שחרית"-->
+<!--    android:layout_width="149dp"-->
+<!--    android:layout_height="0dp"-->
+<!--    android:layout_marginTop="102dp"-->
+<!--    android:layout_marginBottom="96dp"-->
+<!--    android:background="@drawable/shac"-->
+<!--    android:lines="@android:integer/config_mediumAnimTime"-->
+<!--    android:linksClickable="true"-->
+<!--    android:text="@string/shachrit"-->
+<!--    android:textSize="24sp"-->
+<!--    android:visibility="visible"-->
+<!--    app:layout_constraintBottom_toTopOf="@+id/מנחה"-->
+<!--    app:layout_constraintEnd_toEndOf="parent"-->
+<!--    app:layout_constraintStart_toStartOf="parent"-->
+<!--    app:layout_constraintTop_toTopOf="parent" />-->
+
+<!--<Button-->
+<!--    android:id="@+id/ערבית"-->
+<!--    android:layout_width="149dp"-->
+<!--    android:layout_height="0dp"-->
+<!--    android:layout_marginBottom="204dp"-->
+<!--    android:background="@drawable/arv"-->
+<!--    android:text="@string/arvit"-->
+<!--    android:textSize="24sp"-->
+<!--    app:layout_constraintBottom_toBottomOf="parent"-->
+<!--    app:layout_constraintEnd_toEndOf="parent"-->
+<!--    app:layout_constraintStart_toStartOf="parent"-->
+<!--    app:layout_constraintTop_toBottomOf="@+id/מנחה" />-->
+
+<!--<Button-->
+<!--    android:id="@+id/מנחה"-->
+<!--    android:layout_width="149dp"-->
+<!--    android:layout_height="0dp"-->
+<!--    android:layout_marginBottom="110dp"-->
+<!--    android:background="@drawable/minch"-->
+<!--    android:text="@string/mincha"-->
+<!--    android:textSize="24sp"-->
+<!--    app:layout_constraintBottom_toTopOf="@+id/ערבית"-->
+<!--    app:layout_constraintEnd_toEndOf="parent"-->
+<!--    app:layout_constraintStart_toStartOf="parent"-->
+<!--    app:layout_constraintTop_toBottomOf="@+id/שחרית" />-->
+<!--    <Button-->
+<!--        android:id="@+id/ברכות"-->
+<!--        android:layout_width="160dp"-->
+<!--        android:layout_height="80dp"-->
+<!--        android:layout_marginTop="52dp"-->
+<!--        android:text="@string/brachot"-->
+<!--        android:textAllCaps="false"-->
+<!--        android:textColor="@color/mr_cast_meta_default_background"-->
+<!--        android:textColorLink="#0E0D0D"-->
+<!--        android:textSize="24sp"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/ערבית" />-->
+<!--</androidx.constraintlayout.widget.ConstraintLayout>-->

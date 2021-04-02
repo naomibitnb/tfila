@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.vers1.tfila">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+        <activity
+            android:name=".ChoosePurim"
+            android:parentActivityName=".MainActivity7" />
+        <activity
+            android:name=".BoreNefashot"
+            android:parentActivityName=".ChooseBrachot" />
+        <activity
+            android:name=".EdotMizrachMenShalosh"
+            android:parentActivityName=".ChooseBrachot" />
+        <activity
+            android:name=".AshkenazMenShalosh"
+            android:parentActivityName=".ChooseBrachot" />
+        <activity
+            android:name=".EdotMizrachBirkatHamazon"
+            android:parentActivityName=".ChooseBrachot" />
+        <activity
+            android:name=".AshkenazBirkatHamazon"
+            android:parentActivityName=".ChooseBrachot" />
+        <activity android:name=".ChooseBrachot" />
+        <activity
+            android:name=".ControlLettersSize"
+            android:parentActivityName=".MainActivity7" />
+        <activity
+            android:name=".ControlSound"
+            android:parentActivityName=".MainActivity7" />
+        <activity android:name=".MarocoArvit" />
+        <activity android:name=".MarocoMincha" />
+        <activity android:name=".MarocoShachrit" />
+        <activity
+            android:name=".Maroco"
+            android:parentActivityName=".NosachMenu" />
+        <activity android:name=".EdotMizrachArvit" />
+        <activity android:name=".EdotMizrachMincha" />
+        <activity android:name=".AshkenazArvitSound" />
+        <activity android:name=".AshkenazMinchaSound" />
+        <activity android:name=".AshakenazShachritSound" />
+        <activity
+            android:name=".EdotMizrach"
+            android:parentActivityName=".NosachMenu" />
+        <activity android:name=".EdotMizrachShachrit" />
+        <activity android:name=".SfardArvit" />
+        <activity android:name=".SfardMincha" />
+        <activity android:name=".SfardShachrit" />
+        <activity android:name=".ChooseMinyanYahid" />
+        <activity android:name=".AshkenazArvit" />
+        <activity android:name=".MainActivity" />
+        <activity android:name=".AshkenazMincha" />
+        <activity
+            android:name=".MainActivity7"
+            android:parentActivityName=".OpeningMenu" />
+        <activity android:name=".AshkenazShachrit" />
+
+        <activity
+            android:name=".Ashkenaz"
+            android:parentActivityName=".NosachMenu" />
+        <activity
+            android:name=".ChangeDates"
+            android:parentActivityName=".OpeningMenu" />
+        <activity
+            android:name=".Sfard"
+            android:parentActivityName=".NosachMenu" />
+        <activity
+            android:name=".NosachMenu"
+            android:parentActivityName=".OpeningMenu" />
+        <activity android:name=".OpeningMenu">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

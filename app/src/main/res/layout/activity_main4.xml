@@ -1,0 +1,43 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+android:orientation="vertical"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="fill_parent"
+android:layout_height="fill_parent"
+    android:background="@color/background"
+    android:textColor="@color/textColor"
+    >
+
+<ScrollView
+    android:id="@+id/sr"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:orientation="vertical"
+        android:id="@+id/layoutLinear"
+        >
+        <CalendarView
+            android:id="@+id/simpleCalendarView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minDate="01/01/2021"/>
+
+        <TextView
+            android:id="@+id/your_choise_is"
+            android:layout_width="429dp"
+            android:layout_height="56dp"
+            android:text=""
+            android:textSize="24sp" />
+
+        <Button
+            android:id="@+id/ishor"
+            android:layout_width="116dp"
+            android:layout_height="wrap_content"
+            android:text="אישור"
+            android:background="@color/colorPrimary"
+            android:visibility="invisible" />
+
+    </LinearLayout>
+</ScrollView>
+</LinearLayout>
