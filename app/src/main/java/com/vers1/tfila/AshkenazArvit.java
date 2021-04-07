@@ -542,7 +542,7 @@ public class AshkenazArvit extends AppCompatActivity {
                 break;
             case "wich_sfirat_haomer":
 
-                //to fill
+//                byteArrayOutputStream.write(OpeningMenu.sfirat_haomer_a);try solve
                 break;
             default:
                 //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();

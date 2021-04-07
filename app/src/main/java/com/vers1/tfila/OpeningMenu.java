@@ -31,6 +31,9 @@ public class OpeningMenu extends AppCompatActivity {
     static String hebrew_month;
     static Integer hebrew_date;
     static Integer sfirat_haomer;
+    static String sfirat_haomer_a;
+    static String sfirat_haomer_s;
+    static String sfirat_haomer_e;
     static String special_day;
     static String next_day_special_day = "";
     static String no_tachanoon;
@@ -126,6 +129,18 @@ public class OpeningMenu extends AppCompatActivity {
         rosh_hodesh =
                 hebrew_date == 30 || hebrew_date == 1;
         sfirat_haomer = check_sfirat_haomer(hebrew_date);
+        String temp = sfirat_haomer_string(sfirat_haomer);
+        String[] sfirat_haomer_parts = temp.split("שהם");
+        if (sfirat_haomer_parts.length>1)
+        {
+            sfirat_haomer_e = sfirat_haomer_parts[0]+" לעמר שהם"+sfirat_haomer_parts[1];
+        }
+        else {
+            sfirat_haomer_e = sfirat_haomer_parts[0]+" לעמר";
+        }
+        sfirat_haomer_s = temp+" לעמר";
+        sfirat_haomer_a = temp+" בעמר";
+
 
 
         special_day = tokens[3].equals("")?this.speical_day(hebrew_month, hebrew_date):tokens[3];
@@ -408,4 +423,100 @@ public class OpeningMenu extends AppCompatActivity {
         byteArrayOutputStream.write('"');
         byteArrayOutputStream.write('>');
     }
+    public static String sfirat_haomer_string(Integer sfirat_haomer)
+    {
+        int asarot = (sfirat_haomer/10)*10;
+        int yehidot = sfirat_haomer%10;
+        int shavoot = sfirat_haomer/7;
+        int yamim = sfirat_haomer%7;
+        String sfirat_haomer_s = sfirat_haomer<21?number_to_string_date(sfirat_haomer):
+                (yehidot==2?"שנים":number_to_string_date(yehidot))+(yehidot==0?"":
+                        " ו")+number_to_string_date(asarot);
+        String shavoot_s = number_to_string_date(shavoot);
+        String yamim_s = number_to_string_date(yamim);
+        String all_together = sfirat_haomer<14?(sfirat_haomer<7?"היום "+(sfirat_haomer==1?"יום " +
+                "אחד ":
+                sfirat_haomer_s+" ימים "):
+                "היום "+sfirat_haomer_s+(sfirat_haomer<11?" ימים ":"")+
+                " שהם "+"שבוע אחד "+(yamim_s!=""?(yamim==1?"ויום אחד":"ו"+yamim_s+" ימים"):"")):
+                "היום "+sfirat_haomer_s+
+                " שהם "+shavoot_s+" שבועות "+(yamim_s!=""?(yamim==1?"ויום אחד":"ו"+yamim_s+" ימים"): "");
+        return all_together;
+
+
+
+    }
+    public static String number_to_string_date(int day_num) {
+        switch (day_num){
+            case 1:
+                return "אחד";
+
+            case 2:
+                return "שני";
+
+            case 3:
+                return "שלשה";
+
+            case 4:
+                return "ארבעה";
+
+            case 5:
+                return "חמשה";
+
+            case 6:
+                return "ששה";
+
+            case 7:
+                return "שבעה";
+
+            case 8:
+                return "שמונה";
+
+            case 9:
+                return "תשעה";
+
+            case 10:
+                return "עשרה";
+
+            case 11:
+                return "אחד עשר יום";
+
+            case 12:
+                return "שנים עשר יום";
+
+            case 13:
+                return "שלושה עשר יום";
+
+            case 14:
+                return "ארבעה עשר יום";
+
+            case 15:
+                return "חמשה עשר יום";
+
+            case 16:
+                return "ששה עשר יום";
+
+            case 17:
+                return "שבעה עשר יום";
+
+            case 18:
+                return "שמונה עשר יום";
+
+            case 19:
+                return "תשעה עשר יום";
+
+            case 20:
+                return "עשרים יום";
+
+            case 30:
+                return "שלושים יום";
+
+            case 40:
+                return "ארבעים יום";
+
+            default:
+                return "";
+        }
+    }
+
 }
