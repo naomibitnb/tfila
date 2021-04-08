@@ -383,7 +383,7 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                 }
                 break;
             case "e_shachrit_yehi_shaem_no_tahanoon":
-                if (!OpeningMenu.no_tachanoon.equals("")) {
+                if (!OpeningMenu.mincha_no_tachanoon.equals("")) {
                     fillText(R.raw.e_shachrit_yehi_shaem_no_tahanoon, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -397,7 +397,7 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                 }
                 break;
             case "e_shachrit_titkabal_kadish_no_tachanoon":
-                if (!OpeningMenu.no_tachanoon.equals("")) {
+                if (!OpeningMenu.mincha_no_tachanoon.equals("")) {
                     fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
