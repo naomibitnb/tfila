@@ -179,6 +179,7 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
+            case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll);
                 byteArrayOutputStream.reset();
                 break;
@@ -388,6 +389,13 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                     //audio_index++;
                 }
                 break;
+            case "e_mincha_tahanoon":
+                if (OpeningMenu.mincha_no_tachanoon.equals("")) {
+                    fillText(R.raw.e_mincha_tahanoon, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
             case "e_shachrit_titkabal_kadish":
                 fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
@@ -426,16 +434,57 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                 }
                 break;
             case "e_shachrit_kadish_yehe_shlama":
+                startRed(byteArrayOutputStream);
                 fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
+                stopRed(byteArrayOutputStream);
+                break;
+            case "m_mincha_tanit_chibor_kria_batora":
+                if (OpeningMenu.special_day.equals("tisha b'av")||OpeningMenu.special_day.equals(
+                        "tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
+                    fillText(R.raw.m_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_mincha_erech_apaim":
+                if (!(OpeningMenu.special_day.equals(
+                        "tanit ester") || (OpeningMenu.day_of_week.equals(friday) && OpeningMenu.special_day.equals("asara betevet")))) {
+                    fillText(R.raw.e_shachrit_erech_apaim, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_shachrit_hachzarat_sefer_tora":
+                fillText(R.raw.e_shachrit_hachzarat_sefer_tora, byteArrayOutputStream, ll);
+                break;
+            case "e_mincha_which_kria_batora":
+                if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
+                    fillText(R.raw.tanit_chibor_kria_batora, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                else if (OpeningMenu.special_day.equals("tisha b'av")){
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.mincha_tisha_beav_kria_batora_everyone, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
+            case "e_mincha_wich_haftara":
+                if (OpeningMenu.special_day.equals("tisha b'av")||OpeningMenu.special_day.equals("tzom gedalya")){
+                    fillText(R.raw.e_mincha_tisha_beav_haftara_kria_batora, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
                 break;
             default:
                 //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
 //                System.out.println(func);
         }
     }
-
 
     public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
                          LinearLayout ll) {

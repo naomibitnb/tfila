@@ -18,7 +18,7 @@ public class Maroco extends AppCompatActivity {
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 OpeningMenu.wich_tfila = "שחרית";
-                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף שמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף זמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(Maroco.this, ChooseMinyanYahid.class);
                 startActivity(intent);
             }

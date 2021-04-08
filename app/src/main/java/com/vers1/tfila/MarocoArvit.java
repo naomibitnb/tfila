@@ -168,6 +168,9 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
             case "ויהי נעם":
             case "עלינו לשבח":
             case "סיום התפילה":
+            case "ספירת העומר":
+            case "מגילת אסתר":
+            case "מזמורים":
                 //audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll);
                 byteArrayOutputStream.reset();
@@ -175,6 +178,7 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
+            case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll);
                 byteArrayOutputStream.reset();
                 break;
@@ -241,14 +245,14 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
                 }
                 break;
             case "e_shachrit_kaich_birkat_hashanim":
-                if (!OpeningMenu.tal_matar) {
+                if (!OpeningMenu.arvit_tal_matar) {
                     fillText(R.raw.e_shachrit_kaich_birkat_hashanim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "e_shachrit_horef_birkat_hashanim":
-                if (OpeningMenu.tal_matar) {
+                if (OpeningMenu.arvit_tal_matar) {
                     fillText(R.raw.e_shachrit_horef_birkat_hashanim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -374,6 +378,61 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
                 fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
+                break;
+            case "megilat_ester":
+                if (OpeningMenu.next_day_special_day.equals("purim")||OpeningMenu.next_day_special_day.equals("megilat ester")) {
+                    fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "arvit_ani_mamin_leil_yom_hazmaut":
+                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem")) {
+                    fillText(R.raw.arvit_ani_mamin_leil_yom_hazmaut, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
+            case "arvit_mizmorim_leil_yom_hazmaut":
+                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem")) {
+                    fillText(R.raw.arvit_mizmorim_leil_yom_hazmaut, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
+            case "arvit_ptichat_aron_leil_yom_hazmaut":
+                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem")) {
+                    fillText(R.raw.arvit_ptichat_aron_leil_yom_hazmaut, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
+            case "e_arvit_purim_titkabal_kadish_no_titkabal":
+                fillText(R.raw.e_shachrit_titkabal_kadish_no_titkabal, byteArrayOutputStream, ll);
+                break;
+            case "arvit_veata_kadosh_purim_achrei_kriat_megila":
+                fillText(R.raw.arvit_veata_kadosh_purim_achrei_kriat_megila, byteArrayOutputStream, ll);
+                break;
+            case "e_siyomet_vaeata_kadosh":
+                fillText(R.raw.e_siyomet_vaeata_kadosh, byteArrayOutputStream, ll);
+                break;
+            case "e_mizmorim_achrei_megila":
+                fillText(R.raw.e_mizmorim_achrei_megila, byteArrayOutputStream, ll);
+                break;
+            case "e_sfirat_haomer":
+                if (OpeningMenu.sfirat_haomer>0)
+                {
+                    fillText(R.raw.e_sfirat_haomer, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "wich_sfirat_haomer":
+
+                //to fill
                 break;
             default:
                 //Toast.makeText(getApplicationContext(),func, Toast.LENGTH_SHORT).show();
