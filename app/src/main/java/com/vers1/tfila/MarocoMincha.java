@@ -389,9 +389,9 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                     //audio_index++;
                 }
                 break;
-            case "e_mincha_tahanoon":
+            case "m_mincha_tahanoon":
                 if (OpeningMenu.mincha_no_tachanoon.equals("")) {
-                    fillText(R.raw.e_mincha_tahanoon, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_mincha_tahanoon, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
