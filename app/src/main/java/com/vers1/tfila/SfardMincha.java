@@ -435,7 +435,7 @@ public class SfardMincha extends AppCompatActivity {
                 }
                 break;
             case "a_shachrit_ayt_avino_malkeno":
-                if (OpeningMenu.aseret_yemei_tshova) {
+                if (OpeningMenu.aseret_yemei_tshova&&(!OpeningMenu.day_of_week.equals("friday"))) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
