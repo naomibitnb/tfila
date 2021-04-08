@@ -320,8 +320,7 @@ e_shachrit_ayt_besefer_haim()
 
 e_shachrit_ayt_avino_malkeno()
 e_shachrit_yehi_shaem_no_tahanoon()
-e_shachrit_titkabal_kadish()
-@לבדוק אולי זה צריך להיות במקום תתקבל חצי קדיש@
+e_shachrit_titkabal_kadish_no_tachanoon()
 
 e_mincha_tahanoon()
 e_mincha_no_friday_lamenacheach_benginot()

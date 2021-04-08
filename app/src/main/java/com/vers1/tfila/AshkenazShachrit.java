@@ -896,7 +896,7 @@ public class AshkenazShachrit extends AppCompatActivity implements PopupMenu.OnM
                         //audio_id_list.add(R.raw._);
                         //audio_index++;
                     }
-                    break;  
+                    break;
                 case "a_shachrit_wich_haftara":
                     if (OpeningMenu.special_day.equals("tisha b'av")){
                         fillText(R.raw.a_before_haftara, byteArrayOutputStream, ll);

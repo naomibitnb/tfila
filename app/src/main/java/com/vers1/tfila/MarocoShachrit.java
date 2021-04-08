@@ -419,39 +419,39 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_rosh_hodesh_yale_veyavo":
+            case "m_shachrit_rosh_hodesh_yale_veyavo":
                 if (OpeningMenu.rosh_hodesh) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_hol_hamoed_pesach_yale_veyavo":
+            case "m_shachrit_hol_hamoed_pesach_yale_veyavo":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_hol_hamoed_pesach_yale_veyavo,
+                    fillText(R.raw.m_shachrit_hol_hamoed_pesach_yale_veyavo,
                             byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_hol_hamoed_sukkot_yale_veyavo":
+            case "m_shachrit_hol_hamoed_sukkot_yale_veyavo":
                 if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_hol_hamoed_sukkot_yale_veyavo,
+                    fillText(R.raw.m_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_chanoka_al_hanisim":
+            case "m_shachrit_chanoka_al_hanisim":
                 if (OpeningMenu.special_day.equals("chanoka")) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
@@ -532,10 +532,10 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                     //audio_index++;
                 }
                 break;
-            case "e_shachrit_ayt_avino_malkeno":
+            case "m_shachrit_ayt_avino_malkeno":
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);

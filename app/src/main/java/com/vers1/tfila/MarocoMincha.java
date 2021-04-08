@@ -282,39 +282,39 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_rosh_hodesh_yale_veyavo":
+            case "m_shachrit_rosh_hodesh_yale_veyavo":
                 if (OpeningMenu.rosh_hodesh) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_hol_hamoed_pesach_yale_veyavo":
+            case "m_shachrit_hol_hamoed_pesach_yale_veyavo":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_hol_hamoed_pesach_yale_veyavo,
+                    fillText(R.raw.m_shachrit_hol_hamoed_pesach_yale_veyavo,
                             byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_hol_hamoed_sukkot_yale_veyavo":
+            case "m_shachrit_hol_hamoed_sukkot_yale_veyavo":
                 if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_hol_hamoed_sukkot_yale_veyavo,
+                    fillText(R.raw.m_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_chanoka_al_hanisim":
+            case "m_shachrit_chanoka_al_hanisim":
                 if (OpeningMenu.special_day.equals("chanoka")) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
@@ -338,10 +338,10 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_ayt_besefer_haim":
+            case "m_shachrit_ayt_besefer_haim":
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
@@ -373,10 +373,10 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_ayt_avino_malkeno":
-                if (OpeningMenu.aseret_yemei_tshova) {
+            case "m_shachrit_ayt_avino_malkeno":
+                if (OpeningMenu.aseret_yemei_tshova&&(!OpeningMenu.day_of_week.equals("friday"))) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
@@ -396,27 +396,50 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                     //audio_index++;
                 }
                 break;
-            case "e_shachrit_titkabal_kadish":
-                fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+            case "e_shachrit_titkabal_kadish_no_tachanoon":
+                if (!OpeningMenu.no_tachanoon.equals("")) {
+                    fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_shachrit_titkabal_kadish":
+                fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
+            case "aseret_yemei_tshova_ha":
+                if (OpeningMenu.aseret_yemei_tshova) {
+                    fillText(R.raw.aseret_yemei_tshova_ha, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
             case "e_mincha_no_friday_lamenacheach_benginot":
-                if(!OpeningMenu.day_of_week.equals("friday")){
+                if((!(OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")))&&!OpeningMenu.day_of_week.equals("friday")){
                     fillText(R.raw.e_mincha_no_friday_lamenacheach_benginot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "e_mincha_friday_geot_lavesh":
-                if(OpeningMenu.day_of_week.equals("friday")){
+                if((!(OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")))&&OpeningMenu.day_of_week.equals("friday")){
                     fillText(R.raw.e_mincha_friday_geot_lavesh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
+            case "m_mincha_shoov_meharon_apecha_sheni_hamishi_tzumot":
+                if (OpeningMenu.special_day.equals("tisha b'av")  || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("17 tamuz")|| OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")||OpeningMenu.day_of_week.equals("monday")||OpeningMenu.day_of_week.equals("thursday")) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.m_mincha_shoov_meharon_apecha_sheni_hamishi_tzumot, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
             case "e_mincha_tanit_chibor_no_ester_tfila_leani":
-                if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
+                if (OpeningMenu.special_day.equals("tisha b'av")  || OpeningMenu.special_day.equals("tzom gedalya") || (OpeningMenu.special_day.equals("asara betevet")&&(!OpeningMenu.day_of_week.equals("friday")))|| OpeningMenu.special_day.equals("17 tamuz")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_tanit_chibor_no_ester_tfila_leani, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
@@ -425,7 +448,7 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                 }
                 break;
             case "e_mincha_mizmor_ayelet_tzum_ester":
-                if (OpeningMenu.special_day.equals("tanit ester")){
+                if (OpeningMenu.special_day.equals("tanit ester")||OpeningMenu.special_day.equals("purim")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_mizmor_ayelet_tzum_ester, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
@@ -452,6 +475,28 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                 if (!(OpeningMenu.special_day.equals(
                         "tanit ester") || (OpeningMenu.day_of_week.equals(friday) && OpeningMenu.special_day.equals("asara betevet")))) {
                     fillText(R.raw.e_shachrit_erech_apaim, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_mincha_yancha":
+                if (!(OpeningMenu.special_day.equals(
+                        "tanit ester") || (OpeningMenu.day_of_week.equals(friday) && OpeningMenu.special_day.equals("asara betevet")))) {
+                    fillText(R.raw.a_shachrit_lamenacheach_yancha, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_mincha_asara_betevet_friday_shir_hamalot":
+                if (OpeningMenu.day_of_week.equals(friday) && OpeningMenu.special_day.equals("asara betevet")) {
+                    fillText(R.raw.shir_hamalot, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_mincha_tanit_ester_lole_hashem":
+                if (OpeningMenu.special_day.equals("tanit ester")) {
+                    fillText(R.raw.m_mincha_tanit_ester_lole_hashem, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
