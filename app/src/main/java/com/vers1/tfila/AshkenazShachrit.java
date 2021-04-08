@@ -896,6 +896,166 @@ public class AshkenazShachrit extends AppCompatActivity implements PopupMenu.OnM
                         //audio_id_list.add(R.raw._);
                         //audio_index++;
                     }
+                    else if (OpeningMenu.day_of_week.equals("monday")||OpeningMenu.day_of_week.equals("thursday")){
+                        switch (OpeningMenu.kriat_hatora){
+                            case "bereshit":
+                                fillText(R.raw.bereshit, byteArrayOutputStream, ll);
+                                break;
+                            case "noah":
+                                fillText(R.raw.noah, byteArrayOutputStream, ll);
+                                break;
+                            case "lech_lecha":
+                                fillText(R.raw.lech_lecha, byteArrayOutputStream, ll);
+                                break;
+                            case "vayera":
+                                fillText(R.raw.vayera, byteArrayOutputStream, ll);
+                                break;
+                            case "hayi_sara":
+                                fillText(R.raw.hayi_sara, byteArrayOutputStream, ll);
+                                break;
+                            case "toldot":
+                                fillText(R.raw.toldot, byteArrayOutputStream, ll);
+                                break;
+                            case "vayeche":
+                                fillText(R.raw.vayeche, byteArrayOutputStream, ll);
+                                break;
+                            case "vaishlach":
+                                fillText(R.raw.vaishlach, byteArrayOutputStream, ll);
+                                break;
+                            case "vayeshev":
+                                fillText(R.raw.vayeshev, byteArrayOutputStream, ll);
+                                break;
+                            case "vaigash":
+                                fillText(R.raw.vaigash, byteArrayOutputStream, ll);
+                                break;
+                            case "vayehi":
+                                fillText(R.raw.vayehi, byteArrayOutputStream, ll);
+                                break;
+                            case "shmot":
+                                fillText(R.raw.shmot, byteArrayOutputStream, ll);
+                                break;
+                            case "vaera":
+                                fillText(R.raw.vaera, byteArrayOutputStream, ll);
+                                break;
+                            case "bo":
+                                fillText(R.raw.bo, byteArrayOutputStream, ll);
+                                break;
+                            case "beshalach":
+                                fillText(R.raw.beshalach, byteArrayOutputStream, ll);
+                                break;
+                            case "itro":
+                                fillText(R.raw.itro, byteArrayOutputStream, ll);
+                                break;
+                            case "mishpatim":
+                                fillText(R.raw.mishpatim, byteArrayOutputStream, ll);
+                                break;
+                            case "troma":
+                                fillText(R.raw.troma, byteArrayOutputStream, ll);
+                                break;
+                            case "techave":
+                                fillText(R.raw.techave, byteArrayOutputStream, ll);
+                                break;
+                            case "ki_tisa":
+                                fillText(R.raw.ki_tisa, byteArrayOutputStream, ll);
+                                break;
+                            case "vayakhel":
+                                fillText(R.raw.vayakhel, byteArrayOutputStream, ll);
+                                break;
+                            case "pekodei":
+                                fillText(R.raw.pekodei, byteArrayOutputStream, ll);
+                                break;
+                            case "vaikra":
+                                fillText(R.raw.vaikra, byteArrayOutputStream, ll);
+                                break;
+                            case "chav":
+                                fillText(R.raw.chav, byteArrayOutputStream, ll);
+                                break;
+                            case "shmini":
+                                fillText(R.raw.shmini, byteArrayOutputStream, ll);
+                                break;
+                            case "tazria":
+                                fillText(R.raw.tazria, byteArrayOutputStream, ll);
+                                break;
+                            case "mechora":
+                                fillText(R.raw.mechora, byteArrayOutputStream, ll);
+                                break;
+                            case "achrei_mot":
+                                fillText(R.raw.achrei_mot, byteArrayOutputStream, ll);
+                                break;
+                            case "kdoshim":
+                                fillText(R.raw.kdoshim, byteArrayOutputStream, ll);
+                                break;
+                            case "amor":
+                                fillText(R.raw.amor, byteArrayOutputStream, ll);
+                                break;
+                            case "behar":
+                                fillText(R.raw.behar, byteArrayOutputStream, ll);
+                                break;
+                            case "behokotai":
+                                fillText(R.raw.behokotai, byteArrayOutputStream, ll);
+                                break;
+                            case "bamidbar":
+                                fillText(R.raw.bamidbar, byteArrayOutputStream, ll);
+                                break;
+                            case "neso":
+                                fillText(R.raw.neso, byteArrayOutputStream, ll);
+                                break;
+                            case "behalotcha":
+                                fillText(R.raw.behalotcha, byteArrayOutputStream, ll);
+                                break;
+                            case "shlach":
+                                fillText(R.raw.shlach, byteArrayOutputStream, ll);
+                                break;
+                            case "korach":
+                                fillText(R.raw.korach, byteArrayOutputStream, ll);
+                                break;
+                            case "hokat":
+                                fillText(R.raw.hokat, byteArrayOutputStream, ll);
+                                break;
+                            case "balak":
+                                fillText(R.raw.balak, byteArrayOutputStream, ll);
+                                break;
+                            case "pinhas":
+                                fillText(R.raw.pinhas, byteArrayOutputStream, ll);
+                                break;
+                            case "matot":
+                                fillText(R.raw.matot, byteArrayOutputStream, ll);
+                                break;
+                            case "masei":
+                                fillText(R.raw.masei, byteArrayOutputStream, ll);
+                                break;
+                            case "dvarim":
+                                fillText(R.raw.dvarim, byteArrayOutputStream, ll);
+                                break;
+                            case "vaethanan":
+                                fillText(R.raw.vaethanan, byteArrayOutputStream, ll);
+                                break;
+                            case "ekev":
+                                fillText(R.raw.ekev, byteArrayOutputStream, ll);
+                                break;
+                            case "reeh":
+                                fillText(R.raw.reeh, byteArrayOutputStream, ll);
+                                break;
+                            case "shoftim":
+                                fillText(R.raw.shoftim, byteArrayOutputStream, ll);
+                                break;
+                            case "ki_teche":
+                                fillText(R.raw.ki_teche, byteArrayOutputStream, ll);
+                                break;
+                            case "ki_tavo":
+                                fillText(R.raw.ki_tavo, byteArrayOutputStream, ll);
+                                break;
+                            case "nichavim":
+                                fillText(R.raw.nichavim, byteArrayOutputStream, ll);
+                                break;
+                            case "vayelech":
+                                fillText(R.raw.vayelech, byteArrayOutputStream, ll);
+                                break;
+                            case "vezot_habracha":
+                                fillText(R.raw.vezot_habracha, byteArrayOutputStream, ll);
+                                break;
+                        }
+                    }
                     break;
                 case "a_shachrit_wich_haftara":
                     if (OpeningMenu.special_day.equals("tisha b'av")){
