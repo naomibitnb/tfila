@@ -225,7 +225,7 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
             case "אבינו מלכינו":
             case "תחנון":
             case "עלינו לשבח":
-            case "הלל בדילוג":
+            case "הלל":
             case "קריאת התורה":
             case "מוסף":
             case "הושענות":
@@ -233,10 +233,13 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
             case "לדוד ה' אורי וישעי":
             case "אשרי ובא לציון":
             case "סיום התפילה":
+            case "מגילת אסתר":
+            case "הפטרה":
                 //audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll);
                 byteArrayOutputStream.reset();
                 break;
+            case "תיבת טקסט חדשה":
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
@@ -287,7 +290,7 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                 }
                 break;
             case "a_shachrit_mizmor_letoda":
-                if ((!OpeningMenu.special_day.equals("erevPessach")) && (!OpeningMenu.special_day.equals("erevYomKipor")) && (!OpeningMenu.special_day.equals("shabat")) && (!OpeningMenu.special_day.equals("hol hamoed pessach"))) {
+                if ((!OpeningMenu.special_day.equals("hol hamoed pessach"))&&(!OpeningMenu.special_day.equals("erevPessach")) && (!OpeningMenu.special_day.equals("erevYomKipor")) && (!OpeningMenu.special_day.equals("shabat")) && (!OpeningMenu.special_day.equals("hol hamoed pessach"))) {
                     fillText(R.raw.a_shachrit_mizmor_letoda, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -516,7 +519,7 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                 break;
             case "e_shachrit_halel_shalem":
                 if (OpeningMenu.special_day.equals(
-                        "yom hazmaut")|| OpeningMenu.special_day.equals("yom yrushalem")|| OpeningMenu.special_day.equals("leil haseder")|| OpeningMenu.special_day.equals("shavoot")|| OpeningMenu.special_day.equals("hol hamoed sukkot")|| OpeningMenu.special_day.equals("hoshana rba")|| OpeningMenu.special_day.equals("simhat tora")|| OpeningMenu.special_day.equals("hanukkah")) {
+                        "yom hazmaut")|| OpeningMenu.special_day.equals("yom yrushalem")|| OpeningMenu.special_day.equals("leil haseder")|| OpeningMenu.special_day.equals("shavoot")|| OpeningMenu.special_day.equals("hol hamoed sukkot")|| OpeningMenu.special_day.equals("hoshana rba")|| OpeningMenu.special_day.equals("simhat tora")|| OpeningMenu.special_day.equals("chanoka")) {
                     fillText(R.raw.e_shachrit_halel_shalem, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -590,6 +593,13 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                     //audio_index++;
                 }
                 break;
+            case "e_shachrit_ba_lezion_no_tisha_beav":
+                if (!OpeningMenu.special_day.equals("tisha b'av")){
+                    fillText(R.raw.e_shachrit_ba_lezion_no_tisha_beav, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
             case "e_shachrit_tfila_ledavid":
                 if (OpeningMenu.no_tachanoon.equals("")) {
                     fillText(R.raw.e_shachrit_tfila_ledavid, byteArrayOutputStream, ll);
@@ -626,12 +636,10 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                         "yom hazmaut")|| OpeningMenu.special_day.equals("yom yrushalem")|| OpeningMenu.special_day.equals("leil haseder")||
                         OpeningMenu.special_day.equals("shavoot")|| OpeningMenu.special_day.equals("hol hamoed sukkot")||
                         OpeningMenu.special_day.equals("hoshana rba")|| OpeningMenu.special_day.equals("simhat tora")||
-                        OpeningMenu.special_day.equals("hanukkah"))) {
-                    startRed(byteArrayOutputStream);
+                        OpeningMenu.special_day.equals("chanoka"))) {
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_titkabal_kadish":
@@ -680,16 +688,188 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                         "monday")|| OpeningMenu.day_of_week.equals(
                         "thursday")|| OpeningMenu.rosh_hodesh|| OpeningMenu.special_day.equals(
                         "hol hamoed pessach")|| OpeningMenu.special_day.equals("hol " +
-                        "hamoed sukkot")|| OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
+                        "hamoed sukkot")|| OpeningMenu.special_day.equals("tisha b'av") ||OpeningMenu.special_day.equals("purim") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
                     fillText(R.raw.e_shachrit_kria_batora, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
+            case "e_shachrit_wich_maftir":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")){
+                    fillText(R.raw.shachrit_pessach_kria_batora_maftir, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_shachrit_which_kria_batora":
+                if(OpeningMenu.special_day.equals("chanoka"))
+                {
+                    if (OpeningMenu.kriat_hatora.equals("ner1")) {
+                        fillText(R.raw.shachrit_kria_batora_chanoka_1, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.kriat_hatora.equals("ner2")) {
+                        fillText(R.raw.shachrit_kria_batora_chanoka_2, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.kriat_hatora.equals("ner3")) {
+                        fillText(R.raw.shachrit_kria_batora_chanoka_3, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.kriat_hatora.equals("ner4")) {
+                        fillText(R.raw.shachrit_kria_batora_chanoka_4, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.kriat_hatora.equals("ner5")) {
+                        fillText(R.raw.shachrit_kria_batora_chanoka_5, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.kriat_hatora.equals("ner6")) {
+                        fillText(R.raw.kria_batora_rosh_hodesh, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                        fillText(R.raw.shachrit_kria_batora_chanoka_6, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.kriat_hatora.equals("ner7")) {
+                        if(OpeningMenu.hebrew_date==1)
+                        {
+                            fillText(R.raw.kria_batora_rosh_hodesh, byteArrayOutputStream, ll);
+                            //a udio_id_list.add(R.raw._);
+                            //audio_index++;
+                        }
+                        fillText(R.raw.shachrit_kria_batora_chanoka_7, byteArrayOutputStream,
+                                ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.kriat_hatora.equals("ner8")) {
+                        fillText(R.raw.shachrit_kria_batora_chanoka_8, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                }
+                else if(OpeningMenu.special_day.equals("purim"))
+                {
+                    fillText(R.raw.shachrit_kria_batora_purim, byteArrayOutputStream, ll);
+                    //a udio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                else if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
+                    if (OpeningMenu.hebrew_date==16) {
+                        fillText(R.raw.shachrit_pessach_kria_batora_shor_o_keves, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.hebrew_date==17) {
+                        fillText(R.raw.shachrit_pessach_kria_batora_kadesh_li, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.hebrew_date==18) {
+                        if(OpeningMenu.day_of_week.equals("sunday")) {
+                            fillText(R.raw.shachrit_pessach_kria_batora_kadesh_li, byteArrayOutputStream, ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                        }
+                        else{
+                            fillText(R.raw.shachrit_pessach_kria_batora_im_kesef, byteArrayOutputStream, ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                        }
+                    }
+                    if (OpeningMenu.hebrew_date==19) {
+                        if(OpeningMenu.day_of_week.equals("monday")) {
+                            fillText(R.raw.shachrit_pessach_kria_batora_im_kesef, byteArrayOutputStream, ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                        }
+                        else{
+                            fillText(R.raw.shachrit_pessach_kria_batora_psol_leha, byteArrayOutputStream, ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                        }
+                    }
+                    if (OpeningMenu.hebrew_date==20) {
+                        fillText(R.raw.shachrit_pessach_kria_batora_vayedaber_hashem, byteArrayOutputStream, ll);
+                        //audio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                }
+                else if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                    if (OpeningMenu.hebrew_date==16) {
+                        fillText(R.raw.shachrit_kria_batora_hol_hamoed_sukkot_2, byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.hebrew_date==17) {
+                        fillText(R.raw.shachrit_kria_batora_hol_hamoed_sukkot_3,
+                                byteArrayOutputStream, ll);
+                        //a udio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.hebrew_date==18) {
+                        fillText(R.raw.shachrit_kria_batora_hol_hamoed_sukkot_4,
+                                byteArrayOutputStream, ll);
+                        //audio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.hebrew_date==19) {
+                        fillText(R.raw.shachrit_kria_batora_hol_hamoed_sukkot_5,
+                                byteArrayOutputStream, ll);
+                        //audio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.hebrew_date==20) {
+                        fillText(R.raw.shachrit_kria_batora_hol_hamoed_sukkot_6,
+                                byteArrayOutputStream, ll);
+                        //audio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                    if (OpeningMenu.hebrew_date==21) {
+                        fillText(R.raw.shachrit_kria_batora_hol_hamoed_sukkot_7,
+                                byteArrayOutputStream, ll);
+                        //audio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                }
+                if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
+                    fillText(R.raw.tanit_chibor_kria_batora, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                else if (OpeningMenu.special_day.equals("tisha b'av")){
+                    fillText(R.raw.shachrit_tisha_beav_kria_batora_everyone, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_shachrit_wich_haftara":
+                if (OpeningMenu.special_day.equals("tisha b'av")){
+                    fillText(R.raw.e_before_haftara, byteArrayOutputStream, ll);
+                    fillText(R.raw.shachrit_tisha_beav_haftara_everyone, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    fillText(R.raw.e_after_haftara, byteArrayOutputStream, ll);
+                }
+                if (OpeningMenu.special_day.equals("yom hazmaut")){
+                    fillText(R.raw.shachrit_yom_hazmaut_haftara_everyone, byteArrayOutputStream, ll);
+                    fillText(R.raw.shachrit_yom_hazmaut_after_hatara_tosafot, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
             case "e_shachrit_hachzarat_sefer_tora_no_mosaf":
                 if (OpeningMenu.special_day.equals("chanoka")||OpeningMenu.day_of_week.equals(
                         "monday")|| OpeningMenu.day_of_week.equals(
-                        "thursday")|| OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
+                        "thursday")|| OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("purim") ||OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
                     fillText(R.raw.e_shachrit_hachzarat_sefer_tora, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -717,6 +897,17 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                     //audio_index++;
                 }
                 break;
+            case "megilat_ester":
+                if (OpeningMenu.special_day.equals("purim")||OpeningMenu.special_day.equals(
+                        "megilat ester")) {
+                    fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_mizmorim_achrei_megila":
+                fillText(R.raw.e_mizmorim_achrei_megila, byteArrayOutputStream, ll);
+                break;
             case "e_shachrit_rosh_hodesh_mosaf":
                 if (OpeningMenu.rosh_hodesh) {
                     fillText(R.raw.e_shachrit_rosh_hodesh_mosaf, byteArrayOutputStream, ll);
@@ -724,15 +915,24 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                     //audio_index++;
                 }
                 break;
-            case "e_shachrit_yomtov_mosaf":
-                if (OpeningMenu.special_day.equals("hol hamoed pessach") || OpeningMenu.special_day.equals("shvi shelpessach")
-                        || OpeningMenu.special_day.equals("leil haseder") || OpeningMenu.special_day.equals("shavoot")||
-                        OpeningMenu.special_day.equals("rosh hashana") || OpeningMenu.special_day.equals("sukkot chag rishon") ||
-                        OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")|| OpeningMenu.special_day.equals("simhat tora")) {
-//                    fillText(R.raw.e_shachrit_yomtov_mosaf, byteArrayOutputStream, ll);
+            case "e_shachrit_hol_hamoed_pessach_mosaf":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")){
+                    fillText(R.raw.e_shachrit_hol_hamoed_pessach_mosaf, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
+                break;
+            case "e_shachrit_hol_hamoed_sukkot_mosaf":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                    fillText(R.raw.e_shachrit_hol_hamoed_sukkot_mosaf, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_shachrit_mosaf_hol_hamoed_kdosha":
+                fillText(R.raw.e_shachrit_mosaf_hol_hamoed_kdosha, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
                 break;
             case "e_shachrit_mizmor_achrei_mosaf_hol_hamoed_pessach":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")){
@@ -763,24 +963,6 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                             byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
-                }
-                break;
-            case "a_shachrit_yomtov_hoshanaraba_kdosha_mosaf":
-                if (!OpeningMenu.special_day.equals("hol hamoed pessach") && !OpeningMenu.special_day.equals("hol hamoed sukkot")) {
-                    startRed(byteArrayOutputStream);
-                    fillText(R.raw.a_shachrit_yomtov_hoshanaraba_kdosha_mosaf, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
-                }
-                break;
-            case "a_shachrit_hol_hamoed_kdosha_mosaf":
-                if (OpeningMenu.special_day.equals("hol hamoed pessach") || OpeningMenu.special_day.equals("hol hamoed sukkot")) {
-                    startRed(byteArrayOutputStream);
-                    fillText(R.raw.a_shachrit_hol_hamoed_kdosha_mosaf, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_sukkot_hoshanot":
