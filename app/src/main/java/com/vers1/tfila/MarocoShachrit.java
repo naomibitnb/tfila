@@ -320,7 +320,13 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                 }
                 break;
 
-
+            case "e_shachrit_ayt_hoshana_raba_ho_haelokim":
+                if (OpeningMenu.aseret_yemei_tshova || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                    fillText(R.raw.e_shachrit_ayt_hoshana_raba_ho_haelokim, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
 
             case "e_shachrit_ayt_zochreno":
                 if (OpeningMenu.aseret_yemei_tshova) {
@@ -629,6 +635,11 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
+                break;
+            case "m_kadish_al_israel":
+                fillText(R.raw.m_kadish_al_israel, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
                 break;
             case "e_shachrit_achrei_amida_hechi_kadish":
                 if (!(OpeningMenu.rosh_hodesh|| OpeningMenu.special_day.equals(
@@ -1106,6 +1117,13 @@ public class MarocoShachrit extends AppCompatActivity implements PopupMenu.OnMen
             case "e_shachrit_mizmor_chanokat_chanukka":
                 if (OpeningMenu.special_day.equals("chanoka")) {
                     fillText(R.raw.e_shachrit_mizmor_chanokat_chanukka, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_shachrit_chanokat_habait_chanukka":
+                if (OpeningMenu.special_day.equals("chanoka")) {
+                    fillText(R.raw.m_shachrit_chanokat_habait_chanukka, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }

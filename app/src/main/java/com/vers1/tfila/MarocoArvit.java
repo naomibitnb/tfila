@@ -205,6 +205,11 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
+            case "m_kadish_al_israel":
+                fillText(R.raw.m_kadish_al_israel, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
@@ -330,10 +335,10 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_ayt_besefer_haim":
+            case "m_shachrit_ayt_besefer_haim":
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
@@ -355,11 +360,6 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
                     //audio_index++;
                 }
                 break;
-            case "e_arvit_yehi_shaem":
-                fillText(R.raw.e_shachrit_yehi_shaem_no_tahanoon, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
-                break;
             case "e_arvit_mochash_tosafot"://i should also check it is not in 6 days before yomtov
                 if (OpeningMenu.day_of_week.equals("saturday")) {
                     startRed(byteArrayOutputStream);
@@ -369,8 +369,8 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-            case "e_shachrit_titkabal_kadish":
-                fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+            case "m_shachrit_titkabal_kadish":
+                fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
@@ -411,7 +411,7 @@ public class MarocoArvit extends AppCompatActivity implements PopupMenu.OnMenuIt
                 break;
 
             case "e_arvit_purim_titkabal_kadish_no_titkabal":
-                fillText(R.raw.e_shachrit_titkabal_kadish_no_titkabal, byteArrayOutputStream, ll);
+                fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 break;
             case "arvit_veata_kadosh_purim_achrei_kriat_megila":
                 fillText(R.raw.arvit_veata_kadosh_purim_achrei_kriat_megila, byteArrayOutputStream, ll);

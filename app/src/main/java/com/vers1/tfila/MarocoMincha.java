@@ -311,6 +311,24 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                     stopRed(byteArrayOutputStream);
                 }
                 break;
+            case "m_mincha_hol_hamoed_pessach_vayeromemoho":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
+                    fillText(R.raw.m_mincha_hol_hamoed_pessach_vayeromemoho,
+                            byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_mincha_hol_hamoed_sukkot_shafteni":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.m_mincha_hol_hamoed_sukkot_shafteni,
+                            byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
             case "m_shachrit_chanoka_al_hanisim":
                 if (OpeningMenu.special_day.equals("chanoka")) {
                     startRed(byteArrayOutputStream);
@@ -396,6 +414,36 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                     //audio_index++;
                 }
                 break;
+
+            case "m_mincha_tzum_gedalya_ad_matai":
+                if(OpeningMenu.special_day.equals("tzom gedalya")){
+                    fillText(R.raw.m_mincha_tzum_gedalya_ad_matai, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_mincha_asara_betevet_yegonai":
+                if(OpeningMenu.special_day.equals("asara betevet")){
+                    fillText(R.raw.m_mincha_asara_betevet_yegonai, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_mincha_tzum_ester_oyev_gavar":
+                if(OpeningMenu.special_day.equals("tanit ester")){
+                    fillText(R.raw.m_mincha_tzum_ester_oyev_gavar, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "m_mincha_17_tamuz_shtoofa_hatoofa":
+                if(OpeningMenu.special_day.equals("17 tamuz")){
+                    fillText(R.raw.m_mincha_17_tamuz_shtoofa_hatoofa, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
             case "e_shachrit_titkabal_kadish_no_tachanoon":
                 if (!OpeningMenu.mincha_no_tachanoon.equals("")) {
                     fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
@@ -405,6 +453,11 @@ public class MarocoMincha extends AppCompatActivity implements PopupMenu.OnMenuI
                 break;
             case "m_shachrit_titkabal_kadish":
                 fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "m_kadish_al_israel":
+                fillText(R.raw.m_kadish_al_israel, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;

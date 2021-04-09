@@ -311,6 +311,14 @@ public class EdotMizrachShachrit extends AppCompatActivity implements PopupMenu.
                     //audio_index++;
                 }
                 break;
+            case "e_shachrit_ayt_hoshana_raba_ho_haelokim":
+                if (OpeningMenu.aseret_yemei_tshova || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                    fillText(R.raw.e_shachrit_ayt_hoshana_raba_ho_haelokim, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
             case "a_shachrit_shir_hamalot_mimamakim":
                 if (OpeningMenu.aseret_yemei_tshova || OpeningMenu.special_day.equals("hoshanaRaba")) {
                     startRed(byteArrayOutputStream);
@@ -642,6 +650,11 @@ public class EdotMizrachShachrit extends AppCompatActivity implements PopupMenu.
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
+                break;
+            case "e_kadish_al_israel":
+                fillText(R.raw.e_kadish_al_israel, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
                 break;
             case "e_shachrit_titkabal_kadish":
                 fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);

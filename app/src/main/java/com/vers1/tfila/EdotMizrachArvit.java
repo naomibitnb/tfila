@@ -207,6 +207,11 @@ public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnM
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
+            case "e_kadish_al_israel":
+                fillText(R.raw.e_kadish_al_israel, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
