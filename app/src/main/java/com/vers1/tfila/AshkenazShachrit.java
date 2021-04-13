@@ -347,7 +347,7 @@ public class AshkenazShachrit extends AppCompatActivity implements PopupMenu.OnM
                     }
                     break;
                 case "a_shachrit_mizmor_letoda":
-                    if ((!OpeningMenu.special_day.equals("hol hamoed pessach"))&&(!OpeningMenu.special_day.equals("erevPessach")) && (!OpeningMenu.special_day.equals("erevYomKipor")) && (!OpeningMenu.special_day.equals("shabat")) && (!OpeningMenu.special_day.equals("hol hamoed pessach"))) {
+                    if ((!OpeningMenu.special_day.equals("hol hamoed pessach"))&&(!OpeningMenu.special_day.equals("erevPessach")) && (!OpeningMenu.special_day.equals("erevYomKipor")) && (!OpeningMenu.special_day.equals("shabat"))) {
                         fillText(R.raw.a_shachrit_mizmor_letoda, byteArrayOutputStream, ll);
                         //audio_id_list.add(R.raw._);
                         //audio_index++;

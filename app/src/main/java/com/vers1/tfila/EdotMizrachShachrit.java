@@ -343,7 +343,8 @@ public class EdotMizrachShachrit extends AppCompatActivity implements PopupMenu.
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+//                    if (!OpeningMenu.aseret_yemei_tshova) {
+//                        audio_id_list.add(R.raw.e_shachrit_kaich_morid_hatal_);}
                     //audio_index++;
                 }
                 break;

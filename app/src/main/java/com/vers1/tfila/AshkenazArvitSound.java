@@ -85,6 +85,7 @@ public class AshkenazArvitSound extends AppCompatActivity implements PopupMenu.O
 
         audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
         findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.M)
             public void onClick(View v) {
                 findViewById(R.id.Play).setVisibility(View.GONE);
                 findViewById(R.id.Pause).setVisibility(View.VISIBLE);
