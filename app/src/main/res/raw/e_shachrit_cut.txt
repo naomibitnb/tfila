@@ -912,7 +912,7 @@ e_shachrit_ayt_avino_malkeno()
 e_shachrit_yehi_shaem_no_tahanoon()
 
 e_shachrit_tachanoon()
-e_shachrit_achrei_amida_hechi_kadish()
+e_shachrit_hechi_kadish()
 e_shachrit_kria_batora()
 אַשְׁרֵי יושְׁבֵי בֵיתֶךָ. עוד יְהַלְלוּךָ סֶּלָה:?
 אַשְׁרֵי הָעָם שֶׁכָּכָה לּו. אַשְׁרֵי הָעָם שה' אֱלהָיו:?

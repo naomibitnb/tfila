@@ -320,10 +320,12 @@ m_shachrit_ayt_besefer_haim()
 @חזרת השץ@
 
 m_shachrit_ayt_avino_malkeno()
-e_shachrit_titkabal_kadish_no_tachanoon()
+
 
   
-e_mincha_tahanoon()
+
+m_mincha_tahanoon()
+m_shachrit_titkabal_kadish()
 e_mincha_no_friday_lamenacheach_benginot()
 e_mincha_friday_geot_lavesh()
 e_mincha_tanit_chibor_no_ester_tfila_leani()
