@@ -229,8 +229,8 @@ public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnM
             case "a_shachrit_regular_ata_kadosh":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.a_shachrit_regular_ata_kadosh_g_);
+                    audio_index++;
                 }
                 break;
             case "a_shachrit_ayt_ata_kadosh":
@@ -269,8 +269,8 @@ public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnM
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+//                    audio_id_list.add(R.raw.e_shachrit_ayt_hashiva_);
+//                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -332,8 +332,8 @@ public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnM
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ochtov, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+//                    audio_id_list.add(R.raw.a_shachrit_ayt_ochtov_g_);
+//                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -441,6 +441,26 @@ public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnM
 
                 //to fill
                 break;
+
+//            case "e_shachrit_ayt_mi_camocha":
+//                if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
+//                    startRed(byteArrayOutputStream);
+//                    fillText(R.raw.e_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
+//                    audio_id_list.add(R.raw.e_shachrit_ayt_mi_camocha_);
+//                    audio_index++;
+//                    stopRed(byteArrayOutputStream);
+//                }
+//                break;
+//            case "a_shachrit_amida_7":
+//                audio_index++;
+//                fillText(R.raw.a_shachrit_amida_7, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.a_shachrit_amida_7_);
+//                break;
+
+
+
+
+
             default:
                 //Toast.makeText(getApplicationContext(),func, Toast.LENGTH_SHORT).show();
 //                System.out.println(func);
