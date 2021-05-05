@@ -53,7 +53,7 @@
                 android:layout_height="wrap_content"
                 android:background="@color/background"
                 android:textColor="@color/textColor"
-                android:text="מרוקאי"
+                android:text="מרוקו"
                 />
         </LinearLayout>
 

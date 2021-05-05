@@ -2,6 +2,7 @@
 package com.vers1.tfila;
         import android.annotation.SuppressLint;
         import android.media.MediaPlayer;
+        import android.os.Build;
         import android.os.Bundle;
         import android.os.Handler;
         import android.text.Html;
@@ -15,7 +16,10 @@ package com.vers1.tfila;
         import android.widget.ScrollView;
         import android.widget.TextView;
         import android.widget.Toast;
+
+        import androidx.annotation.RequiresApi;
         import androidx.appcompat.app.AppCompatActivity;
+        import androidx.appcompat.view.menu.MenuBuilder;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
@@ -26,7 +30,9 @@ package com.vers1.tfila;
 
 
 public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnMenuItemClickListener {
+
     MediaPlayer player;
+    View vw;
     boolean stop;
     boolean Pause;
     MediaPlayer p;
@@ -44,7 +50,6 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
     static List<TextView> text_views_list;
     static List<Integer> audio_id_list;
     static List<Integer> audio_index_jump_list;
-
     int audio_index = 0;
 
 
@@ -53,11 +58,15 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maroco_arvit_sound);
-
-        setTitle(ChangeDates.chosen_date+" "+ ChangeDates.dayOfWeek+" "+ OpeningMenu.special_day+" "+ (OpeningMenu.rosh_hodesh?"rosh hodesh":""));
+        findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+        findViewById(R.id.Play).setVisibility(View.VISIBLE);
+        findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+        findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        setTitle(ChangeDates.chosen_date+" "+ ChangeDates.dayOfWeek+" "+ OpeningMenu.next_day_special_day+" "+ ((OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30)?"rosh hodesh":""));
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
+        audio_index_jump_list = new ArrayList<>();
         LinearLayout rl=(LinearLayout) findViewById(R.id.ea);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
@@ -67,22 +76,27 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        if (ChooseMinyanYahid.yahid)
-        {
-            this.fillText(R.raw.m_arvit_cut, byteArrayOutputStream, ll);
+        this.fillText(R.raw.m_arvit_sound_cut, byteArrayOutputStream, ll);
+        //audio_id_list.add(R.raw._);
+        //audio_index++;
+//        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
+//            player = MediaPlayer.create(this, audio_id_list.get(i));
 
-        }
-        else
-        {
-            this.fillText(R.raw.m_arvit_cut, byteArrayOutputStream, ll);
-
-        }
+//        audio_id_list.add(R.raw.e_arvit_1);
+        findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
+            @RequiresApi(api = Build.VERSION_CODES.M)
+            public void onClick(View v) {
+                findViewById(R.id.Play).setVisibility(View.GONE);
+                findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                play(v);
+            }
+        });
     }
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
         menu.setHeaderTitle("Choose your option");
-        getMenuInflater().inflate(R.menu.no_sound_menu, menu);
+        getMenuInflater().inflate(R.menu.example_menu, menu);
     }
     @Override
     public boolean onContextItemSelected(MenuItem item) {
@@ -95,6 +109,62 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
                 return true;
             default:
                 return super.onContextItemSelected(item);
+        }
+    }
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    public void play(final View v) {
+        vw = v;
+        if (player == null) {
+            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
+            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
+            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                @Override
+                public void onCompletion(MediaPlayer mp) {
+                    stopPlayer(v);
+                }
+            });
+        }
+        player.start();
+    }
+    public void pause(View v) {
+        if (player != null) {
+            findViewById(R.id.Pause).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            player.pause();
+        }
+    }
+    public void stop(View v) {
+        current_audio_index= 0;
+        if (player != null) {
+            player.release();
+            player = null;
+            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
+        }
+    }
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    private void stopPlayer(View v) {
+        if (player != null) {
+            player.release();
+            player = null;
+            if (current_audio_index<(audio_id_list.size()))//to check
+            {
+                current_audio_index++;
+                play(v);
+            }
+            else {
+                current_audio_index = 0;
+                findViewById(R.id.Pause).setVisibility(View.GONE);
+                findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            }
+        }
+    }
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (player != null) {
+            player.release();
+            player = null;
+            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
         }
     }
     private Handler mHandler = new Handler();
@@ -172,7 +242,7 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
             case "ספירת העומר":
             case "מגילת אסתר":
             case "מזמורים":
-                //audio_index_jump_list.add(audio_index);
+                audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll);
                 byteArrayOutputStream.reset();
                 break;
@@ -180,6 +250,8 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
             case "קדיש תתקבל":
             case "קדיש":
             case "תיבת טקסט חדשה":
+                audio_index_jump_list.remove(audio_index_jump_list.size()-1);
+                audio_index_jump_list.add(audio_index);
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll);
                 byteArrayOutputStream.reset();
                 break;
@@ -552,7 +624,7 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
                     i = inputStream.read();
                     continue;
                 }
-                while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
+                while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')||(Character.isDigit(c))) {
                     func += c;
                     i = inputStream.read();
                     c = (char) i;
@@ -566,9 +638,6 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
                         i = inputStream.read();
                         c = (char) i;
                         cases_switch(func, byteArrayOutputStream, ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        stopRed(byteArrayOutputStream);
                     }
                     continue;
                 }
@@ -582,8 +651,6 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
                         c = (char) i;
                     }
                     cases_switch(b.toString(), byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
                     b.reset();
                     i = inputStream.read();
                     continue;
@@ -608,43 +675,57 @@ public class MarocoArvitSound extends AppCompatActivity implements PopupMenu.OnM
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
-
+    @SuppressLint("RestrictedApi")
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
         int index = 0;
         for (TextView text : text_views_list) {
             MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
+            item.setIcon(R.drawable.ic_hazan_black);
+            item.setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_NEVER);
             index++;
         }
+        if(menu instanceof MenuBuilder){
+            MenuBuilder m = (MenuBuilder) menu;
+            m.setOptionalIconsVisible(true);
+        }
         MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.no_sound_menu, menu);
-//        MenuItem getItem = menu.findItem(R.id.get_item);
-//        if (getItem != null) {
-//            AppCompatButton button = (AppCompatButton) getItem.getActionView();
-//            //Set a ClickListener, the text,
-//            //the background color or something like that
-//            button.setOnClickListener(new View.OnClickListener() {
-//                @Override
-//                public void onClick(View v) {
-//                    PopupMenu popup = new PopupMenu(MarocoArvitSound.this, v);
-//                    popup.setOnMenuItemClickListener(MarocoArvitSound.this);
-//                    popup.inflate(R.menu.example_menu);
-//                    popup.show();
-//                }
-//            });
-//        }
+        inflater.inflate(R.menu.app_bar_menu, menu);
         return true;
     }
+    @SuppressLint("RestrictedApi")
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        sv.scrollTo(0, (int)text_views_list.get(id).getY());
-
+        if (id==R.id.hazan_icon)
+        {
+        }
+        else {
+            stop(vw);
+            sv.scrollTo(0, (int) text_views_list.get(id).getY());
+            if (id==0)
+            {
+                current_audio_index = 0;
+            }
+            else {
+                current_audio_index = audio_index_jump_list.get(id-1);
+            }
+            findViewById(R.id.Pause).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+        }
         return super.onOptionsItemSelected(item);
+    }
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        invalidateOptionsMenu();
+//        if (ChooseMinyanYahid.minyan)
+//        {
+//            menu.findItem(R.id.hazan_icon).setVisible(false);
+//        }
+        return super.onPrepareOptionsMenu(menu);
     }
 
 
+   
     @Override
     public boolean onMenuItemClick(MenuItem item) {
         Toast.makeText(this, "Selected Item: " +item.getTitle(), Toast.LENGTH_SHORT).show();
