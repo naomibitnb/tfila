@@ -1,11 +1,14 @@
 package com.vers1.tfila;
 
         import android.annotation.SuppressLint;
+        import android.content.SharedPreferences;
         import android.media.MediaPlayer;
         import android.os.Build;
         import android.os.Bundle;
         import android.os.Handler;
+        import android.preference.PreferenceManager;
         import android.text.Html;
+        import android.util.Log;
         import android.view.ContextMenu;
         import android.view.Menu;
         import android.view.MenuInflater;
@@ -46,6 +49,8 @@ public class AshakenazShachritSound extends AppCompatActivity{
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ashakenaz_shachrit_sound);
+
+
 
         findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         findViewById(R.id.Play).setVisibility(View.VISIBLE);
@@ -97,10 +102,16 @@ public class AshakenazShachritSound extends AppCompatActivity{
     }
     @RequiresApi(api = Build.VERSION_CODES.M)
     public void play(final View v) {
+        // *************added by Ittai*************
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+        //******************************************
         vw = v;
         if (player == null) {
             player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
-            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
+//            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
+            player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 10.f)));
+
             player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 @Override
                 public void onCompletion(MediaPlayer mp) {
@@ -154,12 +165,22 @@ public class AshakenazShachritSound extends AppCompatActivity{
     private Handler mHandler = new Handler();
     public TextView TextCreating(final String text, final String name, final LinearLayout ll) {
         final TextView[] tv = new TextView[1];
+        // *************added by Ittai*************
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+        //******************************************
         mHandler.post(new Runnable() {
             @Override
             public void run() {
                 tv[0] = new TextView(AshakenazShachritSound.this);
                 tv[0].setText(Html.fromHtml(text));
-                tv[0].setTextSize(ControlLettersSize.size);
+
+                // *************added by Ittai*************
+                int temp = sp.getInt("text_size",30);
+                //******************************************
+
+//                tv[0].setTextSize(ControlLettersSize.size);
+                tv[0].setTextSize(temp);   ////// ADDED BY ITTAI
                 ll.addView(tv[0]);
                 text_views_list.add(tv[0]);
                 text_views_title_list.add(name);

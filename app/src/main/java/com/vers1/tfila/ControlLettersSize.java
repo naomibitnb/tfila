@@ -3,20 +3,38 @@ package com.vers1.tfila;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.View;
 
 public class ControlLettersSize extends AppCompatActivity {
+//     ADDED BY ITTAI
+//    static SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(OpeningMenu);
+//    static int size = sp.getInt("font_size", 30);
+
     static int size = 30;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_control_letters_size);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+
+        int sssize = sp.getInt("text_size", 30);
+        Log.e("aaaaaaaaa", String.valueOf(sssize));
+
         findViewById(R.id.button0).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 size = 20;
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putInt("text_size", 20);
+                editor.apply();
                 Intent intent = new Intent(ControlLettersSize.this, OpeningMenu.class);
                 startActivity(intent);
             }
@@ -24,6 +42,9 @@ public class ControlLettersSize extends AppCompatActivity {
         findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 size = 30;
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putInt("text_size", 30);
+                editor.apply();
                 Intent intent = new Intent(ControlLettersSize.this, OpeningMenu.class);
                 startActivity(intent);
             }
@@ -31,6 +52,9 @@ public class ControlLettersSize extends AppCompatActivity {
         findViewById(R.id.button2).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 size = 40;
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putInt("text_size", 40);
+                editor.apply();
                 Intent intent = new Intent(ControlLettersSize.this, OpeningMenu.class);
                 startActivity(intent);
             }
@@ -38,6 +62,9 @@ public class ControlLettersSize extends AppCompatActivity {
         findViewById(R.id.button3).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 size = 55;
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putInt("text_size", 55);
+                editor.apply();
                 Intent intent = new Intent(ControlLettersSize.this, OpeningMenu.class);
                 startActivity(intent);
             }

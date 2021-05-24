@@ -3,7 +3,9 @@ package com.vers1.tfila;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.view.View;
 
 public class ControlSound extends AppCompatActivity {
@@ -13,10 +15,17 @@ public class ControlSound extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_control_sound);
+
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 speed = 1.45f;
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putFloat("speed", 1.45f);
+                editor.apply();
                 Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
                 startActivity(intent);
             }
@@ -24,6 +33,9 @@ public class ControlSound extends AppCompatActivity {
         findViewById(R.id.button2).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 speed = 1.0f;
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putFloat("speed", 1.0f);
+                editor.apply();
                 Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
                 startActivity(intent);
             }
@@ -31,6 +43,9 @@ public class ControlSound extends AppCompatActivity {
         findViewById(R.id.button3).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 speed = 0.75f;
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putFloat("speed", 0.75f);
+                editor.apply();
                 Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
                 startActivity(intent);
             }

@@ -1,9 +1,14 @@
 //to add buttons of go aheadand back
 package com.vers1.tfila;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.preference.Preference;
+import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -53,6 +58,7 @@ public class OpeningMenu extends AppCompatActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_opening_menu);
         setTitle("אני תפילתי                                ");
          this.date_str = ChangeDates.chosen_date;
@@ -240,6 +246,11 @@ public class OpeningMenu extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+
+
+
+
     }
     public String MessageReminder()
     {
@@ -517,6 +528,10 @@ public class OpeningMenu extends AppCompatActivity {
             default:
                 return "";
         }
+    }
+
+    public Context getContext(){
+        return this;
     }
 
 }
