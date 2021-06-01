@@ -60,7 +60,9 @@
         <activity
             android:name=".MainActivity7"
             android:parentActivityName=".OpeningMenu" />
-        <activity android:name=".AshkenazShachrit" />
+        <activity android:name=".TfilaText" />
+        <activity android:name=".AshkenazShachrit"
+            android:parentActivityName=".TfilaText"/>
         <activity
             android:name=".Ashkenaz"
             android:parentActivityName=".NosachMenu" />
