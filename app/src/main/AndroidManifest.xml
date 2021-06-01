@@ -61,6 +61,8 @@
             android:name=".MainActivity7"
             android:parentActivityName=".OpeningMenu" />
         <activity android:name=".TfilaText" />
+        <activity android:name=".TfilaSound" />
+
         <activity android:name=".AshkenazShachrit"
             android:parentActivityName=".TfilaText"/>
         <activity
