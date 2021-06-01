@@ -26,29 +26,7 @@ package com.vers1.tfila;
         import java.util.List;
 
 
-public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnMenuItemClickListener {
-    MediaPlayer player;
-    boolean stop;
-    boolean Pause;
-    MediaPlayer p;
-    ScrollView sv;
-    int texts_index = 0;
-    Date sunday;
-    Date monday;
-    Date tuesday;
-    Date wednesday;
-    Date thursday;
-    Date friday;
-    Date saturday;
-    int current_audio_index = 0;
-    static List<String> text_views_title_list;
-    static List<TextView> text_views_list;
-    static List<Integer> audio_id_list;
-    static List<Integer> audio_index_jump_list;
-
-    int audio_index = 0;
-
-
+public class EdotMizrachArvit extends TfilaText {
 
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
@@ -79,88 +57,6 @@ public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnM
 
         }
     }
-    @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        super.onCreateContextMenu(menu, v, menuInfo);
-        menu.setHeaderTitle("Choose your option");
-        getMenuInflater().inflate(R.menu.no_sound_menu, menu);
-    }
-    @Override
-    public boolean onContextItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.option_1:
-                Toast.makeText(this, "Option 1 selected", Toast.LENGTH_SHORT).show();
-                return true;
-            case R.id.option_2:
-                Toast.makeText(this, "Option 2 selected", Toast.LENGTH_SHORT).show();
-                return true;
-            default:
-                return super.onContextItemSelected(item);
-        }
-    }
-    private Handler mHandler = new Handler();
-    public TextView TextCreating(final String text, final String name, final LinearLayout ll) {
-        final TextView[] tv = new TextView[1];
-        mHandler.post(new Runnable() {
-            @Override
-            public void run() {
-                tv[0] = new TextView(EdotMizrachArvit.this);
-                tv[0].setText(Html.fromHtml(text));
-                tv[0].setTextSize(ControlLettersSize.size);
-                ll.addView(tv[0]);
-                text_views_list.add(tv[0]);
-                text_views_title_list.add(name);
-            }
-        });
-        return tv[0];
-    }
-    public TextView TextCreatingNoMenu(final String text, final String name,
-                                       final LinearLayout ll) {
-        final TextView[] tv = new TextView[1];
-        mHandler.post(new Runnable() {
-            @Override
-            public void run() {
-                tv[0] = new TextView(EdotMizrachArvit.this);
-                tv[0].setText(Html.fromHtml(text));
-                tv[0].setTextSize(ControlLettersSize.size);
-                ll.addView(tv[0]);
-            }
-        });
-        return tv[0];
-    }
-
-    public void startRed(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write(' ');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('t');
-        byteArrayOutputStream.write('y');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('=');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('c');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write(':');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('d');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('>');
-    }
-
-    public void stopRed(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('/');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write('>');
-    }
-
-
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
         switch (func) {
@@ -174,14 +70,14 @@ public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnM
             case "מגילת אסתר":
             case "מזמורים":
                 //audio_index_jump_list.add(audio_index);
-                TextCreating(byteArrayOutputStream.toString(), func, ll);
+                TextCreating(byteArrayOutputStream.toString(), func, ll, EdotMizrachArvit.this);
                 byteArrayOutputStream.reset();
                 break;
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
             case "תיבת טקסט חדשה":
-                TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll);
+                TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, EdotMizrachArvit.this);
                 byteArrayOutputStream.reset();
                 break;
             case "blue":
@@ -468,147 +364,4 @@ public class EdotMizrachArvit extends AppCompatActivity implements PopupMenu.OnM
     }
 
 
-    public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
-                         LinearLayout ll) {
-        InputStream inputStream = getResources().openRawResource(id_txt_file);
-        ByteArrayOutputStream b = new ByteArrayOutputStream();
-        int i;
-        try {
-            i = inputStream.read();
-            while (i != -1) {
-                char c = (char) i;
-                String func = "";
-                if (c == ':') {
-                    byteArrayOutputStream.write(':');
-                    i = inputStream.read();
-                    c = (char) i;
-                    if (c == ':') {
-                        byteArrayOutputStream.write('<');
-                        byteArrayOutputStream.write('b');
-                        byteArrayOutputStream.write('r');
-                        byteArrayOutputStream.write('>');
-                        byteArrayOutputStream.write(' ');
-                        byteArrayOutputStream.write('<');
-                        byteArrayOutputStream.write('b');
-                        byteArrayOutputStream.write('r');
-                        byteArrayOutputStream.write('>');
-                        i = inputStream.read();
-                    }
-                    continue;
-                }
-                if (c == '?') {
-                    byteArrayOutputStream.write('<');
-                    byteArrayOutputStream.write('b');
-                    byteArrayOutputStream.write('r');
-                    byteArrayOutputStream.write('>');
-                    i = inputStream.read();
-                    continue;
-                }
-                while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
-                    func += c;
-                    i = inputStream.read();
-                    c = (char) i;
-                    if (c == '_') {
-                        func += c;
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    if (c == '(') {
-                        i = inputStream.read();
-                        i = inputStream.read();
-                        c = (char) i;
-                        cases_switch(func, byteArrayOutputStream, ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        stopRed(byteArrayOutputStream);
-                    }
-                    continue;
-                }
-                if (c == '@') {
-                    i = inputStream.read();
-                    c = (char) i;
-                    while(c!='@')
-                    {
-                        b.write(i);
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    cases_switch(b.toString(), byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    b.reset();
-                    i = inputStream.read();
-                    continue;
-                }
-                if (c == '<') {
-                    byteArrayOutputStream.write(i);
-                    i = inputStream.read();
-                    c = (char) i;
-                    while (c != '>') {
-                        byteArrayOutputStream.write(i);
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    byteArrayOutputStream.write(i);
-                    i = inputStream.read();
-                    continue;
-                }
-                byteArrayOutputStream.write(i);
-                i = inputStream.read();
-            }
-            inputStream.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-    }
-
-    public boolean onCreateOptionsMenu(Menu menu) {
-        super.onCreateOptionsMenu(menu);
-        int index = 0;
-        for (TextView text : text_views_list) {
-            MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
-            index++;
-        }
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.no_sound_menu, menu);
-//        MenuItem getItem = menu.findItem(R.id.get_item);
-//        if (getItem != null) {
-//            AppCompatButton button = (AppCompatButton) getItem.getActionView();
-//            //Set a ClickListener, the text,
-//            //the background color or something like that
-//            button.setOnClickListener(new View.OnClickListener() {
-//                @Override
-//                public void onClick(View v) {
-//                    PopupMenu popup = new PopupMenu(EdotMizrachArvit.this, v);
-//                    popup.setOnMenuItemClickListener(EdotMizrachArvit.this);
-//                    popup.inflate(R.menu.example_menu);
-//                    popup.show();
-//                }
-//            });
-//        }
-        return true;
-    }
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-        sv.scrollTo(0, (int)text_views_list.get(id).getY());
-
-        return super.onOptionsItemSelected(item);
-    }
-
-
-    @Override
-    public boolean onMenuItemClick(MenuItem item) {
-        Toast.makeText(this, "Selected Item: " +item.getTitle(), Toast.LENGTH_SHORT).show();
-        switch (item.getItemId()) {
-            case R.id.option_1:
-                // do your code
-                return true;
-            case R.id.option_2:
-                // do your code
-                return true;
-            default:
-                return false;
-        }
-    }
 }

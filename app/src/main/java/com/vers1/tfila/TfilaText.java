@@ -1,6 +1,7 @@
 package com.vers1.tfila;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.media.MediaPlayer;
 import android.os.Build;
@@ -32,7 +33,7 @@ import java.util.Date;
 import java.util.List;
 
 
-public class TfilaText extends AppCompatActivity {
+public abstract class TfilaText extends AppCompatActivity {
 
 
 
@@ -196,6 +197,204 @@ public class TfilaText extends AppCompatActivity {
         byteArrayOutputStream.write('>');
     }
 
+
+
+
+    private Handler mHandler = new Handler();
+    public TextView TextCreating(final String text, final String name, final LinearLayout ll, final Context context) {
+        final TextView[] tv = new TextView[1];
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+        mHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                tv[0] = new TextView(context);
+                tv[0].setText(Html.fromHtml(text));
+                tv[0].setTextSize( sp.getInt("text_size", 30));
+                ll.addView(tv[0]);
+                text_views_list.add(tv[0]);
+                text_views_title_list.add(name);
+            }
+        });
+        return tv[0];
+    }
+
+    public TextView TextCreatingNoMenu(final String text, final String name,
+                                       final LinearLayout ll , final Context context) {
+        final TextView[] tv = new TextView[1];
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+        mHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                tv[0] = new TextView(context);
+                tv[0].setText(Html.fromHtml(text));
+                tv[0].setTextSize( sp.getInt("text_size", 30));
+                ll.addView(tv[0]);
+            }
+        });
+        return tv[0];
+    }
+
+
+
+
+
+
+    public abstract void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
+                                      LinearLayout ll);
+
+    public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
+                         LinearLayout ll) {
+        InputStream inputStream = getResources().openRawResource(id_txt_file);
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        int i;
+        try {
+            i = inputStream.read();
+            while (i != -1) {
+                char c = (char) i;
+                String func = "";
+                if (c == ':') {
+                    byteArrayOutputStream.write(':');
+                    i = inputStream.read();
+                    c = (char) i;
+                    if (c == ':') {
+                        byteArrayOutputStream.write('<');
+                        byteArrayOutputStream.write('b');
+                        byteArrayOutputStream.write('r');
+                        byteArrayOutputStream.write('>');
+                        byteArrayOutputStream.write(' ');
+                        byteArrayOutputStream.write('<');
+                        byteArrayOutputStream.write('b');
+                        byteArrayOutputStream.write('r');
+                        byteArrayOutputStream.write('>');
+                        i = inputStream.read();
+                    }
+                    continue;
+                }
+                if (c == '?') {
+                    byteArrayOutputStream.write('<');
+                    byteArrayOutputStream.write('b');
+                    byteArrayOutputStream.write('r');
+                    byteArrayOutputStream.write('>');
+                    i = inputStream.read();
+                    continue;
+                }
+                while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')||(Character.isDigit(c))) {
+                    func += c;
+                    i = inputStream.read();
+                    c = (char) i;
+                    if (c == '_') {
+                        func += c;
+                        i = inputStream.read();
+                        c = (char) i;
+                    }
+                    if (c == '(') {
+                        i = inputStream.read();
+                        i = inputStream.read();
+                        c = (char) i;
+                        cases_switch(func, byteArrayOutputStream, ll);
+                        //audio_id_list.add(R.raw._);
+                        //audio_index++;
+                        stopRed(byteArrayOutputStream);
+                    }
+                    continue;
+                }
+                if (c == '@') {
+                    i = inputStream.read();
+                    c = (char) i;
+                    while(c!='@')
+                    {
+                        b.write(i);
+                        i = inputStream.read();
+                        c = (char) i;
+                    }
+                    cases_switch(b.toString(), byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    b.reset();
+                    i = inputStream.read();
+                    continue;
+                }
+                if (c == '<') {
+                    byteArrayOutputStream.write(i);
+                    i = inputStream.read();
+                    c = (char) i;
+                    while (c != '>') {
+                        byteArrayOutputStream.write(i);
+                        i = inputStream.read();
+                        c = (char) i;
+                    }
+                    byteArrayOutputStream.write(i);
+                    i = inputStream.read();
+                    continue;
+                }
+                byteArrayOutputStream.write(i);
+                i = inputStream.read();
+            }
+            inputStream.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    @SuppressLint("RestrictedApi")
+    public boolean onCreateOptionsMenu(Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        int index = 0;
+        for (TextView text : text_views_list) {
+            MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
+            item.setIcon(R.drawable.ic_hazan_black);
+            item.setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_NEVER);
+            index++;
+        }
+        if(menu instanceof MenuBuilder){
+            MenuBuilder m = (MenuBuilder) menu;
+            m.setOptionalIconsVisible(ChooseMinyanYahid.yahid);
+        }
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.app_bar_menu, menu);
+        return true;
+    }
+    @SuppressLint("RestrictedApi")
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id==R.id.hazan_icon)
+        {
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+
+        }
+        else {
+            sv.scrollTo(0, (int) text_views_list.get(id).getY());
+        }
+        return super.onOptionsItemSelected(item);
+    }
+    public boolean onPrepareOptionsMenu(Menu menu) {
+        invalidateOptionsMenu();
+        if (ChooseMinyanYahid.minyan)
+        {
+            menu.findItem(R.id.hazan_icon).setVisible(false);
+        }
+        return super.onPrepareOptionsMenu(menu);
+    }
+
+
+    public boolean onMenuItemClick(MenuItem item) {
+        Toast.makeText(this, "Selected Item: " +item.getTitle(), Toast.LENGTH_SHORT).show();
+        switch (item.getItemId()) {
+            case R.id.option_1:
+                // do your code
+                return true;
+            case R.id.option_2:
+                // do your code
+                return true;
+            default:
+                return false;
+        }
+    }
 
 
 }
