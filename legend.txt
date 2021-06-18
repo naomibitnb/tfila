@@ -1,0 +1,9 @@
+types of coded text . the text should start with a symbol and end with asymbol
+t0 - text not to be displayed
+t1 - commens which are seen in the sidure but are not part of hte pray and 
+t2 - comments which can be chosen to be displayed and usually add comentary to the pray , in case the text is not shown a clickable icon shuld apear instead
+t3 - headings which will apear in teh menu
+t4 - section headings which will not apear int eh menu and are used only to eth add flexiability to add new text boxes so new headings which are time dependent
+? new line in text
+:: add new blank  line after text
+

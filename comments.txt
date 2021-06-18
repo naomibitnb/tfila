@@ -1,0 +1,7 @@
+18/6/21
+tasks:
+enter text symbols accordign to the legend file
+sfiran haomer
+text file for the "odot"
+back to main menue
+add day and date on the top in hebrew
