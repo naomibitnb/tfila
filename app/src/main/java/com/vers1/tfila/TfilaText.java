@@ -237,10 +237,6 @@ public abstract class TfilaText extends AppCompatActivity {
     }
 
 
-
-
-
-
     public abstract void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                                       LinearLayout ll);
 
@@ -308,6 +304,11 @@ public abstract class TfilaText extends AppCompatActivity {
                         b.write(i);
                         i = inputStream.read();
                         c = (char) i;
+                    }
+                    String symbol = b.toString();
+                    if (symbol.equals("t1"))
+                    {
+
                     }
                     cases_switch(b.toString(), byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);

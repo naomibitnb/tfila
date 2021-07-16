@@ -435,8 +435,11 @@ public class AshkenazArvit extends TfilaText {
                 fillText(R.raw.a_s_mizmorim_achrei_megila, byteArrayOutputStream, ll);
                 break;
             case "wich_sfirat_haomer":
-
-//                byteArrayOutputStream.write(OpeningMenu.sfirat_haomer_a);try solve
+                for (int i = 0; i < OpeningMenu.sfirat_haomer_a.length(); i++) {
+                    char c = (char) OpeningMenu.sfirat_haomer_a.charAt(i);
+                    int d = (int)c;  // d = 0x0000FFFF
+                    byteArrayOutputStream.write(d);
+                }
                 break;
             default:
                 //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
