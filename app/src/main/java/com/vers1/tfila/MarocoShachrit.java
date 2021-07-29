@@ -1,5 +1,6 @@
 package com.vers1.tfila;
         import android.annotation.SuppressLint;
+        import android.graphics.Path;
         import android.media.MediaPlayer;
         import android.os.Bundle;
         import android.os.Handler;
@@ -974,48 +975,52 @@ public class MarocoShachrit extends TfilaText {
                     fillText(R.raw.e_shachrit_ending_hoshanot, byteArrayOutputStream, ll);
                 }
                 break;
-            case "e_shachrit_shir_shel_yom_opening":
-                switch (OpeningMenu.day_of_week) {
-                    case "sunday":
-                        fillText(R.raw.e_shachrit_shir_shelyom_sunday_opening, byteArrayOutputStream, ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        break;
-                    case "monday":
-                        fillText(R.raw.e_shachrit_shir_shelyom_monday_opening, byteArrayOutputStream, ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        break;
-                    case "tuesday":
-                        fillText(R.raw.e_shachrit_shir_shelyom_tuesday_opening, byteArrayOutputStream,
-                                ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        break;
-                    case "wednesday":
-                        fillText(R.raw.e_shachrit_shir_shelyom_wednesday_opening, byteArrayOutputStream,
-                                ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        break;
-                    case "thursday":
-                        fillText(R.raw.e_shachrit_shir_shelyom_thursday_opening, byteArrayOutputStream,
-                                ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        break;
-                    case "friday":
-                        fillText(R.raw.e_shachrit_shir_shelyom_friday_opening, byteArrayOutputStream, ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        break;
-                }
-                if (!(OpeningMenu.special_day.equals("chanoka")||OpeningMenu.special_day.equals(
+            case "m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_sukkot_erev_rosh_hashana_erev_yom_kippur_5tzumot":
+                if (!(OpeningMenu.special_day.equals("purim_yerushalaim")||OpeningMenu.special_day.equals("tisha b'av")  || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("17 tamuz")|| OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")||OpeningMenu.special_day.equals("erev rosh hashana")||OpeningMenu.special_day.equals("erevYomKipor")||OpeningMenu.special_day.equals("isrohag sukkot")||OpeningMenu.special_day.equals("purim")||OpeningMenu.special_day.equals("chanoka") || OpeningMenu.special_day.equals(
                         "hol hamoed pessach") || OpeningMenu.special_day.equals("hol hamoed " +
-                        "sukkot")||OpeningMenu.rosh_hodesh)) {
-                    fillText(R.raw.e_shachrit_shir_shelyom_shebo_halevim, byteArrayOutputStream, ll);
+                        "sukkot") || OpeningMenu.rosh_hodesh)){
+                    fillText(R.raw.m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_sukkot_erev_rosh_hashana_erev_yom_kippur_5tzumot, byteArrayOutputStream, ll);
+
                 }
                 break;
+            case "m_shachrit_shir_shel_yom_opening":
+                if (!OpeningMenu.rosh_hodesh) {//maybe there is more days without shir shel yom need to check
+                    switch (OpeningMenu.day_of_week) {
+                        case "sunday":
+                            fillText(R.raw.m_shachrit_shir_shelyom_sunday_opening, byteArrayOutputStream, ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                            break;
+                        case "monday":
+                            fillText(R.raw.m_shachrit_shir_shelyom_monday_opening, byteArrayOutputStream, ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                            break;
+                        case "tuesday":
+                            fillText(R.raw.m_shachrit_shir_shelyom_tuesday_opening, byteArrayOutputStream,
+                                    ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                            break;
+                        case "wednesday":
+                            fillText(R.raw.m_shachrit_shir_shelyom_wednesday_opening, byteArrayOutputStream,
+                                    ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                            break;
+                        case "thursday":
+                            fillText(R.raw.m_shachrit_shir_shelyom_thursday_opening, byteArrayOutputStream,
+                                    ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                            break;
+                        case "friday":
+                            fillText(R.raw.m_shachrit_shir_shelyom_friday_opening, byteArrayOutputStream, ll);
+                            //audio_id_list.add(R.raw._);
+                            //audio_index++;
+                            break;
+                    }
+                }
             case "e_shachrit_shir_shel_yom":
                 switch (OpeningMenu.day_of_week) {
                     case "sunday":
