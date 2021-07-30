@@ -5,4 +5,8 @@ sfirat haomer
 text file for the "odot"
 back to main menue icon?
 add day and date on the top in hebrew
-praying times based on location  
+praying times based on location 
+
+28/7/21
+tasks:
+set of recording protocols. whoever wants to record has a set of files to read from. 

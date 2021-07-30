@@ -32,7 +32,7 @@ public class ChangeDates extends AppCompatActivity {
     @SuppressLint("SimpleDateFormat")
     static String dayOfWeek =
             new SimpleDateFormat("EEEE", Locale.ENGLISH).format(Calendar.getInstance().getTime()).toLowerCase();
-
+//    static String dayOfWeekHebrew = month_english_to_hebrew()
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -92,6 +92,7 @@ public class ChangeDates extends AppCompatActivity {
 //                day_of_week=
 //                        new SimpleDateFormat("EEEE", Locale.ENGLISH).format(calendar.getTime()).toLowerCase();
                 String hebrew_month_chosen = tokens[1];
+                String hebrew_month_chosen_hebrew = month_english_to_hebrew(hebrew_month_chosen);
                 int hebrew_date_chosen = Integer.parseInt(tokens[2]);
                 String hebrew = "ל',כ'ט,כ'ח,כ'ז,כ'ו,כ'ה,כ'ד,כ'ג,כ'ב,כ'א,כ',י'ט,י'ח,י'ז,ט'ז,ט'ו,י'ד,י'ג,י'ב,י'א,י',ט'," +
                         "ח'," +
@@ -99,7 +100,7 @@ public class ChangeDates extends AppCompatActivity {
                 String[] list_hebrew = hebrew.split(",");
                 String the_num_hebrew = list_hebrew[30-hebrew_date_chosen];
                 TextView textView = (TextView) findViewById(R.id.your_choise_is);
-                textView.setText("בחרת ב"+the_num_hebrew+month_english_to_hebrew(hebrew_month_chosen)+"לחץ לאישור"); //set text for text view
+                textView.setText("בחרת ב"+the_num_hebrew+hebrew_month_chosen_hebrew+"לחץ לאישור"); //set text for text view
                 final int finalMonth = month;
                 findViewById(R.id.ishor).setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
@@ -111,7 +112,7 @@ public class ChangeDates extends AppCompatActivity {
             }
         });
     }
-    public String month_english_to_hebrew(String month) {
+    static public String month_english_to_hebrew(String month) {
         switch (month) {
         case "elul":
             return " אלול ";
