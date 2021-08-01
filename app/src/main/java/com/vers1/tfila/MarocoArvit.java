@@ -33,7 +33,7 @@ public class MarocoArvit extends TfilaText {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maroco_arvit);
 
-        setTitle(ChangeDates.chosen_date+" "+ ChangeDates.dayOfWeek+" "+ OpeningMenu.special_day+" "+ (OpeningMenu.rosh_hodesh?"rosh hodesh":""));
+        setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();

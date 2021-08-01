@@ -29,6 +29,7 @@ import java.util.concurrent.TimeUnit;
 public class ChangeDates extends AppCompatActivity {
     @SuppressLint("SimpleDateFormat")
     static String chosen_date=new SimpleDateFormat("dd/MM/yy").format(new Date());
+    static String chosen_date_hebrew;
     @SuppressLint("SimpleDateFormat")
     static String dayOfWeek =
             new SimpleDateFormat("EEEE", Locale.ENGLISH).format(Calendar.getInstance().getTime()).toLowerCase();
@@ -71,6 +72,7 @@ public class ChangeDates extends AppCompatActivity {
                 String[] strDays = new String[] { "sunday", "monday", "tuesday","wednesday",
                         "thursday","friday", "saturday" };
                 ChangeDates.dayOfWeek = strDays[c.get(c.DAY_OF_WEEK)-1];
+
                 assert firstDate != null;
                 final int diff = daysBetween(f,c);
                 InputStream is = getResources().openRawResource(R.raw.dates_added);
@@ -92,19 +94,16 @@ public class ChangeDates extends AppCompatActivity {
 //                day_of_week=
 //                        new SimpleDateFormat("EEEE", Locale.ENGLISH).format(calendar.getTime()).toLowerCase();
                 String hebrew_month_chosen = tokens[1];
-                String hebrew_month_chosen_hebrew = month_english_to_hebrew(hebrew_month_chosen);
+                final String hebrew_month_chosen_hebrew = month_english_to_hebrew(hebrew_month_chosen);
                 int hebrew_date_chosen = Integer.parseInt(tokens[2]);
-                String hebrew = "ל',כ'ט,כ'ח,כ'ז,כ'ו,כ'ה,כ'ד,כ'ג,כ'ב,כ'א,כ',י'ט,י'ח,י'ז,ט'ז,ט'ו,י'ד,י'ג,י'ב,י'א,י',ט'," +
-                        "ח'," +
-                        "ז',ו',ה',ד',ג',ב',א'";
-                String[] list_hebrew = hebrew.split(",");
-                String the_num_hebrew = list_hebrew[30-hebrew_date_chosen];
+                final String the_num_hebrew = day_Of_month_to_hebrew(hebrew_date_chosen);
                 TextView textView = (TextView) findViewById(R.id.your_choise_is);
                 textView.setText("בחרת ב"+the_num_hebrew+hebrew_month_chosen_hebrew+"לחץ לאישור"); //set text for text view
                 final int finalMonth = month;
                 findViewById(R.id.ishor).setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
                         chosen_date = dayOfMonth + "/" + finalMonth + "/" + year;
+                        chosen_date_hebrew = hebrew_month_chosen_hebrew +" "+ the_num_hebrew;
                         Intent intent = new Intent(ChangeDates.this, OpeningMenu.class);
                         startActivity(intent);
                     }
@@ -112,6 +111,36 @@ public class ChangeDates extends AppCompatActivity {
             }
         });
     }
+    static public String day_Of_month_to_hebrew(int day) {
+        String hebrew = "ל',כ'ט,כ'ח,כ'ז,כ'ו,כ'ה,כ'ד,כ'ג,כ'ב,כ'א,כ',י'ט,י'ח,י'ז,ט'ז,ט'ו,י'ד,י'ג,י'ב,י'א,י',ט'," +
+                "ח'," +
+                "ז',ו',ה',ד',ג',ב',א'";
+        String[] list_hebrew = hebrew.split(",");
+        return list_hebrew[30-day];
+    }
+
+    static public String day_Of_week_to_hebrew(String day) {
+        String yom = "יום ";
+        switch(day){
+            case "sunday":
+                return  yom+"ראשון";
+            case "moday":
+                return  yom+"שני";
+            case "tuesday":
+                return  yom+"שלישי";
+            case "wednesday":
+                return  yom+"רביעי";
+            case "thursday":
+                return  yom+"חמישי";
+            case "friday":
+                return  yom+"שישי";
+            case "saturday":
+                return  yom+"שבת";
+            default:
+                return "";
+        }
+    }
+
     static public String month_english_to_hebrew(String month) {
         switch (month) {
         case "elul":

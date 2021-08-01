@@ -43,7 +43,7 @@ public class BoreNefashot extends TfilaText{
         findViewById(R.id.Play).setVisibility(View.VISIBLE);
         findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
         findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        setTitle(ChangeDates.chosen_date+" "+ ChangeDates.dayOfWeek+" "+ OpeningMenu.special_day+" "+ (OpeningMenu.rosh_hodesh?"rosh hodesh":""));
+        setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();

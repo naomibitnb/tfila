@@ -32,8 +32,7 @@ public class AshkenazArvit extends TfilaText {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ashkenaz_arvit);
-
-        setTitle(ChangeDates.chosen_date+" "+ ChangeDates.dayOfWeek+" "+ OpeningMenu.next_day_special_day_hebrew+" "+ ((OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30)?"rosh hodesh":""));
+        setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();

@@ -60,6 +60,9 @@
         <activity
             android:name=".MainActivity7"
             android:parentActivityName=".OpeningMenu" />
+        <activity
+            android:name=".About"
+            android:parentActivityName=".OpeningMenu" />
         <activity android:name=".TfilaText" />
         <activity android:name=".TfilaSound" />
 

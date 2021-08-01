@@ -56,6 +56,12 @@ public abstract class TfilaText extends AppCompatActivity {
     static List<Integer> audio_id_list;
     static List<Integer> audio_index_jump_list;
     static boolean show_sound = false;
+    String title =
+            OpeningMenu.special_day_hebrew+" "+ (OpeningMenu.rosh_hodesh?"ראש חודש":"")+" "+
+                    ChangeDates.day_Of_month_to_hebrew(OpeningMenu.hebrew_date)+" "+
+                    ChangeDates.month_english_to_hebrew(OpeningMenu.hebrew_month)+
+                    ChangeDates.day_Of_week_to_hebrew(ChangeDates.dayOfWeek);
+
 
     int audio_index = 0;
 

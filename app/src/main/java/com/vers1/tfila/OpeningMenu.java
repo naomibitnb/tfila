@@ -249,6 +249,12 @@ public class OpeningMenu extends AppCompatActivity {
                 Intent intent = new Intent(OpeningMenu.this, MainActivity7.class);
                 startActivity(intent);
             }
+        });findViewById(R.id.button4).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(OpeningMenu.this, About.class);
+                startActivity(intent);
+            }
         });
 
 
