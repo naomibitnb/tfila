@@ -15,6 +15,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_minyan_yahid);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila+"                      " +
                 "       ");
         findViewById(R.id.השמעה).setOnClickListener(new View.OnClickListener() {
