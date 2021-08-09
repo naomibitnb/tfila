@@ -1,21 +1,43 @@
 package com.vers1.tfila;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
 public class ChooseMinyanYahid extends AppCompatActivity {
     static boolean minyan = false;
     static boolean yahid = false;
+    Intent intent;
+
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+        if (id == android.R.id.home){
+            onBackPressed();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_minyan_yahid);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+
+
+
+
+
         setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila+"                      " +
                 "       ");
         findViewById(R.id.השמעה).setOnClickListener(new View.OnClickListener() {
