@@ -22,6 +22,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.menu.MenuBuilder;
@@ -67,6 +68,11 @@ public abstract class TfilaText extends AppCompatActivity {
     int audio_index = 0;
 
 
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+    }
 
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
@@ -380,6 +386,10 @@ public abstract class TfilaText extends AppCompatActivity {
             super.onOptionsItemSelected(item);
             startActivity(intent);
             finish();
+        }
+        else if (id == android.R.id.home){
+            onBackPressed();
+            return true;
         }
         else {
             sv.scrollTo(0, (int) text_views_list.get(id).getY());

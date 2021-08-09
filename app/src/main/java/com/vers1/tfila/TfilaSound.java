@@ -20,6 +20,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.menu.MenuBuilder;
@@ -80,7 +81,12 @@ public abstract class TfilaSound extends AppCompatActivity {
                     ChangeDates.day_Of_week_to_hebrew(ChangeDates.dayOfWeek);
 
 
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+    }
 
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
@@ -389,7 +395,12 @@ public abstract class TfilaSound extends AppCompatActivity {
                 super.onOptionsItemSelected(item);
                 startActivity(intent);
                 finish();
-            } else {
+            }
+            else if (id == android.R.id.home){
+                onBackPressed();
+                return true;
+            }
+            else {
                 current_audio_index = audio_index_jump_list.get(id - 1);
             }
             findViewById(R.id.Pause).setVisibility(View.GONE);
