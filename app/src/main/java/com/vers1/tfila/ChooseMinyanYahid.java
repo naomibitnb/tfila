@@ -2,11 +2,17 @@ package com.vers1.tfila;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.view.menu.MenuBuilder;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.ContextMenu;
+import android.view.Menu;
+import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.TextView;
 import android.widget.Toast;
 
 public class ChooseMinyanYahid extends AppCompatActivity {
@@ -22,8 +28,25 @@ public class ChooseMinyanYahid extends AppCompatActivity {
             onBackPressed();
             return true;
         }
+        else if(id == R.id.MainMenubutton){
+            Intent intent = new Intent(ChooseMinyanYahid.this,
+                    OpeningMenu.class);
+            super.onOptionsItemSelected(item);
+            startActivity(intent);
+            finish();
+        }
         return super.onOptionsItemSelected(item);
     }
+
+    @SuppressLint("RestrictedApi")
+    public boolean onCreateOptionsMenu(Menu menu) {
+        super.onCreateOptionsMenu(menu);
+        MenuInflater inflater = getMenuInflater();
+        inflater.inflate(R.menu.simple_action_bar, menu);
+        return true;
+    }
+
+
 
 
 

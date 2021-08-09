@@ -2,6 +2,7 @@ package com.vers1.tfila;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.media.MediaPlayer;
 import android.os.Build;
@@ -382,6 +383,12 @@ public abstract class TfilaSound extends AppCompatActivity {
             sv.scrollTo(0, (int) text_views_list.get(id).getY());
             if (id == 0) {
                 current_audio_index = 0;
+            }else if(id == R.id.MainMenubutton){
+                Intent intent = new Intent(TfilaSound.this,
+                        OpeningMenu.class);
+                super.onOptionsItemSelected(item);
+                startActivity(intent);
+                finish();
             } else {
                 current_audio_index = audio_index_jump_list.get(id - 1);
             }

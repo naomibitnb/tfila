@@ -10,10 +10,21 @@
         android:contentDescription="kjb"
         android:onClick="showPopup" />
 
+
+
     <item
         android:id="@+id/hazan_icon"
         android:icon="@drawable/ic_hazan"
         android:orderInCategory="2"
         android:title="s"
         app:showAsAction="always"/>
+
+    <item
+        android:id="@+id/MainMenubutton"
+        android:title=""
+        app:showAsAction="always"
+        android:icon="@drawable/home"
+        />
+
+
 </menu>

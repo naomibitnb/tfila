@@ -9,4 +9,11 @@ android:id="@+id/no_sound_menu"
     android:src="@drawable/ic_icon"
     android:contentDescription="kjb"
     android:onClick="showPopup" />
+
+    <item
+        android:id="@+id/MainMenubutton"
+        android:title=""
+        app:showAsAction="always"
+        android:icon="@drawable/home"
+        />
 </menu>
