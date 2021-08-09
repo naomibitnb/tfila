@@ -113,7 +113,7 @@ public abstract class TfilaSound extends AppCompatActivity {
         if (player == null) {
             player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
 //            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
-            player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 10.f)));
+            player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
 
             player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                 @Override
