@@ -10,3 +10,7 @@ praying times based on location
 28/7/21
 tasks:
 set of recording protocols. whoever wants to record has a set of files to read from. 
+
+
+14.8
+new task: add if(buildConfig.DEBUG) wrapping LOGs

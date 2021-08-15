@@ -56,7 +56,6 @@ public class ControlLettersSize extends AppCompatActivity {
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
         int sssize = sp.getInt("text_size", 30);
-        Log.e("aaaaaaaaa", String.valueOf(sssize));
 
         findViewById(R.id.button0).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
