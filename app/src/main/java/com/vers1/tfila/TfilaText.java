@@ -240,11 +240,11 @@ public abstract class TfilaText extends AppCompatActivity {
     public abstract void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                                       LinearLayout ll);
 
-    public void handleDoubleDots(ByteArrayOutputStream byteArrayOutputStream,
-                                 InputStream inputStream){
+    public int handleDoubleDots(ByteArrayOutputStream byteArrayOutputStream,
+                                 InputStream inputStream) throws IOException {
         byteArrayOutputStream.write(':');
         int i = inputStream.read();
-        c = (char) i;
+        char c = (char) i;
         if (c == ':') {
             byteArrayOutputStream.write('<');
             byteArrayOutputStream.write('b');
@@ -257,6 +257,37 @@ public abstract class TfilaText extends AppCompatActivity {
             byteArrayOutputStream.write('>');
             i = inputStream.read();
         }
+        return i;
+    }
+
+    public int handleQuestionMark(ByteArrayOutputStream byteArrayOutputStream,
+                                InputStream inputStream) throws IOException {
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('r');
+        byteArrayOutputStream.write('>');
+        return inputStream.read();
+    }
+
+    public int handleStrudel(ByteArrayOutputStream byteArrayOutputStream,
+                                  InputStream inputStream, LinearLayout ll) throws IOException {
+        int i = inputStream.read();
+        char c = (char) i;
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        while(c!='@')
+        {
+            b.write(i);
+            i = inputStream.read();
+            c = (char) i;
+        }
+        String symbol = b.toString();
+        if (symbol.equals("t1"))
+        {
+
+        }
+        cases_switch(b.toString(), byteArrayOutputStream, ll);
+        b.reset();
+        return inputStream.read();
     }
 
     public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
@@ -270,15 +301,11 @@ public abstract class TfilaText extends AppCompatActivity {
                 char c = (char) i;
                 String func = "";
                 if (c == ':') {
-                    handleDoubleDots();
+                    i = handleDoubleDots(byteArrayOutputStream, inputStream);
                     continue;
                 }
                 if (c == '?') {
-                    byteArrayOutputStream.write('<');
-                    byteArrayOutputStream.write('b');
-                    byteArrayOutputStream.write('r');
-                    byteArrayOutputStream.write('>');
-                    i = inputStream.read();
+                    i = handleQuestionMark(byteArrayOutputStream, inputStream);
                     continue;
                 }
                 while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')||(Character.isDigit(c))) {
@@ -300,22 +327,7 @@ public abstract class TfilaText extends AppCompatActivity {
                     continue;
                 }
                 if (c == '@') {
-                    i = inputStream.read();
-                    c = (char) i;
-                    while(c!='@')
-                    {
-                        b.write(i);
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    String symbol = b.toString();
-                    if (symbol.equals("t1"))
-                    {
-
-                    }
-                    cases_switch(b.toString(), byteArrayOutputStream, ll);
-                    b.reset();
-                    i = inputStream.read();
+                    i = handleStrudel(byteArrayOutputStream, inputStream);
                     continue;
                 }
                 if (c == '<') {
