@@ -40,18 +40,12 @@ public abstract class TfilaText extends AppCompatActivity {
 
 
     MediaPlayer player;
-//    boolean stop;
-//    boolean Pause;
-//    MediaPlayer p;
     ScrollView sv;
-//    int texts_index = 0;
-
     int current_audio_index = 0;
     static List<String> text_views_title_list;
     static List<TextView> text_views_list;
     static List<Integer> audio_id_list;
     static List<Integer> audio_index_jump_list;
-//    static boolean show_sound = false;
     String title =
             OpeningMenu.special_day_hebrew+" "+ (OpeningMenu.rosh_hodesh?"ראש חודש":"")+" "+
                     ChangeDates.day_Of_month_to_hebrew(OpeningMenu.hebrew_date)+" "+
@@ -68,25 +62,7 @@ public abstract class TfilaText extends AppCompatActivity {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
     }
 
-    @Override
-    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
-        super.onCreateContextMenu(menu, v, menuInfo);
-        menu.setHeaderTitle("Choose your option");
-        getMenuInflater().inflate(R.menu.example_menu, menu);
-    }
-    @Override
-    public boolean onContextItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.option_1:
-                Toast.makeText(this, "Option 1 selected", Toast.LENGTH_SHORT).show();
-                return true;
-            case R.id.option_2:
-                Toast.makeText(this, "Option 2 selected", Toast.LENGTH_SHORT).show();
-                return true;
-            default:
-                return super.onContextItemSelected(item);
-        }
-    }
+
     public void play(final View v) {
         if (player == null) {
             player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
@@ -208,6 +184,15 @@ public abstract class TfilaText extends AppCompatActivity {
 
 
     private Handler mHandler = new Handler();
+
+    /**
+     * will appear in the menu
+     * @param text
+     * @param name
+     * @param ll
+     * @param context
+     * @return
+     */
     public TextView TextCreating(final String text, final String name, final LinearLayout ll, final Context context) {
         final TextView[] tv = new TextView[1];
         tfilaApp app = (tfilaApp) getApplicationContext();
@@ -226,6 +211,14 @@ public abstract class TfilaText extends AppCompatActivity {
         return tv[0];
     }
 
+    /**
+     *
+     * @param text
+     * @param name irrelevant TODO
+     * @param ll
+     * @param context
+     * @return
+     */
     public TextView TextCreatingNoMenu(final String text, final String name,
                                        final LinearLayout ll , final Context context) {
         final TextView[] tv = new TextView[1];
@@ -247,6 +240,25 @@ public abstract class TfilaText extends AppCompatActivity {
     public abstract void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                                       LinearLayout ll);
 
+    public void handleDoubleDots(ByteArrayOutputStream byteArrayOutputStream,
+                                 InputStream inputStream){
+        byteArrayOutputStream.write(':');
+        int i = inputStream.read();
+        c = (char) i;
+        if (c == ':') {
+            byteArrayOutputStream.write('<');
+            byteArrayOutputStream.write('b');
+            byteArrayOutputStream.write('r');
+            byteArrayOutputStream.write('>');
+            byteArrayOutputStream.write(' ');
+            byteArrayOutputStream.write('<');
+            byteArrayOutputStream.write('b');
+            byteArrayOutputStream.write('r');
+            byteArrayOutputStream.write('>');
+            i = inputStream.read();
+        }
+    }
+
     public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
                          LinearLayout ll) {
         InputStream inputStream = getResources().openRawResource(id_txt_file);
@@ -258,21 +270,7 @@ public abstract class TfilaText extends AppCompatActivity {
                 char c = (char) i;
                 String func = "";
                 if (c == ':') {
-                    byteArrayOutputStream.write(':');
-                    i = inputStream.read();
-                    c = (char) i;
-                    if (c == ':') {
-                        byteArrayOutputStream.write('<');
-                        byteArrayOutputStream.write('b');
-                        byteArrayOutputStream.write('r');
-                        byteArrayOutputStream.write('>');
-                        byteArrayOutputStream.write(' ');
-                        byteArrayOutputStream.write('<');
-                        byteArrayOutputStream.write('b');
-                        byteArrayOutputStream.write('r');
-                        byteArrayOutputStream.write('>');
-                        i = inputStream.read();
-                    }
+                    handleDoubleDots();
                     continue;
                 }
                 if (c == '?') {
@@ -297,9 +295,7 @@ public abstract class TfilaText extends AppCompatActivity {
                         i = inputStream.read();
                         c = (char) i;
                         cases_switch(func, byteArrayOutputStream, ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        stopRed(byteArrayOutputStream);
+//                        stopRed(byteArrayOutputStream);
                     }
                     continue;
                 }
@@ -318,8 +314,6 @@ public abstract class TfilaText extends AppCompatActivity {
 
                     }
                     cases_switch(b.toString(), byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
                     b.reset();
                     i = inputStream.read();
                     continue;
@@ -346,6 +340,102 @@ public abstract class TfilaText extends AppCompatActivity {
         }
 
     }
+
+//    public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
+//                         LinearLayout ll) {
+//        InputStream inputStream = getResources().openRawResource(id_txt_file);
+//        ByteArrayOutputStream b = new ByteArrayOutputStream();
+//        int i;
+//        try {
+//            i = inputStream.read();
+//            while (i != -1) {
+//                char c = (char) i;
+//                String func = "";
+//                if (c == ':') {
+//                    byteArrayOutputStream.write(':');
+//                    i = inputStream.read();
+//                    c = (char) i;
+//                    if (c == ':') {
+//                        byteArrayOutputStream.write('<');
+//                        byteArrayOutputStream.write('b');
+//                        byteArrayOutputStream.write('r');
+//                        byteArrayOutputStream.write('>');
+//                        byteArrayOutputStream.write(' ');
+//                        byteArrayOutputStream.write('<');
+//                        byteArrayOutputStream.write('b');
+//                        byteArrayOutputStream.write('r');
+//                        byteArrayOutputStream.write('>');
+//                        i = inputStream.read();
+//                    }
+//                    continue;
+//                }
+//                if (c == '?') {
+//                    byteArrayOutputStream.write('<');
+//                    byteArrayOutputStream.write('b');
+//                    byteArrayOutputStream.write('r');
+//                    byteArrayOutputStream.write('>');
+//                    i = inputStream.read();
+//                    continue;
+//                }
+//                while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')||(Character.isDigit(c))) {
+//                    func += c;
+//                    i = inputStream.read();
+//                    c = (char) i;
+//                    if (c == '_') {
+//                        func += c;
+//                        i = inputStream.read();
+//                        c = (char) i;
+//                    }
+//                    if (c == '(') {
+//                        i = inputStream.read();
+//                        i = inputStream.read();
+//                        c = (char) i;
+//                        cases_switch(func, byteArrayOutputStream, ll);
+////                        stopRed(byteArrayOutputStream);
+//                    }
+//                    continue;
+//                }
+//                if (c == '@') {
+//                    i = inputStream.read();
+//                    c = (char) i;
+//                    while(c!='@')
+//                    {
+//                        b.write(i);
+//                        i = inputStream.read();
+//                        c = (char) i;
+//                    }
+//                    String symbol = b.toString();
+//                    if (symbol.equals("t1"))
+//                    {
+//
+//                    }
+//                    cases_switch(b.toString(), byteArrayOutputStream, ll);
+//                    b.reset();
+//                    i = inputStream.read();
+//                    continue;
+//                }
+//                if (c == '<') {
+//                    byteArrayOutputStream.write(i);
+//                    i = inputStream.read();
+//                    c = (char) i;
+//                    while (c != '>') {
+//                        byteArrayOutputStream.write(i);
+//                        i = inputStream.read();
+//                        c = (char) i;
+//                    }
+//                    byteArrayOutputStream.write(i);
+//                    i = inputStream.read();
+//                    continue;
+//                }
+//                byteArrayOutputStream.write(i);
+//                i = inputStream.read();
+//            }
+//            inputStream.close();
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//
+//    }
 
     @SuppressLint("RestrictedApi")
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -398,23 +488,6 @@ public abstract class TfilaText extends AppCompatActivity {
         }
         return super.onPrepareOptionsMenu(menu);
     }
-
-
-    public boolean onMenuItemClick(MenuItem item) {
-        Toast.makeText(this, "Selected Item: " +item.getTitle(), Toast.LENGTH_SHORT).show();
-        switch (item.getItemId()) {
-            case R.id.option_1:
-                // do your code
-                return true;
-            case R.id.option_2:
-                // do your code
-                return true;
-            default:
-                return false;
-        }
-    }
-
-
 }
 
 
