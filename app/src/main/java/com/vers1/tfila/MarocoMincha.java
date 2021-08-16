@@ -422,7 +422,7 @@ public class MarocoMincha extends TfilaText {
                 break;
             case "m_mincha_erech_apaim":
                 if (!(OpeningMenu.special_day.equals(
-                        "tanit ester") || (OpeningMenu.day_of_week.equals(friday) && OpeningMenu.special_day.equals("asara betevet")))) {
+                        "tanit ester") || (OpeningMenu.day_of_week.equals("friday") && OpeningMenu.special_day.equals("asara betevet")))) {
                     fillText(R.raw.e_shachrit_erech_apaim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -430,14 +430,14 @@ public class MarocoMincha extends TfilaText {
                 break;
             case "m_mincha_yancha":
                 if (!(OpeningMenu.special_day.equals(
-                        "tanit ester") || (OpeningMenu.day_of_week.equals(friday) && OpeningMenu.special_day.equals("asara betevet")))) {
+                        "tanit ester") || (OpeningMenu.day_of_week.equals("friday") && OpeningMenu.special_day.equals("asara betevet")))) {
                     fillText(R.raw.a_shachrit_lamenacheach_yancha, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "m_mincha_asara_betevet_friday_shir_hamalot":
-                if (OpeningMenu.day_of_week.equals(friday) && OpeningMenu.special_day.equals("asara betevet")) {
+                if (OpeningMenu.day_of_week.equals("friday") && OpeningMenu.special_day.equals("asara betevet")) {
                     fillText(R.raw.shir_hamalot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;

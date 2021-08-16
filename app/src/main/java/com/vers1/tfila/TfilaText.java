@@ -40,24 +40,18 @@ public abstract class TfilaText extends AppCompatActivity {
 
 
     MediaPlayer player;
-    boolean stop;
-    boolean Pause;
-    MediaPlayer p;
+//    boolean stop;
+//    boolean Pause;
+//    MediaPlayer p;
     ScrollView sv;
-    int texts_index = 0;
-    Date sunday;
-    Date monday;
-    Date tuesday;
-    Date wednesday;
-    Date thursday;
-    Date friday;
-    Date saturday;
+//    int texts_index = 0;
+
     int current_audio_index = 0;
     static List<String> text_views_title_list;
     static List<TextView> text_views_list;
     static List<Integer> audio_id_list;
     static List<Integer> audio_index_jump_list;
-    static boolean show_sound = false;
+//    static boolean show_sound = false;
     String title =
             OpeningMenu.special_day_hebrew+" "+ (OpeningMenu.rosh_hodesh?"ראש חודש":"")+" "+
                     ChangeDates.day_Of_month_to_hebrew(OpeningMenu.hebrew_date)+" "+

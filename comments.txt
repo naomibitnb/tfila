@@ -3,7 +3,7 @@ tasks:
 enter text symbols accordign to the legend file 
 sfirat haomer - DONE
 text file for the "odot" - DONE
-back to main menue icon?
+back to main menue icon - DONE
 add day and date on the top in hebrew - DONE
 praying times based on location 
 
