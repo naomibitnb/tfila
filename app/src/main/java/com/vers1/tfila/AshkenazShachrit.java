@@ -52,6 +52,7 @@ public class AshkenazShachrit extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+//        setTextMode(byteArrayOutputStream);
         if (ChooseMinyanYahid.yahid)
         {
             this.fillText(R.raw.a_a_shachrit_yahid_cut, byteArrayOutputStream, ll);
@@ -74,6 +75,7 @@ public class AshkenazShachrit extends TfilaText {
                 play(v);
             }
         });
+//        endTextWrite(byteArrayOutputStream);
     }
 
 

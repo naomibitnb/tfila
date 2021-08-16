@@ -4,35 +4,31 @@ import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Typeface;
 import android.media.MediaPlayer;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.text.Html;
-import android.util.Log;
-import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.PopupMenu;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.menu.MenuBuilder;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
+
+import static java.lang.Character.isDigit;
 
 
 public abstract class TfilaText extends AppCompatActivity {
@@ -173,6 +169,7 @@ public abstract class TfilaText extends AppCompatActivity {
         byteArrayOutputStream.write('>');
     }
 
+
     public void stopBlue(ByteArrayOutputStream byteArrayOutputStream) {
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('/');
@@ -203,6 +200,7 @@ public abstract class TfilaText extends AppCompatActivity {
                 tv[0] = new TextView(context);
                 tv[0].setText(Html.fromHtml(text));
                 tv[0].setTextSize( sp.getInt("text_size", 30));
+//                tv[0].setTypeface(null, Typeface.BOLD);
                 ll.addView(tv[0]);
                 text_views_list.add(tv[0]);
                 text_views_title_list.add(name);
@@ -240,7 +238,92 @@ public abstract class TfilaText extends AppCompatActivity {
     public abstract void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                                       LinearLayout ll);
 
-    public int handleDoubleDots(ByteArrayOutputStream byteArrayOutputStream,
+    public void handleHideText(ByteArrayOutputStream byteArrayOutputStream,
+                        InputStream inputStream) throws IOException{
+        while((char)inputStream.read()!='t'){
+
+        }
+        if((char)inputStream.read()!='1'){
+            handleHideText(byteArrayOutputStream, inputStream);
+        }
+    }
+
+
+    private void startVisibleComment(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('>');
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('>');
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('m');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('l');
+
+        byteArrayOutputStream.write('>');
+
+
+    }
+
+    private void stopVisibleComment(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('m');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('>');
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('>');
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('>');
+    }
+
+    public void handleSidurVisibleComments(ByteArrayOutputStream byteArrayOutputStream,
+                                          InputStream inputStream) throws IOException {
+        startVisibleComment(byteArrayOutputStream);
+        int i = inputStream.read();
+        char c = (char) i;
+        while (c != 't') {
+            byteArrayOutputStream.write(i);
+            i = inputStream.read();
+            c = (char) i;
+        }
+        stopVisibleComment(byteArrayOutputStream);
+        inputStream.read();
+
+    }
+//    public int handleClickableComments();
+//    public int handleMenuHeading();
+
+    public void handleComment(ByteArrayOutputStream byteArrayOutputStream,
+                             InputStream inputStream, char num) throws IOException {
+        switch (num){
+            case '0':
+                handleHideText(byteArrayOutputStream, inputStream);
+                return;
+            case '1':
+                handleSidurVisibleComments(byteArrayOutputStream, inputStream);
+                return;
+            case 2:
+            case 3:
+        }
+    }
+
+
+    public int handleBlankLine(ByteArrayOutputStream byteArrayOutputStream,
                                  InputStream inputStream) throws IOException {
         byteArrayOutputStream.write(':');
         int i = inputStream.read();
@@ -260,7 +343,7 @@ public abstract class TfilaText extends AppCompatActivity {
         return i;
     }
 
-    public int handleQuestionMark(ByteArrayOutputStream byteArrayOutputStream,
+    public int handleNewLine(ByteArrayOutputStream byteArrayOutputStream,
                                 InputStream inputStream) throws IOException {
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('b');
@@ -290,57 +373,85 @@ public abstract class TfilaText extends AppCompatActivity {
         return inputStream.read();
     }
 
+    public int handleHTMLTag(ByteArrayOutputStream byteArrayOutputStream,
+                             InputStream inputStream, int i) throws IOException {
+        byteArrayOutputStream.write(i);
+        i = inputStream.read();
+        char c = (char) i;
+        while (c != '>') {
+            byteArrayOutputStream.write(i);
+            i = inputStream.read();
+            c = (char) i;
+        }
+        byteArrayOutputStream.write(i);
+        return inputStream.read();
+    }
+
+    public int handleEnglishTextAndNumbers(ByteArrayOutputStream byteArrayOutputStream,
+                                           InputStream inputStream, char c,
+                                           LinearLayout ll) throws IOException {
+        String func = "";
+        int i = 0;
+        while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (isDigit(c))) {
+            if(c =='t'){
+                i = inputStream.read();
+                char temp = (char) i;
+                if(isDigit(temp)){
+                    handleComment(byteArrayOutputStream,inputStream, temp);
+                    i = inputStream.read();
+                    c = (char) i;
+                }
+                else{
+                    c = temp;
+                }
+                continue;
+            }
+            func += c;
+            i = inputStream.read();
+            c = (char) i;
+            if (c == '_') {
+                func += c;
+                i = inputStream.read();
+                c = (char) i;
+            }
+            if (c == '(') {
+                i = inputStream.read();
+                i = inputStream.read();
+                c = (char) i;
+                cases_switch(func, byteArrayOutputStream, ll);
+//                        stopRed(byteArrayOutputStream);
+            }
+        }
+        return i;
+
+    }
+
+
     public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
                          LinearLayout ll) {
         InputStream inputStream = getResources().openRawResource(id_txt_file);
-        ByteArrayOutputStream b = new ByteArrayOutputStream();
-        int i;
         try {
-            i = inputStream.read();
+            int i = inputStream.read();
             while (i != -1) {
                 char c = (char) i;
-                String func = "";
                 if (c == ':') {
-                    i = handleDoubleDots(byteArrayOutputStream, inputStream);
+                    i = handleBlankLine(byteArrayOutputStream, inputStream);
                     continue;
                 }
                 if (c == '?') {
-                    i = handleQuestionMark(byteArrayOutputStream, inputStream);
+                    i = handleNewLine(byteArrayOutputStream, inputStream);
                     continue;
                 }
-                while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')||(Character.isDigit(c))) {
-                    func += c;
-                    i = inputStream.read();
-                    c = (char) i;
-                    if (c == '_') {
-                        func += c;
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    if (c == '(') {
-                        i = inputStream.read();
-                        i = inputStream.read();
-                        c = (char) i;
-                        cases_switch(func, byteArrayOutputStream, ll);
-//                        stopRed(byteArrayOutputStream);
-                    }
+                if((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')||(isDigit(c))){
+                    i = handleEnglishTextAndNumbers(byteArrayOutputStream, inputStream, c, ll);
                     continue;
                 }
                 if (c == '@') {
-                    i = handleStrudel(byteArrayOutputStream, inputStream);
+                    i = handleStrudel(byteArrayOutputStream, inputStream, ll);
                     continue;
                 }
                 if (c == '<') {
-                    byteArrayOutputStream.write(i);
-                    i = inputStream.read();
-                    c = (char) i;
-                    while (c != '>') {
-                        byteArrayOutputStream.write(i);
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    byteArrayOutputStream.write(i);
-                    i = inputStream.read();
+                    i = handleHTMLTag(byteArrayOutputStream, inputStream, i);
                     continue;
                 }
                 byteArrayOutputStream.write(i);
@@ -350,104 +461,7 @@ public abstract class TfilaText extends AppCompatActivity {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
-
-//    public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
-//                         LinearLayout ll) {
-//        InputStream inputStream = getResources().openRawResource(id_txt_file);
-//        ByteArrayOutputStream b = new ByteArrayOutputStream();
-//        int i;
-//        try {
-//            i = inputStream.read();
-//            while (i != -1) {
-//                char c = (char) i;
-//                String func = "";
-//                if (c == ':') {
-//                    byteArrayOutputStream.write(':');
-//                    i = inputStream.read();
-//                    c = (char) i;
-//                    if (c == ':') {
-//                        byteArrayOutputStream.write('<');
-//                        byteArrayOutputStream.write('b');
-//                        byteArrayOutputStream.write('r');
-//                        byteArrayOutputStream.write('>');
-//                        byteArrayOutputStream.write(' ');
-//                        byteArrayOutputStream.write('<');
-//                        byteArrayOutputStream.write('b');
-//                        byteArrayOutputStream.write('r');
-//                        byteArrayOutputStream.write('>');
-//                        i = inputStream.read();
-//                    }
-//                    continue;
-//                }
-//                if (c == '?') {
-//                    byteArrayOutputStream.write('<');
-//                    byteArrayOutputStream.write('b');
-//                    byteArrayOutputStream.write('r');
-//                    byteArrayOutputStream.write('>');
-//                    i = inputStream.read();
-//                    continue;
-//                }
-//                while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')||(Character.isDigit(c))) {
-//                    func += c;
-//                    i = inputStream.read();
-//                    c = (char) i;
-//                    if (c == '_') {
-//                        func += c;
-//                        i = inputStream.read();
-//                        c = (char) i;
-//                    }
-//                    if (c == '(') {
-//                        i = inputStream.read();
-//                        i = inputStream.read();
-//                        c = (char) i;
-//                        cases_switch(func, byteArrayOutputStream, ll);
-////                        stopRed(byteArrayOutputStream);
-//                    }
-//                    continue;
-//                }
-//                if (c == '@') {
-//                    i = inputStream.read();
-//                    c = (char) i;
-//                    while(c!='@')
-//                    {
-//                        b.write(i);
-//                        i = inputStream.read();
-//                        c = (char) i;
-//                    }
-//                    String symbol = b.toString();
-//                    if (symbol.equals("t1"))
-//                    {
-//
-//                    }
-//                    cases_switch(b.toString(), byteArrayOutputStream, ll);
-//                    b.reset();
-//                    i = inputStream.read();
-//                    continue;
-//                }
-//                if (c == '<') {
-//                    byteArrayOutputStream.write(i);
-//                    i = inputStream.read();
-//                    c = (char) i;
-//                    while (c != '>') {
-//                        byteArrayOutputStream.write(i);
-//                        i = inputStream.read();
-//                        c = (char) i;
-//                    }
-//                    byteArrayOutputStream.write(i);
-//                    i = inputStream.read();
-//                    continue;
-//                }
-//                byteArrayOutputStream.write(i);
-//                i = inputStream.read();
-//            }
-//            inputStream.close();
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//
-//    }
 
     @SuppressLint("RestrictedApi")
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -499,6 +513,20 @@ public abstract class TfilaText extends AppCompatActivity {
             menu.findItem(R.id.hazan_icon).setVisible(false);
         }
         return super.onPrepareOptionsMenu(menu);
+    }
+
+
+    protected void setTextMode(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('>');
+    }
+
+    protected void endTextWrite(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('>');
     }
 }
 
