@@ -119,6 +119,10 @@ public abstract class TfilaSound extends TfilaShared {
     @SuppressLint("RestrictedApi")
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        if(player!=null){
+            stop(vw);
+        }
+        player = null;
         if (id==R.id.hazan_icon)
         {
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
@@ -138,6 +142,7 @@ public abstract class TfilaSound extends TfilaShared {
         }
         else {
             sv.scrollTo(0, (int) text_views_list.get(id).getY());
+            current_audio_index = audio_index_jump_list.get(id - 1);
         }
         return super.onOptionsItemSelected(item);
 //

@@ -91,6 +91,12 @@ public abstract class TfilaShared extends AppCompatActivity {
         if (player != null) {
             findViewById(R.id.Pause).setVisibility(View.GONE);
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
+//            findViewById(R.id.Play).setAlpha(0);
+//            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+//
+//            findViewById(R.id.Pause).animate().alpha(0).setDuration(1000);
+//            findViewById(R.id.Play).animate().alpha(1).setDuration(1000);
+
             player.pause();
         }
     }
@@ -98,6 +104,9 @@ public abstract class TfilaShared extends AppCompatActivity {
     public void stop(View v) {
         current_audio_index = 0;
         if (player != null) {
+            if(player.isPlaying()){
+                pause(v);
+            }
             player.release();
             player = null;
             Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
@@ -458,6 +467,7 @@ public abstract class TfilaShared extends AppCompatActivity {
         int i = inputStream.read();
         char c = (char) i;
         ByteArrayOutputStream b = new ByteArrayOutputStream();
+
         while(c!='@')
         {
             b.write(i);
@@ -465,12 +475,9 @@ public abstract class TfilaShared extends AppCompatActivity {
             c = (char) i;
         }
         String symbol = b.toString();
-        if (symbol.equals("t1"))
-        {
-
-        }
         cases_switch(b.toString(), byteArrayOutputStream, ll);
         b.reset();
+        setTextSettings(byteArrayOutputStream);
         return inputStream.read();
     }
 
@@ -529,6 +536,7 @@ public abstract class TfilaShared extends AppCompatActivity {
     public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
                          LinearLayout ll) {
         InputStream inputStream = getResources().openRawResource(id_txt_file);
+        setTextSettings(byteArrayOutputStream);
         try {
             int i = inputStream.read();
             while (i != -1) {
@@ -557,6 +565,7 @@ public abstract class TfilaShared extends AppCompatActivity {
                 i = inputStream.read();
             }
             inputStream.close();
+            stopTextSettings(byteArrayOutputStream);
         } catch (IOException e) {
             e.printStackTrace();
         }
