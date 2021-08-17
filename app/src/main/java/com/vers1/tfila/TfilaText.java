@@ -22,6 +22,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.menu.MenuBuilder;
+import androidx.core.text.HtmlCompat;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -33,7 +34,9 @@ import static java.lang.Character.isDigit;
 
 public abstract class TfilaText extends AppCompatActivity {
 
-
+    int NO_COMMENT = -1;
+    int INVISIBLE_COMMENT = 0;
+    int VISIBLE_COMMENT = 1;
 
     MediaPlayer player;
     ScrollView sv;
@@ -147,14 +150,7 @@ public abstract class TfilaText extends AppCompatActivity {
     }
 
     public void stopColor(ByteArrayOutputStream byteArrayOutputStream){
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('/');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write('a');
-        byteArrayOutputStream.write('n');
-
-        byteArrayOutputStream.write('>');
+        endChunkFeature(byteArrayOutputStream);
     }
 
     public void startRed(ByteArrayOutputStream byteArrayOutputStream) {
@@ -236,6 +232,7 @@ public abstract class TfilaText extends AppCompatActivity {
             public void run() {
                 tv[0] = new TextView(context);
                 tv[0].setText(Html.fromHtml(text));
+//                tv[0].setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
                 tv[0].setTextSize( sp.getInt("text_size", 30));
 //                tv[0].setTypeface(null, Typeface.BOLD);
                 ll.addView(tv[0]);
@@ -275,14 +272,61 @@ public abstract class TfilaText extends AppCompatActivity {
     public abstract void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                                       LinearLayout ll);
 
-    public void handleHideText(ByteArrayOutputStream byteArrayOutputStream,
-                        InputStream inputStream) throws IOException{
-        while((char)inputStream.read()!='t'){
+    public void endChunkFeature(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('n');
 
-        }
-        if((char)inputStream.read()!='1'){
-            handleHideText(byteArrayOutputStream, inputStream);
-        }
+        byteArrayOutputStream.write('>');
+    }
+
+    public void startInvisibleComment(ByteArrayOutputStream byteArrayOutputStream) throws IOException{
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('n');
+
+        byteArrayOutputStream.write(' ');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('t');
+        byteArrayOutputStream.write('y');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('=');
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('v');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('t');
+        byteArrayOutputStream.write('y');
+
+        byteArrayOutputStream.write(':');
+        byteArrayOutputStream.write('h');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('d');
+        byteArrayOutputStream.write('d');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('n');
+
+
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('>');
+
+
+    }
+
+    public void stopInvisibleComment(ByteArrayOutputStream byteArrayOutputStream) throws IOException{
+        endChunkFeature(byteArrayOutputStream);
     }
 
 
@@ -351,15 +395,31 @@ public abstract class TfilaText extends AppCompatActivity {
 
     public void handleComment(ByteArrayOutputStream byteArrayOutputStream,
                              InputStream inputStream, char num) throws IOException {
+
+
         switch (num){
             case '0':
-                handleHideText(byteArrayOutputStream, inputStream);
-                return;
+                if(commentType==NO_COMMENT){
+                    startInvisibleComment(byteArrayOutputStream);
+                    commentType = INVISIBLE_COMMENT;
+                }
+                else{
+                    stopInvisibleComment(byteArrayOutputStream);
+                    commentType =NO_COMMENT;
+                }
+                break;
             case '1':
-                handleSidurVisibleComments(byteArrayOutputStream, inputStream);
-                return;
-            case 2:
-            case 3:
+                if(commentType==NO_COMMENT){
+                    startVisibleComment(byteArrayOutputStream);
+                    commentType = VISIBLE_COMMENT;
+                }
+                else{
+                    stopVisibleComment(byteArrayOutputStream);
+                    commentType =NO_COMMENT;
+                }
+                break;
+            case '2':
+            case '3':
         }
     }
 
@@ -423,21 +483,7 @@ public abstract class TfilaText extends AppCompatActivity {
                 i = inputStream.read();
                 c = (char) i;
                 if(isDigit(c)){
-                    switch (c){
-                        case '0':
-                        case '1':
-                            if(commentType==-1){
-                                startVisibleComment(byteArrayOutputStream);
-                                commentType = 1;
-                            }
-                            else{
-                                stopVisibleComment(byteArrayOutputStream);
-                                commentType =-1;
-                            }
-                            break;
-                        case '2':
-                        case '3':
-                    }
+                    handleComment(byteArrayOutputStream,inputStream,c);
                     i = inputStream.read();
                     c = (char) i;
                 }
