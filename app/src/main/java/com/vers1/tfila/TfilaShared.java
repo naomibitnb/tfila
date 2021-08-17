@@ -1,0 +1,593 @@
+package com.vers1.tfila;
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.media.MediaPlayer;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.preference.PreferenceManager;
+import android.text.Html;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.view.menu.MenuBuilder;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.List;
+
+import static java.lang.Character.isDigit;
+
+public abstract class TfilaShared extends AppCompatActivity {
+
+
+    int NO_COMMENT = -1;
+    int INVISIBLE_COMMENT = 0;
+    int VISIBLE_COMMENT = 1;
+    MediaPlayer player;
+    View vw;
+    ScrollView sv;
+    int current_audio_index = 0;
+    static List<String> text_views_title_list;
+    static List<TextView> text_views_list;
+    static List<Integer> audio_id_list;
+    static List<Integer> audio_index_jump_list;
+
+    String title =
+            OpeningMenu.special_day_hebrew+" "+ (OpeningMenu.rosh_hodesh?"ראש חודש":"")+" "+
+                    ChangeDates.day_Of_month_to_hebrew(OpeningMenu.hebrew_date)+" "+
+                    ChangeDates.month_english_to_hebrew(OpeningMenu.hebrew_month)+
+                    ChangeDates.day_Of_week_to_hebrew(ChangeDates.dayOfWeek);
+
+    int audio_index = 0;
+
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+    }
+
+
+
+
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    public void play(final View v) {
+        // *************added by Ittai*************
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+        //******************************************
+        vw = v;
+        if (player == null) {
+            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
+//            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
+            player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
+
+            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                @Override
+                public void onCompletion(MediaPlayer mp) {
+                    stopPlayer(v);
+                }
+            });
+        }
+        player.start();
+    }
+
+    public void pause(View v) {
+        if (player != null) {
+            findViewById(R.id.Pause).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            player.pause();
+        }
+    }
+
+    public void stop(View v) {
+        current_audio_index = 0;
+        if (player != null) {
+            player.release();
+            player = null;
+            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    private void stopPlayer(View v) {
+        if (player != null) {
+            player.release();
+            player = null;
+            if (current_audio_index < (audio_id_list.size()))//to check
+            {
+                current_audio_index++;
+                play(v);
+            } else {
+                current_audio_index = 0;
+                findViewById(R.id.Pause).setVisibility(View.GONE);
+                findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            }
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (player != null) {
+            player.release();
+            player = null;
+            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+
+    public void startSpanAttribute(ByteArrayOutputStream byteArrayOutputStream,
+                                   String key, String value){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('n');
+
+        byteArrayOutputStream.write(' ');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('t');
+        byteArrayOutputStream.write('y');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('=');
+        byteArrayOutputStream.write('"');
+        for (int i = 0; i < key.length(); i++){
+            byteArrayOutputStream.write(key.charAt(i));
+        }
+        byteArrayOutputStream.write(':');
+
+        for (int i = 0; i < value.length(); i++){
+            byteArrayOutputStream.write(value.charAt(i));
+        }
+
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('>');
+    }
+
+    public void stopColor(ByteArrayOutputStream byteArrayOutputStream){
+        endChunkFeature(byteArrayOutputStream);
+    }
+
+    public void startRed(ByteArrayOutputStream byteArrayOutputStream) {
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write(' ');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('t');
+        byteArrayOutputStream.write('y');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('=');
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('c');
+        byteArrayOutputStream.write('o');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('o');
+        byteArrayOutputStream.write('r');
+        byteArrayOutputStream.write(':');
+        byteArrayOutputStream.write('r');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('d');
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('>');
+    }
+
+    public void stopRed(ByteArrayOutputStream byteArrayOutputStream) {
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('>');
+    }
+
+    public void startBlue(ByteArrayOutputStream byteArrayOutputStream) {
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write(' ');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('t');
+        byteArrayOutputStream.write('y');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('=');
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('c');
+        byteArrayOutputStream.write('o');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('o');
+        byteArrayOutputStream.write('r');
+        byteArrayOutputStream.write(':');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('u');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('>');
+    }
+
+
+
+
+
+    private Handler mHandler = new Handler();
+
+    /**
+     * will appear in the menu
+     * @param text
+     * @param name
+     * @param ll
+     * @param context
+     * @return
+     */
+    public TextView TextCreating(final String text, final String name, final LinearLayout ll, final Context context) {
+        final TextView[] tv = new TextView[1];
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+        mHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                tv[0] = new TextView(context);
+                tv[0].setText(Html.fromHtml(text));
+//                tv[0].setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
+                tv[0].setTextSize( sp.getInt("text_size", 30));
+//                tv[0].setTypeface(null, Typeface.BOLD);
+                ll.addView(tv[0]);
+                text_views_list.add(tv[0]);
+                text_views_title_list.add(name);
+            }
+        });
+        return tv[0];
+    }
+
+
+    public TextView TextCreatingNoMenu(final String text, final String name,
+                                       final LinearLayout ll , final Context context) {
+        final TextView[] tv = new TextView[1];
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+        mHandler.post(new Runnable() {
+            @Override
+            public void run() {
+                tv[0] = new TextView(context);
+                tv[0].setText(Html.fromHtml(text));
+                tv[0].setTextSize( sp.getInt("text_size", 30));
+                ll.addView(tv[0]);
+            }
+        });
+        return tv[0];
+    }
+
+
+    public abstract void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
+                                      LinearLayout ll);
+
+    public void endChunkFeature(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('n');
+
+        byteArrayOutputStream.write('>');
+    }
+
+    public void startInvisibleComment(ByteArrayOutputStream byteArrayOutputStream,
+                                      InputStream inputStream) throws IOException {
+        while((char)inputStream.read() != '<'){
+
+        }
+        char c = (char)inputStream.read();
+        if(c == '/'){
+            c = (char)inputStream.read();
+            if(c == 't'){
+                c = (char)inputStream.read();
+                if(c == '0'){
+                    return;
+
+                }
+            }
+        }
+        startInvisibleComment(byteArrayOutputStream, inputStream);
+
+
+    }
+
+    public void startHeadingComment(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('>');
+        startSpanAttribute(byteArrayOutputStream, "color", "teal");
+        // http://daniel-codes.blogspot.com/2011/04/html-in-textviews.html color options
+    }
+
+    public void endHeadindComment(ByteArrayOutputStream byteArrayOutputStream){
+        endChunkFeature(byteArrayOutputStream);
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('>');
+    }
+
+
+
+
+
+    private void startVisibleComment(ByteArrayOutputStream byteArrayOutputStream){
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('>');
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('>');
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('m');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('l');
+
+        byteArrayOutputStream.write('>');
+        startSpanAttribute(byteArrayOutputStream,"color", "gray");
+
+
+    }
+
+    private void stopVisibleComment(ByteArrayOutputStream byteArrayOutputStream){
+        stopColor(byteArrayOutputStream);
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('m');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('>');
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('i');
+        byteArrayOutputStream.write('>');
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('>');
+    }
+
+    public void handleSidurVisibleComments(ByteArrayOutputStream byteArrayOutputStream,
+                                           InputStream inputStream) throws IOException {
+        startVisibleComment(byteArrayOutputStream);
+        int i = inputStream.read();
+        char c = (char) i;
+        while (c != 't') {
+            byteArrayOutputStream.write(i);
+            i = inputStream.read();
+            c = (char) i;
+        }
+        stopVisibleComment(byteArrayOutputStream);
+        inputStream.read();
+
+    }
+
+
+    public void handleComment(ByteArrayOutputStream byteArrayOutputStream,
+                              InputStream inputStream, char num, boolean opening) throws IOException {
+
+
+        switch (num){
+            case '0':
+                if(opening){
+                    startInvisibleComment(byteArrayOutputStream, inputStream);
+                }
+                break;
+            case '1':
+                if(opening){
+                    startVisibleComment(byteArrayOutputStream);
+                }
+                else{
+                    stopVisibleComment(byteArrayOutputStream);
+                }
+                break;
+            case '2':
+                break;
+            case '3':
+                break;
+            case '4':
+                if(opening){
+                    startHeadingComment(byteArrayOutputStream);
+                }
+                else{
+                    endHeadindComment(byteArrayOutputStream);
+                }
+        }
+    }
+
+
+    public int handleBlankLine(ByteArrayOutputStream byteArrayOutputStream,
+                               InputStream inputStream) throws IOException {
+        byteArrayOutputStream.write(':');
+        int i = inputStream.read();
+        char c = (char) i;
+        if (c == ':') {
+            byteArrayOutputStream.write('<');
+            byteArrayOutputStream.write('b');
+            byteArrayOutputStream.write('r');
+            byteArrayOutputStream.write('>');
+            byteArrayOutputStream.write(' ');
+            byteArrayOutputStream.write('<');
+            byteArrayOutputStream.write('b');
+            byteArrayOutputStream.write('r');
+            byteArrayOutputStream.write('>');
+            i = inputStream.read();
+        }
+        return i;
+    }
+
+    public int handleNewLine(ByteArrayOutputStream byteArrayOutputStream,
+                             InputStream inputStream) throws IOException {
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('r');
+        byteArrayOutputStream.write('>');
+        return inputStream.read();
+    }
+
+    public int handleStrudel(ByteArrayOutputStream byteArrayOutputStream,
+                             InputStream inputStream, LinearLayout ll) throws IOException {
+        int i = inputStream.read();
+        char c = (char) i;
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        while(c!='@')
+        {
+            b.write(i);
+            i = inputStream.read();
+            c = (char) i;
+        }
+        String symbol = b.toString();
+        if (symbol.equals("t1"))
+        {
+
+        }
+        cases_switch(b.toString(), byteArrayOutputStream, ll);
+        b.reset();
+        return inputStream.read();
+    }
+
+    public int handleHTMLTag(ByteArrayOutputStream byteArrayOutputStream,
+                             InputStream inputStream, int i) throws IOException {
+        i = inputStream.read();
+        char c = (char) i;
+        boolean opening = true;
+        if(c=='/'){
+            opening = false;
+            c = (char) inputStream.read();
+        }
+        while (c != '>') {
+            if(c =='t'){
+                i = inputStream.read();
+                c = (char) i;
+                if(isDigit(c)){
+                    handleComment(byteArrayOutputStream,inputStream,c, opening);
+                    i = inputStream.read();
+                    c = (char) i;
+                }
+                continue;
+            }
+        }
+//        byteArrayOutputStream.write(i);
+        return inputStream.read();
+    }
+
+    public int handleEnglishTextAndNumbers(ByteArrayOutputStream byteArrayOutputStream,
+                                           InputStream inputStream, char c,
+                                           LinearLayout ll) throws IOException {
+        String func = "";
+        int i = 0;
+        while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (isDigit(c))) {
+            func += c;
+            i = inputStream.read();
+            c = (char) i;
+            if (c == '_') {
+                func += c;
+                i = inputStream.read();
+                c = (char) i;
+            }
+            if (c == '(') {
+                i = inputStream.read();
+                i = inputStream.read();
+                c = (char) i;
+                cases_switch(func, byteArrayOutputStream, ll);
+//                        stopRed(byteArrayOutputStream);
+            }
+        }
+        return i;
+
+    }
+
+
+    public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
+                         LinearLayout ll) {
+        InputStream inputStream = getResources().openRawResource(id_txt_file);
+        try {
+            int i = inputStream.read();
+            while (i != -1) {
+                char c = (char) i;
+                if (c == ':') {
+                    i = handleBlankLine(byteArrayOutputStream, inputStream);
+                    continue;
+                }
+                if (c == '?') {
+                    i = handleNewLine(byteArrayOutputStream, inputStream);
+                    continue;
+                }
+                if((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')||(isDigit(c))){
+                    i = handleEnglishTextAndNumbers(byteArrayOutputStream, inputStream, c, ll);
+                    continue;
+                }
+                if (c == '@') {
+                    i = handleStrudel(byteArrayOutputStream, inputStream, ll);
+                    continue;
+                }
+                if (c == '<') {
+                    i = handleHTMLTag(byteArrayOutputStream, inputStream, i);
+                    continue;
+                }
+                byteArrayOutputStream.write(i);
+                i = inputStream.read();
+            }
+            inputStream.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+
+
+    protected void setTextSettings(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('>');
+
+//        startColor(byteArrayOutputStream, "black");
+    }
+
+    protected void stopTextSettings(ByteArrayOutputStream byteArrayOutputStream){
+//        stopColor(byteArrayOutputStream);
+
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('b');
+        byteArrayOutputStream.write('>');
+    }
+
+
+
+}
+
+
+
+
+
