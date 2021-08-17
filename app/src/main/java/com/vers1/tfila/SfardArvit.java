@@ -50,6 +50,8 @@ public class SfardArvit extends TfilaText {
         //audio_index++;
 //        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
 //            player = MediaPlayer.create(this, audio_id_list.get(i));
+
+        setTextSettings(byteArrayOutputStream);
         if(ChooseMinyanYahid.yahid)
         {
             this.fillText(R.raw.s_arvit_cut, byteArrayOutputStream, ll);
@@ -60,6 +62,7 @@ public class SfardArvit extends TfilaText {
             this.fillText(R.raw.s_arvit_cut, byteArrayOutputStream, ll);
 
         }
+        stopTextSettings(byteArrayOutputStream);
 
 
         //audio_id_list.add(R.raw._);

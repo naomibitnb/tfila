@@ -51,6 +51,8 @@ public abstract class TfilaText extends AppCompatActivity {
 
     int audio_index = 0;
 
+    int commentType = -1;
+
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -113,6 +115,48 @@ public abstract class TfilaText extends AppCompatActivity {
     }
 
 
+    public void startColor(ByteArrayOutputStream byteArrayOutputStream,
+                           String color){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('n');
+
+        byteArrayOutputStream.write(' ');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('t');
+        byteArrayOutputStream.write('y');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('e');
+        byteArrayOutputStream.write('=');
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('c');
+        byteArrayOutputStream.write('o');
+        byteArrayOutputStream.write('l');
+        byteArrayOutputStream.write('o');
+        byteArrayOutputStream.write('r');
+        byteArrayOutputStream.write(':');
+
+        for (int i = 0; i < color.length(); i++){
+            byteArrayOutputStream.write(color.charAt(i));
+        }
+
+        byteArrayOutputStream.write('"');
+        byteArrayOutputStream.write('>');
+    }
+
+    public void stopColor(ByteArrayOutputStream byteArrayOutputStream){
+        byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('s');
+        byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('n');
+
+        byteArrayOutputStream.write('>');
+    }
+
     public void startRed(ByteArrayOutputStream byteArrayOutputStream) {
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('p');
@@ -169,13 +213,6 @@ public abstract class TfilaText extends AppCompatActivity {
         byteArrayOutputStream.write('>');
     }
 
-
-    public void stopBlue(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('/');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write('>');
-    }
 
 
 
@@ -250,6 +287,7 @@ public abstract class TfilaText extends AppCompatActivity {
 
 
     private void startVisibleComment(ByteArrayOutputStream byteArrayOutputStream){
+
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('/');
         byteArrayOutputStream.write('b');
@@ -268,10 +306,14 @@ public abstract class TfilaText extends AppCompatActivity {
 
         byteArrayOutputStream.write('>');
 
+        startColor(byteArrayOutputStream, "gray");
+
 
     }
 
     private void stopVisibleComment(ByteArrayOutputStream byteArrayOutputStream){
+        stopColor(byteArrayOutputStream);
+
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('/');
         byteArrayOutputStream.write('s');
@@ -305,8 +347,7 @@ public abstract class TfilaText extends AppCompatActivity {
         inputStream.read();
 
     }
-//    public int handleClickableComments();
-//    public int handleMenuHeading();
+
 
     public void handleComment(ByteArrayOutputStream byteArrayOutputStream,
                              InputStream inputStream, char num) throws IOException {
@@ -375,15 +416,35 @@ public abstract class TfilaText extends AppCompatActivity {
 
     public int handleHTMLTag(ByteArrayOutputStream byteArrayOutputStream,
                              InputStream inputStream, int i) throws IOException {
-        byteArrayOutputStream.write(i);
         i = inputStream.read();
         char c = (char) i;
         while (c != '>') {
-            byteArrayOutputStream.write(i);
-            i = inputStream.read();
-            c = (char) i;
+            if(c =='t'){
+                i = inputStream.read();
+                c = (char) i;
+                if(isDigit(c)){
+                    switch (c){
+                        case '0':
+                        case '1':
+                            if(commentType==-1){
+                                startVisibleComment(byteArrayOutputStream);
+                                commentType = 1;
+                            }
+                            else{
+                                stopVisibleComment(byteArrayOutputStream);
+                                commentType =-1;
+                            }
+                            break;
+                        case '2':
+                        case '3':
+                    }
+                    i = inputStream.read();
+                    c = (char) i;
+                }
+                continue;
+            }
         }
-        byteArrayOutputStream.write(i);
+//        byteArrayOutputStream.write(i);
         return inputStream.read();
     }
 
@@ -393,19 +454,6 @@ public abstract class TfilaText extends AppCompatActivity {
         String func = "";
         int i = 0;
         while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (isDigit(c))) {
-            if(c =='t'){
-                i = inputStream.read();
-                char temp = (char) i;
-                if(isDigit(temp)){
-                    handleComment(byteArrayOutputStream,inputStream, temp);
-                    i = inputStream.read();
-                    c = (char) i;
-                }
-                else{
-                    c = temp;
-                }
-                continue;
-            }
             func += c;
             i = inputStream.read();
             c = (char) i;
@@ -516,13 +564,17 @@ public abstract class TfilaText extends AppCompatActivity {
     }
 
 
-    protected void setTextMode(ByteArrayOutputStream byteArrayOutputStream){
+    protected void setTextSettings(ByteArrayOutputStream byteArrayOutputStream){
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('b');
         byteArrayOutputStream.write('>');
+
+//        startColor(byteArrayOutputStream, "black");
     }
 
-    protected void endTextWrite(ByteArrayOutputStream byteArrayOutputStream){
+    protected void stopTextSettings(ByteArrayOutputStream byteArrayOutputStream){
+//        stopColor(byteArrayOutputStream);
+
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('/');
         byteArrayOutputStream.write('b');
