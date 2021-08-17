@@ -20,6 +20,7 @@
 )(m_shachrit_17_tamuz_slihot .19
 m_mincha_tanit_chibor_kria_batora ב וגם m_shachrit_kria_batora 214 הטקסט את להשלים. 20
 21 .נראה שבניתי קבצים למנחה קריאה בתורה בתענית אבל לא הכנסתי לקטים של עדות מזרח ומרוקו
+22, להוסיף את הפיוט יה איום למקום שצריך בקובץ e_shachrit_hoshana_raba_hoshanot.txt
 בתחילת עבודה:
 git status
 nothing to commit, working tree clean :כותב שהוא לוודא

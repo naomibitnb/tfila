@@ -904,7 +904,6 @@ m_shachrit_hol_hamoed_sukkot_netilat_lolav()
 m_shachrit_halel_half_bracha()
 e_shachrit_halel_half()
 e_shachrit_halel_shalem()
-e_shachrit_sukkot_hoshanot()
 m_shachrit_ayt_avino_malkeno()
 
 

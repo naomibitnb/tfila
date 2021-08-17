@@ -1,28 +1,11 @@
 package com.vers1.tfila;
         import android.annotation.SuppressLint;
-        import android.graphics.Path;
-        import android.media.MediaPlayer;
         import android.os.Bundle;
-        import android.os.Handler;
-        import android.text.Html;
-        import android.view.ContextMenu;
-        import android.view.Menu;
-        import android.view.MenuInflater;
-        import android.view.MenuItem;
-        import android.view.View;
         import android.widget.LinearLayout;
-        import android.widget.PopupMenu;
         import android.widget.ScrollView;
-        import android.widget.TextView;
-        import android.widget.Toast;
-        import androidx.appcompat.app.AppCompatActivity;
 
         import java.io.ByteArrayOutputStream;
-        import java.io.IOException;
-        import java.io.InputStream;
         import java.util.ArrayList;
-        import java.util.Date;
-        import java.util.List;
 
 
 public class MarocoShachrit extends TfilaText {
@@ -426,13 +409,6 @@ public class MarocoShachrit extends TfilaText {
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
-                }
-                break;
-            case "e_shachrit_yehi_shaem_no_tahanoon":
-                if (!OpeningMenu.no_tachanoon.equals("")) {
-                    fillText(R.raw.e_shachrit_yehi_shaem_no_tahanoon, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "m_shachrit_tachanoon":
@@ -950,16 +926,15 @@ public class MarocoShachrit extends TfilaText {
                 break;
             case "e_shachrit_sukkot_hoshanot":
                 if (OpeningMenu.hebrew_month.equals("tishrei") &&  OpeningMenu.hebrew_date>14&&OpeningMenu.hebrew_date<22) {
-                    fillText(R.raw.e_shachrit_opening_hoshanot, byteArrayOutputStream, ll);
+                    fillText(R.raw.m_shachrit_opening_hoshanot, byteArrayOutputStream, ll);
                     if(OpeningMenu.hebrew_date==21){
+                        fillText(R.raw.m_shachrit_hoshana_raba_hoshanot, byteArrayOutputStream, ll);
+                        //audio_id_list.add(R.raw._);
+                        //audio_index++;
+                        break;
                     }
                     else {
                         switch (OpeningMenu.hebrew_date) {
-                            case 15:
-                                fillText(R.raw.e_shachrit_15_hoshanot, byteArrayOutputStream, ll);
-                                //audio_id_list.add(R.raw._);
-                                //audio_index++;
-                                break;
                             case 16:
                                 fillText(R.raw.e_shachrit_16_hoshanot, byteArrayOutputStream, ll);
                                 //audio_id_list.add(R.raw._);
@@ -984,7 +959,7 @@ public class MarocoShachrit extends TfilaText {
                                 //audio_index++;
                                 break;
                             case 20:
-                                fillText(R.raw.e_shachrit_20_hoshanot, byteArrayOutputStream, ll);
+                                fillText(R.raw.e_shachrit_20_hoshanot, byteArrayOutputStream, ll);//to feel
                                 //audio_id_list.add(R.raw._);
                                 //audio_index++;
                                 break;
