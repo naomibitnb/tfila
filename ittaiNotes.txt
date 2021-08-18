@@ -7,3 +7,6 @@
 MENU
 בצורה דינאמית. צריך שנעמי תסביר לי על המימוש של ה שלו בשביל זה.
 כדאי להתפלל מהאפליקציה דווקא מהתפילה עם השמעה כי שם עלולים להיות יותר בעיות בטקסט.
+
+
+can try to add jumping points with regex case that recognizes when the word starts with t3

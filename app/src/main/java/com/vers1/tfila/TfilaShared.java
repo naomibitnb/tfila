@@ -322,7 +322,7 @@ public abstract class TfilaShared extends AppCompatActivity {
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('i');
         byteArrayOutputStream.write('>');
-        startSpanAttribute(byteArrayOutputStream, "color", "teal");
+        startSpanAttribute(byteArrayOutputStream, "color", "maroon");
         // http://daniel-codes.blogspot.com/2011/04/html-in-textviews.html color options
     }
 

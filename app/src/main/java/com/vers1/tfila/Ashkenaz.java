@@ -49,7 +49,7 @@ public class Ashkenaz extends AppCompatActivity {
                 OpeningMenu.wich_tfila = "שחרית";
                 OpeningMenu.wich_nosach = "אשכנז";
 
-                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף שמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף זמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(Ashkenaz.this, ChooseMinyanYahid.class);
                 startActivity(intent);
             }
