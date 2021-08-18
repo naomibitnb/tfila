@@ -14,7 +14,8 @@ tools:context=".AshakenazShachritSound">
     android:id="@+id/sound_lauout"
     android:layout_width="wrap_content"
     android:layout_height="64dp"
-    android:layout_gravity="bottom">
+    android:layout_gravity="bottom"
+    >
 
     <Button
         android:id="@+id/Play"

@@ -25,26 +25,7 @@ import java.util.Date;
 import java.util.List;
 
 
-public class AshkenazMincha extends AppCompatActivity {
-    MediaPlayer player;
-    MediaPlayer p;
-    ScrollView sv;
-    int texts_index = 0;
-    Date sunday;
-    Date monday;
-    Date tuesday;
-    Date wednesday;
-    Date thursday;
-    Date friday;
-    Date saturday;
-    static List<String> text_views_title_list;
-    static List<TextView> text_views_list;
-    static List<Integer> audio_id_list;
-    static List<Integer> audio_index_jump_list;
-    int current_audio_index = 0;
-
-
-    int audio_index = 0;
+public class AshkenazMincha extends TfilaText {
 
 
 
@@ -53,7 +34,7 @@ public class AshkenazMincha extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ashkenaz_mincha);
 
-        setTitle(ChangeDates.chosen_date+" "+ ChangeDates.dayOfWeek+" "+ OpeningMenu.special_day+" "+ (OpeningMenu.rosh_hodesh?"rosh hodesh":""));
+        setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
@@ -135,92 +116,6 @@ public class AshkenazMincha extends AppCompatActivity {
 //            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
 //        }
 //    }
-    private Handler mHandler = new Handler();
-    public TextView TextCreating(final String text, final String name, final LinearLayout ll) {
-        final TextView[] tv = new TextView[1];
-        mHandler.post(new Runnable() {
-            @Override
-            public void run() {
-                tv[0] = new TextView(AshkenazMincha.this);
-                tv[0].setText(Html.fromHtml(text));
-                tv[0].setTextSize(ControlLettersSize.size);
-                ll.addView(tv[0]);
-                text_views_list.add(tv[0]);
-                text_views_title_list.add(name);
-            }
-        });
-        return tv[0];
-    }
-    public TextView TextCreatingNoMenu(final String text, final String name,
-                                       final LinearLayout ll) {
-        final TextView[] tv = new TextView[1];
-        mHandler.post(new Runnable() {
-            @Override
-            public void run() {
-                tv[0] = new TextView(AshkenazMincha.this);
-                tv[0].setText(Html.fromHtml(text));
-                tv[0].setTextSize(ControlLettersSize.size);
-                ll.addView(tv[0]);
-            }
-        });
-        return tv[0];
-    }
-
-    public void startBlue(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write(' ');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('t');
-        byteArrayOutputStream.write('y');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('=');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('c');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write(':');
-        byteArrayOutputStream.write('b');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('u');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('>');
-    }
-
-    public void startRed(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write(' ');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('t');
-        byteArrayOutputStream.write('y');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('=');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('c');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write(':');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('d');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('>');
-    }
-
-    public void stopRed(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('/');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write('>');
-    }
 
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
@@ -235,14 +130,14 @@ public class AshkenazMincha extends AppCompatActivity {
             case "עלינו לשבח":
             case "סיום התפילה":
                 //audio_index_jump_list.add(audio_index);
-                TextCreating(byteArrayOutputStream.toString(), func, ll);
+                TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazMincha.this);
                 byteArrayOutputStream.reset();
                 break;
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
             case "תיבת טקסט חדשה":
-                TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll);
+                TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazMincha.this);
                 byteArrayOutputStream.reset();
                 break;
             case "blue":
@@ -605,116 +500,6 @@ public class AshkenazMincha extends AppCompatActivity {
 //                System.out.println(func);
         }
     }
-    public void fillText(int id_txt_file, ByteArrayOutputStream byteArrayOutputStream,
-                         LinearLayout ll) {
-        InputStream inputStream = getResources().openRawResource(id_txt_file);
-        ByteArrayOutputStream b = new ByteArrayOutputStream();
-        int i;
-        try {
-            i = inputStream.read();
-            while (i != -1) {
-                char c = (char) i;
-                String func = "";
-                if (c == ':') {
-                    byteArrayOutputStream.write(':');
-                    i = inputStream.read();
-                    c = (char) i;
-                    if (c == ':') {
-                        byteArrayOutputStream.write('<');
-                        byteArrayOutputStream.write('b');
-                        byteArrayOutputStream.write('r');
-                        byteArrayOutputStream.write('>');
-                        byteArrayOutputStream.write(' ');
-                        byteArrayOutputStream.write('<');
-                        byteArrayOutputStream.write('b');
-                        byteArrayOutputStream.write('r');
-                        byteArrayOutputStream.write('>');
-                        i = inputStream.read();
-                    }
-                    continue;
-                }
-                if (c == '?') {
-                    byteArrayOutputStream.write('<');
-                    byteArrayOutputStream.write('b');
-                    byteArrayOutputStream.write('r');
-                    byteArrayOutputStream.write('>');
-                    i = inputStream.read();
-                    continue;
-                }
-                while ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')) {
-                    func += c;
-                    i = inputStream.read();
-                    c = (char) i;
-                    if (c == '_') {
-                        func += c;
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    if (c == '(') {
-                        i = inputStream.read();
-                        i = inputStream.read();
-                        c = (char) i;
-                        cases_switch(func, byteArrayOutputStream, ll);
-                        //audio_id_list.add(R.raw._);
-                        //audio_index++;
-                    }
-                    continue;
-                }
-                if (c == '@') {
-                    i = inputStream.read();
-                    c = (char) i;
-                    while(c!='@')
-                    {
-                        b.write(i);
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    cases_switch(b.toString(), byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    b.reset();
-                    i = inputStream.read();
-                    continue;
-                }
-                if (c == '<') {
-                    byteArrayOutputStream.write(i);
-                    i = inputStream.read();
-                    c = (char) i;
-                    while (c != '>') {
-                        byteArrayOutputStream.write(i);
-                        i = inputStream.read();
-                        c = (char) i;
-                    }
-                    byteArrayOutputStream.write(i);
-                    i = inputStream.read();
-                    continue;
-                }
-                byteArrayOutputStream.write(i);
-                i = inputStream.read();
-            }
-            inputStream.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
 
-    }
-    public boolean onCreateOptionsMenu(Menu menu) {
-        super.onCreateOptionsMenu(menu);
-        int index = 0;
-        for (TextView text : text_views_list)
-        {
-            MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
-            index++;
-        }
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.no_sound_menu, menu);
-        return true;
-    }
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-            sv.scrollTo(0, (int)text_views_list.get(id).getY());
-
-        return super.onOptionsItemSelected(item);
-    }
 
 }

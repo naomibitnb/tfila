@@ -1,0 +1,19 @@
+18/6/21
+tasks:
+enter text symbols accordign to the legend file 
+sfirat haomer - DONE
+text file for the "odot" - DONE
+back to main menue icon - DONE
+add day and date on the top in hebrew - DONE
+praying times based on location 
+
+28/7/21
+tasks:
+set of recording protocols. whoever wants to record has a set of files to read from. 
+
+
+14.8
+new task: add if(buildConfig.DEBUG) wrapping LOGs
+
+
+17.8

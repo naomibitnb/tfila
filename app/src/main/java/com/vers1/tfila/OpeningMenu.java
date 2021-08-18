@@ -1,9 +1,14 @@
 //to add buttons of go aheadand back
 package com.vers1.tfila;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.preference.Preference;
+import android.preference.PreferenceManager;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -35,7 +40,9 @@ public class OpeningMenu extends AppCompatActivity {
     static String sfirat_haomer_s;
     static String sfirat_haomer_e;
     static String special_day;
+    static String special_day_hebrew;
     static String next_day_special_day = "";
+    static String next_day_special_day_hebrew = "";
     static String no_tachanoon;
     static String kriat_hatora;
     static Boolean aseret_yemei_tshova;
@@ -53,6 +60,7 @@ public class OpeningMenu extends AppCompatActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setContentView(R.layout.activity_opening_menu);
         setTitle("אני תפילתי                                ");
          this.date_str = ChangeDates.chosen_date;
@@ -144,6 +152,7 @@ public class OpeningMenu extends AppCompatActivity {
 
 
         special_day = tokens[3].equals("")?this.speical_day(hebrew_month, hebrew_date):tokens[3];
+        special_day_hebrew = get_hebrew_special_day(special_day);
         no_tachanoon = this.no_tahanoon( hebrew_month, hebrew_date, special_day);
         if (special_day.equals("purim_non_yerushalaim"))
         {
@@ -214,6 +223,7 @@ public class OpeningMenu extends AppCompatActivity {
                      }
 
                  }
+                next_day_special_day_hebrew = get_hebrew_special_day(next_day_special_day);
             }
         } catch (IOException e) {
             e.printStackTrace();
@@ -239,7 +249,18 @@ public class OpeningMenu extends AppCompatActivity {
                 Intent intent = new Intent(OpeningMenu.this, MainActivity7.class);
                 startActivity(intent);
             }
+        });findViewById(R.id.button4).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(OpeningMenu.this, About.class);
+                startActivity(intent);
+            }
         });
+
+
+
+
+
     }
     public String MessageReminder()
     {
@@ -362,6 +383,54 @@ public class OpeningMenu extends AppCompatActivity {
         }
         if(hebrew_month.equals("shvat") && hebrew_date==15) {
             return "to beshvat";
+        }
+        return "";
+    }
+
+    public String get_hebrew_special_day(String special_day)
+    {
+        switch (special_day){
+            case "erev pessach":
+                return "ערב פסח";
+            case "leil haseder":
+                return "ליל הסדר";
+            case "pessach sheni":
+                return "פסח שני";
+            case "hol hamoed pessach":
+                return "חול המועד פסח";
+            case "shvi shelpessach":
+                return "שביעי של פסח";
+            case "erev shavoo":
+                return "ערב שבועות";
+            case "shavoot":
+                return "שבועות";
+            case "isrochag shavoot":
+                return "אסרו חג שבועות";
+            case "erev yom kippur":
+                return "ערב יום כיפור";
+            case "yom kippur":
+                return "יום כיפור";
+            case "erev sukkot":
+                return "ערב סוכות";
+            case "sukkot chag rishon":
+                return "יום טוב של סוכות";
+            case "erev rosh hashana":
+                return "ערב ראש השנה";
+            case "rosh hashana":
+                return "ראש השנה";
+            case "to beav":
+                return "טו באב";
+            case "hol hamoed sukkot":
+                return "חול המועד סוכות";
+            case "hoshana rba":
+                return "הושענה רבה";
+            case "simhat tora":
+                return "שמחת תורה";
+            case "isrohag sukkot":
+                return "אסרו חג סוכות";
+            case "to beshvat":
+                return "טו בשבט";
+
         }
         return "";
     }
@@ -517,6 +586,10 @@ public class OpeningMenu extends AppCompatActivity {
             default:
                 return "";
         }
+    }
+
+    public Context getContext(){
+        return this;
     }
 
 }

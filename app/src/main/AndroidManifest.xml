@@ -7,6 +7,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
+        android:name=".tfilaApp"
         android:theme="@style/AppTheme">
         <activity android:name=".MarocoArvitSound"></activity>
         <activity
@@ -59,7 +60,14 @@
         <activity
             android:name=".MainActivity7"
             android:parentActivityName=".OpeningMenu" />
-        <activity android:name=".AshkenazShachrit" />
+        <activity
+            android:name=".About"
+            android:parentActivityName=".OpeningMenu" />
+        <activity android:name=".TfilaText" />
+        <activity android:name=".TfilaSound" />
+
+        <activity android:name=".AshkenazShachrit"
+            android:parentActivityName=".TfilaText"/>
         <activity
             android:name=".Ashkenaz"
             android:parentActivityName=".NosachMenu" />
