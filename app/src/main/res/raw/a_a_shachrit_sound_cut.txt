@@ -11,7 +11,7 @@ a_shachrit_shabat_psokei_dezimra()
 a_shachrit_mizmor_letoda()
 a_shachrit_yehi_cvod_4()
 a_shachrit_ashrei_ishtabach_5()
-a_shacharit_shabat_nishmat_ishtabach()
+a_shachrit_shabat_nishmat_ishtabach()
 a_shachrit_ishtabach_ragil()
 a_shachrit_shir_hamalot_mimamakim()
 
@@ -26,7 +26,9 @@ a_shachrit_ayt_zochreno()
 a_shachrit_amida_8()
 
 a_shachrit_kaich_morid_hatal()
-
+<t0>
+הגעתי עד לפה יהודה
+</t0>
 a_shachrit_horef_mashiv()
 ??
 a_shachrit_amida_13()
