@@ -7,3 +7,6 @@ t4 - section headings which will not apear int eh menu and are used only to eth 
 ? new line in text
 :: add new blank  line after text
 
+t0
+t1
+t4
