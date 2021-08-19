@@ -255,6 +255,7 @@ public class AshakenazShachritSound extends TfilaSound{
 
                 case "a_shachrit_sound_29_":
                     audio_index++;
+                    fillText(R.raw.a_shachrit_sound_29, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_29_);
                     break;
                 case "a_shachrit_sound_30_":

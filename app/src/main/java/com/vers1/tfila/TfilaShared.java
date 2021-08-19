@@ -180,7 +180,11 @@ public abstract class TfilaShared extends AppCompatActivity {
 
     public void startRed(ByteArrayOutputStream byteArrayOutputStream) {
         byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('s');
         byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+
+        byteArrayOutputStream.write('n');
         byteArrayOutputStream.write(' ');
         byteArrayOutputStream.write('s');
         byteArrayOutputStream.write('t');
@@ -205,13 +209,22 @@ public abstract class TfilaShared extends AppCompatActivity {
     public void stopRed(ByteArrayOutputStream byteArrayOutputStream) {
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('/');
+        byteArrayOutputStream.write('s');
         byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('n');
         byteArrayOutputStream.write('>');
     }
 
+
+
     public void startBlue(ByteArrayOutputStream byteArrayOutputStream) {
         byteArrayOutputStream.write('<');
+        byteArrayOutputStream.write('s');
         byteArrayOutputStream.write('p');
+        byteArrayOutputStream.write('a');
+        byteArrayOutputStream.write('n');
+
         byteArrayOutputStream.write(' ');
         byteArrayOutputStream.write('s');
         byteArrayOutputStream.write('t');
