@@ -48,7 +48,7 @@ public abstract class TfilaText extends TfilaShared {
         int index = 0;
         for (TextView text : text_views_list) {
             MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
-            item.setIcon(R.drawable.ic_hazan_black);
+//            item.setIcon(R.drawable.ic_hazan_black);
             item.setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_NEVER);
             index++;
         }
@@ -63,13 +63,7 @@ public abstract class TfilaText extends TfilaShared {
     @SuppressLint("RestrictedApi")
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-        if (id==R.id.hazan_icon)
-        {
-            findViewById(R.id.Play).setVisibility(View.VISIBLE);
-            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-
-        } else if(id == R.id.MainMenubutton){
+        if(id == R.id.MainMenubutton){
             Intent intent = new Intent(TfilaText.this,
                     OpeningMenu.class);
             super.onOptionsItemSelected(item);
@@ -87,10 +81,10 @@ public abstract class TfilaText extends TfilaShared {
     }
     public boolean onPrepareOptionsMenu(Menu menu) {
         invalidateOptionsMenu();
-        if (ChooseMinyanYahid.minyan)
-        {
-            menu.findItem(R.id.hazan_icon).setVisible(false);
-        }
+//        if (ChooseMinyanYahid.minyan)
+//        {
+//            menu.findItem(R.id.hazan_icon).setVisible(false);
+//        }
         return super.onPrepareOptionsMenu(menu);
     }
 

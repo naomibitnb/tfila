@@ -123,13 +123,14 @@ public abstract class TfilaSound extends TfilaShared {
             stop(vw);
         }
         player = null;
-        if (id==R.id.hazan_icon)
-        {
-            findViewById(R.id.Play).setVisibility(View.VISIBLE);
-            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-
-        } else if(id == R.id.MainMenubutton){
+//        if (id==R.id.hazan_icon)
+//        {
+//            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+//            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+//            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+//
+//        }
+        if(id == R.id.MainMenubutton){
             Intent intent = new Intent(TfilaSound.this,
                     OpeningMenu.class);
             super.onOptionsItemSelected(item);
