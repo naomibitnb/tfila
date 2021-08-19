@@ -106,15 +106,11 @@ public class AshkenazShachrit extends TfilaText {
                 case "אשרי ובא לציון":
                 case "סיום התפילה":
                 case "מגילת אסתר":
-                    //audio_index_jump_list.add(audio_index);
-                    TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
-                    byteArrayOutputStream.reset();
-                    break;
                 case "חצי קדיש":
                 case "קדיש תתקבל":
                 case "קדיש":
                 case "תיבת טקסט חדשה":
-                    TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
+                    TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
                     byteArrayOutputStream.reset();
                     break;
                 case "blue":
@@ -1147,6 +1143,10 @@ public class AshkenazShachrit extends TfilaText {
                     }
                     break;
                 default:
+                    if(func.matches("[A-Za-z0-9_]+")) return;
+                    TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
+                    byteArrayOutputStream.reset();
+                    break;
                     //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
 //                    System.out.println(func);
             }
@@ -1830,8 +1830,11 @@ public class AshkenazShachrit extends TfilaText {
                     }
                     break;
                 default:
-                    //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
-                    System.out.println(func);
+                    if(func.matches("[A-Za-z0-9_]+")) return;
+                    TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
+                    byteArrayOutputStream.reset();
+                    break;
+//                    System.out.println(func);
             }
         }
     }

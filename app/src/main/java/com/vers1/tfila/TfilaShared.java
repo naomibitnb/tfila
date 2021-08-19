@@ -27,6 +27,7 @@ import androidx.appcompat.view.menu.MenuBuilder;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 import java.util.List;
 
 import static java.lang.Character.isDigit;
@@ -45,6 +46,9 @@ public abstract class TfilaShared extends AppCompatActivity {
     static List<TextView> text_views_list;
     static List<Integer> audio_id_list;
     static List<Integer> audio_index_jump_list;
+
+    List<String> notJumpNames = Arrays.asList("חצי קדיש", "קדיש תתקבל", "קדיש", "תיבת טקסט חדשה");
+
 
     String title =
             OpeningMenu.special_day_hebrew+" "+ (OpeningMenu.rosh_hodesh?"ראש חודש":"")+" "+
@@ -257,8 +261,10 @@ public abstract class TfilaShared extends AppCompatActivity {
                 tv[0].setTextSize( sp.getInt("text_size", 30));
 //                tv[0].setTypeface(null, Typeface.BOLD);
                 ll.addView(tv[0]);
-                text_views_list.add(tv[0]);
-                text_views_title_list.add(name);
+                if(!notJumpNames.contains(name)){
+                    text_views_list.add(tv[0]);
+                    text_views_title_list.add(name);
+                }
             }
         });
         return tv[0];
@@ -277,6 +283,10 @@ public abstract class TfilaShared extends AppCompatActivity {
                 tv[0].setText(Html.fromHtml(text));
                 tv[0].setTextSize( sp.getInt("text_size", 30));
                 ll.addView(tv[0]);
+                if(!notJumpNames.contains(name)){
+                    text_views_list.add(tv[0]);
+                    text_views_title_list.add(name);
+                }
             }
         });
         return tv[0];
