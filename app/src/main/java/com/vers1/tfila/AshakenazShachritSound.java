@@ -285,7 +285,7 @@ public class AshakenazShachritSound extends TfilaSound{
                     break;
                 case "a_shacharit_shabat_nishmat_ishtabach":
                     if (OpeningMenu.special_day.equals("shabat")) {
-                        fillText(R.raw.a_shacharit_shabat_nishmat_ishtabach, byteArrayOutputStream, ll);
+                        fillText(R.raw.a_shachrit_shabat_nishmat_ishtabach, byteArrayOutputStream, ll);
                         //audio_id_list.add(R.raw._);
                         //audio_index++;
                     }
