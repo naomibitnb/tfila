@@ -70,6 +70,8 @@ public class AshakenazShachritSound extends TfilaSound{
             }
         });
     }
+
+
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
 
@@ -823,6 +825,10 @@ public class AshakenazShachritSound extends TfilaSound{
                     }
                     break;
                 default:
+                    if(func.matches("[A-Za-z0-9_]+")) return;
+                    TextCreating(byteArrayOutputStream.toString(), func, ll, AshakenazShachritSound.this);
+                    byteArrayOutputStream.reset();
+                    break;
                     //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
 //                    System.out.println(func);
             }

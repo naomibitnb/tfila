@@ -67,8 +67,21 @@ import static java.lang.Character.isDigit;
 public abstract class TfilaSound extends TfilaShared {
 
 
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (player != null) {
+            player.pause();
+        }
+    }
 
-
+//    @Override
+//    protected void onResume() {
+//        super.onResume();
+//        if (player != null) {
+//            player.start();
+//        }
+//    }
 
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
@@ -143,7 +156,7 @@ public abstract class TfilaSound extends TfilaShared {
         }
         else {
             sv.scrollTo(0, (int) text_views_list.get(id).getY());
-            current_audio_index = audio_index_jump_list.get(id - 1);
+            current_audio_index = audio_index_jump_list.get(id-1);
         }
         return super.onOptionsItemSelected(item);
 //

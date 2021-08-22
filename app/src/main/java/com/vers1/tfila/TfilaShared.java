@@ -38,7 +38,7 @@ public abstract class TfilaShared extends AppCompatActivity {
     int NO_COMMENT = -1;
     int INVISIBLE_COMMENT = 0;
     int VISIBLE_COMMENT = 1;
-    MediaPlayer player;
+    public MediaPlayer player;
     View vw;
     ScrollView sv;
     int current_audio_index = 0;
