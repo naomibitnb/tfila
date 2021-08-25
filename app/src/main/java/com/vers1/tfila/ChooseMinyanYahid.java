@@ -127,7 +127,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
                 {
                     switch (OpeningMenu.wich_tfila) {
                         case "שחרית":
-                            Intent intent = new Intent(ChooseMinyanYahid.this, AshkenazShachrit.class);
+                            Intent intent = new Intent(ChooseMinyanYahid.this, AshakenazShachritSound.class);
                             startActivity(intent);
                             break;
                         case "מנחה":

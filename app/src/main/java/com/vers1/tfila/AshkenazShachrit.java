@@ -1840,3 +1840,7 @@ public class AshkenazShachrit extends TfilaText {
     }
 
 }
+
+
+
+
