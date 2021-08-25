@@ -98,7 +98,9 @@ a_shachrit_tanit_chibor_avino_malkeno()
 
 a_shachrit_tachanoon_no_sheni_hamishi_yahid()
 a_shachrit_tachanoon_sheni_hamishi()
-@כאן להכניס את הקריאה בתורה אם רוצים ביחיד עם השמעה רק הקריאה עצמה@
+<t0>
+כאן להכניס את הקריאה בתורה אם רוצים ביחיד עם השמעה רק הקריאה עצמה
+</t0>
 a_shachrit_sound_26()
 @a_shachrit_sound_26_@
 
