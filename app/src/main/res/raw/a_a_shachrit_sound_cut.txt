@@ -34,13 +34,13 @@ a_shachrit_amida_13()
 a_shachrit_ayt_ata_kadosh()
 
 a_shachrit_regular_ata_kadosh()
-:
+
 a_shachrit_amida_14()
 
 a_arvit_atachonantano_mochei_shabat_yomtov()
 
 a_shachrit_amida_15()
-??
+
 a_shachrit_amida_16()
 
 a_shachrit_kaich_birkat_hashanim()
