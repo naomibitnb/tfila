@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.text.Html;
+import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -40,29 +41,37 @@ public abstract class TfilaText extends TfilaShared {
     private Handler mHandler = new Handler();
 
 
-
-
     @SuppressLint("RestrictedApi")
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
         int index = 0;
         for (TextView text : text_views_list) {
             MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
-//            item.setIcon(R.drawable.ic_hazan_black);
+            if (ChooseMinyanYahid.sound) {
+                item.setIcon(R.drawable.ic_hazan_black);
+            }
             item.setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_NEVER);
             index++;
         }
-        if(menu instanceof MenuBuilder){
+        if (menu instanceof MenuBuilder) {
             MenuBuilder m = (MenuBuilder) menu;
-            m.setOptionalIconsVisible(ChooseMinyanYahid.yahid);
+            m.setOptionalIconsVisible(true);
         }
         MenuInflater inflater = getMenuInflater();
         inflater.inflate(R.menu.app_bar_menu, menu);
         return true;
     }
+
+
     @SuppressLint("RestrictedApi")
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        if(ChooseMinyanYahid.sound){
+            if(player!=null){
+                stop(vw);
+            }
+            player = null;
+        }
         if(id == R.id.MainMenubutton){
             Intent intent = new Intent(TfilaText.this,
                     OpeningMenu.class);
@@ -76,16 +85,40 @@ public abstract class TfilaText extends TfilaShared {
         }
         else {
             sv.scrollTo(0, (int) text_views_list.get(id).getY());
+            if(ChooseMinyanYahid.sound){
+                current_audio_index = audio_index_jump_list.get(id-1);
+            }
         }
         return super.onOptionsItemSelected(item);
     }
+
+
     public boolean onPrepareOptionsMenu(Menu menu) {
         invalidateOptionsMenu();
-//        if (ChooseMinyanYahid.minyan)
-//        {
-//            menu.findItem(R.id.hazan_icon).setVisible(false);
-//        }
         return super.onPrepareOptionsMenu(menu);
+    }
+
+
+
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+        menu.setHeaderTitle("Choose your option");
+        getMenuInflater().inflate(R.menu.example_menu, menu);
+    }
+
+    @Override
+    public boolean onContextItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.option_1:
+                Toast.makeText(this, "Option 1 selected", Toast.LENGTH_SHORT).show();
+                return true;
+            case R.id.option_2:
+                Toast.makeText(this, "Option 2 selected", Toast.LENGTH_SHORT).show();
+                return true;
+            default:
+                return super.onContextItemSelected(item);
+        }
     }
 
 }

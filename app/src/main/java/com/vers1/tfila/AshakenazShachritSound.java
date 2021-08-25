@@ -37,14 +37,17 @@ public class AshakenazShachritSound extends TfilaSound{
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_ashakenaz_shachrit_sound);
-
-
-
+        if(ChooseMinyanYahid.sound){
+            setContentView(R.layout.activity_ashakenaz_shachrit_sound);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        }
+        else{
+            setContentView(R.layout.activity_ashkenaz_shachrit);
+        }
         findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-        findViewById(R.id.Play).setVisibility(View.VISIBLE);
-        findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-        findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+
         setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
@@ -59,16 +62,25 @@ public class AshakenazShachritSound extends TfilaSound{
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        this.fillText(R.raw.a_a_shachrit_sound_cut, byteArrayOutputStream, ll);
-        audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
-        findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.M)
-            public void onClick(View v) {
-                findViewById(R.id.Play).setVisibility(View.GONE);
-                findViewById(R.id.Pause).setVisibility(View.VISIBLE);
-                play(v);
+        if(ChooseMinyanYahid.minyan){
+            //TODO: for now until joined to one text file
+            this.fillText(R.raw.a_a_shachrit_cut, byteArrayOutputStream, ll);
+        }
+        else{
+            this.fillText(R.raw.a_a_shachrit_sound_cut, byteArrayOutputStream, ll);
+            if(ChooseMinyanYahid.sound){
+                audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
+                    @RequiresApi(api = Build.VERSION_CODES.M)
+                    public void onClick(View v) {
+                        findViewById(R.id.Play).setVisibility(View.GONE);
+                        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                        play(v);
+                    }
+                });
             }
-        });
+        }
+
     }
 
 
@@ -76,23 +88,35 @@ public class AshakenazShachritSound extends TfilaSound{
                              LinearLayout ll) {
 
             switch (func) {
-                case "התחלת התפילה":
                 case "לבישת ציצית":
+
+                case "ולמלשינים אל תהי תקווה":
+
+                case "הלל בדילוג":
+
+
+                case "התחלת התפילה":
+                case "ברכות השחר":
                 case "ברוך שאמר":
                 case "אשרי יושבי":
                 case "קריאת שמע ובירכותיה":
                 case "עמידה":
-                case "ולמלשינים אל תהי תקווה":
+                case "חזרת השץ":
                 case "אבינו מלכינו":
                 case "תחנון":
                 case "עלינו לשבח":
-                case "הלל בדילוג":
+                case "הלל":
                 case "קריאת התורה":
                 case "מוסף":
+                case "הפטרה":
                 case "הושענות":
                 case "שיר של יום":
                 case "לדוד ה' אורי וישעי":
                 case "אשרי ובא לציון":
+                case "מגילת אסתר":
+                case "חצי קדיש":
+                case "קדיש תתקבל":
+                case "קדיש":
                     audio_index_jump_list.add(audio_index);
                     TextCreating(byteArrayOutputStream.toString(), func, ll, AshakenazShachritSound.this);
                     byteArrayOutputStream.reset();
@@ -112,6 +136,17 @@ public class AshakenazShachritSound extends TfilaSound{
                     break;
                 case "black":
                     stopRed(byteArrayOutputStream);
+                    break;
+
+
+                case "a_shachrit_tfilin_tishabeav_msg":
+                    if (OpeningMenu.special_day.equals("tishaBeav")) {
+                        startRed(byteArrayOutputStream);
+                        fillText(R.raw.a_shachrit_tfilin_tishabeav_msg, byteArrayOutputStream, ll);
+//                    audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//                    audio_index++;
+                        stopRed(byteArrayOutputStream);
+                    }
                     break;
                 case "a_shachrit_birkot_hashahar_1":
                     audio_index++;

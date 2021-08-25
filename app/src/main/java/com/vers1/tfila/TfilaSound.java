@@ -67,13 +67,13 @@ import static java.lang.Character.isDigit;
 public abstract class TfilaSound extends TfilaShared {
 
 
-    @Override
-    protected void onPause() {
-        super.onPause();
-        if (player != null) {
-            player.pause();
-        }
-    }
+//    @Override
+//    protected void onPause() {
+//        super.onPause();
+//        if (player != null) {
+//            player.pause();
+//        }
+//    }
 
 //    @Override
 //    protected void onResume() {

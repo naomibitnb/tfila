@@ -18,6 +18,7 @@ import android.widget.Toast;
 public class ChooseMinyanYahid extends AppCompatActivity {
     static boolean minyan = false;
     static boolean yahid = false;
+    static boolean sound = false;
     Intent intent;
 
 
@@ -67,6 +68,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
             public void onClick(View v) {
                 minyan = false;
                 yahid = true;
+                sound = true;
                 Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
                 if (OpeningMenu.wich_nosach.equals("אשכנז"))
                 {
@@ -118,6 +120,8 @@ public class ChooseMinyanYahid extends AppCompatActivity {
             public void onClick(View v) {
                 minyan = true;
                 yahid = false;
+                sound = false;
+
                 Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
                 if (OpeningMenu.wich_nosach.equals("אשכנז"))
                 {
@@ -206,12 +210,13 @@ public class ChooseMinyanYahid extends AppCompatActivity {
             public void onClick(View v) {
                 yahid = true;
                 minyan = false;
+                sound = false;
                 Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
                 if (OpeningMenu.wich_nosach.equals("אשכנז"))
                 {
                     switch (OpeningMenu.wich_tfila) {
                         case "שחרית":
-                            Intent intent = new Intent(ChooseMinyanYahid.this, AshkenazShachrit.class);
+                            Intent intent = new Intent(ChooseMinyanYahid.this, AshakenazShachritSound.class);
                             startActivity(intent);
                             break;
                         case "מנחה":
