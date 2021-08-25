@@ -12,6 +12,7 @@ MENU
 can try to add jumping points with regex case that recognizes when the word starts with t3
 
 
-need to fix screen turning off stoping sound.
+when app is open overnight doesn't update date.
 
-instruction text for sounds tfila is white so very hard to read
+media loop when finished
+

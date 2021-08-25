@@ -227,4 +227,8 @@ public class ChangeDates extends AppCompatActivity {
             return extraDays - dayTwo.get(Calendar.DAY_OF_YEAR) + dayOneOriginalYearDays ;
         }
     }
+
+    public void refreshDate(){
+
+    }
 }

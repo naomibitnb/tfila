@@ -8,6 +8,7 @@ import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.text.Html;
 import android.view.Menu;
@@ -47,6 +48,11 @@ public abstract class TfilaShared extends AppCompatActivity {
     static List<Integer> audio_id_list;
     static List<Integer> audio_index_jump_list;
 
+    PowerManager powerManager;
+    PowerManager.WakeLock wakeLock;
+
+
+
     List<String> notJumpNames = Arrays.asList("חצי קדיש", "קדיש תתקבל", "קדיש", "תיבת טקסט חדשה");
 
 
@@ -59,12 +65,21 @@ public abstract class TfilaShared extends AppCompatActivity {
     int audio_index = 0;
 
 
+    @SuppressLint("InvalidWakeLockTag")
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
+        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
+
     }
+
+
+
+
+
 
 
 
@@ -76,6 +91,8 @@ public abstract class TfilaShared extends AppCompatActivity {
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
         //******************************************
         vw = v;
+        wakeLock.acquire();
+
         if (player == null) {
             player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
 //            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
@@ -93,6 +110,7 @@ public abstract class TfilaShared extends AppCompatActivity {
 
     public void pause(View v) {
         if (player != null) {
+            wakeLock.release();
             findViewById(R.id.Pause).setVisibility(View.GONE);
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
 //            findViewById(R.id.Play).setAlpha(0);

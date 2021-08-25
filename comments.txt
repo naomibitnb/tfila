@@ -16,4 +16,5 @@ set of recording protocols. whoever wants to record has a set of files to read f
 new task: add if(buildConfig.DEBUG) wrapping LOGs
 
 
-17.8
+25.8
+do we want to allow screen rotation?
