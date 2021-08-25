@@ -16,3 +16,5 @@ when app is open overnight doesn't update date.
 
 media loop when finished
 
+hashanot needs to be recorded and prepared for text editing
+
