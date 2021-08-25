@@ -259,13 +259,13 @@ public class AshakenazShachritSound extends TfilaText{
                     audio_id_list.add(R.raw.a_shachrit_amida_25_);
                     break;
 
-                case "a_shachrit_sound_26_":
+                case "a_shachrit_sound_26":
                     audio_index++;
                     fillText(R.raw.a_shachrit_sound_26, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_26_);
                     break;
 
-                case "a_shachrit_sound_27_":
+                case "a_shachrit_sound_27":
                     audio_index++;
                     fillText(R.raw.a_shachrit_sound_27, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_27_);
@@ -279,17 +279,21 @@ public class AshakenazShachritSound extends TfilaText{
 //                    break;
 
 
-                case "a_shachrit_sound_29_":
+                case "a_shachrit_sound_29":
                     audio_index++;
                     fillText(R.raw.a_shachrit_sound_29, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_29_);
                     break;
-                case "a_shachrit_sound_30_":
+                case "a_shachrit_sound_30":
                     audio_index++;
+                    fillText(R.raw.a_shachrit_sound_30, byteArrayOutputStream, ll);
+
                     audio_id_list.add(R.raw.a_shachrit_sound_30_);
                     break;
-                case "a_shachrit_sound_31_":
+                case "a_shachrit_sound_31":
                     audio_index++;
+                    fillText(R.raw.a_shachrit_sound_31, byteArrayOutputStream, ll);
+
                     audio_id_list.add(R.raw.a_shachrit_sound_31_);
                     break;
                 case "a_shachrit_hol_hamoed_tfilin":
