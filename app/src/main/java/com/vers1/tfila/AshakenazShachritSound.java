@@ -826,6 +826,7 @@ public class AshakenazShachritSound extends TfilaSound{
                     break;
                 default:
                     if(func.matches("[A-Za-z0-9_]+")) return;
+                    audio_index_jump_list.add(audio_index);
                     TextCreating(byteArrayOutputStream.toString(), func, ll, AshakenazShachritSound.this);
                     byteArrayOutputStream.reset();
                     break;
