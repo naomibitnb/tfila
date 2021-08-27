@@ -1,0 +1,3 @@
+1.update on creatre to be similar to ashkenaz shacharit
+2.update text file to be broken into small text files that match sound files.
+3. add all files called to switch case with audio creation and text creation

@@ -64,7 +64,6 @@ public class AshakenazShachritSound extends TfilaText{
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         if(ChooseMinyanYahid.minyan){
-            //TODO: for now until joined to one text file
             this.fillText(R.raw.a_a_shachrit_cut, byteArrayOutputStream, ll);
         }
         else{

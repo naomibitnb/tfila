@@ -197,76 +197,19 @@ public abstract class TfilaShared extends AppCompatActivity {
     }
 
     public void startRed(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write('a');
+        startSpanAttribute(byteArrayOutputStream,"color","red");
 
-        byteArrayOutputStream.write('n');
-        byteArrayOutputStream.write(' ');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('t');
-        byteArrayOutputStream.write('y');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('=');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('c');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write(':');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('d');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('>');
     }
 
     public void stopRed(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('/');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write('a');
-        byteArrayOutputStream.write('n');
-        byteArrayOutputStream.write('>');
+        endChunkFeature(byteArrayOutputStream);
     }
 
 
 
     public void startBlue(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write('a');
-        byteArrayOutputStream.write('n');
-
-        byteArrayOutputStream.write(' ');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('t');
-        byteArrayOutputStream.write('y');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('=');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('c');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write(':');
-        byteArrayOutputStream.write('b');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('u');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('>');
+        startSpanAttribute(byteArrayOutputStream,"color","blue");
     }
-
-
-
 
 
     private Handler mHandler = new Handler();

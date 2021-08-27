@@ -35,12 +35,19 @@ public class AshkenazMinchaSound extends TfilaSound {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_ashkenaz_mincha_sound);
 
-        findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-        findViewById(R.id.Play).setVisibility(View.VISIBLE);
-        findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-        findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        if(ChooseMinyanYahid.sound){
+            setContentView(R.layout.activity_ashkenaz_mincha_sound);
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        }
+        else{
+            setContentView(R.layout.activity_ashkenaz_mincha);
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+        }
+
         setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
@@ -55,16 +62,26 @@ public class AshkenazMinchaSound extends TfilaSound {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        this.fillText(R.raw.a_mincha_sound_cut, byteArrayOutputStream, ll);
 
-        audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
-        findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                findViewById(R.id.Play).setVisibility(View.GONE);
-                findViewById(R.id.Pause).setVisibility(View.VISIBLE);
-                play(v);
-            }
-        });
+        if(ChooseMinyanYahid.minyan){
+            this.fillText(R.raw.a_mincha_cut, byteArrayOutputStream, ll);
+
+        }
+        else{
+            this.fillText(R.raw.a_mincha_sound_cut, byteArrayOutputStream, ll);
+            audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+            findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
+                @RequiresApi(api = Build.VERSION_CODES.M)
+                public void onClick(View v) {
+                    findViewById(R.id.Play).setVisibility(View.GONE);
+                    findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                    play(v);
+                }
+            });
+        }
+
+
+
     }
 
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
@@ -105,13 +122,17 @@ public class AshkenazMinchaSound extends TfilaSound {
 //                    //audio_index++;
 //                }
 //                break;
-            case "a_shachrit_sound_26_":
+            case "a_shachrit_sound_26":
                 audio_index++;
                 audio_id_list.add(R.raw.a_shachrit_sound_26_);
+                fillText(R.raw.a_shachrit_sound_26, byteArrayOutputStream, ll);
+
                 break;
-            case "a_mincha_amida_1_":
+            case "a_mincha_amida_1":
                 audio_index++;
                 audio_id_list.add(R.raw.a_mincha_amida_1_);
+                fillText(R.raw.a_mincha_amida_1, byteArrayOutputStream, ll);
+
                 break;
             case "a_shachrit_amida_7":
                 audio_index++;
@@ -123,20 +144,24 @@ public class AshkenazMinchaSound extends TfilaSound {
                 audio_id_list.add(R.raw.a_shachrit_amida_8_);
                 fillText(R.raw.a_shachrit_amida_8, byteArrayOutputStream, ll);
                 break;
-            case "a_shachrit_amida_9_":
+            case "a_shachrit_amida_9":
                 audio_index++;
+                fillText(R.raw.a_shachrit_amida_9, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_amida_9_);
                 break;
-            case "a_shachrit_amida_10_":
+            case "a_shachrit_amida_10":
                 audio_index++;
+                fillText(R.raw.a_shachrit_amida_10, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_amida_10_);
                 break;
-            case "a_shachrit_amida_11_":
+            case "a_shachrit_amida_11":
                 audio_index++;
+                fillText(R.raw.a_shachrit_amida_11, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_amida_11_);
                 break;
-            case "a_shachrit_amida_12_":
+            case "a_shachrit_amida_12":
                 audio_index++;
+                fillText(R.raw.a_shachrit_amida_12, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_amida_12_);
                 break;
             case "a_shachrit_amida_13":
@@ -159,13 +184,25 @@ public class AshkenazMinchaSound extends TfilaSound {
                 fillText(R.raw.a_shachrit_amida_16, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_amida_16_);
                 break;
-            case "a_shachrit_amida_17_":
+            case "a_shachrit_amida_17":
                 audio_index++;
+                fillText(R.raw.a_shachrit_amida_17, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_amida_17_);
                 break;
-            case "a_shachrit_amida_18_":
+            case "a_shachrit_amida_18":
                 audio_index++;
+                fillText(R.raw.a_shachrit_amida_18, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_amida_18_);
+                break;
+            case "a_mincha_amida_18_1":
+                audio_index++;
+                fillText(R.raw.a_mincha_amida_18_1, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.a_mincha_amida_18_1_); TODO add sound file
+                break;
+            case "a_mincha_amida_18_2":
+                audio_index++;
+                fillText(R.raw.a_mincha_amida_18_2, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.a_mincha_amida_18_2_); TODO add sound file
                 break;
             case "a_shachrit_amida_19_":
                 audio_index++;
