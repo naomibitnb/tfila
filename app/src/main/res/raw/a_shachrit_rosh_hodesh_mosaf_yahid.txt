@@ -10,6 +10,7 @@ a_shachrit_kaich_morid_hatal()
 
 a_shachrit_horef_mashiv()
 ??
+
 a_shachrit_amida_13()
 
 
@@ -22,6 +23,9 @@ a_shachrit_amida_21()
 a_shachrit_chanoka_al_hanisim()
 a_shachrit_amida_22()
 @a_shachrit_amida_22_@
+<t0>
+יש בעיה ב24
+</t0>
 a_shachrit_amida_23()
 @a_shachrit_amida_23_@
 
