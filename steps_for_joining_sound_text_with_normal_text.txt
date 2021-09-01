@@ -1,3 +1,5 @@
 1.update on creatre to be similar to ashkenaz shacharit
+2. update linear layout rl id from as to, for example, ashkenaz_mincha, and change id in layout file to (some or all steps might be redundent)
 2.update text file to be broken into small text files that match sound files.
 3. add all files called to switch case with audio creation and text creation
+4. all choose minyan yahid cases to sound

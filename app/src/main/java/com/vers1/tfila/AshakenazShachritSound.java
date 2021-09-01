@@ -37,15 +37,15 @@ public class AshakenazShachritSound extends TfilaText{
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_ashakenaz_shachrit_sound);
+
         if(ChooseMinyanYahid.sound){
-            setContentView(R.layout.activity_ashakenaz_shachrit_sound);
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
             findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
             findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
         }
         else{
-            setContentView(R.layout.activity_ashkenaz_shachrit);
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         }
 
@@ -176,21 +176,28 @@ public class AshakenazShachritSound extends TfilaText{
                     audio_id_list.add(R.raw.a_shachrit_amida_8_);
                     fillText(R.raw.a_shachrit_amida_8, byteArrayOutputStream, ll);
                     break;
-                case "a_shachrit_amida_9_":
+                case "a_shachrit_amida_9":
                     audio_index++;
                     audio_id_list.add(R.raw.a_shachrit_amida_9_);
+                    fillText(R.raw.a_shachrit_amida_9, byteArrayOutputStream, ll);
                     break;
-                case "a_shachrit_amida_10_":
+                case "a_shachrit_amida_10":
                     audio_index++;
                     audio_id_list.add(R.raw.a_shachrit_amida_10_);
+                    fillText(R.raw.a_shachrit_amida_10, byteArrayOutputStream, ll);
+
                     break;
-                case "a_shachrit_amida_11_":
+                case "a_shachrit_amida_11":
                     audio_index++;
                     audio_id_list.add(R.raw.a_shachrit_amida_11_);
+                    fillText(R.raw.a_shachrit_amida_11, byteArrayOutputStream, ll);
+
                     break;
-                case "a_shachrit_amida_12_":
+                case "a_shachrit_amida_12":
                     audio_index++;
                     audio_id_list.add(R.raw.a_shachrit_amida_12_);
+                    fillText(R.raw.a_shachrit_amida_12, byteArrayOutputStream, ll);
+
                     break;
                 case "a_shachrit_amida_13":
                     audio_index++;
@@ -212,47 +219,47 @@ public class AshakenazShachritSound extends TfilaText{
                     fillText(R.raw.a_shachrit_amida_16, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_16_);
                     break;
-                case "a_shachrit_amida_17_":
+                case "a_shachrit_amida_17":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_17, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_17_);
                     break;
-                case "a_shachrit_amida_18_":
+                case "a_shachrit_amida_18":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_18, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_18_);
                     break;
-                case "a_shachrit_amida_19_":
+                case "a_shachrit_amida_19":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_19, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_19_);
                     break;
-                case "a_shachrit_amida_20_":
+                case "a_shachrit_amida_20":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_20, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_20_);
                     break;
-                case "a_shachrit_amida_21_":
+                case "a_shachrit_amida_21":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_21, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_21_);
                     break;
-                case "a_shachrit_amida_22_":
+                case "a_shachrit_amida_22":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_22, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_22_);
                     break;
-                case "a_shachrit_amida_23_":
+                case "a_shachrit_amida_23":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_23, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_23_);
                     break;
-                case "a_shachrit_amida_24_":
+                case "a_shachrit_amida_24":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_24, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_24_);
                     break;
-                case "a_shachrit_amida_25_":
+                case "a_shachrit_amida_25":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_25, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_25_);
@@ -286,7 +293,6 @@ public class AshakenazShachritSound extends TfilaText{
                 case "a_shachrit_sound_30":
                     audio_index++;
                     fillText(R.raw.a_shachrit_sound_30, byteArrayOutputStream, ll);
-
                     audio_id_list.add(R.raw.a_shachrit_sound_30_);
                     break;
                 case "a_shachrit_sound_31":
@@ -1532,21 +1538,28 @@ public class AshakenazShachritSound extends TfilaText{
                     audio_id_list.add(R.raw.a_shachrit_amida_8_);
                     fillText(R.raw.a_shachrit_amida_8, byteArrayOutputStream, ll);
                     break;
-                case "a_shachrit_amida_9_":
+                case "a_shachrit_amida_9":
                     audio_index++;
                     audio_id_list.add(R.raw.a_shachrit_amida_9_);
+                    fillText(R.raw.a_shachrit_amida_9, byteArrayOutputStream, ll);
                     break;
-                case "a_shachrit_amida_10_":
+                case "a_shachrit_amida_10":
                     audio_index++;
                     audio_id_list.add(R.raw.a_shachrit_amida_10_);
+                    fillText(R.raw.a_shachrit_amida_10, byteArrayOutputStream, ll);
+
                     break;
-                case "a_shachrit_amida_11_":
+                case "a_shachrit_amida_11":
                     audio_index++;
                     audio_id_list.add(R.raw.a_shachrit_amida_11_);
+                    fillText(R.raw.a_shachrit_amida_11, byteArrayOutputStream, ll);
+
                     break;
-                case "a_shachrit_amida_12_":
+                case "a_shachrit_amida_12":
                     audio_index++;
                     audio_id_list.add(R.raw.a_shachrit_amida_12_);
+                    fillText(R.raw.a_shachrit_amida_12, byteArrayOutputStream, ll);
+
                     break;
                 case "a_shachrit_amida_13":
                     audio_index++;
@@ -1568,59 +1581,59 @@ public class AshakenazShachritSound extends TfilaText{
                     fillText(R.raw.a_shachrit_amida_16, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_16_);
                     break;
-                case "a_shachrit_amida_17_":
+                case "a_shachrit_amida_17":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_17, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_17_);
                     break;
-                case "a_shachrit_amida_18_":
+                case "a_shachrit_amida_18":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_18, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_18_);
                     break;
-                case "a_shachrit_amida_19_":
+                case "a_shachrit_amida_19":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_19, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_19_);
                     break;
-                case "a_shachrit_amida_20_":
+                case "a_shachrit_amida_20":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_20, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_20_);
                     break;
-                case "a_shachrit_amida_21_":
+                case "a_shachrit_amida_21":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_21, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_21_);
                     break;
-                case "a_shachrit_amida_22_":
+                case "a_shachrit_amida_22":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_22, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_22_);
                     break;
-                case "a_shachrit_amida_23_":
+                case "a_shachrit_amida_23":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_23, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_23_);
                     break;
-                case "a_shachrit_amida_24_":
+                case "a_shachrit_amida_24":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_24, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_24_);
                     break;
-                case "a_shachrit_amida_25_":
+                case "a_shachrit_amida_25":
                     audio_index++;
                     fillText(R.raw.a_shachrit_amida_25, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_amida_25_);
                     break;
 
-                case "a_shachrit_sound_26_":
+                case "a_shachrit_sound_26":
                     audio_index++;
                     fillText(R.raw.a_shachrit_sound_26, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_26_);
                     break;
 
-                case "a_shachrit_sound_27_":
+                case "a_shachrit_sound_27":
                     audio_index++;
                     fillText(R.raw.a_shachrit_sound_27, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_27_);
@@ -1634,17 +1647,19 @@ public class AshakenazShachritSound extends TfilaText{
 //                    break;
 
 
-                case "a_shachrit_sound_29_":
+                case "a_shachrit_sound_29":
                     audio_index++;
                     fillText(R.raw.a_shachrit_sound_29, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_29_);
                     break;
-                case "a_shachrit_sound_30_":
+                case "a_shachrit_sound_30":
                     audio_index++;
+                    fillText(R.raw.a_shachrit_sound_30, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_30_);
                     break;
-                case "a_shachrit_sound_31_":
+                case "a_shachrit_sound_31":
                     audio_index++;
+                    fillText(R.raw.a_shachrit_sound_31, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_sound_31_);
                     break;
 

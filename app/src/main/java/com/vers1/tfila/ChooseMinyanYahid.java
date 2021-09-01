@@ -132,7 +132,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
                             break;
                         case "מנחה":
                             Intent aintent = new Intent(ChooseMinyanYahid.this,
-                                    AshkenazMincha.class);
+                                    AshkenazMinchaSound.class);
                             startActivity(aintent);
                             break;
 
@@ -221,7 +221,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
                             break;
                         case "מנחה":
                             Intent aintent = new Intent(ChooseMinyanYahid.this,
-                                    AshkenazMincha.class);
+                                    AshkenazMinchaSound.class);
                             startActivity(aintent);
                             break;
 
