@@ -25,7 +25,7 @@ a_shachrit_amida_8()
 
 a_shachrit_kaich_morid_hatal()
 <t0>
-הגעתי עד לפה יהודה
+
 </t0>
 a_shachrit_horef_mashiv()
 ??
@@ -114,6 +114,7 @@ a_shachrit_sound_27()
 
 a_shachrit_rosh_hodesh_mosaf_yahid()
 a_shachrit_yomtov_mosaf()
+
 a_shachrit_sukkot_hoshanot()
 
 
