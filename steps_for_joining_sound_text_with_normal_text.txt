@@ -3,3 +3,4 @@
 2.update text file to be broken into small text files that match sound files.
 3. add all files called to switch case with audio creation and text creation
 4. all choose minyan yahid cases to sound
+5. add custum heading through default in switch case

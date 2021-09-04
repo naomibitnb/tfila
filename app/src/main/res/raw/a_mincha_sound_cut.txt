@@ -1,5 +1,5 @@
-
 a_shachrit_sound_26()
+
 
 @אשרי יושבי@
 <t0>
@@ -13,7 +13,6 @@ a_shachrit_amida_7()
 a_shachrit_ayt_zochreno()
 
 a_shachrit_amida_8()
-
 a_shachrit_kaich_morid_hatal()
 
 a_shachrit_horef_mashiv()
@@ -53,27 +52,21 @@ a_mincha_amida_18_2()
 
 a_mincha_tanit_chibor_aneno()
 a_shachrit_amida_20()
-@a_shachrit_amida_20_@
 a_shachrit_rosh_hodesh_yale_veyavo()
 a_shachrit_hol_hamoed_pesach_yale_veyavo()
 a_shachrit_hol_hamoed_sukkot_yale_veyavo()
 a_shachrit_amida_21()
-@a_shachrit_amida_21_@
 a_shachrit_chanoka_al_hanisim()
 a_shachrit_purim_al_hanisim()
 a_shachrit_amida_22()
-@a_shachrit_amida_22_@
 a_shachrit_ayt_ochtov()
 a_shachrit_amida_23()
-@a_shachrit_amida_23_@
 
 a_shachrit_ayt_besefer_haim()
 a_shachrit_amida_24()
-@a_shachrit_amida_24_@
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
-@a_shachrit_amida_25_@
 @עמידה@
 
 

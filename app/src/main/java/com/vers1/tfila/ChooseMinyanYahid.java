@@ -138,7 +138,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
 
                         case "ערבית":
                             Intent sintent = new Intent(ChooseMinyanYahid.this,
-                                    AshkenazArvit.class);
+                                    AshkenazArvitSound.class);
                             startActivity(sintent);
                             break;
 
@@ -227,7 +227,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
 
                         case "ערבית":
                             Intent sintent = new Intent(ChooseMinyanYahid.this,
-                                    AshkenazArvit.class);
+                                    AshkenazArvitSound.class);
                             startActivity(sintent);
                             break;
 

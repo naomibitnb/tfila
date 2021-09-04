@@ -469,8 +469,11 @@ public class AshkenazMinchaSound extends TfilaSound {
                     audio_id_list.add(R.raw.a_shachrit_sound_30_);
                     break;
                 default:
-                    //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
-//                System.out.println(func);
+                    if(func.matches("[A-Za-z0-9_]+")) return;
+                    audio_index_jump_list.add(audio_index);
+                    TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazMinchaSound.this);
+                    byteArrayOutputStream.reset();
+                    break;
             }
         }
         else{
@@ -851,9 +854,97 @@ public class AshkenazMinchaSound extends TfilaSound {
                         stopRed(byteArrayOutputStream);
                     }
                     break;
+                case "a_shachrit_sound_26":
+                    fillText(R.raw.a_shachrit_sound_26, byteArrayOutputStream, ll);
+                    break;
+                case "a_mincha_amida_1":
+                    fillText(R.raw.a_mincha_amida_1, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_7":
+                    fillText(R.raw.a_shachrit_amida_7, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_8":
+                    fillText(R.raw.a_shachrit_amida_8, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_9":
+                    fillText(R.raw.a_shachrit_amida_9, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_10":
+                    fillText(R.raw.a_shachrit_amida_10, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_11":
+                    fillText(R.raw.a_shachrit_amida_11, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_12":
+                    fillText(R.raw.a_shachrit_amida_12, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_13":
+                    fillText(R.raw.a_shachrit_amida_13, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_14":
+                    fillText(R.raw.a_shachrit_amida_14, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_15":
+                    fillText(R.raw.a_shachrit_amida_15, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_16":
+                    fillText(R.raw.a_shachrit_amida_16, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_17":
+                    fillText(R.raw.a_shachrit_amida_17, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_18":
+                    fillText(R.raw.a_shachrit_amida_18, byteArrayOutputStream, ll);
+                    break;
+                case "a_mincha_amida_18_1":
+                    fillText(R.raw.a_mincha_amida_18_1, byteArrayOutputStream, ll);
+                    break;
+                case "a_mincha_amida_18_2":
+                    fillText(R.raw.a_mincha_amida_18_2, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_19":
+                    fillText(R.raw.a_shachrit_amida_19, byteArrayOutputStream, ll);
+                    break;
+                case "a_mincha_tishabeav_amida_19":
+                    if (OpeningMenu.special_day.equals("tisha b'av")) {
+                        fillText(R.raw.a_mincha_tishabeav_amida_19, byteArrayOutputStream, ll);
+                    }
+                    break;
+                case "a_shachrit_amida_20":
+                    fillText(R.raw.a_shachrit_amida_20, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_21":
+                    fillText(R.raw.a_shachrit_amida_21, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_22":
+                    fillText(R.raw.a_shachrit_amida_22, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_23":
+                    fillText(R.raw.a_shachrit_amida_23, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_24":
+                    fillText(R.raw.a_shachrit_amida_24, byteArrayOutputStream, ll);
+                    break;
+                case "a_shachrit_amida_25":
+                    fillText(R.raw.a_shachrit_amida_25, byteArrayOutputStream, ll);
+                    break;
+
+
+                case "a_shachrit_tachanoon_no_sheni_hamishi_yahid":
+                    if (OpeningMenu.mincha_no_tachanoon.equals("")) {
+                        fillText(R.raw.a_shachrit_tachanoon_no_sheni_hamishi_yahid, byteArrayOutputStream,
+                                ll);
+                    }
+                    break;
+                case "a_shachrit_sound_30":
+                    fillText(R.raw.a_shachrit_sound_30, byteArrayOutputStream, ll);
+                    break;
                 default:
-                    //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
-//                System.out.println(func);
+                    if(func.matches("[A-Za-z0-9_]+")) return;
+                    audio_index_jump_list.add(audio_index);
+                    TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazMinchaSound.this);
+                    byteArrayOutputStream.reset();
+                    break;
             }
         }
     }
