@@ -2,6 +2,7 @@ package com.vers1.tfila;
 
         import android.annotation.SuppressLint;
         import android.media.MediaPlayer;
+        import android.os.Build;
         import android.os.Bundle;
         import android.os.Handler;
         import android.text.Html;
@@ -14,6 +15,7 @@ package com.vers1.tfila;
         import android.widget.TextView;
         import android.widget.Toast;
 
+        import androidx.annotation.RequiresApi;
         import androidx.appcompat.app.AppCompatActivity;
 
         import java.io.ByteArrayOutputStream;
@@ -36,7 +38,7 @@ public class SfardShachrit extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
-        LinearLayout rl=(LinearLayout) findViewById(R.id.ss);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.ss);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
@@ -45,77 +47,25 @@ public class SfardShachrit extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        if (ChooseMinyanYahid.yahid)
-        {
+        if (ChooseMinyanYahid.minyan) {
             this.fillText(R.raw.s_shachrit_cut, byteArrayOutputStream, ll);
 
+        } else {
+            this.fillText(R.raw.s_shachrit_yahid, byteArrayOutputStream, ll);
+            if (ChooseMinyanYahid.sound) {
+                audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
+                    @RequiresApi(api = Build.VERSION_CODES.M)
+                    public void onClick(View v) {
+                        findViewById(R.id.Play).setVisibility(View.GONE);
+                        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                        play(v);
+                    }
+                });
+            }
         }
-        else
-        {
-            this.fillText(R.raw.s_shachrit_cut, byteArrayOutputStream, ll);
-
-        }
-
-        //audio_id_list.add(R.raw._);
-        //audio_index++;
-//        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
-//            player = MediaPlayer.create(this, audio_id_list.get(i));
-
-
-//        findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-//            public void onClick(View v) {
-//                play(v);
-//            }
-//        });
     }
-//    public void play(final View v) {
-//        if (player == null) {
-//            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
-//            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-//                @Override
-//                public void onCompletion(MediaPlayer mp) {
-//                    stopPlayer(v);
-//                }
-//            });
-//        }
-//        player.start();
-//    }
-//    public void pause(View v) {
-//        if (player != null) {
-//            player.pause();
-//        }
-//    }
-//    public void stop(View v) {
-//        current_audio_index= 0;
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
-//    }
-//    private void stopPlayer(View v) {
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            if (current_audio_index<(audio_id_list.size()-1))
-//            {
-//                current_audio_index++;
-//                play(v);
-//            }
-//            else {
-//                current_audio_index = 0;
-//            }
-//        }
-//    }
-//    @Override
-//    protected void onStop() {
-//        super.onStop();
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
-//    }
+
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
         switch (func) {
@@ -159,6 +109,171 @@ public class SfardShachrit extends TfilaText {
             case "black":
                 stopRed(byteArrayOutputStream);
                 break;
+            case "s_shacharit_birkot_hashachar_1":
+                    fillText(R.raw.s_shacharit_birkot_hashachar_1, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                break;
+            case "s_shacharit_birkot_hashachar_2":
+                fillText(R.raw.s_shacharit_birkot_hashachar_2, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_birkot_hashachar_3":
+                fillText(R.raw.s_shacharit_birkot_hashachar_3, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_birkot_hashachar_4":
+                fillText(R.raw.s_shacharit_birkot_hashachar_4, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_psookey_dezimra_1":
+                fillText(R.raw.s_shacharit_psookey_dezimra_1, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_psookey_dezimra_2":
+                fillText(R.raw.s_shacharit_psookey_dezimra_2, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_psookey_dezimra_3":
+                fillText(R.raw.s_shacharit_psookey_dezimra_3, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+
+            case "s_amida_2":
+                fillText(R.raw.s_amida_2, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_3":
+                fillText(R.raw.s_amida_3, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_4_summer":
+                fillText(R.raw.s_amida_4_summer, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_4_winter":
+                fillText(R.raw.s_amida_4_winter, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_5":
+                fillText(R.raw.s_amida_5, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_6":
+                fillText(R.raw.s_amida_6, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_7":
+                fillText(R.raw.s_amida_7, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_8":
+                fillText(R.raw.s_amida_8, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_9":
+                fillText(R.raw.s_amida_9, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_10":
+                fillText(R.raw.s_amida_10, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_11":
+                fillText(R.raw.s_amida_11, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_12":
+                fillText(R.raw.s_amida_12, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_13":
+                fillText(R.raw.s_amida_13, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_14":
+                fillText(R.raw.s_amida_14, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_15":
+                fillText(R.raw.s_amida_15, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_16":
+                fillText(R.raw.s_amida_16, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_17":
+                fillText(R.raw.s_amida_17, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_amida_18":
+                fillText(R.raw.s_amida_18, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+
+
+            case "s_shacharit_end_1":
+                fillText(R.raw.s_shacharit_end_1, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_end_2":
+                fillText(R.raw.s_shacharit_end_2, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_end_3":
+                fillText(R.raw.s_shacharit_end_3, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_end_4":
+                fillText(R.raw.s_shacharit_end_4, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+
+            case "s_shacharit_birkot_shma_yahid_1":
+                fillText(R.raw.s_shacharit_birkot_shma_yahid_1, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_birkot_shma_yahid_2":
+                fillText(R.raw.s_shacharit_birkot_shma_yahid_2, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "s_shacharit_birkot_shma_yahid_3":
+                fillText(R.raw.s_shacharit_birkot_shma_yahid_3, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+
             case "s_shachrit_hol_hamoed_tfilin":
                 if (!OpeningMenu.special_day.equals("hol hamoed pessach") && !OpeningMenu.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
@@ -1289,8 +1404,10 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             default:
-                //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
-//                System.out.println(func);
+                if(func.matches("[A-Za-z0-9_]+")) return;
+                TextCreating(byteArrayOutputStream.toString(), func, ll, SfardShachrit.this);
+                byteArrayOutputStream.reset();
+                break;
         }
     }
 }
