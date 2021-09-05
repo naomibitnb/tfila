@@ -253,6 +253,46 @@ public class ChooseMinyanYahid extends AppCompatActivity {
 
                     }
                 }
+                else if (OpeningMenu.wich_nosach.equals("עדות המזרח"))
+                {
+                    switch (OpeningMenu.wich_tfila) {
+                        case "שחרית":
+                            Intent lintent = new Intent(ChooseMinyanYahid.this,
+                                    EdotMizrachShachrit.class);
+                            startActivity(lintent);
+                            break;
+                        case "מנחה":
+                            Intent dintent = new Intent(ChooseMinyanYahid.this, EdotMizrachMincha.class);
+                            startActivity(dintent);
+                            break;
+
+                        case "ערבית":
+                            Intent fintent = new Intent(ChooseMinyanYahid.this, EdotMizrachArvit.class);
+                            startActivity(fintent);
+                            break;
+
+                    }
+                }
+//                else if (OpeningMenu.wich_nosach.equals("מרוקאי"))
+//                {
+//                    switch (OpeningMenu.wich_tfila) {
+//                        case "שחרית":
+//                            Intent lintent = new Intent(ChooseMinyanYahid.this,
+//                                    SfardShachrit.class);
+//                            startActivity(lintent);
+//                            break;
+//                        case "מנחה":
+//                            Intent dintent = new Intent(ChooseMinyanYahid.this, SfardMincha.class);
+//                            startActivity(dintent);
+//                            break;
+//
+//                        case "ערבית":
+//                            Intent fintent = new Intent(ChooseMinyanYahid.this, SfardArvit.class);
+//                            startActivity(fintent);
+//                            break;
+//
+//                    }
+//                }
             }
         });
     }

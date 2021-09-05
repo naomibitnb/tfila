@@ -19,6 +19,16 @@ public class EdotMizrachShachrit extends TfilaText {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edot_mizrach_shachrit);
 
+        if(ChooseMinyanYahid.sound){
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        }
+        else{
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+        }
+
         setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
@@ -32,11 +42,11 @@ public class EdotMizrachShachrit extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        if (ChooseMinyanYahid.yahid) {
+        if (ChooseMinyanYahid.minyan) {
             this.fillText(R.raw.e_shachrit_cut, byteArrayOutputStream, ll);
 
         } else {
-            this.fillText(R.raw.s_shachrit_yahid, byteArrayOutputStream, ll);
+            this.fillText(R.raw.e_shacharit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
                 audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
                 findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
@@ -109,6 +119,202 @@ public class EdotMizrachShachrit extends TfilaText {
                     stopRed(byteArrayOutputStream);
                 }
                 break;
+
+            case "e_patach_eliyahoo":
+                fillText(R.raw.e_patach_eliyahoo, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+
+
+            case "e_birkot_hashachar_1":
+                fillText(R.raw.e_birkot_hashachar_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_birkot_hashachar_2":
+                fillText(R.raw.e_birkot_hashachar_2, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_birkot_hashachar_3":
+                fillText(R.raw.e_birkot_hashachar_3, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_birkot_hashachar_4":
+                fillText(R.raw.e_birkot_hashachar_4, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_birkot_hashachar_5":
+                fillText(R.raw.e_birkot_hashachar_5, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+
+
+            case "e_psookey_dezimra_1":
+                fillText(R.raw.e_psookey_dezimra_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_psookey_dezimra_2":
+                fillText(R.raw.e_psookey_dezimra_2, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_psookey_dezimra_3":
+                fillText(R.raw.e_psookey_dezimra_3, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_psookey_dezimra_4":
+                fillText(R.raw.e_psookey_dezimra_4, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+
+            case "e_shacharit_birkot_shma_1":
+                fillText(R.raw.e_shacharit_birkot_shma_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_shma":
+                fillText(R.raw.e_shma, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                stopRed(byteArrayOutputStream);
+                break;
+            case "e_shacharit_birkot_shma_2":
+                fillText(R.raw.e_shacharit_birkot_shma_2, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+
+            case "e_amida_1":
+                fillText(R.raw.e_amida_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_2":
+                fillText(R.raw.e_amida_2, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_3_horef":
+                fillText(R.raw.e_amida_3_horef, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_3_kaitz":
+                fillText(R.raw.e_amida_3_kaitz, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_4":
+                fillText(R.raw.e_amida_4, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_5":
+                fillText(R.raw.e_amida_5, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_6":
+                fillText(R.raw.e_amida_6, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_7":
+                fillText(R.raw.e_amida_7, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_8":
+                fillText(R.raw.e_amida_8, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_9":
+                fillText(R.raw.e_amida_9, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_10":
+                fillText(R.raw.e_amida_10, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_11":
+                fillText(R.raw.e_amida_11, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_12":
+                fillText(R.raw.e_amida_12, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_13":
+                fillText(R.raw.e_amida_13, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_14":
+                fillText(R.raw.e_amida_14, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+
+
+            case "e_end_1":
+                fillText(R.raw.e_end_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_end_2":
+                fillText(R.raw.e_end_2, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_end_3":
+                fillText(R.raw.e_end_3, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_end_4":
+                fillText(R.raw.e_end_4, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_end_5":
+                fillText(R.raw.e_end_5, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_end_6":
+                fillText(R.raw.e_end_6, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_end_7":
+                fillText(R.raw.e_end_7, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_end_8":
+                fillText(R.raw.e_end_8, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_aleynoo":
+                fillText(R.raw.e_aleynoo, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+
             case "a_shachrit_hol_hamoed_tfilin":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach") || OpeningMenu.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
@@ -1185,8 +1391,11 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             default:
-                //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
-                System.out.println(func);
+                if(func.matches("[A-Za-z0-9_]+")) return;
+//                audio_index_jump_list.add(audio_index);
+                TextCreating(byteArrayOutputStream.toString(), func, ll, EdotMizrachShachrit.this);
+                byteArrayOutputStream.reset();
+                break;
         }
 
     }
