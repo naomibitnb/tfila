@@ -1,9 +1,13 @@
 package com.vers1.tfila;
 
         import android.annotation.SuppressLint;
+        import android.os.Build;
         import android.os.Bundle;
+        import android.view.View;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
+
+        import androidx.annotation.RequiresApi;
 
         import java.io.ByteArrayOutputStream;
         import java.util.ArrayList;
@@ -19,7 +23,7 @@ public class EdotMizrachShachrit extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
-        LinearLayout rl = (LinearLayout) findViewById(R.id.as);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.es);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
@@ -32,8 +36,18 @@ public class EdotMizrachShachrit extends TfilaText {
             this.fillText(R.raw.e_shachrit_cut, byteArrayOutputStream, ll);
 
         } else {
-            this.fillText(R.raw.e_shachrit_cut, byteArrayOutputStream, ll);
-
+            this.fillText(R.raw.s_shachrit_yahid, byteArrayOutputStream, ll);
+            if (ChooseMinyanYahid.sound) {
+                audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
+                    @RequiresApi(api = Build.VERSION_CODES.M)
+                    public void onClick(View v) {
+                        findViewById(R.id.Play).setVisibility(View.GONE);
+                        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                        play(v);
+                    }
+                });
+            }
         }
 
 //        findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {

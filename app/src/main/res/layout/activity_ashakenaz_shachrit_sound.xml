@@ -52,14 +52,7 @@ tools:context=".AshakenazShachritSound">
         android:textSize="16sp"
         android:visibility="invisible" />
 
-    <!--        <Button-->
 
-    <!--            android:id="@+id/Stop"-->
-    <!--            android:layout_width="wrap_content"-->
-    <!--            android:layout_height="wrap_content"-->
-    <!--            android:onClick="stop"-->
-    <!--            android:layout_alignParentRight="true"-->
-    <!--            android:visibility="invisible"/>-->
 </RelativeLayout>
 
 

@@ -35,6 +35,16 @@ public class SfardArvit extends TfilaText {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sfard_arvit);
 
+        if(ChooseMinyanYahid.sound){
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        }
+        else{
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+        }
+
         setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
