@@ -1,6 +1,10 @@
 e_birkot_hashachar_1()
 e_kadish_al_israel()
 e_birkot_hashachar_2()
+כשנכנס לבית הכנסת יאמר בזמן הליכתו ג' פסוקים אלה:?
+ה' צבאות עמנו משגב לנו אלהי יעקב סלה:?
+ה' צבאות אשרי אדם בוטח בך:?
+ה' הושיעה המלך יעננו ביום קראנו:?
 e_birkot_hashachar_3()
 e_birkot_hashachar_4()
 e_birkot_hashachar_5()
@@ -10,10 +14,13 @@ e_birkot_hashachar_5()
 
 פסוקי דזמרה::
 e_psookey_dezimra_1()
+e_aromimcha()
 e_shachrit_ayt_hoshana_raba_ho_haelokim()
 e_psookey_dezimra_2()
+e_ashrey()
 e_psookey_dezimra_3()
 e_psookey_dezimra_4()
+e_yishtabach()
 @פסוקי דזמרה@
 
 
@@ -90,6 +97,7 @@ e_shachrit_ayt_avino_malkeno()
 e_shachrit_yehi_shaem_no_tahanoon()
 
 e_shachrit_tachanoon()
+e_yehi_chasdecha()
 e_ashrey()
 e_shachrit_lamenacheach_yancha()
 
