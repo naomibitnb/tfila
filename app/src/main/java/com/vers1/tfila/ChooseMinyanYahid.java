@@ -95,16 +95,16 @@ public class ChooseMinyanYahid extends AppCompatActivity {
                 if (OpeningMenu.wich_nosach.equals("מרוקאי"))
                 {
                     switch (OpeningMenu.wich_tfila) {
-//                        case "שחרית":
-//                            Intent intent = new Intent(ChooseMinyanYahid.this,
-//                                    .class);
-//                            startActivity(intent);
-//                            break;
-//                        case "מנחה":
-//                            Intent aintent = new Intent(ChooseMinyanYahid.this,
-//                                    .class);
-//                            startActivity(aintent);
-//                            break;
+                        case "שחרית":
+                            Intent intent = new Intent(ChooseMinyanYahid.this,
+                                    MarocoShachrit.class);
+                            startActivity(intent);
+                            break;
+                        case "מנחה":
+                            Intent aintent = new Intent(ChooseMinyanYahid.this,
+                                    MarocoMincha.class);
+                            startActivity(aintent);
+                            break;
 
                         case "ערבית":
                             Intent sintent = new Intent(ChooseMinyanYahid.this,
