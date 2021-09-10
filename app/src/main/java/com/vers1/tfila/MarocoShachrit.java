@@ -1296,13 +1296,13 @@ public class MarocoShachrit extends TfilaText {
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
-            case "e_amida_9":
-                fillText(R.raw.e_amida_9, byteArrayOutputStream, ll);
+            case "m_amida_2":
+                fillText(R.raw.m_amida_2, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
-            case "e_amida_8":
-                fillText(R.raw.e_amida_8, byteArrayOutputStream, ll);
+            case "e_amida_9":
+                fillText(R.raw.e_amida_9, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;

@@ -28,7 +28,10 @@ e_amida_7()
 
 e_shachrit_ayt_hashiva()
 e_shachrit_ragil_hashiva()
-e_amida_8()
+e_amida_8_1()
+e_mincha_birkat_yerushalaim_ragil()
+e_mincha_birkat_yerushalaim_tisha_beav()
+e_amida_8_2()
 
 e_shachrit_tanit_chibor_aneno()
 e_amida_9()

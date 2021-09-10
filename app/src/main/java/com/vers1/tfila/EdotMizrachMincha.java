@@ -150,8 +150,31 @@ public class EdotMizrachMincha extends TfilaText {
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;
-            case "e_amida_8":
-                fillText(R.raw.e_amida_8, byteArrayOutputStream, ll);
+            case "e_amida_8_1":
+                fillText(R.raw.e_amida_8_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_shachrit_ayt_zochreno":
+                if (OpeningMenu.aseret_yemei_tshova) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.e_shachrit_ayt_zochreno, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
+            case "e_shachrit_ayt_mi_camocha":
+                if (OpeningMenu.aseret_yemei_tshova) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.e_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
+            case "e_amida_8_2":
+                fillText(R.raw.e_amida_8_2, byteArrayOutputStream, ll);
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;

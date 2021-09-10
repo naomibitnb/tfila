@@ -1,6 +1,7 @@
 package com.vers1.tfila;
         import android.annotation.SuppressLint;
         import android.media.MediaPlayer;
+        import android.os.Build;
         import android.os.Bundle;
         import android.os.Handler;
         import android.text.Html;
@@ -14,6 +15,8 @@ package com.vers1.tfila;
         import android.widget.ScrollView;
         import android.widget.TextView;
         import android.widget.Toast;
+
+        import androidx.annotation.RequiresApi;
         import androidx.appcompat.app.AppCompatActivity;
 
         import java.io.ByteArrayOutputStream;
@@ -32,12 +35,20 @@ public class MarocoArvit extends TfilaText {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maroco_arvit);
-
+        if(ChooseMinyanYahid.sound){
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        }
+        else{
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+        }
         setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
-        LinearLayout rl=(LinearLayout) findViewById(R.id.ea);
+        LinearLayout rl=(LinearLayout) findViewById(R.id.ma);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
@@ -46,15 +57,22 @@ public class MarocoArvit extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        if (ChooseMinyanYahid.yahid)
-        {
+        if (ChooseMinyanYahid.minyan) {
             this.fillText(R.raw.m_arvit_cut, byteArrayOutputStream, ll);
 
-        }
-        else
-        {
-            this.fillText(R.raw.m_arvit_cut, byteArrayOutputStream, ll);
-
+        } else {
+            this.fillText(R.raw.m_arvit_yahid, byteArrayOutputStream, ll);
+            if (ChooseMinyanYahid.sound) {
+                audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
+                    @RequiresApi(api = Build.VERSION_CODES.M)
+                    public void onClick(View v) {
+                        findViewById(R.id.Play).setVisibility(View.GONE);
+                        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                        play(v);
+                    }
+                });
+            }
         }
     }
 
@@ -333,9 +351,122 @@ public class MarocoArvit extends TfilaText {
 
                 //to fill
                 break;
+
+
+
+
+
+            case "e_amida_1":
+                fillText(R.raw.e_amida_1, byteArrayOutputStream, ll);
+                break;
+            case "e_shachrit_ayt_zochreno":
+                if (OpeningMenu.aseret_yemei_tshova) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.e_shachrit_ayt_zochreno, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
+            case "e_shachrit_ayt_mi_camocha":
+                if (OpeningMenu.aseret_yemei_tshova) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.e_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
+            case "e_amida_2":
+                fillText(R.raw.e_amida_2, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_3_horef":
+                fillText(R.raw.e_amida_3_horef, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_3_kaitz":
+                fillText(R.raw.e_amida_3_kaitz, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_4":
+                fillText(R.raw.e_amida_4, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_5":
+                fillText(R.raw.e_amida_5, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_6":
+                fillText(R.raw.e_amida_6, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_7":
+                fillText(R.raw.e_amida_7, byteArrayOutputStream, ll);
+                break;
+            case "m_amida_1":
+                fillText(R.raw.m_amida_1, byteArrayOutputStream, ll);
+                break;
+            case "m_amida_2":
+                fillText(R.raw.m_amida_2, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_9":
+                fillText(R.raw.e_amida_9, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_10":
+                fillText(R.raw.e_amida_10, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_11":
+                fillText(R.raw.e_amida_11, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_12":
+                fillText(R.raw.e_amida_12, byteArrayOutputStream, ll);
+                break;
+            case "e_amida_13":
+                fillText(R.raw.e_amida_13, byteArrayOutputStream, ll);
+                break;
+
+
+
+            case "e_amida_14":
+                fillText(R.raw.e_amida_14, byteArrayOutputStream, ll);
+                break;
+            case "m_birkat_minim":
+                fillText(R.raw.m_birkat_minim, byteArrayOutputStream, ll);
+                break;
+            case "e_aleynoo":
+                fillText(R.raw.e_aleynoo, byteArrayOutputStream, ll);
+                break;
+
+
+            case "e_arvit_leshem":
+                fillText(R.raw.e_arvit_leshem, byteArrayOutputStream, ll);
+                break;
+            case "e_arvit_2":
+                fillText(R.raw.e_arvit_2, byteArrayOutputStream, ll);
+                break;
+            case "e_arvit_3":
+                fillText(R.raw.e_arvit_3, byteArrayOutputStream, ll);
+                break;
+            case "e_shma":
+                fillText(R.raw.e_shma, byteArrayOutputStream, ll);
+                break;
+            case "e_arvit_4":
+                fillText(R.raw.e_arvit_4, byteArrayOutputStream, ll);
+                break;
+
+
+            case "m_yiroo_eynenu":
+                fillText(R.raw.m_yiroo_eynenu, byteArrayOutputStream, ll);
+                break;
+            case "e_arvit_halel_leil_yom_hazmaut":
+//                fillText(R.raw., byteArrayOutputStream, ll);
+                break;
+            case "e_arvit_5":
+                fillText(R.raw.e_arvit_5, byteArrayOutputStream, ll);
+                break;
+
+
             default:
-                //Toast.makeText(getApplicationContext(),func, Toast.LENGTH_SHORT).show();
-//                System.out.println(func);
+                if(func.matches("[A-Za-z0-9_]+")) return;
+//                audio_index_jump_list.add(audio_index);
+                TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoArvit.this);
+                byteArrayOutputStream.reset();
+                break;
         }
     }
 }

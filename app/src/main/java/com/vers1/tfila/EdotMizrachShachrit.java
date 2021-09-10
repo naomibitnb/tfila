@@ -244,11 +244,22 @@ public class EdotMizrachShachrit extends TfilaText {
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;
-            case "e_amida_8":
-                fillText(R.raw.e_amida_8, byteArrayOutputStream, ll);
+            case "e_amida_8_1":
+                fillText(R.raw.e_amida_8_1, byteArrayOutputStream, ll);
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;
+            case "e_amida_8_2":
+                fillText(R.raw.e_amida_8_2, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_mincha_birkat_yerushalaim_ragil":
+                fillText(R.raw.e_mincha_birkat_yerushalaim_ragil, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+
             case "e_amida_9":
                 fillText(R.raw.e_amida_9, byteArrayOutputStream, ll);
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
