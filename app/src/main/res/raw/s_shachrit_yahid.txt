@@ -39,7 +39,10 @@ s_shachrit_ayt_hechi_kadish()
 a_shachrit_shir_hamalot_mimamakim()
 @אשרי יושבי@
 s_shacharit_birkot_shma_yahid_1()
-יחיד אומר: אֵל מֶלֶךְ נֶאֱמָן:?
+<t1>
+יחיד אומר:
+ </t1>
+ אֵל מֶלֶךְ נֶאֱמָן:?
 s_shacharit_birkot_shma_yahid_2()
 s_shacharit_birkot_shma_yahid_3()
 
