@@ -2,6 +2,7 @@ package com.vers1.tfila;
 
         import android.annotation.SuppressLint;
         import android.media.MediaPlayer;
+        import android.os.Build;
         import android.os.Bundle;
         import android.os.Handler;
         import android.text.Html;
@@ -15,6 +16,8 @@ package com.vers1.tfila;
         import android.widget.ScrollView;
         import android.widget.TextView;
         import android.widget.Toast;
+
+        import androidx.annotation.RequiresApi;
         import androidx.appcompat.app.AppCompatActivity;
 
         import java.io.ByteArrayOutputStream;
@@ -31,11 +34,21 @@ public class MarocoMincha extends TfilaText {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maroco_mincha);
+        if(ChooseMinyanYahid.sound){
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        }
+        else{
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+        }
+
         setTitle(title);
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
-        LinearLayout rl=(LinearLayout) findViewById(R.id.em);
+        LinearLayout rl=(LinearLayout) findViewById(R.id.mm);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
@@ -44,15 +57,22 @@ public class MarocoMincha extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        if (ChooseMinyanYahid.yahid)
-        {
+        if (ChooseMinyanYahid.minyan) {
             this.fillText(R.raw.m_mincha_cut, byteArrayOutputStream, ll);
 
-        }
-        else
-        {
+        } else {
             this.fillText(R.raw.m_mincha_cut, byteArrayOutputStream, ll);
-
+            if (ChooseMinyanYahid.sound) {
+                audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
+                    @RequiresApi(api = Build.VERSION_CODES.M)
+                    public void onClick(View v) {
+                        findViewById(R.id.Play).setVisibility(View.GONE);
+                        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                        play(v);
+                    }
+                });
+            }
         }
     }
 

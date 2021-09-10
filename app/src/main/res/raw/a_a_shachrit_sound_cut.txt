@@ -131,8 +131,6 @@ a_shachrit_rosh_hodesh_barchi_nafshi()
 ??
 @שיר של יום@
 a_shachrit_ledavid_ori()
-@a_shachrit_ledavid_ori_@
 a_shachrit_sound_31()
-@a_shachrit_sound_31_@
 
 

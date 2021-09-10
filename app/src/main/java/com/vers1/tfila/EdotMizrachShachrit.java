@@ -419,7 +419,7 @@ public class EdotMizrachShachrit extends TfilaText {
             case "e_shachrit_ayt_mi_camocha":
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
+                    fillText(R.raw.e_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
