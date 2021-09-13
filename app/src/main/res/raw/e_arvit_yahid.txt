@@ -1,4 +1,5 @@
 a_shachrit_rosh_hodesh_barchi_nafshi()
+e_arvit_mizmorim()
 arvit_mizmorim_leil_yom_hazmaut()
 
 e_arvit_leshem()
