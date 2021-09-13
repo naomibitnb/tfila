@@ -117,7 +117,20 @@ public class EdotMizrachArvit extends TfilaText {
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-
+            case "e_arvit_mizmorim":
+                fillText(R.raw.e_arvit_mizmorim, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.e_arvit_mizmorim_);
+//              audio_index++;
+                break;
+            case "e_arvit_mochash_mizmorim":
+                if (OpeningMenu.day_of_week.equals("saturday")) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.e_arvit_mochash_mizmorim, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
             case "e_amida_1":
                 fillText(R.raw.e_amida_1, byteArrayOutputStream, ll);
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);

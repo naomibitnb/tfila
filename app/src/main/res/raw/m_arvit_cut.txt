@@ -1,7 +1,14 @@
 a_shachrit_rosh_hodesh_barchi_nafshi()
+m_arvit_no_rosh_hodesh_ori_vishi()
+m_arvit_elul_ayt_hoshanaraba_ledavid_maskil()
+m_arvit_chanuka_mizmor_hanukat()
+m_arvit_purim_ayelet()
+m_arvit_pessach_hodo()
 arvit_mizmorim_leil_yom_hazmaut()
-
-e_arvit_leshem()
+m_arvit_mizmorim_no_mochash()
+m_arvit_sukkot_korach_maskil()
+m_arvit_mochash_mizmorim()
+m_arvit_leshem()
 
 e_shachrit_hechi_kadish()
 
