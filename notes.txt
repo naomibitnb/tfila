@@ -1,37 +1,37 @@
+
 הערות לאפליקציית התפילה
-1 .שמע קולנו להוסיף ו לפני רחם בכל הנוסחים
-2 .הלל ברכה מרוקאים
-3 .ספרד-ערב שבת תשובה אבינו מלכינו)כרגע עשינו שלא כמו אשכנזים(
-4 .להכניס לכל הקבצים של הצומות את הקינות המתאימות
-5 .קדיש עושה השלום עשית עדות המזרח ומרוקו
-6 .מזמורים לפני ערבית)גם מוצש(
-7 .שחרית מרוקו-לשם ייחוד לפני עטיפה בטלית וציצית הוא של עדות המזרח ולא של מרוקו
-8 .כל הנוסחים פסוק דזמרה יום העצמאות וירושלים
-9 .עדות מזרח ומרוקו-שחרית תחנון סליחות לא מצאנו תוספות או התייחסות כלשהיא לתשעה באב
-.10
-)(m_mincha_tzum_gedalya_ad_matai .11
-)(m_mincha_asara_betevet_yegonai .12
-)(m_mincha_tzum_ester_oyev_gavar .13
-)(m_mincha_17_tamuz_shtoofa_hatoofa .14
-.15
-)(m_shachrit_tzum_gedalya_slihot .16
-)(m_shachrit_asara_betevet_slihot .17
-)(m_shachrit_tzum_ester_slihot .18
-)(m_shachrit_17_tamuz_slihot .19
-m_mincha_tanit_chibor_kria_batora ב וגם m_shachrit_kria_batora 214 הטקסט את להשלים. 20
-21 .נראה שבניתי קבצים למנחה קריאה בתורה בתענית אבל לא הכנסתי לקטים של עדות מזרח ומרוקו
-22, להוסיף את הפיוט יה איום למקום שצריך בקובץ e_shachrit_hoshana_raba_hoshanot.txt
+מסמך אודות - הסבר על המקורות, הסבר על האפליקציה, 
+שמע קולנו להוסיף ו לפני רחם בכל הנוסחים
+להכניס לכל הקבצים של הצומות את הקינות המתאימות
+קדיש עושה השלום עשי"ת עדות המזרח ומרוקו
+שחרית מרוקו-לשם ייחוד לפני עטיפה בטלית וציצית הוא של עדות המזרח ולא של מרוקו
+כל הנוסחים פסוק דזמרה יום העצמאות וירושלים להחליט אם עושים של שבת-עניין של ציונות ומנהגים
+m_mincha_tzum_gedalya_ad_matai()
+m_mincha_asara_betevet_yegonai()
+m_mincha_tzumץ_ester_oyev_gavar()
+m_mincha_17_tamuz_shtoofa_hatoofa()
+m_shachrit_tzum_gedalya_slihot()
+m_shachrit_asara_betevet_slihot()
+m_shachrit_tzum_ester_slihot()
+m_shachrit_17_tamuz_slihot()
+לבנות אתר של ואני תפילתי דרך wix
+
 בתחילת עבודה:
 git status
-nothing to commit, working tree clean :כותב שהוא לוודא
+לוודא שהוא כותב: nothing to commit, working tree clean
 אם כתוב משהו אחר, כנראה שזה יעשה בעיות.
-.git pull
-
+ 
+git pull.
+ 
+ 
 בסוף העבודה:
-git status
+git status 
 אמור לכתוב רשימה של קבצים שהשתנו והם יהיו בצבע אדום או לבן אני חושב.
 git add --all
-אחר כך אם שוב עושים status git הקבצים האלה אמורים להיות בירוק.
-"git commit -m "some message
+אחר כך אם שוב עושים git status הקבצים האלה אמורים להיות בירוק.
+git commit -m "some message"
 אמור לכתוב שנעשה כך וכך
 git push -u origin main
+
+
+
