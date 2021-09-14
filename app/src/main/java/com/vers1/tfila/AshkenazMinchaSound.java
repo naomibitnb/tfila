@@ -96,7 +96,7 @@ public class AshkenazMinchaSound extends TfilaSound {
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
-            case "סיום התפילה":
+//            case "סיום התפילה":
                 audio_index_jump_list.remove(audio_index_jump_list.size() - 1);
                 audio_index_jump_list.add(audio_index);
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazMinchaSound.this);

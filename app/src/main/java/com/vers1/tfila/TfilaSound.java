@@ -155,8 +155,13 @@ public abstract class TfilaSound extends TfilaShared {
             return true;
         }
         else {
-            sv.scrollTo(0, (int) text_views_list.get(id).getY());
-            current_audio_index = audio_index_jump_list.get(id)-1;
+            if(id==text_views_list.size()-1){
+                sv.scrollTo(0, (int) text_views_list.get(id).getY());
+            }
+            else{
+                sv.scrollTo(0, (int) text_views_list.get(id+1).getY());
+            }
+            current_audio_index = audio_index_jump_list.get(id);
         }
         return super.onOptionsItemSelected(item);
 //

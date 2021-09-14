@@ -1,12 +1,15 @@
+@התחלת התפילה@
+@אשרי יושבי@
 a_shachrit_sound_26()
 
 
-@אשרי יושבי@
 <t0>
 כאן להכניס את הקריאה בתורה אם רוצים ביחיד עם השמעה רק הקריאה עצמה
 @קריאה בתורה@
 
 </t0>
+@עמידה@
+
 a_mincha_amida_1()
 
 a_shachrit_amida_7()
@@ -68,15 +71,14 @@ a_shachrit_amida_24()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
-@עמידה@
+@אחרי עמידה@
 
 
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 a_shachrit_tachanoon_no_sheni_hamishi_yahid()
-
+@עלינו לשבח@
 עלינו לשבח::
 a_shachrit_sound_30()
 
-@a_shachrit_sound_30_@
-@עלינו לשבח@
+@סיום התפילה@

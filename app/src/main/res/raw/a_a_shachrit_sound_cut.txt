@@ -1,19 +1,22 @@
+@התחלת התפילה@
 a_shachrit_birkot_hashahar_1()
 a_shachrit_birkot_hashahar_2()
-
-
+@ברוך שאמר@
 a_shachrit_barooch_sheamar_3()
 a_shachrit_shabat_psokei_dezimra()
 
 a_shachrit_mizmor_letoda()
 a_shachrit_yehi_cvod_4()
+@אשרי@
 a_shachrit_ashrei_ishtabach_5()
 a_shachrit_shabat_nishmat_ishtabach()
+@ישתבח@
 a_shachrit_ishtabach_ragil()
 a_shachrit_shir_hamalot_mimamakim()
+@קריאת שמע וברכותיה@
 
 a_shachrit_kriat_shma_6()
-
+@עמידה@
 a_shachrit_amida_7()
 
 a_shachrit_ayt_zochreno()
@@ -44,50 +47,42 @@ a_shachrit_kaich_birkat_hashanim()
 a_shachrit_horef_birkat_hashanim()
 
 a_shachrit_amida_17()
-@a_shachrit_amida_17_@
 
 a_shachrit_ayt_hashiva()
 a_shachrit_ragil_hashiva()
 a_shachrit_amida_18()
 
-@a_shachrit_amida_18_@
 a_shachrit_amida_19()
 
-@a_shachrit_amida_19_@
 a_mincha_tanit_chibor_aneno()
 a_shachrit_amida_20()
 
-@a_shachrit_amida_20_@
 a_shachrit_rosh_hodesh_yale_veyavo()
 a_shachrit_hol_hamoed_pesach_yale_veyavo()
 a_shachrit_hol_hamoed_sukkot_yale_veyavo()
 a_shachrit_amida_21()
 
-@a_shachrit_amida_21_@
 a_shachrit_chanoka_al_hanisim()
 a_shachrit_purim_al_hanisim()
 a_shachrit_amida_22()
 
-@a_shachrit_amida_22_@
 a_shachrit_ayt_ochtov()
 a_shachrit_amida_23()
 
-@a_shachrit_amida_23_@
 
 a_shachrit_ayt_besefer_haim()
 a_shachrit_amida_24()
 
-@a_shachrit_amida_24_@
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
-@a_shachrit_amida_25_@
-@עמידה@
+
 
 a_shachrit_hol_hamoed_sukkot_netilat_lolav()
 a_shachrit_halel_half()
 a_shachrit_halel_shalem()
 
+@תחנון@
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 
@@ -96,9 +91,8 @@ a_shachrit_tachanoon_sheni_hamishi()
 <t0>
 כאן להכניס את הקריאה בתורה אם רוצים ביחיד עם השמעה רק הקריאה עצמה
 </t0>
+@אשרי ובא לציון@
 a_shachrit_sound_26()
-@a_shachrit_sound_26_@
-
 a_shachrit_lamenacheach_yancha()
 a_shachrit_sound_27()
 
@@ -107,7 +101,7 @@ a_shachrit_sound_27()
 <t0>
 ביום רגיל למה יש סיומת של ה' אדונ מה אדיר שמך...כי מעולם המה
 </t0>
-@אשרי ובא לציון@
+
 
 a_shachrit_rosh_hodesh_mosaf_yahid()
 a_shachrit_yomtov_mosaf()
@@ -115,19 +109,22 @@ a_shachrit_yomtov_mosaf()
 a_shachrit_sukkot_hoshanot()
 
 
-
+@עלינו לשבח@
 a_shachrit_sound_30()
 @a_shachrit_sound_30_@
-@עלינו לשבח@
+
 
 
 
 שיר של יום::
+@שיר של יום@
 a_shachrit_shir_shel_yom()
 a_shachrit_rosh_hodesh_barchi_nafshi()
 ??
-@שיר של יום@
+
 a_shachrit_ledavid_ori()
 a_shachrit_sound_31()
 
 
+@סיום התפילה@
+?

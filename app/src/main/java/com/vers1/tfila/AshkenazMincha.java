@@ -34,13 +34,12 @@ public class AshkenazMincha extends TfilaText {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ashkenaz_mincha);
 
-        if(ChooseMinyanYahid.sound){
+        if (ChooseMinyanYahid.sound) {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
             findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
             findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        }
-        else{
+        } else {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         }
 
@@ -48,7 +47,7 @@ public class AshkenazMincha extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
-        LinearLayout rl=(LinearLayout) findViewById(R.id.ashkenaz_mincha);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.ashkenaz_mincha);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
@@ -61,71 +60,14 @@ public class AshkenazMincha extends TfilaText {
         //audio_index++;
 //        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
 //            player = MediaPlayer.create(this, audio_id_list.get(i));
-        if (ChooseMinyanYahid.yahid)
-        {
+        if (ChooseMinyanYahid.yahid) {
+            this.fillText(R.raw.a_mincha_cut, byteArrayOutputStream, ll);
+
+        } else {
             this.fillText(R.raw.a_mincha_cut, byteArrayOutputStream, ll);
 
         }
-        else
-        {
-            this.fillText(R.raw.a_mincha_cut, byteArrayOutputStream, ll);
-
-        }
-
-        //audio_id_list.add(R.raw._);
-        //audio_index++;
-//        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
-//            player = MediaPlayer.create(this, audio_id_list.get(i));
-//        audio_id_list.add(R.raw.a_shachrit_sound_26_);
     }
-//    public void play(final View v) {
-//        if (player == null) {
-//            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
-//            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-//                @Override
-//                public void onCompletion(MediaPlayer mp) {
-//                    stopPlayer(v);
-//                }
-//            });
-//        }
-//        player.start();
-//    }
-//    public void pause(View v) {
-//        if (player != null) {
-//            player.pause();
-//        }
-//    }
-//    public void stop(View v) {
-//        current_audio_index= 0;
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
-//    }
-//    private void stopPlayer(View v) {
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            if (current_audio_index<(audio_id_list.size()-1))
-//            {
-//                current_audio_index++;
-//                play(v);
-//            }
-//            else {
-//                current_audio_index = 0;
-//            }
-//        }
-//    }
-//    @Override
-//    protected void onStop() {
-//        super.onStop();
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
-//    }
 
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {

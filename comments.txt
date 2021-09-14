@@ -8,7 +8,7 @@ add day and date on the top in hebrew - DONE
 praying times based on location 
 headings in menu adding to be BEFORE and not AFTER
 looping recordings
-falling when jumping to first recording segmant
+falling when jumping to first recording segmant - DONE
 
 
 28/7/21

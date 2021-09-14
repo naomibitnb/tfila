@@ -36,10 +36,7 @@ import static java.lang.Character.isDigit;
 
 public abstract class TfilaText extends TfilaShared {
 
-
-
     private Handler mHandler = new Handler();
-
 
     @SuppressLint("RestrictedApi")
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -84,9 +81,15 @@ public abstract class TfilaText extends TfilaShared {
             return true;
         }
         else {
-            sv.scrollTo(0, (int) text_views_list.get(id).getY());
+            if(id==text_views_list.size()-1){
+                sv.scrollTo(0, (int) text_views_list.get(id).getY());
+            }
+            else{
+                sv.scrollTo(0, (int) text_views_list.get(id+1).getY());
+
+            }
             if(ChooseMinyanYahid.sound){
-                current_audio_index = audio_index_jump_list.get(id)-1;
+                current_audio_index = audio_index_jump_list.get(id);
             }
         }
         return super.onOptionsItemSelected(item);
