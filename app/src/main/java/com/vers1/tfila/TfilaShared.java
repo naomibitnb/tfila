@@ -35,7 +35,6 @@ import static java.lang.Character.isDigit;
 
 public abstract class TfilaShared extends AppCompatActivity {
 
-
     int NO_COMMENT = -1;
     int INVISIBLE_COMMENT = 0;
     int VISIBLE_COMMENT = 1;
@@ -75,14 +74,6 @@ public abstract class TfilaShared extends AppCompatActivity {
         wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
 
     }
-
-
-
-
-
-
-
-
 
     @RequiresApi(api = Build.VERSION_CODES.M)
     public void play(final View v) {
@@ -224,6 +215,7 @@ public abstract class TfilaShared extends AppCompatActivity {
      */
     public TextView TextCreating(final String text, final String name, final LinearLayout ll, final Context context) {
         final TextView[] tv = new TextView[1];
+
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
         mHandler.post(new Runnable() {
@@ -386,8 +378,6 @@ public abstract class TfilaShared extends AppCompatActivity {
 
     public void handleComment(ByteArrayOutputStream byteArrayOutputStream,
                               InputStream inputStream, char num, boolean opening) throws IOException {
-
-
         switch (num){
             case '0':
                 if(opening){
@@ -415,7 +405,6 @@ public abstract class TfilaShared extends AppCompatActivity {
                 }
         }
     }
-
 
     public int handleBlankLine(ByteArrayOutputStream byteArrayOutputStream,
                                InputStream inputStream) throws IOException {
@@ -451,7 +440,6 @@ public abstract class TfilaShared extends AppCompatActivity {
         int i = inputStream.read();
         char c = (char) i;
         ByteArrayOutputStream b = new ByteArrayOutputStream();
-
         while(c!='@')
         {
             b.write(i);
@@ -464,6 +452,7 @@ public abstract class TfilaShared extends AppCompatActivity {
         setTextSettings(byteArrayOutputStream);
         return inputStream.read();
     }
+
 
     public int handleHTMLTag(ByteArrayOutputStream byteArrayOutputStream,
                              InputStream inputStream, int i) throws IOException {
@@ -513,7 +502,6 @@ public abstract class TfilaShared extends AppCompatActivity {
             }
         }
         return i;
-
     }
 
 
@@ -556,28 +544,20 @@ public abstract class TfilaShared extends AppCompatActivity {
     }
 
 
-
-
-
     protected void setTextSettings(ByteArrayOutputStream byteArrayOutputStream){
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('b');
         byteArrayOutputStream.write('>');
-
 //        startColor(byteArrayOutputStream, "black");
     }
 
     protected void stopTextSettings(ByteArrayOutputStream byteArrayOutputStream){
 //        stopColor(byteArrayOutputStream);
-
         byteArrayOutputStream.write('<');
         byteArrayOutputStream.write('/');
         byteArrayOutputStream.write('b');
         byteArrayOutputStream.write('>');
     }
-
-
-
 }
 
 

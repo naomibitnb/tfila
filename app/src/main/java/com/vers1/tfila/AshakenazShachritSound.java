@@ -77,7 +77,6 @@ public class AshakenazShachritSound extends TfilaText {
                     }
                 });
             }
-            int x = 3;
         }
 
     }

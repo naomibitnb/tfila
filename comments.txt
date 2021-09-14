@@ -6,15 +6,19 @@ text file for the "odot" - DONE
 back to main menue icon - DONE
 add day and date on the top in hebrew - DONE
 praying times based on location 
+headings in menu adding to be BEFORE and not AFTER
+looping recordings
+falling when jumping to first recording segmant
+
 
 28/7/21
 tasks:
-set of recording protocols. whoever wants to record has a set of files to read from. 
+set of recording protocols. whoever wants to record has a set of files to read from.  - DONE
 
-
-14.8
-new task: add if(buildConfig.DEBUG) wrapping LOGs
 
 
 25.8
 do we want to allow screen rotation?
+
+
+

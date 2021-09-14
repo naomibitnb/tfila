@@ -2,9 +2,6 @@ a_shachrit_birkot_hashahar_1()
 a_shachrit_birkot_hashahar_2()
 
 
-
-
-
 a_shachrit_barooch_sheamar_3()
 a_shachrit_shabat_psokei_dezimra()
 

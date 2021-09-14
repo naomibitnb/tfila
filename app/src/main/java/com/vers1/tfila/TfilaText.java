@@ -86,7 +86,7 @@ public abstract class TfilaText extends TfilaShared {
         else {
             sv.scrollTo(0, (int) text_views_list.get(id).getY());
             if(ChooseMinyanYahid.sound){
-                current_audio_index = audio_index_jump_list.get(id-1);
+                current_audio_index = audio_index_jump_list.get(id)-1;
             }
         }
         return super.onOptionsItemSelected(item);
