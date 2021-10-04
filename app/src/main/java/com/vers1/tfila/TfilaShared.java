@@ -251,7 +251,7 @@ public abstract class TfilaShared extends AppCompatActivity {
                 ll.addView(tv[0]);
                 if(!notJumpNames.contains(name)){
                     text_views_list.add(tv[0]);
-                    text_views_title_list.add(name);
+//                    text_views_title_list.add(name);
                 }
             }
         });

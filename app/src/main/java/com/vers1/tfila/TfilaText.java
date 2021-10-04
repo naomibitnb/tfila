@@ -43,6 +43,9 @@ public abstract class TfilaText extends TfilaShared {
         super.onCreateOptionsMenu(menu);
         int index = 0;
         for (TextView text : text_views_list) {
+            if(index >= text_views_title_list.size()){
+                continue;
+            }
             MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
             if (ChooseMinyanYahid.sound) {
                 item.setIcon(R.drawable.ic_hazan_black);

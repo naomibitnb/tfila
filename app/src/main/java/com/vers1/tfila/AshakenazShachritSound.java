@@ -85,6 +85,11 @@ public class AshakenazShachritSound extends TfilaText {
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
         switch (func) {
+            case "סיום התפילה":
+                TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshakenazShachritSound.this);
+                byteArrayOutputStream.reset();
+                break;
+
             case "חזרת השץ":
             case "הלל":
             case "הפטרה":
@@ -93,6 +98,7 @@ public class AshakenazShachritSound extends TfilaText {
             case "קדיש תתקבל":
             case "קדיש":
             case "תיבת טקסט חדשה":
+
                 TextCreating(byteArrayOutputStream.toString(), func, ll, AshakenazShachritSound.this);
                 byteArrayOutputStream.reset();
                 break;
@@ -450,7 +456,6 @@ public class AshakenazShachritSound extends TfilaText {
             case "שיר של יום":
             case "לדוד ה' אורי וישעי":
             case "אשרי ובא לציון":
-            case "סיום התפילה":
                 audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, AshakenazShachritSound.this);
                 byteArrayOutputStream.reset();
