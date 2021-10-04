@@ -15,7 +15,12 @@ a_shachrit_ishtabach_ragil()
 a_shachrit_shir_hamalot_mimamakim()
 @קריאת שמע וברכותיה@
 
-a_shachrit_kriat_shma_6()
+a_shacharit_birkot_shma_yahid_1()
+s_shacharit_birkot_shma_yahid_2()
+a_shacharit_birkot_shma_yahid_3()
+
+
+
 @עמידה@
 a_shachrit_amida_7()
 
@@ -96,8 +101,6 @@ a_shachrit_sound_26()
 a_shachrit_lamenacheach_yancha()
 a_shachrit_sound_27()
 
-@a_shachrit_sound_27_@
-
 <t0>
 ביום רגיל למה יש סיומת של ה' אדונ מה אדיר שמך...כי מעולם המה
 </t0>
@@ -111,10 +114,6 @@ a_shachrit_sukkot_hoshanot()
 
 @עלינו לשבח@
 a_shachrit_sound_30()
-@a_shachrit_sound_30_@
-
-
-
 
 שיר של יום::
 @שיר של יום@

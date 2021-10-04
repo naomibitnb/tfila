@@ -1,5 +1,8 @@
-a_arvit_kriat_shma_1_yahid()
 @התחלת התפילה@
+a_arvit_shma_1()
+s_shacharit_birkot_shma_yahid_2()
+a_arvit_shma_3()
+@עמידה@
 
 a_shachrit_amida_7()
 
@@ -51,14 +54,12 @@ a_shachrit_amida_24()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
-@עמידה@
 a_arvit_mochash_vihi_noam()
 
 
 
 a_sfirat_haomer()
 עלינו לשבח
-a_shachrit_sound_30()
 @עלינו לשבח@
+a_shachrit_sound_30()
 a_shachrit_ledavid_ori()
-@סיום התפילה@

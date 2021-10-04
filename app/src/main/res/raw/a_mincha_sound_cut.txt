@@ -52,7 +52,6 @@ a_shachrit_birkat_yerushalaim_tisha_beav()
 ??
 a_mincha_amida_18_2()
 
-@a_mincha_tishabeav_amida_19_@
 
 a_mincha_tanit_chibor_aneno()
 a_shachrit_amida_20()

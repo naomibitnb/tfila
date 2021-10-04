@@ -115,10 +115,21 @@ public class AshkenazArvitSound extends TfilaSound {
             case "black":
                 stopRed(byteArrayOutputStream);
                 break;
-            case "a_arvit_kriat_shma_1_yahid":
+            case "a_arvit_shma_1":
                 audio_index++;
-                audio_id_list.add(R.raw.a_arvit_kriat_shma_1_);
-                fillText(R.raw.a_arvit_kriat_shma_1_yahid, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.a_arvit_shma_1_);
+                fillText(R.raw.a_arvit_shma_1, byteArrayOutputStream, ll);
+                break;
+
+            case "s_shacharit_birkot_shma_yahid_2":
+                audio_index++;
+                audio_id_list.add(R.raw.s_shacharit_birkot_shma_yahid_2_);
+                fillText(R.raw.s_shacharit_birkot_shma_yahid_2, byteArrayOutputStream, ll);
+                break;
+            case "a_arvit_shma_3":
+                audio_index++;
+                audio_id_list.add(R.raw.a_arvit_shma_3_);
+                fillText(R.raw.a_arvit_shma_3, byteArrayOutputStream, ll);
                 break;
             case "a_arvit_kriat_shma_1_minyan":
                 audio_index++;

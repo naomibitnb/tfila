@@ -8,7 +8,7 @@
     android:layout_height="wrap_content"
     android:gravity="center"
     android:orientation="vertical"
-    tools:context=".AshkenazShachrit">
+    tools:context=".AshkenazShachritToDelete">
 
     <RelativeLayout
         android:id="@+id/sound_lauout"

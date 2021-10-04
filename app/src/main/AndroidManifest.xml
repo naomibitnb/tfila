@@ -48,7 +48,7 @@
         <activity android:name=".EdotMizrachMincha" />
         <activity android:name=".AshkenazArvitSound" />
         <activity android:name=".AshkenazMinchaSound" />
-        <activity android:name=".AshakenazShachritSound" />
+        <activity android:name=".AshkenazShachrit" />
         <activity
             android:name=".EdotMizrach"
             android:parentActivityName=".NosachMenu" />
@@ -69,7 +69,7 @@
         <activity android:name=".TfilaText" />
         <activity android:name=".TfilaSound" />
 
-        <activity android:name=".AshkenazShachrit"
+        <activity android:name=".AshkenazShachritToDelete"
             android:parentActivityName=".TfilaText"/>
         <activity
             android:name=".Ashkenaz"

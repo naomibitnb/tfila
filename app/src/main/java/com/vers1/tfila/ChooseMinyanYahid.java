@@ -1,18 +1,14 @@
 package com.vers1.tfila;
 
-import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.view.menu.MenuBuilder;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.ContextMenu;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.TextView;
 import android.widget.Toast;
 
 public class ChooseMinyanYahid extends AppCompatActivity {
@@ -75,7 +71,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
                     switch (OpeningMenu.wich_tfila) {
                         case "שחרית":
                             Intent intent = new Intent(ChooseMinyanYahid.this,
-                                    AshakenazShachritSound.class);
+                                    AshkenazShachrit.class);
                             startActivity(intent);
                             break;
                         case "מנחה":
@@ -127,7 +123,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
                 {
                     switch (OpeningMenu.wich_tfila) {
                         case "שחרית":
-                            Intent intent = new Intent(ChooseMinyanYahid.this, AshakenazShachritSound.class);
+                            Intent intent = new Intent(ChooseMinyanYahid.this, AshkenazShachrit.class);
                             startActivity(intent);
                             break;
                         case "מנחה":
@@ -216,7 +212,7 @@ public class ChooseMinyanYahid extends AppCompatActivity {
                 {
                     switch (OpeningMenu.wich_tfila) {
                         case "שחרית":
-                            Intent intent = new Intent(ChooseMinyanYahid.this, AshakenazShachritSound.class);
+                            Intent intent = new Intent(ChooseMinyanYahid.this, AshkenazShachrit.class);
                             startActivity(intent);
                             break;
                         case "מנחה":
