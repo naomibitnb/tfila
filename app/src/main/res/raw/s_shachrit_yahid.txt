@@ -34,8 +34,6 @@ a_shachrit_mizmor_letoda()
 s_shacharit_psookey_dezimra_3()
 
 
-s_shachrit_hechi_kadish_no_ayt()
-s_shachrit_ayt_hechi_kadish()
 a_shachrit_shir_hamalot_mimamakim()
 @אשרי יושבי@
 s_shacharit_birkot_shma_yahid_1()
@@ -56,7 +54,6 @@ a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 
 s_amida_7()
-a_arvit_atachonantano_mochei_shabat_yomtov()
 s_amida_8()
 
 
@@ -76,7 +73,6 @@ s_amida_11()
 
 s_amida_12()
 
-a_mincha_tanit_chibor_aneno()
 s_amida_13()
 
 s_shachrit_rosh_hodesh_yale_veyavo()
@@ -98,9 +94,6 @@ a_shachrit_elokai_nechor_ragil()
 s_amida_18()
 
 
-@עמידה@
-
-
 s_shachrit_hol_hamoed_sukkot_netilat_lolav()
 s_shachrit_halel_half()
 s_shachrit_halel_shalem()
@@ -114,7 +107,7 @@ s_shachrit_tachanoon_end_everyday()
 
 
 s_shachrit_shir_shel_yom_mosaf()
-@תיבת טקסט חדשה@
+
 megilat_ester()
 s_shacharit_end_1()
 
@@ -122,8 +115,6 @@ a_shachrit_lamenacheach_yancha()
 
 s_shacharit_end_2()
 
-s_shachrit_no_mosaf_kadish_titkabal()
-s_shachrit_hachzarat_sefer_tora()
 
 s_shachrit_rosh_hodesh_mosaf()
 s_shachrit_hol_hamoed_pessach_mosaf()
@@ -132,19 +123,8 @@ s_shachrit_hol_hamoed_sukkot_mosaf()
 s_shachrit_end_mizmorim()
 
 
-
-
 s_shachrit_shir_shel_yom_no_mosaf()
-
 
 s_shacharit_end_3()
 
-
-
-
 s_shacharit_end_4()
-
-
-
-
-

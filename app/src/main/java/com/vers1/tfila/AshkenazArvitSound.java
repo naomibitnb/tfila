@@ -2,32 +2,16 @@
 package com.vers1.tfila;
 
         import android.annotation.SuppressLint;
-        import android.media.MediaPlayer;
         import android.os.Build;
         import android.os.Bundle;
-        import android.os.Handler;
-        import android.text.Html;
-        import android.view.ContextMenu;
-        import android.view.Menu;
-        import android.view.MenuInflater;
-        import android.view.MenuItem;
         import android.view.View;
         import android.widget.LinearLayout;
-        import android.widget.PopupMenu;
         import android.widget.ScrollView;
-        import android.widget.TextView;
-        import android.widget.Toast;
 
         import androidx.annotation.RequiresApi;
-        import androidx.appcompat.app.AppCompatActivity;
-        import androidx.appcompat.view.menu.MenuBuilder;
 
         import java.io.ByteArrayOutputStream;
-        import java.io.IOException;
-        import java.io.InputStream;
         import java.util.ArrayList;
-        import java.util.Date;
-        import java.util.List;
 
 
 public class AshkenazArvitSound extends TfilaSound {

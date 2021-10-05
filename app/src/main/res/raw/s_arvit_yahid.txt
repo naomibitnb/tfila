@@ -24,7 +24,7 @@ a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 
 s_amida_7()
-a_arvit_atachonantano_mochei_shabat_yomtov()
+s_arvit_atachonantano_mochei_shabat_yomtov()
 s_amida_8()
 
 
