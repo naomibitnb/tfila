@@ -547,6 +547,9 @@ public class MarocoMincha extends TfilaText {
             case "e_amida_5":
                 fillText(R.raw.e_amida_5, byteArrayOutputStream, ll);
                 break;
+            case "e_amida_5_1":
+                fillText(R.raw.e_amida_5_1, byteArrayOutputStream, ll);
+                break;
             case "e_amida_6":
                 fillText(R.raw.e_amida_6, byteArrayOutputStream, ll);
                 break;

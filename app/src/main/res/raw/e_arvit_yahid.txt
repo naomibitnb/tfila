@@ -1,3 +1,4 @@
+@התחלת התפילה@
 a_shachrit_rosh_hodesh_barchi_nafshi()
 e_arvit_mizmorim()
 arvit_mizmorim_leil_yom_hazmaut()
@@ -12,7 +13,7 @@ e_shma()
 
 e_arvit_4()
 
-@התחלת התפילה@
+@עמידה@
 תפילת עמידה::
 e_amida_1()
 e_shachrit_ayt_zochreno()
@@ -23,6 +24,9 @@ e_shachrit_kaich_morid_hatal()
 
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
+
+e_amida_5_1()
+e_arvit_atachonantano_mochei_shabat_yomtov()
 e_amida_5()
 
 e_amida_6()
@@ -64,7 +68,7 @@ e_shachrit_elokai_nechor_ragil()
 
 e_amida_14()
 
-@עמידה@
+
 
 e_arvit_yehi_shaem()
 
@@ -75,7 +79,5 @@ e_arvit_5()
 
 
 e_aleynoo()
-@עלינו לשבח@
 e_sfirat_haomer()
 arvit_ani_mamin_leil_yom_hazmaut()
-@סיום התפילה@

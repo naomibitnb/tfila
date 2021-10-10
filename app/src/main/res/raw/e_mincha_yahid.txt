@@ -1,10 +1,11 @@
+@תחילת התפילה@
+
 e_patach_eliyahoo()
 e_mincha_korbanot()
 e_ashrey()
-e_mincha_tanit_chibor_kria_batora()
 e_tikon_tefilati()
-@תחילת התפילה@
 
+@עמידה@
 תפילת עמידה::
 e_amida_1()
 e_shachrit_ayt_zochreno()
@@ -15,8 +16,8 @@ e_shachrit_kaich_morid_hatal()
 
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
+e_amida_5_1()
 e_amida_5()
-
 e_amida_6()
 
 
@@ -58,7 +59,6 @@ e_shachrit_elokai_nechor_ragil()
 
 e_amida_14()
 
-@עמידה@
 
 e_shachrit_ayt_avino_malkeno()
 e_shachrit_yehi_shaem_no_tahanoon()
@@ -71,4 +71,3 @@ e_mincha_tanit_chibor_no_ester_tfila_leani()
 e_mincha_mizmor_ayelet_tzum_ester()
 
 e_aleynoo()
-@סיום התפילה@

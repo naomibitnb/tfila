@@ -6,11 +6,10 @@ s_arvit_2()
 
 s_arvit_3()
 
-יחיד אומר: אֵל מֶלֶךְ נֶאֱמָן:?
 s_shacharit_birkot_shma_yahid_2()
 s_arvit_4()
 
-@התחלת התפילה@
+@עמידה@
 תפילת העמידה::
 s_amida_2()
 a_shachrit_ayt_zochreno()
@@ -26,16 +25,11 @@ a_shachrit_regular_ata_kadosh()
 s_amida_7()
 s_arvit_atachonantano_mochei_shabat_yomtov()
 s_amida_8()
-
-
 s_amida_9()
-
 s_shachrit_kaich_birkat_hashanim()
 s_shachrit_horef_birkat_hashanim()
 ??
 s_amida_10()
-
-
 
 s_shachrit_ayt_hashiva()
 s_shachrit_ragil_hashiva()
@@ -63,7 +57,6 @@ s_amida_17()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 s_amida_18()
-@עמידה@
 
 s_arvit_mochash_vihi_noam()
 s_arvit_halel_leil_yom_hazmaut()
@@ -71,9 +64,6 @@ s_arvit_halel_leil_yom_hazmaut()
 megilat_ester()
 s_arvit_5()
 
-
-@תיבת טקסט חדשה@
 s_sfirat_haomer()
 s_shacharit_end_4()
 arvit_ani_mamin_leil_yom_hazmaut()
-@תיבת טקסט חדשה@

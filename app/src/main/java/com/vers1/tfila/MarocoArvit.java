@@ -444,6 +444,13 @@ public class MarocoArvit extends TfilaText {
                 break;
             case "e_amida_5":
                 fillText(R.raw.e_amida_5, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_5_1":
+                fillText(R.raw.e_amida_5_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
                 break;
             case "e_amida_6":
                 fillText(R.raw.e_amida_6, byteArrayOutputStream, ll);

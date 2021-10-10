@@ -22,8 +22,8 @@ e_shachrit_kaich_morid_hatal()
 
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
+e_amida_5_1()
 e_amida_5()
-
 e_amida_6()
 
 
@@ -79,6 +79,7 @@ e_shachrit_kaich_morid_hatal()
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 
+e_amida_5_1()
 e_amida_5()
 
 e_shachrit_tanit_chibor_aneno_shliachchibor()

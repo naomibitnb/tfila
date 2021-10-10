@@ -122,6 +122,16 @@ public class EdotMizrachArvit extends TfilaText {
 //              audio_id_list.add(R.raw.e_arvit_mizmorim_);
 //              audio_index++;
                 break;
+            case "e_arvit_mizmorim_1":
+                fillText(R.raw.e_arvit_mizmorim_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.e_arvit_mizmorim_);
+//              audio_index++;
+                break;
+            case "e_arvit_mizmorim_2":
+                fillText(R.raw.e_arvit_mizmorim_2, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.e_arvit_mizmorim_);
+//              audio_index++;
+                break;
             case "e_arvit_mochash_mizmorim":
                 if (OpeningMenu.day_of_week.equals("saturday")) {
                     startRed(byteArrayOutputStream);
@@ -158,6 +168,11 @@ public class EdotMizrachArvit extends TfilaText {
                 break;
             case "e_amida_5":
                 fillText(R.raw.e_amida_5, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_amida_5_1":
+                fillText(R.raw.e_amida_5_1, byteArrayOutputStream, ll);
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;

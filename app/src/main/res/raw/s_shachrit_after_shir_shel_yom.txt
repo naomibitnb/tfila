@@ -47,5 +47,4 @@ s_shachrit_ayt_yatom_kadish()
 s_shachrit_yatom_kadish_ragil()
 s_shachrit_ledavid_ori()
 
-@שיר של יום@
 !

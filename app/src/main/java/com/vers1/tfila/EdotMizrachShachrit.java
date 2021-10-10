@@ -234,6 +234,11 @@ public class EdotMizrachShachrit extends TfilaText {
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;
+            case "e_amida_5_1":
+                fillText(R.raw.e_amida_5_1, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
             case "e_amida_6":
                 fillText(R.raw.e_amida_6, byteArrayOutputStream, ll);
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
@@ -638,6 +643,20 @@ public class EdotMizrachShachrit extends TfilaText {
                     //audio_index++;
                 }
                 break;
+            case "e_shachrit_tachanoon_1":
+                if (OpeningMenu.no_tachanoon.equals("")) {
+                    fillText(R.raw.e_shachrit_tachanoon_1, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_shachrit_tachanoon_2":
+                if (OpeningMenu.no_tachanoon.equals("")) {
+                    fillText(R.raw.e_shachrit_tachanoon_2, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
             case "e_shachrit_tachanoon_sheni_hamishi_first":
                 if ((OpeningMenu.day_of_week.equals("monday") || OpeningMenu.day_of_week.equals(
                         "thursday")) && OpeningMenu.no_tachanoon.equals("") && (!(OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("17 tamuz") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")))) {
@@ -704,7 +723,7 @@ public class EdotMizrachShachrit extends TfilaText {
                     //audio_index++;
                 }
                 break;
-            case "e_shachrit_lamenacheach_yancha":
+            case "a_shachrit_lamenacheach_yancha":
                 if (OpeningMenu.no_tachanoon.equals("")) {
                     fillText(R.raw.a_shachrit_lamenacheach_yancha, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
