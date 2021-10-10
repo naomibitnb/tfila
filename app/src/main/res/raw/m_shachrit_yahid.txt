@@ -1,15 +1,12 @@
+@התחלת התפילה@
 
 תפלת שחרית::
 m_birkot_hashachar_1()
 m_birkot_hashachar_2()
-
 e_patach_eliyahoo()
 e_birkot_hashachar_3()
-
 e_birkot_hashachar_4()
-
 m_birkot_hashachar_3()
-
 
 
 פסוקי דזמרה::
@@ -40,20 +37,15 @@ e_psookey_dezimra_4()
 m_shachrit_nishmat_hoshana_raba()
 e_yishtabach()
 
-
 a_shachrit_shir_hamalot_mimamakim()
 
+@ברכות קריאת שמע@
 קריאת שמע וברכותיה::
-
-
 e_shacharit_birkot_shma_1()
-
 e_shma()
-וחוזר הש"ץ - ה' אֱלהֵיכֶם אֱמֶת::
-
 e_shacharit_birkot_shma_2()
 
-@התחלת התפילה@
+@עמידה@
 תפילת עמידה::
 
 e_amida_1()
@@ -75,12 +67,13 @@ e_shachrit_horef_birkat_hashanim()
 
 e_amida_7()
 
-
 e_shachrit_ayt_hashiva()
 e_shachrit_ragil_hashiva()
 m_birkat_minim()
 
 m_amida_1()
+e_mincha_birkat_yerushalaim_ragil()
+m_amida_2()
 e_shachrit_tanit_chibor_aneno()
 e_amida_9()
 
@@ -103,15 +96,11 @@ e_shachrit_elokai_nechor_ayt()
 e_shachrit_elokai_nechor_ragil()
 e_amida_14()
 
-@עמידה@
-
-
 m_shachrit_hol_hamoed_sukkot_netilat_lolav()
 m_shachrit_halel_half_bracha()
 e_shachrit_halel_half()
 e_shachrit_halel_shalem()
 m_shachrit_ayt_avino_malkeno()
-
 
 m_shachrit_tachanoon()
 e_yehi_chasdecha()
@@ -127,13 +116,9 @@ e_end_1()
 e_shachrit_tfila_ledavid()
 m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_erev_rosh_hashana_erev_yom_kippur_5tzumot()
 
-
 <t0>
 מכאן להכניס תנאים לקוד עוד לא הכנסתי כי שבת!!!
 </t0>
-
-
-
 
 m_shachrit_mizmor_erev_rosh_hashana()
 m_shachrit_mizmor_erev_yom_kippur()
@@ -159,10 +144,6 @@ e_end_5()
 e_aleynoo()
 e_end_6()
 
-
 a_shachrit_ledavid_ori()
 
-
-
 e_end_8()
-@סיום התפילה@
