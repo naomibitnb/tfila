@@ -1092,9 +1092,16 @@ public class SfardShachrit extends TfilaText {
             case "a_s_mizmorim_achrei_megila":
                 fillText(R.raw.a_s_mizmorim_achrei_megila, byteArrayOutputStream, ll);
                 break;
-            case "s_shachrit_rosh_hodesh_mosaf":
+            case "s_shachrit_rosh_hodesh_mosaf_yahid":
                 if (OpeningMenu.rosh_hodesh) {
-                    fillText(R.raw.s_shachrit_rosh_hodesh_mosaf, byteArrayOutputStream, ll);
+                    fillText(R.raw.s_shachrit_rosh_hodesh_mosaf_yahid, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shachrit_rosh_hodesh_mosaf_yahid_part1":
+                if (OpeningMenu.rosh_hodesh) {
+                    fillText(R.raw.s_shachrit_rosh_hodesh_mosaf_yahid_part1, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }

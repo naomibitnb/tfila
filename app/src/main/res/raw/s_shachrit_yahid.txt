@@ -116,7 +116,7 @@ a_shachrit_lamenacheach_yancha()
 s_shacharit_end_2()
 
 
-s_shachrit_rosh_hodesh_mosaf()
+s_shachrit_rosh_hodesh_mosaf_yahid()
 s_shachrit_hol_hamoed_pessach_mosaf()
 s_shachrit_hol_hamoed_sukkot_mosaf()
 
