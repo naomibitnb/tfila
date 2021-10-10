@@ -1124,6 +1124,42 @@ public class AshkenazShachrit extends TfilaText {
                     }
                 }
                 break;
+            case "a_shachrit_hol_hamoed_pessach_mosaf_yahid":
+                    if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
+                        fillText(R.raw.a_shachrit_hol_hamoed_pessach_mosaf_yahid, byteArrayOutputStream, ll);
+                        //audio_id_list.add(R.raw._);
+                        //audio_index++;
+                    }
+                break;
+            case "a_hh_pesach_moosaf_part1":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
+                    fillText(R.raw.a_hh_pesach_moosaf_part1, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "a_shachrit_hol_hamoed_succot_mosaf_yahid":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                    fillText(R.raw.a_shachrit_hol_hamoed_succot_mosaf_yahid, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "a_shachrit_hh_succot_moosaf_part2":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                    fillText(R.raw.a_shachrit_hh_succot_moosaf_part2, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "a_shachrit_hh_succot_moosaf_part1":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                    fillText(R.raw.a_shachrit_hh_succot_moosaf_part1, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
             case "s_shachrit_mosaf_korbanot_hol_hamoed_1":
                 if (OpeningMenu.hebrew_month.equals("tishrei") && OpeningMenu.hebrew_date == 16) {
                     fillText(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_1, byteArrayOutputStream, ll);

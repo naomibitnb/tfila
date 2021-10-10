@@ -107,8 +107,8 @@ a_shachrit_sound_27()
 
 
 a_shachrit_rosh_hodesh_mosaf_yahid()
-a_shachrit_yomtov_mosaf()
-
+a_shachrit_hol_hamoed_pessach_mosaf_yahid()
+a_shachrit_hol_hamoed_succot_mosaf_yahid()
 a_shachrit_sukkot_hoshanot()
 
 

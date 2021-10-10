@@ -21,9 +21,7 @@ a_shachrit_sound_29()
 a_shachrit_amida_21()
 a_shachrit_chanoka_al_hanisim()
 a_shachrit_amida_22()
-<t0>
-יש בעיה ב24
-</t0>
+
 a_shachrit_amida_23()
 a_shachrit_amida_24()
 a_shachrit_elokai_nechor_ragil()
