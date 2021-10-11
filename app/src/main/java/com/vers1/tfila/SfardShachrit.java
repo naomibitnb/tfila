@@ -1134,17 +1134,24 @@ public class SfardShachrit extends TfilaText {
                     //audio_index++;
                 }
                 break;
-
-            case "s_hh_pesach_moosaf_amida_part":
-                if (OpeningMenu.special_day.equals("hol hamoed pessach")){
-                    fillText(R.raw.s_hh_pesach_moosaf_amida_part, byteArrayOutputStream, ll);
+            case "s_shachrit_hh_succot_mosaf_yahid":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                    fillText(R.raw.s_shachrit_hh_succot_mosaf_yahid, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
-            case "s_shachrit_hh_pessach_mosaf_hazara":
+            case "s_hh_succot_moosaf_amida_part":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                    fillText(R.raw.s_hh_succot_moosaf_amida_part, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
+            case "s_hh_pesach_moosaf_amida_part":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")){
-                    fillText(R.raw.s_shachrit_hh_pessach_mosaf_hazara, byteArrayOutputStream, ll);
+                    fillText(R.raw.s_hh_pesach_moosaf_amida_part, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
