@@ -1113,12 +1113,46 @@ public class SfardShachrit extends TfilaText {
                     //audio_index++;
                 }
                 break;
+            case "s_shachrit_hh_pessach_mosaf_yahid":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")){
+                    fillText(R.raw.s_shachrit_hh_pessach_mosaf_yahid, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shachrit_hh_pessach_mosaf_hazara":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")){
+                    fillText(R.raw.s_shachrit_hh_pessach_mosaf_hazara, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
             case "s_shachrit_hol_hamoed_sukkot_mosaf":
                 if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
                     fillText(R.raw.s_shachrit_hol_hamoed_sukkot_mosaf, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
+                break;
+
+            case "s_hh_pesach_moosaf_amida_part":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")){
+                    fillText(R.raw.s_hh_pesach_moosaf_amida_part, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shachrit_hh_pessach_mosaf_hazara":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")){
+                    fillText(R.raw.s_shachrit_hh_pessach_mosaf_hazara, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_retse":
+                    fillText(R.raw.s_retse, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
                 break;
             case "s_shachrit_no_shabat_yomtov_hol_hamoed_mosaf_ata_bahartano":
                 if (!OpeningMenu.special_day.equals("shabat")) {
