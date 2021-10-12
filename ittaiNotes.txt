@@ -22,3 +22,7 @@ I think tisha beav yerushalyim tosefet is missing
 need to add shabat sfard pssokey dezimra
 
 moosaf needs to be split to smaller files and seperate for yahid and tsiboor (in em and moroco)
+
+add ותערב
+
+make birkat cohanim text file and add to all files

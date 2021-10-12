@@ -1,13 +1,8 @@
 @מוסף@
 תפילת מוסף לחול המועד פסח::
 a_mincha_amida_1()
-
-
 a_shachrit_amida_7()
-
-
 a_shachrit_amida_8()
-
 a_shachrit_kaich_morid_hatal()
 a_shachrit_amida_13()
 

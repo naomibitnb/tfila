@@ -111,7 +111,7 @@ s_amida_17()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 s_amida_18()
-
+@חזרת השץ@
 <t4>
 חזרת השץ::
 </t4>
@@ -198,7 +198,6 @@ a_shachrit_ayt_ochtov()
 a_shachrit_ayt_besefer_haim()
 בָּרוּךְ אַתָּה ה', הַמְבָרֵךְ אֶת עַמּו יִשרָאֵל בַּשָּׁלום::
 יִהְיוּ לְרָצון אִמְרֵי פִי וְהֶגְיון לִבִּי לְפָנֶיךָ. ה' צוּרִי וְגואֲלִי::
-@חזרת השץ@
 
 s_shachrit_hol_hamoed_sukkot_netilat_lolav()
 s_shachrit_halel_half()
@@ -216,7 +215,6 @@ s_shachrit_titkabal_kadish_ragil_achrei_amida()
 s_shachrit_ayt_hechi_kadish()
 
 s_shachrit_shir_shel_yom_mosaf()
-@תיבת טקסט חדשה@
 s_shachrit_kria_batora()
 megilat_ester()
 s_shacharit_end_1()
@@ -234,12 +232,7 @@ s_shachrit_hol_hamoed_sukkot_mosaf()
 
 s_shachrit_end_mizmorim()
 
-
-
-
 s_shachrit_shir_shel_yom_no_mosaf()
-
-
 
 s_shacharit_end_3()
 

@@ -1,9 +1,12 @@
+@מוסף@
 מוסף::
+
 e_amida_1()
 e_amida_2()
-e_amida_4()
 e_amida_3_kaitz()
+e_amida_4()
 a_shachrit_regular_ata_kadosh()
+
 e_moosaf_part1()
 e_moosaf_succot_part2()
 e_moosaf_part3()

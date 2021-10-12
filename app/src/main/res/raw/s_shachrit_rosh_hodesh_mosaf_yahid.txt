@@ -1,10 +1,11 @@
+@מוסף@
 a_mincha_amida_1()
 
 s_amida_2()
-a_shachrit_ayt_zochreno()
 s_amida_3()
 
 s_shachrit_kaich_morid_hatal()
+s_shachrit_horef_mashiv()
 s_amida_6()
 
 a_shachrit_ayt_ata_kadosh()
