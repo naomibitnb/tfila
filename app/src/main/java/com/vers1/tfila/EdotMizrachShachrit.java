@@ -1199,6 +1199,32 @@ public class EdotMizrachShachrit extends TfilaText {
             case "e_mizmorim_achrei_megila":
                 fillText(R.raw.e_mizmorim_achrei_megila, byteArrayOutputStream, ll);
                 break;
+            case "e_shachrit_rosh_hodesh_mosaf_yahid":
+                if (OpeningMenu.rosh_hodesh) {
+                    fillText(R.raw.e_shachrit_rosh_hodesh_mosaf_yahid, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_retse":
+                    fillText(R.raw.e_retse, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                break;
+            case "e_moosaf_rh_part":
+                if (OpeningMenu.rosh_hodesh) {
+                    fillText(R.raw.e_moosaf_rh_part, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_moosaf_rh_end_tosefet":
+                if (OpeningMenu.rosh_hodesh) {
+                    fillText(R.raw.e_moosaf_rh_end_tosefet, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
             case "e_shachrit_rosh_hodesh_mosaf":
                 if (OpeningMenu.rosh_hodesh) {
                     fillText(R.raw.e_shachrit_rosh_hodesh_mosaf, byteArrayOutputStream, ll);
@@ -1209,6 +1235,49 @@ public class EdotMizrachShachrit extends TfilaText {
             case "e_shachrit_hol_hamoed_pessach_mosaf":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
                     fillText(R.raw.e_shachrit_hol_hamoed_pessach_mosaf, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_moosaf_pesach_part2":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
+                    fillText(R.raw.e_moosaf_pesach_part2, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_moosaf_succot_part2":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                    fillText(R.raw.e_moosaf_succot_part2, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_shachrit_hol_hamoed_sukkot_mosaf_yahid":
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                    fillText(R.raw.e_shachrit_hol_hamoed_sukkot_mosaf_yahid, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_moosaf_part1":
+                    fillText(R.raw.e_moosaf_part1, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                break;
+            case "e_moosaf_part3":
+                    fillText(R.raw.e_moosaf_part3, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                break;
+            case "e_moosaf_part4":
+                    fillText(R.raw.e_moosaf_part4, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                break;
+            case "e_shachrit_hol_hamoed_pessach_mosaf_yahid":
+                if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
+                    fillText(R.raw.e_shachrit_hol_hamoed_pessach_mosaf_yahid, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }

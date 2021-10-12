@@ -1,4 +1,6 @@
 @התחלת התפילה@
+arvit_mizmorim_leil_yom_hazmaut()
+
 a_arvit_shma_1()
 s_shacharit_birkot_shma_yahid_2()
 a_arvit_shma_3()

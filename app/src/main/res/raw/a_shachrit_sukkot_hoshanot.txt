@@ -1,3 +1,4 @@
+@הושענות@
 בחג הסוכות,מוציאים ספר תורה ואומרים:
 
 הוֹשַׁע נָא
@@ -20,6 +21,6 @@ a_shachrit_sukkot_hoshanot_cehoshata_elim()
 a_shachrit_sukkot_hoshanot_cehoshata_adam()
 a_shachrit_sukkot_hoshanot_hoshia_et_amecha()
 
-
-@בהושענא רבה כנראה יש עוד פיוטים לאחר כהושעת אלים@
-@הושענות@
+<t0>
+בהושענא רבה כנראה יש עוד פיוטים לאחר כהושעת אלים
+</t0>

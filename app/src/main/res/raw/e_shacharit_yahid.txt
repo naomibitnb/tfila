@@ -117,9 +117,9 @@ e_shachrit_mizmor_chanokat_chanukka()
 e_shachrit_mizmor_ayelet_purim_tzum_ester()
 e_shachrit_mizmor_leasaf_yz_tamuz()
 
-e_shachrit_rosh_hodesh_mosaf()
-e_shachrit_hol_hamoed_pessach_mosaf()
-e_shachrit_hol_hamoed_sukkot_mosaf()
+e_shachrit_rosh_hodesh_mosaf_yahid()
+e_shachrit_hol_hamoed_pessach_mosaf_yahid()
+e_shachrit_hol_hamoed_sukkot_mosaf_yahid()
 e_end_5()
 
 e_aleynoo()
