@@ -108,7 +108,6 @@ e_shachrit_kadish_yehe_shlama()
 e_aleynoo()
 
 e_shachrit_hechi_kadish()
-@עלינו לשבח@
 e_sfirat_haomer()
 arvit_ani_mamin_leil_yom_hazmaut()
 @סיום התפילה@

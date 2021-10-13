@@ -95,4 +95,4 @@ s_shachrit_ayt_yatom_kadish()
 s_shachrit_yatom_kadish_ragil()
 arvit_ani_mamin_leil_yom_hazmaut()
 
-@תיבת טקסט חדשה@
+@סיום התפילה@

@@ -156,7 +156,6 @@ public class SfardArvit extends TfilaText {
             case "ויהי נעם":
             case "עלינו לשבח":
             case "לדוד ה' אורי וישעי":
-            case "סיום התפילה":
             case "ספירת העומר":
             case "מגילת אסתר":
             case "מזמורים":
@@ -166,6 +165,7 @@ public class SfardArvit extends TfilaText {
                 break;
             case "חצי קדיש":
             case "קדיש תתקבל":
+            case "סיום התפילה":
             case "קדיש":
             case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, SfardArvit.this);

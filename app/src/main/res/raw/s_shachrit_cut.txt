@@ -249,5 +249,5 @@ s_shacharit_end_4()
 
 s_shachrit_ayt_yatom_kadish()
 s_shachrit_yatom_kadish_ragil()
-@עלינו לשבח@
+@סיום התפילה@
 

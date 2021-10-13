@@ -63,7 +63,6 @@ public class MarocoArvitSound extends TfilaSound {
             case "עמידה":
             case "ויהי נעם":
             case "עלינו לשבח":
-            case "סיום התפילה":
             case "ספירת העומר":
             case "מגילת אסתר":
             case "מזמורים":
@@ -74,6 +73,7 @@ public class MarocoArvitSound extends TfilaSound {
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
+            case "סיום התפילה":
             case "תיבת טקסט חדשה":
                 audio_index_jump_list.remove(audio_index_jump_list.size()-1);
                 audio_index_jump_list.add(audio_index);

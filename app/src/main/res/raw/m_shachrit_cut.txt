@@ -248,4 +248,3 @@ a_shachrit_ledavid_ori()
 e_shachrit_kadish_yehe_shlama()
 
 e_end_8()
-@סיום התפילה@

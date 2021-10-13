@@ -69,7 +69,6 @@ public class MarocoArvit extends TfilaText {
             case "עמידה":
             case "ויהי נעם":
             case "עלינו לשבח":
-            case "סיום התפילה":
             case "ספירת העומר":
             case "מגילת אסתר":
             case "מזמורים":
@@ -79,6 +78,7 @@ public class MarocoArvit extends TfilaText {
                 break;
             case "חצי קדיש":
             case "קדיש תתקבל":
+            case "סיום התפילה":
             case "קדיש":
             case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, MarocoArvit.this);

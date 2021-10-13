@@ -63,7 +63,7 @@ a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 s_shachrit_tachanoon_end_everyday()
 
-@עלינו לשבח@
 s_shacharit_end_4()
 
 s_shachrit_ledavid_ori()
+@סיום התפילה@

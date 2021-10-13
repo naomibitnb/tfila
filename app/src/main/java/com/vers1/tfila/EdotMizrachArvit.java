@@ -84,7 +84,6 @@ public class EdotMizrachArvit extends TfilaText {
             case "עמידה":
             case "ויהי נעם":
             case "עלינו לשבח":
-            case "סיום התפילה":
             case "ספירת העומר":
             case "מגילת אסתר":
             case "מזמורים":
@@ -93,6 +92,7 @@ public class EdotMizrachArvit extends TfilaText {
                 byteArrayOutputStream.reset();
                 break;
             case "חצי קדיש":
+            case "סיום התפילה":
             case "קדיש תתקבל":
             case "קדיש":
             case "תיבת טקסט חדשה":

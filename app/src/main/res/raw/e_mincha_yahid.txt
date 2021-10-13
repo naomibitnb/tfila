@@ -71,3 +71,4 @@ e_mincha_tanit_chibor_no_ester_tfila_leani()
 e_mincha_mizmor_ayelet_tzum_ester()
 
 e_aleynoo()
+@סיום התפילה@

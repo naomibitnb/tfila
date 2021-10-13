@@ -88,7 +88,6 @@ public class EdotMizrachMincha extends TfilaText {
             case "אבינו מלכינו":
             case "תחנון":
             case "עלינו לשבח":
-            case "סיום התפילה":
                 //audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, EdotMizrachMincha.this);
                 byteArrayOutputStream.reset();
@@ -96,6 +95,7 @@ public class EdotMizrachMincha extends TfilaText {
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
+            case "סיום התפילה":
             case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, EdotMizrachMincha.this);
                 byteArrayOutputStream.reset();

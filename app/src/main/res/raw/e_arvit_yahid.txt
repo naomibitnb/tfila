@@ -81,3 +81,4 @@ e_arvit_5()
 e_aleynoo()
 e_sfirat_haomer()
 arvit_ani_mamin_leil_yom_hazmaut()
+@סיום התפילה@

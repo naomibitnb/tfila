@@ -87,13 +87,13 @@ public class MarocoMincha extends TfilaText {
             case "אבינו מלכינו":
             case "תחנון":
             case "עלינו לשבח":
-            case "סיום התפילה":
                 //audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoMincha.this);
                 byteArrayOutputStream.reset();
                 break;
             case "חצי קדיש":
             case "קדיש תתקבל":
+            case "סיום התפילה":
             case "קדיש":
             case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, MarocoMincha.this);

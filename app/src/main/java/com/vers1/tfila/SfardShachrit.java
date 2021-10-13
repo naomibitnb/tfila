@@ -96,7 +96,6 @@ public class SfardShachrit extends TfilaText {
             case "שיר של יום":
             case "לדוד ה' אורי וישעי":
             case "אשרי ובא לציון":
-            case "סיום התפילה":
             case "מגילת אסתר":
             case "הפטרה":
                 //audio_index_jump_list.add(audio_index);
@@ -105,6 +104,7 @@ public class SfardShachrit extends TfilaText {
                 break;
             case "חצי קדיש":
             case "קדיש תתקבל":
+            case "סיום התפילה":
             case "קדיש":
             case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, SfardShachrit.this);

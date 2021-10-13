@@ -128,3 +128,4 @@ s_shachrit_shir_shel_yom_no_mosaf()
 s_shacharit_end_3()
 
 s_shacharit_end_4()
+@סיום התפילה@

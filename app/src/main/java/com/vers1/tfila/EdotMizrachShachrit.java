@@ -87,7 +87,6 @@ public class EdotMizrachShachrit extends TfilaText {
             case "שיר של יום":
             case "לדוד ה' אורי וישעי":
             case "אשרי ובא לציון":
-            case "סיום התפילה":
             case "מגילת אסתר":
             case "הפטרה":
                 //audio_index_jump_list.add(audio_index);
@@ -96,6 +95,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 break;
             case "תיבת טקסט חדשה":
             case "חצי קדיש":
+            case "סיום התפילה":
             case "קדיש תתקבל":
             case "קדיש":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, EdotMizrachShachrit.this);

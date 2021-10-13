@@ -76,8 +76,6 @@ a_shachrit_amida_25()
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 a_shachrit_tachanoon_no_sheni_hamishi_yahid()
-@עלינו לשבח@
-עלינו לשבח::
 a_shachrit_sound_30()
 
 @סיום התפילה@
