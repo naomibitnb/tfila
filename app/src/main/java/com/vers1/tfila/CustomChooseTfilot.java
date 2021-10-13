@@ -5,22 +5,22 @@ import static java.lang.Character.isDigit;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.constraintlayout.widget.ConstraintSet;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.CheckBox;
-import android.widget.LinearLayout;
+import android.widget.CompoundButton;
+import android.widget.TextView;
 
-import java.io.Console;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -31,6 +31,8 @@ public class CustomChooseTfilot extends AppCompatActivity {
     String tfila;
     int textFile;
     List<String> headers = new ArrayList<>();
+    List<Boolean> checked = new ArrayList<>();
+    tfilaApp app;
 
 
     @Override
@@ -65,34 +67,91 @@ public class CustomChooseTfilot extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_custom_choose_tfilot);
+        app = (tfilaApp) getApplication();
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("אני תפילתי                                ");
-
+        setTitle("אני תפילתי");
         Bundle extras = getIntent().getExtras();
         noosach = extras.getString("noosach");
         tfila = extras.getString("tfila");
         textFile = getTfilaTextFile();
         readText();
-
-        for (String header:headers) {
-            ConstraintLayout myLayout = findViewById(R.id.checkboxes);
-
-            CheckBox newCheckbox = new CheckBox(this);
-            newCheckbox.setLayoutParams(new ConstraintLayout.LayoutParams(
-                    ConstraintLayout.LayoutParams.MATCH_PARENT,
-                    ConstraintLayout.LayoutParams.MATCH_PARENT));
-            setMargins(newCheckbox, 0, 10, 0 , 0);
-            newCheckbox.setText(header);
-            newCheckbox.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-            myLayout.addView(newCheckbox);
-        }
-
+        setCurrentTfilaText();
+        addCheckboxes();
+        setButtonCallback();
     }
 
-    private void setMargins (View view, int left, int top, int right, int bottom) {
+    public void setButtonCallback(){
+        findViewById(R.id.saveCustomTfila).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                for(String header: headers){
+                    app.info.sp.edit().putBoolean(noosach+tfila+header, checked.get(headers.indexOf(header))).apply();
+                    Intent intent = new Intent(CustomChooseTfilot.this,
+                            OpeningMenu.class);
+                    startActivity(intent);
+                    finish();
+                }
+            }
+        });
+    }
+
+    public void setCurrentTfilaText(){
+        TextView textView = findViewById(R.id.currentTfila);
+        String text = "כעת התפילה שלך תכלול:\n";
+        for(int i=0; i<headers.size();i++){
+            if(checked.get(i)){
+                text += headers.get(i)+"-";
+            }
+        }
+        text = text.substring(0, text.length()-1);
+        textView.setText(text);
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
+    public void addCheckboxes(){
+        int id = R.id.textView2;
+        for (final String header:headers) {
+            ConstraintLayout myLayout = findViewById(R.id.checkboxes);
+            CheckBox newCheckbox = new CheckBox(this);
+            myLayout.addView(newCheckbox);
+            newCheckbox.setLayoutParams(new ConstraintLayout.LayoutParams(
+                    ConstraintLayout.LayoutParams.WRAP_CONTENT,
+                    ConstraintLayout.LayoutParams.WRAP_CONTENT));
+            setMargins(newCheckbox);
+            newCheckbox.setText(header);
+            newCheckbox.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+            int newId = View.generateViewId();
+            newCheckbox.setId(newId);
+            newCheckbox.setChecked(checked.get(headers.indexOf(header)));
+
+            ConstraintSet constraintSet = new ConstraintSet();
+            constraintSet.clone(myLayout);
+            if(id == R.id.checkboxes){
+                constraintSet.connect(newId,ConstraintSet.TOP,id,ConstraintSet.TOP,5);
+            }
+            else{
+                constraintSet.connect(newId,ConstraintSet.TOP,id,ConstraintSet.BOTTOM,5);
+            }
+            constraintSet.connect(newId,ConstraintSet.RIGHT,myLayout.getId(),ConstraintSet.RIGHT,5);
+            constraintSet.applyTo(myLayout);
+            id = newId;
+
+            newCheckbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+//                      line bellow will save without needing to press the button
+//                    app.info.sp.edit().putBoolean(noosach+tfila+header, isChecked).apply();
+                    checked.set(headers.indexOf(header), isChecked);
+                    setCurrentTfilaText();
+                }
+            });
+        }
+    }
+
+    private void setMargins(View view) {
         if (view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
             ViewGroup.MarginLayoutParams p = (ViewGroup.MarginLayoutParams) view.getLayoutParams();
-            p.setMargins(left, top, right, bottom);
+            p.setMargins(10, 10, 10, 10);
             view.requestLayout();
         }
     }
@@ -152,8 +211,8 @@ public class CustomChooseTfilot extends AppCompatActivity {
                 char c = (char) i;
                 if (c == '@') {
                     readHeader(inputStream);
-                    continue;
                 }
+                i = inputStream.read();
 
             }
             inputStream.close();
@@ -163,13 +222,16 @@ public class CustomChooseTfilot extends AppCompatActivity {
     }
 
     private void readHeader(InputStream inputStream) throws IOException {
-        StringBuilder header = new StringBuilder();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         char c = (char)inputStream.read();
         while(c!='@'){
-            header.append(c);
+            byteArrayOutputStream.write(c);
             c = (char)inputStream.read();
         }
-        headers.add(header.toString());
+        String header = byteArrayOutputStream.toString();
+        headers.add(header);
+        checked.add(app.info.sp.getBoolean(noosach+tfila+header, true));
     }
+
 
 }
