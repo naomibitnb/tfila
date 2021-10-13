@@ -46,6 +46,8 @@ public abstract class TfilaShared extends AppCompatActivity {
     static List<TextView> text_views_list;
     static List<Integer> audio_id_list;
     static List<Integer> audio_index_jump_list;
+    boolean writeTfila = true;
+    tfilaApp app;
 
     PowerManager powerManager;
     PowerManager.WakeLock wakeLock;
@@ -69,7 +71,7 @@ public abstract class TfilaShared extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
+        app = (tfilaApp) getApplication();
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
         wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
 
@@ -447,9 +449,31 @@ public abstract class TfilaShared extends AppCompatActivity {
             c = (char) i;
         }
         String symbol = b.toString();
-        cases_switch(b.toString(), byteArrayOutputStream, ll);
+        cases_switch(symbol, byteArrayOutputStream, ll);
         b.reset();
         setTextSettings(byteArrayOutputStream);
+        return inputStream.read();
+    }
+
+    public int handleTilda(ByteArrayOutputStream byteArrayOutputStream,
+                           InputStream inputStream, LinearLayout ll) throws IOException {
+        int i = inputStream.read();
+        char c = (char) i;
+        ByteArrayOutputStream b = new ByteArrayOutputStream();
+        while(c!='~')
+        {
+            b.write(i);
+            i = inputStream.read();
+            c = (char) i;
+        }
+        String symbol = b.toString();
+        if(!ChooseMinyanYahid.minyan){
+            writeTfila = app.info.sp.getBoolean(OpeningMenu.wich_nosach+OpeningMenu.wich_tfila+symbol, true);
+        }
+        b.reset();
+        setTextSettings(byteArrayOutputStream);
+        TextCreating(byteArrayOutputStream.toString(), "תיבת טקסט חדשה", ll, TfilaShared.this);
+        byteArrayOutputStream.reset();
         return inputStream.read();
     }
 
@@ -513,6 +537,19 @@ public abstract class TfilaShared extends AppCompatActivity {
             int i = inputStream.read();
             while (i != -1) {
                 char c = (char) i;
+                if (c == '~') {
+                    i = handleTilda(byteArrayOutputStream, inputStream, ll);
+                    continue;
+                }
+                if(!writeTfila){
+                    i = inputStream.read();
+                    continue;
+                }
+                if (c == '@') {
+                    i = handleStrudel(byteArrayOutputStream, inputStream, ll);
+                    continue;
+                }
+
                 if (c == ':') {
                     i = handleBlankLine(byteArrayOutputStream, inputStream);
                     continue;
@@ -525,10 +562,7 @@ public abstract class TfilaShared extends AppCompatActivity {
                     i = handleEnglishTextAndNumbers(byteArrayOutputStream, inputStream, c, ll);
                     continue;
                 }
-                if (c == '@') {
-                    i = handleStrudel(byteArrayOutputStream, inputStream, ll);
-                    continue;
-                }
+
                 if (c == '<') {
                     i = handleHTMLTag(byteArrayOutputStream, inputStream, i);
                     continue;

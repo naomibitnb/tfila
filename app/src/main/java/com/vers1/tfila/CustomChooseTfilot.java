@@ -209,7 +209,7 @@ public class CustomChooseTfilot extends AppCompatActivity {
             int i = inputStream.read();
             while (i != -1) {
                 char c = (char) i;
-                if (c == '@') {
+                if (c == '~') {
                     readHeader(inputStream);
                 }
                 i = inputStream.read();
@@ -224,7 +224,7 @@ public class CustomChooseTfilot extends AppCompatActivity {
     private void readHeader(InputStream inputStream) throws IOException {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         char c = (char)inputStream.read();
-        while(c!='@'){
+        while(c!='~'){
             byteArrayOutputStream.write(c);
             c = (char)inputStream.read();
         }

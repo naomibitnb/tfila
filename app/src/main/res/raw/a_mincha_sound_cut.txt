@@ -1,5 +1,4 @@
-@התחלת התפילה@
-@אשרי יושבי@
+~אשרי~
 a_shachrit_sound_26()
 
 
@@ -8,6 +7,7 @@ a_shachrit_sound_26()
 @קריאה בתורה@
 
 </t0>
+~עמידה~
 @עמידה@
 
 a_mincha_amida_1()
@@ -70,12 +70,13 @@ a_shachrit_amida_24()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
-@אחרי עמידה@
 
+~תחנון~
 
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 a_shachrit_tachanoon_no_sheni_hamishi_yahid()
+~עלינו~
 a_shachrit_sound_30()
 
 @סיום התפילה@
