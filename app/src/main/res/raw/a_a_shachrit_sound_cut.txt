@@ -1,27 +1,20 @@
 @התחלת התפילה@
 a_shachrit_birkot_hashahar_1()
 a_shachrit_birkot_hashahar_2()
-@ברוך שאמר@
 a_shachrit_barooch_sheamar_3()
 a_shachrit_shabat_psokei_dezimra()
-
 a_shachrit_mizmor_letoda()
 a_shachrit_yehi_cvod_4()
-@אשרי@
 a_shachrit_ashrei_ishtabach_5()
 a_shachrit_shabat_nishmat_ishtabach()
-@ישתבח@
 a_shachrit_ishtabach_ragil()
 a_shachrit_shir_hamalot_mimamakim()
-@קריאת שמע וברכותיה@
-
 a_shacharit_birkot_shma_yahid_1()
 s_shacharit_birkot_shma_yahid_2()
 a_shacharit_birkot_shma_yahid_3()
 
 
 
-@עמידה@
 a_shachrit_amida_7()
 
 a_shachrit_ayt_zochreno()
@@ -112,7 +105,6 @@ a_shachrit_hol_hamoed_succot_mosaf_yahid()
 a_shachrit_sukkot_hoshanot()
 
 
-@עלינו לשבח@
 a_shachrit_sound_30()
 
 שיר של יום::
@@ -124,6 +116,4 @@ a_shachrit_rosh_hodesh_barchi_nafshi()
 a_shachrit_ledavid_ori()
 a_shachrit_sound_31()
 
-
 @סיום התפילה@
-?

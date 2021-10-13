@@ -40,6 +40,14 @@ tools:context=".MainActivity7">
         android:background="@color/background"
         android:textColor="@color/textColor"
         android:text="איזה פורים אתה חוגג"/>
+    <Button
+        android:id="@+id/button4"
+        style="@android:style/Widget.Button.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background"
+        android:textColor="@color/textColor"
+        android:text=" בחירת אילו קטעי תפילה יופיעו"/>
 />
 
 </LinearLayout>

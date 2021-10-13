@@ -7,9 +7,10 @@ import android.preference.PreferenceManager;
 public class UserInfoStore {
     public int textSize;
     public float speed;
+    public SharedPreferences sp;
 
     public UserInfoStore(Context context){
-        SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(context);
+        sp = PreferenceManager.getDefaultSharedPreferences(context);
         textSize = sp.getInt("text_size", 30);
         speed = sp.getFloat("speed", 1.0f);
     }

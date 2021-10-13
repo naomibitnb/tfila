@@ -583,8 +583,16 @@ public class SfardArvit extends TfilaText {
                 }
                 break;
             case "wich_sfirat_haomer":
-
-                //to fill
+                byte[] temp = OpeningMenu.sfirat_haomer_a.getBytes();
+                for (byte b : temp) {
+                    byteArrayOutputStream.write(b);
+                }
+//                for (int i = 0; i < OpeningMenu.sfirat_haomer_a.length(); i++) {
+//                    char c = (char) OpeningMenu.sfirat_haomer_a.charAt(i);
+//                    byte [] vOut = new byte[]{(byte)c};
+////                    byte[] d = (byte[])c;  // d = 0x0000FFFF
+//                    byteArrayOutputStream.write(vOut,0,vOut.length);
+//                }
                 break;
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;

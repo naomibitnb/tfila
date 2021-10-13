@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.vers1.tfila">
+
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
-
     <application
-        android:screenOrientation="portrait"
+        android:name=".tfilaApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
+        android:screenOrientation="portrait"
         android:supportsRtl="true"
-        android:name=".tfilaApp"
         android:theme="@style/AppTheme">
-        <activity android:name=".MarocoArvitSound"></activity>
+        <activity
+            android:name=".CustomChooseTfilot"
+            android:exported="true" />
+        <activity android:name=".MarocoArvitSound" />
         <activity
             android:name=".ChoosePurim"
             android:parentActivityName=".MainActivity7" />
@@ -68,9 +71,9 @@
             android:parentActivityName=".OpeningMenu" />
         <activity android:name=".TfilaText" />
         <activity android:name=".TfilaSound" />
-
-        <activity android:name=".AshkenazShachritToDelete"
-            android:parentActivityName=".TfilaText"/>
+        <activity
+            android:name=".AshkenazShachritToDelete"
+            android:parentActivityName=".TfilaText" />
         <activity
             android:name=".Ashkenaz"
             android:parentActivityName=".NosachMenu" />
@@ -90,6 +93,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".PartialTfilaChooseNoosach"
+            android:parentActivityName=".MainActivity7" />
+        <activity
+            android:name=".PartialTfilaChooseTfila"
+            android:parentActivityName=".PartialTfilaChooseNoosach" />
+
     </application>
 
 </manifest>

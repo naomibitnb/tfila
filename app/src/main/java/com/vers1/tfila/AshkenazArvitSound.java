@@ -69,6 +69,10 @@ public class AshkenazArvitSound extends TfilaSound {
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
         switch (func) {
+            case "סיום התפילה":
+                TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazArvitSound.this);
+                byteArrayOutputStream.reset();
+                break;
             case "התחלת התפילה":
             case "שמע ישראל":
             case "עמידה":
@@ -83,7 +87,6 @@ public class AshkenazArvitSound extends TfilaSound {
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
-            case "סיום התפילה":
             case "תיבת טקסט חדשה":
                 audio_index_jump_list.remove(audio_index_jump_list.size()-1);
                 audio_index_jump_list.add(audio_index);
@@ -433,8 +436,16 @@ public class AshkenazArvitSound extends TfilaSound {
                 }
                 break;
             case "wich_sfirat_haomer":
-
-                //to fill
+                byte[] temp = OpeningMenu.sfirat_haomer_a.getBytes();
+                for (byte b : temp) {
+                    byteArrayOutputStream.write(b);
+                }
+//                for (int i = 0; i < OpeningMenu.sfirat_haomer_a.length(); i++) {
+//                    char c = (char) OpeningMenu.sfirat_haomer_a.charAt(i);
+//                    byte [] vOut = new byte[]{(byte)c};
+////                    byte[] d = (byte[])c;  // d = 0x0000FFFF
+//                    byteArrayOutputStream.write(vOut,0,vOut.length);
+//                }
                 break;
             case "a_shachrit_titkabal_kadish_ragil":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
