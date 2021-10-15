@@ -1,4 +1,9 @@
 <t1>
 כאן תפילת שבת-למנצח מזמור לדוד,לדוד בשנותו את טעמו,תפילה למשה איש האלוקים,יושב בסתר עליון,הללויה הללו שם ה',הודו ל-ה' כי טוב,רננו צדיקים ב-ה',מזמור שיר ליום השבת, ה' מלך גאות לבש
 </t1>
-@פסוקי דזימרה@
+@פסוקי דזימרה של שבת@
+
+a_shachrit_shabat_psokei_dezimra1()
+a_shachrit_shabat_psokei_dezimra2()
+a_shachrit_shabat_psokei_dezimra3()
+a_shachrit_shabat_psokei_dezimra4()
