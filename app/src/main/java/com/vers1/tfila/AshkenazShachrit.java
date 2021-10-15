@@ -825,7 +825,7 @@ public class AshkenazShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_ishtabach_ragil":
-                if (!OpeningMenu.day_of_week.equals("saturday")) {//theres another days i geuss
+                if (!OpeningMenu.day_of_week.equals("saturday") && !(OpeningMenu.special_day.equals("shabat")|| OpeningMenu.special_day.equals("hoshanaRaba")|| OpeningMenu.special_day.equals("yom hazmaut"))) {//theres another days i geuss
                     audio_index++;
                     fillText(R.raw.a_shachrit_ishtabach_ragil, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_ishtabach_ragil_);

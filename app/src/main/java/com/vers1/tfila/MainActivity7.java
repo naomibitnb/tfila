@@ -82,6 +82,13 @@ public class MainActivity7 extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+        findViewById(R.id.button5).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity7.this, ChooseZmanimArea.class);
+                startActivity(intent);
+            }
+        });
 //        findViewById(R.id.button2).setOnClickListener(new View.OnClickListener() {
 //            public void onClick(View v) {
 ////                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
