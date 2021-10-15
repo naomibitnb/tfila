@@ -372,7 +372,7 @@ public class OpeningMenu extends AppCompatActivity {
             return "hol hamoed sukkot";
         }
         if(hebrew_month.equals("tishrei") && hebrew_date==21) {
-            return "hoshana rba";
+            return "hoshanaRaba";
         }
         if(hebrew_month.equals("tishrei") && hebrew_date==22) {
             yom_tov = true;
@@ -422,7 +422,7 @@ public class OpeningMenu extends AppCompatActivity {
                 return "טו באב";
             case "hol hamoed sukkot":
                 return "חול המועד סוכות";
-            case "hoshana rba":
+            case "hoshanaRaba":
                 return "הושענה רבה";
             case "simhat tora":
                 return "שמחת תורה";

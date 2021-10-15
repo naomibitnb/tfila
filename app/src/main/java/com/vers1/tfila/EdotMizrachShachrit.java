@@ -606,7 +606,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 break;
             case "e_shachrit_halel_shalem":
                 if (OpeningMenu.special_day.equals(
-                        "yom hazmaut") || OpeningMenu.special_day.equals("yom yrushalem") || OpeningMenu.special_day.equals("leil haseder") || OpeningMenu.special_day.equals("shavoot") || OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba") || OpeningMenu.special_day.equals("simhat tora") || OpeningMenu.special_day.equals("chanoka")) {
+                        "yom hazmaut") || OpeningMenu.special_day.equals("yom yrushalem") || OpeningMenu.special_day.equals("leil haseder") || OpeningMenu.special_day.equals("shavoot") || OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshanaRaba") || OpeningMenu.special_day.equals("simhat tora") || OpeningMenu.special_day.equals("chanoka")) {
                     fillText(R.raw.e_shachrit_halel_shalem, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -630,7 +630,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 break;
             case "e_shachrit_yehi_shaem_no_tahanoon":
                 if (!(OpeningMenu.no_tachanoon.equals("")||OpeningMenu.special_day.equals("hol " +
-                        "hamoed sukkot")||OpeningMenu.special_day.equals("hoshana rba"))) {
+                        "hamoed sukkot")||OpeningMenu.special_day.equals("hoshanaRaba"))) {
                     fillText(R.raw.e_shachrit_yehi_shaem_no_tahanoon, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -772,7 +772,7 @@ public class EdotMizrachShachrit extends TfilaText {
                         "hol hamoed pessach") || OpeningMenu.special_day.equals("shvi shelpessach") || OpeningMenu.special_day.equals(
                         "yom hazmaut") || OpeningMenu.special_day.equals("yom yrushalem") || OpeningMenu.special_day.equals("leil haseder") ||
                         OpeningMenu.special_day.equals("shavoot") || OpeningMenu.special_day.equals("hol hamoed sukkot") ||
-                        OpeningMenu.special_day.equals("hoshana rba") || OpeningMenu.special_day.equals("simhat tora") ||
+                        OpeningMenu.special_day.equals("hoshanaRaba") || OpeningMenu.special_day.equals("simhat tora") ||
                         OpeningMenu.special_day.equals("chanoka"))) {
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
@@ -1283,7 +1283,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_hol_hamoed_sukkot_mosaf":
-                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshanaRaba")) {
                     fillText(R.raw.e_shachrit_hol_hamoed_sukkot_mosaf, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;

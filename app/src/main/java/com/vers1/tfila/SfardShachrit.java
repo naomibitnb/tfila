@@ -533,7 +533,7 @@ public class SfardShachrit extends TfilaText {
                 break;
             case "s_shachrit_halel_shalem":
                 if (OpeningMenu.special_day.equals(
-                        "yom hazmaut")|| OpeningMenu.special_day.equals("yom yrushalem")|| OpeningMenu.special_day.equals("leil haseder")|| OpeningMenu.special_day.equals("shavoot")|| OpeningMenu.special_day.equals("hol hamoed sukkot")|| OpeningMenu.special_day.equals("hoshana rba")|| OpeningMenu.special_day.equals("simhat tora")|| OpeningMenu.special_day.equals("chanoka")) {
+                        "yom hazmaut")|| OpeningMenu.special_day.equals("yom yrushalem")|| OpeningMenu.special_day.equals("leil haseder")|| OpeningMenu.special_day.equals("shavoot")|| OpeningMenu.special_day.equals("hol hamoed sukkot")|| OpeningMenu.special_day.equals("hoshanaRaba")|| OpeningMenu.special_day.equals("simhat tora")|| OpeningMenu.special_day.equals("chanoka")) {
                     fillText(R.raw.s_shachrit_halel_shalem, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -709,7 +709,7 @@ public class SfardShachrit extends TfilaText {
             case "s_shachrit_no_mosaf_kadish_titkabal":
                 if(!ChooseMinyanYahid.minyan) break;
                 if (!(OpeningMenu.rosh_hodesh|| OpeningMenu.special_day.equals("hol " +
-                        "hamoed pessach")|| OpeningMenu.special_day.equals("hol hamoed sukkot")||OpeningMenu.special_day.equals("hoshana rba"))) {
+                        "hamoed pessach")|| OpeningMenu.special_day.equals("hol hamoed sukkot")||OpeningMenu.special_day.equals("hoshanaRaba"))) {
                     if (!OpeningMenu.aseret_yemei_tshova)
                     {
                         fillText(R.raw.s_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
@@ -1128,21 +1128,21 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "s_shachrit_hol_hamoed_sukkot_mosaf":
-                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshanaRaba")) {
                     fillText(R.raw.s_shachrit_hol_hamoed_sukkot_mosaf, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "s_shachrit_hh_succot_mosaf_yahid":
-                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshanaRaba")) {
                     fillText(R.raw.s_shachrit_hh_succot_mosaf_yahid, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "s_hh_succot_moosaf_amida_part":
-                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshana rba")) {
+                if (OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshanaRaba")) {
                     fillText(R.raw.s_hh_succot_moosaf_amida_part, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -1225,7 +1225,7 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "s_shachrit_mosaf_korbanot_hol_hamoed_hoshana_raba":
-                if (OpeningMenu.special_day.equals("hoshana rba")) {
+                if (OpeningMenu.special_day.equals("hoshanaRaba")) {
                     fillText(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_hoshana_raba, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -1250,7 +1250,7 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_sukkot_hoshanot":
-                if (OpeningMenu.special_day.equals("hoshana rba")|| OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                if (OpeningMenu.special_day.equals("hoshanaRaba")|| OpeningMenu.special_day.equals("hol hamoed sukkot")) {
                     fillText(R.raw.a_shachrit_sukkot_hoshanot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -1308,7 +1308,7 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_sukkot_hoshanot_hoshana_raba_sheva_hapiutim":
-                if (OpeningMenu.special_day.equals("hoshana rba")) {
+                if (OpeningMenu.special_day.equals("hoshanaRaba")) {
                     fillText(R.raw.a_shachrit_sukkot_hoshanot_hoshana_raba_sheva_hapiutim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -1333,7 +1333,7 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_sukkot_hoshanot_hoshia_et_amecha":
-                if (!OpeningMenu.special_day.equals("hoshana rba")) {
+                if (!OpeningMenu.special_day.equals("hoshanaRaba")) {
                     fillText(R.raw.a_shachrit_sukkot_hoshanot_hoshia_et_amecha, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -1388,7 +1388,7 @@ public class SfardShachrit extends TfilaText {
                 break;
             case "s_shachrit_shir_shel_yom_no_mosaf":
                 if (OpeningMenu.special_day.equals("tisha b'av")||OpeningMenu.rosh_hodesh|| OpeningMenu.special_day.equals("hol " +
-                        "hamoed pessach")|| OpeningMenu.special_day.equals("hol hamoed sukkot")||OpeningMenu.special_day.equals("hoshana rba")) {
+                        "hamoed pessach")|| OpeningMenu.special_day.equals("hol hamoed sukkot")||OpeningMenu.special_day.equals("hoshanaRaba")) {
                     break;
                 }
                 switch (OpeningMenu.day_of_week) {
