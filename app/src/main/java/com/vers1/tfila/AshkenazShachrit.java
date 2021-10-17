@@ -815,16 +815,14 @@ public class AshkenazShachrit extends TfilaText {
             case "a_shacharit_shabat_nishmat_ishtabach":
                 if (OpeningMenu.special_day.equals("shabat")|| OpeningMenu.special_day.equals("hoshanaRaba")|| OpeningMenu.special_day.equals("yom hazmaut")) {
                     fillText(R.raw.a_shachrit_shabat_nishmat_ishtabach, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw._);
+                    audio_index++;
                 }
                 break;
             case "a_shachrit_ishtabach_ragil":
-                if (!OpeningMenu.day_of_week.equals("saturday") && !(OpeningMenu.special_day.equals("shabat")|| OpeningMenu.special_day.equals("hoshanaRaba")|| OpeningMenu.special_day.equals("yom hazmaut"))) {//theres another days i geuss
                     fillText(R.raw.a_shachrit_ishtabach_ragil, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.a_shachrit_ishtabach_ragil_);
                     audio_index++;
-                }
                 break;
             case "a_shachrit_shir_hamalot_mimamakim":
                 if (OpeningMenu.aseret_yemei_tshova || OpeningMenu.special_day.equals("hoshanaRaba")) {
