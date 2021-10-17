@@ -1,6 +1,10 @@
+~השקמת הבוקר~
 s_shacharit_birkot_hashachar_1()
+~ברכות השחר~
 s_shacharit_birkot_hashachar_2()
+~קבלת עול מלכות שמיים וקרבנות~
 s_shacharit_birkot_hashachar_3()
+~רבי ישמעאל אומר~
 s_shacharit_birkot_hashachar_4()
 
 
@@ -21,13 +25,11 @@ s_shacharit_birkot_hashachar_4()
 נָגִילָה וְנִשמְחָה בָּךְ. מַהֵר אֱהוב כִּי בָא מועֵד וְחָנֵנוּ כִּימֵי עולָם:?
 
 
-לוודא אם באמת אומרים פה ידי נפש
+לוודא אם באמת אומרים פה ידיד נפש
 </t0>
 s_shacharit_psookey_dezimra_1()
-<t0>
-בהו"ר אומרים כאן למנצח וכו' השמים מספרים וכו'
-</t0>
-
+s_shacharit_psookey_dezimra_shabbat()
+s_shacharit_psookey_dezimra_lamnatseach_binginot()
 s_shacharit_psookey_dezimra_2()
 
 a_shachrit_mizmor_letoda()

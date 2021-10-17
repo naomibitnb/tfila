@@ -1,0 +1,5 @@
+s_shacharit_psookey_dezimra_shabbat1()
+s_shacharit_psookey_dezimra_shabbat2()
+s_shacharit_psookey_dezimra_shabbat3()
+s_shacharit_psookey_dezimra_shabbat4()
+s_shacharit_psookey_dezimra_shabbat5()

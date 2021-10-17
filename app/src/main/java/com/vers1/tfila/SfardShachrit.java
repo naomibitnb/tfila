@@ -348,6 +348,51 @@ public class SfardShachrit extends TfilaText {
                     stopRed(byteArrayOutputStream);
                 }
                 break;
+
+            case "s_shacharit_psookey_dezimra_shabbat":
+                if (!(OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
+                    fillText(R.raw.s_shacharit_psookey_dezimra_lamnatseach_binginot, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shacharit_psookey_dezimra_shabbat1":
+                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                    fillText(R.raw.s_shacharit_psookey_dezimra_shabbat1, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shacharit_psookey_dezimra_shabbat2":
+                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                    fillText(R.raw.s_shacharit_psookey_dezimra_shabbat2, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shacharit_psookey_dezimra_shabbat3":
+                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                    fillText(R.raw.s_shacharit_psookey_dezimra_shabbat3, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shacharit_psookey_dezimra_shabbat4":
+                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                    fillText(R.raw.s_shacharit_psookey_dezimra_shabbat4, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shacharit_psookey_dezimra_shabbat5":
+                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                    fillText(R.raw.s_shacharit_psookey_dezimra_shabbat5, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
+
             case "a_shachrit_ayt_zochreno":
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);

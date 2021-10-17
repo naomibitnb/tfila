@@ -7,8 +7,6 @@ a_shachrit_sound_26()
 </t0>
 
 ~עמידה~
-@עמידה@
-
 a_mincha_amida_1()
 
 a_shachrit_amida_7()

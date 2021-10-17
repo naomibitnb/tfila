@@ -70,19 +70,17 @@ public class AshkenazShachrit extends TfilaText {
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
                 byteArrayOutputStream.reset();
                 break;
-
-            case "חזרת השץ":
-            case "הלל":
-            case "הפטרה":
-            case "מגילת אסתר":
-            case "חצי קדיש":
-            case "קדיש תתקבל":
-            case "קדיש":
-            case "תיבת טקסט חדשה":
-
-                TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
-                byteArrayOutputStream.reset();
-                break;
+//            case "חזרת השץ":
+//            case "הלל":
+//            case "הפטרה":
+//            case "מגילת אסתר":
+//            case "חצי קדיש":
+//            case "קדיש תתקבל":
+//            case "קדיש":
+//            case "תיבת טקסט חדשה":
+//                TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
+//                byteArrayOutputStream.reset();
+//                break;
             case "a_shachrit_wich_maftir":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
                     fillText(R.raw.shachrit_pessach_kria_batora_maftir, byteArrayOutputStream, ll);
