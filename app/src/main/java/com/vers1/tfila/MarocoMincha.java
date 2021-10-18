@@ -110,8 +110,6 @@ public class MarocoMincha extends TfilaText {
                 break;
             case "e_shachrit_hechi_kadish":
                 fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
                 break;
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
@@ -362,20 +360,26 @@ public class MarocoMincha extends TfilaText {
 
             case "e_shachrit_titkabal_kadish_no_tachanoon":
                 if (!OpeningMenu.mincha_no_tachanoon.equals("")) {
-                    fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    if(!OpeningMenu.aseret_yemei_tshova){
+                        fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+                    }else{
+                        fillText(R.raw.m_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
+                    }
                 }
                 break;
             case "m_shachrit_titkabal_kadish":
-                fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(!OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+                }else{
+                    fillText(R.raw.m_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
+                }
                 break;
             case "m_kadish_al_israel":
-                fillText(R.raw.m_kadish_al_israel, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(!OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.m_kadish_al_israel, byteArrayOutputStream, ll);
+                }else{
+                    fillText(R.raw.m_kadish_al_israel_ayt, byteArrayOutputStream, ll);
+                }
                 break;
             case "aseret_yemei_tshova_ha":
                 if (OpeningMenu.aseret_yemei_tshova) {
@@ -426,11 +430,11 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_kadish_yehe_shlama":
-                startRed(byteArrayOutputStream);
-                fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
-                stopRed(byteArrayOutputStream);
+                if(!OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
+                }else{
+                    fillText(R.raw.e_shachrit_kadish_yehe_shlama_ayt, byteArrayOutputStream, ll);
+                }
                 break;
             case "m_mincha_tanit_chibor_kria_batora":
                 if (OpeningMenu.special_day.equals("tisha b'av")||OpeningMenu.special_day.equals(

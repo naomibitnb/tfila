@@ -293,9 +293,12 @@ public class EdotMizrachArvit extends TfilaText {
                 //audio_index++;
                 break;
             case "e_kadish_al_israel":
-                fillText(R.raw.e_kadish_al_israel, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(!OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.e_kadish_al_israel, byteArrayOutputStream, ll);
+                }
+                else{
+                    fillText(R.raw.e_kadish_al_israel_ayt, byteArrayOutputStream, ll);
+                }
                 break;
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
@@ -462,14 +465,18 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "e_shachrit_titkabal_kadish":
-                fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(!OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+                } else{
+                    fillText(R.raw.e_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
+                }
                 break;
             case "e_shachrit_kadish_yehe_shlama":
-                fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(!OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
+                } else{
+                    fillText(R.raw.e_shachrit_kadish_yehe_shlama_ayt, byteArrayOutputStream, ll);
+                }
                 break;
             case "megilat_ester":
                 if (OpeningMenu.next_day_special_day.equals("purim")||OpeningMenu.next_day_special_day.equals("megilat ester")) {
@@ -503,8 +510,11 @@ public class EdotMizrachArvit extends TfilaText {
                 break;
 
             case "e_arvit_purim_titkabal_kadish_no_titkabal":
-                fillText(R.raw.e_shachrit_titkabal_kadish_no_titkabal, byteArrayOutputStream, ll);
-                break;
+                if(!OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.e_shachrit_titkabal_kadish_no_titkabal, byteArrayOutputStream, ll);
+                } else{
+                    fillText(R.raw.e_shachrit_titkabal_kadish_no_titkabal_ayt, byteArrayOutputStream, ll);
+                }                break;
             case "arvit_veata_kadosh_purim_achrei_kriat_megila":
                 fillText(R.raw.arvit_veata_kadosh_purim_achrei_kriat_megila, byteArrayOutputStream, ll);
                 break;
@@ -527,32 +537,7 @@ public class EdotMizrachArvit extends TfilaText {
                 for (byte b : temp) {
                     byteArrayOutputStream.write(b);
                 }
-//                for (int i = 0; i < OpeningMenu.sfirat_haomer_a.length(); i++) {
-//                    char c = (char) OpeningMenu.sfirat_haomer_a.charAt(i);
-//                    byte [] vOut = new byte[]{(byte)c};
-////                    byte[] d = (byte[])c;  // d = 0x0000FFFF
-//                    byteArrayOutputStream.write(vOut,0,vOut.length);
-//                }
                 break;
-
-//            case "e_shachrit_ayt_mi_camocha":
-//                if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
-//                    startRed(byteArrayOutputStream);
-//                    fillText(R.raw.e_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
-//                    audio_id_list.add(R.raw.e_shachrit_ayt_mi_camocha_);
-//                    audio_index++;
-//                    stopRed(byteArrayOutputStream);
-//                }
-//                break;
-//            case "a_shachrit_amida_7":
-//                audio_index++;
-//                fillText(R.raw.a_shachrit_amida_7, byteArrayOutputStream, ll);
-//                audio_id_list.add(R.raw.a_shachrit_amida_7_);
-//                break;
-
-
-
-
 
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;

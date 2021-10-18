@@ -12,7 +12,6 @@ e_birkot_hashachar_5()
 
 
 e_kadish_al_israel()
-
 פסוקי דזמרה::
 e_psookey_dezimra_1()
 e_aromimcha()
@@ -210,7 +209,6 @@ e_shachrit_kadish_yehe_shlama()
 e_end_5()
 
 e_kadish_al_israel()
-
 ואומר - (רַבָּנָן.) בָּרְכוּ אֶת ה' הַמְברָךְ:?
 ועונים הקהל - בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד:?
 וחוזר - בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
@@ -222,7 +220,6 @@ e_end_7()
 
 
 e_shachrit_kadish_yehe_shlama()
-
 e_end_8()
 
 @סיום התפילה@

@@ -8,7 +8,6 @@ e_birkot_hashachar_3()
 e_birkot_hashachar_4()
 m_birkot_hashachar_3()
 
-
 פסוקי דזמרה::
 e_psookey_dezimra_1()
 

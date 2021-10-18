@@ -22,7 +22,7 @@ public class tfilaApp extends Application {
         super.onCreate();
 
         info = new UserInfoStore(this);
-        fetchZmanim();
+//        fetchZmanim();
     }
 
     private void fetchZmanim() {

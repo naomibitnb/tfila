@@ -349,9 +349,16 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
 
-            case "s_shacharit_psookey_dezimra_shabbat":
+            case "s_shacharit_psookey_dezimra_lamnatseach_binginot":
                 if (!(OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
                     fillText(R.raw.s_shacharit_psookey_dezimra_lamnatseach_binginot, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "s_shacharit_psookey_dezimra_shabbat":
+                if ((OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
+                    fillText(R.raw.s_shacharit_psookey_dezimra_shabbat, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }

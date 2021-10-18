@@ -172,13 +172,14 @@ public class MarocoArvit extends TfilaText {
                 break;
             case "e_shachrit_hechi_kadish":
                 fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+
                 break;
             case "m_kadish_al_israel":
-                fillText(R.raw.m_kadish_al_israel, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.m_kadish_al_israel_ayt, byteArrayOutputStream, ll);
+                }else{
+                    fillText(R.raw.m_kadish_al_israel, byteArrayOutputStream, ll);
+                }
                 break;
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
@@ -340,14 +341,18 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_shachrit_titkabal_kadish":
-                fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.m_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
+                }else{
+                    fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+                }
                 break;
             case "e_shachrit_kadish_yehe_shlama":
-                fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.e_shachrit_kadish_yehe_shlama_ayt, byteArrayOutputStream, ll);
+                }else{
+                    fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
+                }
                 break;
             case "megilat_ester":
                 if (OpeningMenu.next_day_special_day.equals("purim")||OpeningMenu.next_day_special_day.equals("megilat ester")) {

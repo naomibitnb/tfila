@@ -754,17 +754,14 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_hechi_kadish":
-                if (true) {
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
-                }
                 break;
             case "e_shachrit_kadish_yehe_shlama":
-                if (true) {
+                if(!OpeningMenu.aseret_yemei_tshova){
                     fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                }
+                else{
+                    fillText(R.raw.e_shachrit_kadish_yehe_shlama_ayt, byteArrayOutputStream, ll);
                 }
                 break;
             case "e_shachrit_achrei_amida_hechi_kadish":
@@ -780,19 +777,32 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_kadish_al_israel":
-                fillText(R.raw.e_kadish_al_israel, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(!OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.e_kadish_al_israel, byteArrayOutputStream, ll);
+                }
+                else{
+                    fillText(R.raw.e_kadish_al_israel_ayt, byteArrayOutputStream, ll);
+                }
                 break;
             case "e_shachrit_titkabal_kadish":
-                fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                if(OpeningMenu.aseret_yemei_tshova){
+                    fillText(R.raw.e_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
+                }
+                else{
+                    fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+
+                }
                 break;
             case "e_shachrit_titkabal_kadish_no_mosaf":
                 if (!(OpeningMenu.rosh_hodesh || OpeningMenu.special_day.equals("hol " +
                         "hamoed pessach") || OpeningMenu.special_day.equals("hol hamoed sukkot"))) {
-                    fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+                    if(OpeningMenu.aseret_yemei_tshova){
+                        fillText(R.raw.e_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
+                    }
+                    else{
+                        fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+
+                    }
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
@@ -803,25 +813,24 @@ public class EdotMizrachShachrit extends TfilaText {
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 } else {
-                    fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    if(OpeningMenu.aseret_yemei_tshova){
+                        fillText(R.raw.e_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
+                    }
+                    else{
+                        fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
+                    }
                 }
                 break;
             case "a_shachrit_ayt_derabanan_kadish":
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_derabanan_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_derabanan_kadish_ragil":
                 if (!OpeningMenu.aseret_yemei_tshova) {
                     fillText(R.raw.a_shachrit_derabanan_kadish_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "e_shachrit_kria_batora":
