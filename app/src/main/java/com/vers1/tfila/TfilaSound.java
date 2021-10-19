@@ -114,8 +114,12 @@ public abstract class TfilaSound extends TfilaShared {
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
         int index = 0;
-        for (TextView text : text_views_list) {
+        for (String text : text_views_title_list) {
             if(index >= text_views_title_list.size()){
+                continue;
+            }
+            if(text.equals("tilda")){
+                index++;
                 continue;
             }
             MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));

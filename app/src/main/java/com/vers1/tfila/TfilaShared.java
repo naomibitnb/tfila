@@ -2,8 +2,8 @@ package com.vers1.tfila;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.AssetFileDescriptor;
 import android.media.MediaPlayer;
 import android.os.Build;
 import android.os.Bundle;
@@ -11,9 +11,6 @@ import android.os.Handler;
 import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.text.Html;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -23,7 +20,6 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.view.menu.MenuBuilder;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -45,6 +41,9 @@ public abstract class TfilaShared extends AppCompatActivity {
     static List<String> text_views_title_list;
     static List<TextView> text_views_list;
     static List<Integer> audio_id_list;
+    static List<AssetFileDescriptor> audio_id_list2;
+    String hazan;
+
     static List<Integer> audio_index_jump_list;
     boolean writeTfila = true;
     tfilaApp app;
@@ -78,7 +77,7 @@ public abstract class TfilaShared extends AppCompatActivity {
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
-    public void play(final View v) {
+    public void play(final View v){
         // *************added by Ittai*************
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
@@ -86,18 +85,33 @@ public abstract class TfilaShared extends AppCompatActivity {
         vw = v;
         wakeLock.acquire();
 
-        if (player == null) {
-            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
-//            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
-            player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
+//        if (player == null) {
+//            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
+//
+////            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
+//            player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
+//
+//            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+//                @Override
+//                public void onCompletion(MediaPlayer mp) {
+//                    stopPlayer(v);
+//                }
+//            });
+//        }
+//        player.start();
 
-            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-                @Override
-                public void onCompletion(MediaPlayer mp) {
-                    stopPlayer(v);
-                }
-            });
+        if (player == null) {
+            AssetFileDescriptor afd = audio_id_list2.get(current_audio_index);
+            player = new MediaPlayer();
+            try{
+                player.setDataSource(afd.getFileDescriptor(),afd.getStartOffset(),afd.getLength());
+                player.prepare();
+            }catch (Exception e){
+                e.printStackTrace();
+            }
+
         }
+
         player.start();
     }
 
@@ -129,7 +143,7 @@ public abstract class TfilaShared extends AppCompatActivity {
     }
 
     @RequiresApi(api = Build.VERSION_CODES.M)
-    private void stopPlayer(View v) {
+    private void stopPlayer(View v) throws IOException {
         if (player != null) {
             player.release();
             player = null;
@@ -217,7 +231,6 @@ public abstract class TfilaShared extends AppCompatActivity {
      */
     public TextView TextCreating(final String text, final String name, final LinearLayout ll, final Context context) {
         final TextView[] tv = new TextView[1];
-
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
         mHandler.post(new Runnable() {
@@ -262,7 +275,7 @@ public abstract class TfilaShared extends AppCompatActivity {
 
 
     public abstract void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
-                                      LinearLayout ll);
+                                      LinearLayout ll) throws IOException;
 
     public void endChunkFeature(ByteArrayOutputStream byteArrayOutputStream){
         byteArrayOutputStream.write('<');
@@ -472,7 +485,8 @@ public abstract class TfilaShared extends AppCompatActivity {
         }
         b.reset();
         setTextSettings(byteArrayOutputStream);
-        TextCreating(byteArrayOutputStream.toString(), "תיבת טקסט חדשה", ll, TfilaShared.this);
+        TextCreating(byteArrayOutputStream.toString(), "tilda", ll, TfilaShared.this);
+        audio_index_jump_list.add(audio_index);
         byteArrayOutputStream.reset();
         return inputStream.read();
     }

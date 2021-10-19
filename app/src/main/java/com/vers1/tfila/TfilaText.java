@@ -41,9 +41,13 @@ public abstract class TfilaText extends TfilaShared {
     @SuppressLint("RestrictedApi")
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
-        int index = 0;
-        for (TextView text : text_views_list) {
-            if(index >= text_views_title_list.size()){
+        int index = 0, tilda_index = 0;
+        for (String text : text_views_title_list) {
+            if(tilda_index >= text_views_title_list.size()){
+                continue;
+            }
+            if(text.equals("tilda")){
+                index++;
                 continue;
             }
             MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
@@ -89,7 +93,6 @@ public abstract class TfilaText extends TfilaShared {
             }
             else{
                 sv.scrollTo(0, (int) text_views_list.get(id+1).getY());
-
             }
             if(ChooseMinyanYahid.sound){
                 current_audio_index = audio_index_jump_list.get(id);
