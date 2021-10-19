@@ -290,7 +290,7 @@ public class AshkenazMinchaSound extends TfilaText {
             case "a_shachrit_regular_ata_kadosh":
                 if (!OpeningMenu.aseret_yemei_tshova) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
-                    audio_id_list2.add(this.getAssets().openFd("gabi"+"/"+"a_shachrit_regular_ata_kadosh_"+".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_regular_ata_kadosh_"+".mp3"));
                     audio_id_list.add(R.raw.a_shachrit_regular_ata_kadosh_);
                     audio_index++;
                 }
