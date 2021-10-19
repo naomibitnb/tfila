@@ -42,7 +42,7 @@ public abstract class TfilaShared extends AppCompatActivity {
     static List<TextView> text_views_list;
     static List<Integer> audio_id_list;
     static List<AssetFileDescriptor> audio_id_list2;
-    String hazan;
+    String hazan = "ittai";
 
     static List<Integer> audio_index_jump_list;
     boolean writeTfila = true;
@@ -88,7 +88,7 @@ public abstract class TfilaShared extends AppCompatActivity {
 //        if (player == null) {
 //            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
 //
-////            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
+//            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
 //            player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
 //
 //            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
@@ -106,9 +106,22 @@ public abstract class TfilaShared extends AppCompatActivity {
             try{
                 player.setDataSource(afd.getFileDescriptor(),afd.getStartOffset(),afd.getLength());
                 player.prepare();
+                player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
+
+                player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+                    @Override
+                    public void onCompletion(MediaPlayer mp) {
+                        try {
+                            stopPlayer(v);
+                        } catch (IOException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                });
             }catch (Exception e){
                 e.printStackTrace();
             }
+
 
         }
 
