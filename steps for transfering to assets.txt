@@ -1,4 +1,5 @@
-1.initialize audio_id_list2
-2. push birkot hashahar
+1.initialize audio_id_list2.
+2. push birkot hashahar.
+3. update default hazan.
 3. add something along this to all cases:
        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_arvit_shma_3_"+".mp3"));

@@ -42,7 +42,7 @@ public abstract class TfilaShared extends AppCompatActivity {
     static List<TextView> text_views_list;
     static List<Integer> audio_id_list;
     static List<AssetFileDescriptor> audio_id_list2;
-    String hazan = "ittai";
+    String hazan;
 
     static List<Integer> audio_index_jump_list;
     boolean writeTfila = true;
