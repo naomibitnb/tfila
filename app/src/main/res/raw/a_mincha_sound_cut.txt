@@ -1,5 +1,5 @@
 ~אשרי~
-a_shachrit_sound_26()
+a_ashrey()
 
 <t0>
 כאן להכניס את הקריאה בתורה אם רוצים ביחיד עם השמעה רק הקריאה עצמה
@@ -75,10 +75,10 @@ a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
 
-~תחנון~
-
+~אבינו מלכנו~
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
+~תחנון~
 a_shachrit_tachanoon_no_sheni_hamishi_yahid()
 ~עלינו~
 a_shachrit_sound_30()

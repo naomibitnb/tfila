@@ -1,20 +1,44 @@
 @התחלת התפילה@
+~השקמת הבוקר~
 a_shachrit_birkot_hashahar_1()
+~ברכות השחר~
 a_shachrit_birkot_hashahar_2()
+~קבלת עול מלכות שמים~
+a_shachrit_birkot_hashahar_3()
+~ברוך שאמר~
 a_shachrit_barooch_sheamar_3()
+~הודו~
+a_shachrit_hodu()
+~פסוקי דזימרא מורחב להשוענה רבה וחגי אייר~
 a_shachrit_shabat_psokei_dezimra()
+
+~מזמור לתודה, ויהי כבוד~
 a_shachrit_mizmor_letoda()
 a_shachrit_yehi_cvod_4()
-a_shachrit_ashrei_ishtabach_5()
+~אשרי~
+a_ashrey()
+~הללויה(שניים ראשונים)~
+a_haleluyah1()
+~הללויה(שלוש אחרונים)~
+a_haleluyah2()
+~ברוך ה' לעולם, ויברך דוד~
+a_barooch_veyivarech_david()
+~שירת הים~
+a_shirat_hayam()
+~נשמת כל חי(בימים מיוחדים)~
 a_shachrit_shabat_nishmat_ishtabach()
+~ישבתח~
 a_shachrit_ishtabach_ragil()
+~שיר למעלות ממעמקים~
 a_shachrit_shir_hamalot_mimamakim()
+~ברכות שמע~
 a_shacharit_birkot_shma_yahid_1()
+~קריאת שמע~
 s_shacharit_birkot_shma_yahid_2()
+~אמת ויציב עד גאל ישראל~
 a_shacharit_birkot_shma_yahid_3()
 
-
-
+~עמידה~
 a_shachrit_amida_7()
 
 a_shachrit_ayt_zochreno()
@@ -75,20 +99,22 @@ a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
 
-
 a_shachrit_hol_hamoed_sukkot_netilat_lolav()
+~הלל~
 a_shachrit_halel_half()
 a_shachrit_halel_shalem()
-
+~אבינו מלכנו~
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
-
+~תחנון~
 a_shachrit_tachanoon_no_sheni_hamishi_yahid()
 a_shachrit_tachanoon_sheni_hamishi()
 <t0>
 כאן להכניס את הקריאה בתורה אם רוצים ביחיד עם השמעה רק הקריאה עצמה
 </t0>
-a_shachrit_sound_26()
+~אשרי~
+a_ashrey()
+~למנצח, ובא לציון~
 a_shachrit_lamenacheach_yancha()
 a_shachrit_sound_27()
 
@@ -96,22 +122,23 @@ a_shachrit_sound_27()
 ביום רגיל למה יש סיומת של ה' אדונ מה אדיר שמך...כי מעולם המה
 </t0>
 
-
+~מוסף~
 a_shachrit_rosh_hodesh_mosaf_yahid()
 a_shachrit_hol_hamoed_pessach_mosaf_yahid()
 a_shachrit_hol_hamoed_succot_mosaf_yahid()
 a_shachrit_sukkot_hoshanot()
 
-
+~עלינו לשבת~
 a_shachrit_sound_30()
-
+~שיר של יום~
 שיר של יום::
 @שיר של יום@
 a_shachrit_shir_shel_yom()
 a_shachrit_rosh_hodesh_barchi_nafshi()
 ??
-
+~לדוד ה' אורי וישעי~
 a_shachrit_ledavid_ori()
+~אין כאלוקינו~
 a_shachrit_sound_31()
 
 @סיום התפילה@

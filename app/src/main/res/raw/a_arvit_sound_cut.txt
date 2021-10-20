@@ -1,10 +1,13 @@
 @התחלת התפילה@
+~מזמורים ליל יום העצמאות~
 arvit_mizmorim_leil_yom_hazmaut()
-
+~ברכות שמע~
 a_arvit_shma_1()
+~קריאת שמע~
 s_shacharit_birkot_shma_yahid_2()
+~אמת ואמונה~
 a_arvit_shma_3()
-
+~עמידה~
 a_shachrit_amida_7()
 
 a_shachrit_ayt_zochreno()
@@ -55,12 +58,14 @@ a_shachrit_amida_24()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
+~ויהי נעם~
 a_arvit_mochash_vihi_noam()
 
 
-
+~ספירת העומר~
 a_sfirat_haomer()
-
+~עלינו~
 a_shachrit_sound_30()
+~לדוד ה' אורי וישעי~
 a_shachrit_ledavid_ori()
 @סיום התפילה@

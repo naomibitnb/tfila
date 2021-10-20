@@ -107,10 +107,10 @@ public class AshkenazMinchaSound extends TfilaText {
             case "black":
                 stopRed(byteArrayOutputStream);
                 break;
-            case "a_shachrit_sound_26":
-                audio_id_list.add(R.raw.a_shachrit_sound_26_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_sound_26_.mp3"));
-                fillText(R.raw.a_shachrit_sound_26, byteArrayOutputStream, ll);
+            case "a_ashrey":
+                audio_id_list.add(R.raw.a_ashrey_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_ashrey_.mp3"));
+                fillText(R.raw.a_ashrey, byteArrayOutputStream, ll);
                 audio_index++;
 
                 break;

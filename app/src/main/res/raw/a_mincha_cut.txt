@@ -1,4 +1,4 @@
-a_shachrit_sound_26()
+a_ashrey()
 
 a_shachrit_hechi_kadish_no_ayt()
 a_shachrit_ayt_hechi_kadish()

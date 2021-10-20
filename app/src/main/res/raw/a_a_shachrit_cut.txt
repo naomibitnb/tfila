@@ -564,7 +564,7 @@ a_shachrit_ayt_hechi_kadish()
 a_shachrit_kria_batora()
 
 megilat_ester()
-a_shachrit_sound_26()
+a_ashrey()
 
 
 a_shachrit_lamenacheach_yancha()
