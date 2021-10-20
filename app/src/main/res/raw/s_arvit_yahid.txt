@@ -1,14 +1,17 @@
+~מזמורים לליל יום העצמאות~
 arvit_mizmorim_leil_yom_hazmaut()
+~שיר המעלות, הושיעה~
 s_arvit_1()
 
-
+~ברכות שמע~
 s_arvit_2()
 
 s_arvit_3()
-
+~קריאת שמע~
 s_shacharit_birkot_shma_yahid_2()
+~אמת ואמונה~
 s_arvit_4()
-
+~עמידה~
 @עמידה@
 תפילת העמידה::
 s_amida_2()
@@ -57,14 +60,17 @@ s_amida_17()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 s_amida_18()
-
+~ויהי נעם~
 s_arvit_mochash_vihi_noam()
+~הלל(יום העצמאות)~
 s_arvit_halel_leil_yom_hazmaut()
 
 megilat_ester()
+~שיר למעלות~
 s_arvit_5()
-
+~ספירת העומר~
 s_sfirat_haomer()
+~עלינו~
 s_shacharit_end_4()
 arvit_ani_mamin_leil_yom_hazmaut()
 @סיום התפילה@

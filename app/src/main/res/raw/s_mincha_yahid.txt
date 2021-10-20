@@ -1,8 +1,8 @@
+~אשרי~
+a_ashrey()
 
-s_shacharit_end_1()
-
-@אשרי יושבי@
-
+~עמידה~
+@עמידה@
 תפילת העמידה::
 s_amida_2()
 a_shachrit_ayt_zochreno()
@@ -55,15 +55,14 @@ s_amida_17()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 s_amida_18()
-@עמידה@
 
-
+~תחנון~
 s_shachrit_tachanoon_nefilat_apaim()
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 s_shachrit_tachanoon_end_everyday()
-
+~עלינו~
 s_shacharit_end_4()
-
+~לדוד ה' אורי וישעי~
 s_shachrit_ledavid_ori()
 @סיום התפילה@

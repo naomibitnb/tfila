@@ -164,6 +164,11 @@ public class SfardMincha extends TfilaText {
             case "black":
                 stopRed(byteArrayOutputStream);
                 break;
+            case "a_ashrey":
+                fillText(R.raw.a_ashrey, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
             case "s_amida_1":
                 fillText(R.raw.s_amida_1, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);

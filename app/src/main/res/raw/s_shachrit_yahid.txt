@@ -8,8 +8,6 @@ s_shacharit_birkot_hashachar_3()
 s_shacharit_birkot_hashachar_4()
 
 
-
-
 <t0>
 יְדִיד נֶפֶשׁ אָב הָרַחֲמָן. מְשׁוךְ עַבְדְךָ אֶל רְצונֶךָ. יָרוּץ עַבְדְּךָ כְּמו אַיָּל.
 יִשְׁתַּחֲוֶה אֶל מוּל הֲדָרֶךָ. יֶעֱרַב לו יְדִידותֶיךָ. מִנּופֶת צוּף וְכָל טָעַם:?
@@ -27,22 +25,43 @@ s_shacharit_birkot_hashachar_4()
 
 לוודא אם באמת אומרים פה ידיד נפש
 </t0>
+~הודו, מזמור שיר חנוכת הבית, הושיענו~
 s_shacharit_psookey_dezimra_1()
+~פסוקי דזמרה מורחבים לימים מיוחדים~
 s_shacharit_psookey_dezimra_shabbat()
+~למנצח בנגינות~
 s_shacharit_psookey_dezimra_lamnatseach_binginot()
+~ברוך שאמר~
 s_shacharit_psookey_dezimra_2()
 
+~מזמור לתודה, ויהי כבוד~
 a_shachrit_mizmor_letoda()
-s_shacharit_psookey_dezimra_3()
+a_shachrit_yehi_cvod_4()
 
-
+~אשרי~
+a_ashrey()
+~הללויה(שניים ראשונים)~
+a_haleluyah1()
+~הללויה(שלוש אחרונים)~
+a_haleluyah2()
+~ויברך דוד~
+s_barooch_veyivarech_david()
+~שירת הים~
+a_shirat_hayam()
+~נשמת כל חי~
+s_nishmat_ishtabash()
+~ישתבח~
+s_ishtabach_ragil()
+~שיר למעלות ממעמקים~
 a_shachrit_shir_hamalot_mimamakim()
-@אשרי יושבי@
+
+~ברכות שמע~
 s_shacharit_birkot_shma_yahid_1()
-
+~קריאת שמע~
 s_shacharit_birkot_shma_yahid_2()
+~אמת ויציב~
 s_shacharit_birkot_shma_yahid_3()
-
+~עמידה~
 תפילת העמידה::
 s_amida_2()
 a_shachrit_ayt_zochreno()
@@ -97,10 +116,12 @@ s_amida_18()
 
 
 s_shachrit_hol_hamoed_sukkot_netilat_lolav()
+~הלל~
 s_shachrit_halel_half()
 s_shachrit_halel_shalem()
+~הושענות~
 a_shachrit_sukkot_hoshanot()
-
+~תחנון~
 s_shachrit_tachanoon_nefilat_apaim()
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
@@ -111,23 +132,22 @@ s_shachrit_tachanoon_end_everyday()
 s_shachrit_shir_shel_yom_mosaf()
 
 megilat_ester()
-s_shacharit_end_1()
-
+~אשרי~
+a_ashrey()
+~למנצח, ובא לציון~
 a_shachrit_lamenacheach_yancha()
-
 s_shacharit_end_2()
 
-
+~מוסף~
 s_shachrit_rosh_hodesh_mosaf_yahid()
 s_shachrit_hh_pessach_mosaf_yahid()
 s_shachrit_hh_succot_mosaf_yahid()
-
+~בית יעקב, שיר המעלות לדוד~
 s_shachrit_end_mizmorim()
-
-
+~שיר של יום~
 s_shachrit_shir_shel_yom_no_mosaf()
-
+~פטום הקטורת~
 s_shacharit_end_3()
-
+~עלינו~
 s_shacharit_end_4()
 @סיום התפילה@

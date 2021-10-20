@@ -35,13 +35,12 @@ public class SfardArvit extends TfilaText {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sfard_arvit);
 
-        if(ChooseMinyanYahid.sound){
+        if (ChooseMinyanYahid.sound) {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
             findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
             findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        }
-        else{
+        } else {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         }
 
@@ -49,7 +48,7 @@ public class SfardArvit extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
-        LinearLayout rl=(LinearLayout) findViewById(R.id.sa);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.sa);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
@@ -58,19 +57,11 @@ public class SfardArvit extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        //audio_id_list.add(R.raw._);
-        //audio_index++;
-//        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
-//            player = MediaPlayer.create(this, audio_id_list.get(i));
-
         setTextSettings(byteArrayOutputStream);
-        if (ChooseMinyanYahid.minyan)
-        {
+        if (ChooseMinyanYahid.minyan) {
             this.fillText(R.raw.s_arvit_cut, byteArrayOutputStream, ll);
 
-        }
-        else
-        {
+        } else {
             this.fillText(R.raw.s_arvit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
                 audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
@@ -85,68 +76,7 @@ public class SfardArvit extends TfilaText {
             }
 
         }
-
-
-        //audio_id_list.add(R.raw._);
-        //audio_index++;
-//        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
-//            player = MediaPlayer.create(this, audio_id_list.get(i));
-
-
-//        findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-//            public void onClick(View v) {
-//                play(v);
-//            }
-//        });
     }
-//    public void play(final View v) {
-//        if (player == null) {
-//            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
-//            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-//                @Override
-//                public void onCompletion(MediaPlayer mp) {
-//                    stopPlayer(v);
-//                }
-//            });
-//        }
-//        player.start();
-//    }
-//    public void pause(View v) {
-//        if (player != null) {
-//            player.pause();
-//        }
-//    }
-//    public void stop(View v) {
-//        current_audio_index= 0;
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
-//    }
-//    private void stopPlayer(View v) {
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            if (current_audio_index<(audio_id_list.size()-1))
-//            {
-//                current_audio_index++;
-//                play(v);
-//            }
-//            else {
-//                current_audio_index = 0;
-//            }
-//        }
-//    }
-//    @Override
-//    protected void onStop() {
-//        super.onStop();
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
-//    }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
         switch (func) {
