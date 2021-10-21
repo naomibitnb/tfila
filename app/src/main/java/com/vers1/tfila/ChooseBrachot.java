@@ -14,23 +14,6 @@ package com.vers1.tfila;
 public class ChooseBrachot extends ActivityAncester {
 
 
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-        if (id == android.R.id.home){
-            onBackPressed();
-            return true;
-        }
-        else if(id == R.id.MainMenubutton){
-            Intent intent = new Intent(ChooseBrachot.this,
-                    OpeningMenu.class);
-            super.onOptionsItemSelected(item);
-            startActivity(intent);
-            finish();
-        }
-        return super.onOptionsItemSelected(item);
-    }
-
     @SuppressLint("RestrictedApi")
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);

@@ -10,10 +10,13 @@ import android.preference.Preference;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Toast;
+import android.widget.Toolbar;
 
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatTextView;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
@@ -23,12 +26,13 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-public class OpeningMenu extends ActivityAncester {
+public class OpeningMenu extends ActivityAncesterDiffActionBar {
     static String wich_tfila = "";
     static String wich_nosach = "";
     static String date_str;
@@ -62,7 +66,7 @@ public class OpeningMenu extends ActivityAncester {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_opening_menu);
-        setTitle("אני תפילתי");
+        setTitle("אני תפילתי  ");
         centerTitle();
          this.date_str = ChangeDates.chosen_date;
 //        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
@@ -592,5 +596,7 @@ public class OpeningMenu extends ActivityAncester {
     public Context getContext(){
         return this;
     }
+
+
 
 }

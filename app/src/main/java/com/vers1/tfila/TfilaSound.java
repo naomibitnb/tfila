@@ -66,23 +66,6 @@ import static java.lang.Character.isDigit;
 
 public abstract class TfilaSound extends TfilaShared {
 
-
-//    @Override
-//    protected void onPause() {
-//        super.onPause();
-//        if (player != null) {
-//            player.pause();
-//        }
-//    }
-
-//    @Override
-//    protected void onResume() {
-//        super.onResume();
-//        if (player != null) {
-//            player.start();
-//        }
-//    }
-
     @Override
     public void onCreateContextMenu(ContextMenu menu, View v, ContextMenu.ContextMenuInfo menuInfo) {
         super.onCreateContextMenu(menu, v, menuInfo);
@@ -103,11 +86,6 @@ public abstract class TfilaSound extends TfilaShared {
                 return super.onContextItemSelected(item);
         }
     }
-
-
-
-
-
 
 
     @SuppressLint("RestrictedApi")

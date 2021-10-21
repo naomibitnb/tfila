@@ -17,36 +17,6 @@ public class ChooseMinyanYahid extends ActivityAncester {
     static boolean sound = false;
     Intent intent;
 
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-        if (id == android.R.id.home){
-            onBackPressed();
-            return true;
-        }
-        else if(id == R.id.MainMenubutton){
-            Intent intent = new Intent(ChooseMinyanYahid.this,
-                    OpeningMenu.class);
-            super.onOptionsItemSelected(item);
-            startActivity(intent);
-            finish();
-        }
-        return super.onOptionsItemSelected(item);
-    }
-
-    @SuppressLint("RestrictedApi")
-    public boolean onCreateOptionsMenu(Menu menu) {
-        super.onCreateOptionsMenu(menu);
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.simple_action_bar, menu);
-        return true;
-    }
-
-
-
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

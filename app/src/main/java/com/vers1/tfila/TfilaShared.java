@@ -29,7 +29,7 @@ import java.util.List;
 
 import static java.lang.Character.isDigit;
 
-public abstract class TfilaShared extends ActivityAncester {
+public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
     int NO_COMMENT = -1;
     int INVISIBLE_COMMENT = 0;

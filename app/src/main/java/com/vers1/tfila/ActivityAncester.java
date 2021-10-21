@@ -62,7 +62,6 @@ public class ActivityAncester extends AppCompatActivity {
                     }
                 }
             }
-
             if(appCompatTextView != null) {
                 ViewGroup.LayoutParams params = appCompatTextView.getLayoutParams();
                 params.width = ViewGroup.LayoutParams.MATCH_PARENT;

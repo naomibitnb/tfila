@@ -15,7 +15,6 @@ package com.vers1.tfila;
 public class MarocoArvit extends TfilaText {
 
 
-
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

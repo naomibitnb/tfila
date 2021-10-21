@@ -16,32 +16,6 @@ public class PartialTfilaChooseTfila  extends ActivityAncester {
     String noosach;
 
     @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        int id = item.getItemId();
-        if (id == android.R.id.home){
-            onBackPressed();
-            return true;
-        }
-        else if(id == R.id.MainMenubutton){
-            Intent intent = new Intent(PartialTfilaChooseTfila.this,
-                    OpeningMenu.class);
-            super.onOptionsItemSelected(item);
-            startActivity(intent);
-            finish();
-        }
-        return super.onOptionsItemSelected(item);
-    }
-
-    @SuppressLint("RestrictedApi")
-    public boolean onCreateOptionsMenu(Menu menu) {
-        super.onCreateOptionsMenu(menu);
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.simple_action_bar, menu);
-        return true;
-    }
-
-
-    @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.partial_tfila_choose_tfila);
