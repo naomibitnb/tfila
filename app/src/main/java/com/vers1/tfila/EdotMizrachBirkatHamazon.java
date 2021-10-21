@@ -200,7 +200,37 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
                     fillText(R.raw.a_yesh_mosaf_migdol, byteArrayOutputStream, ll);
                 }
                 break;
+            case "e_birkat_hamazon_1":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.e_birkat_hamazon_1, byteArrayOutputStream, ll);
+                break;
+            case "e_birkat_hamazon_2":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.e_birkat_hamazon_2, byteArrayOutputStream, ll);
+                break;
+            case "e_birkat_hamazon_3":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.e_birkat_hamazon_3, byteArrayOutputStream, ll);
+                break;
+            case "e_birkat_hamazon_4":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.e_birkat_hamazon_4, byteArrayOutputStream, ll);
+                break;
+            case "e_birkat_hamazon_5":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.e_birkat_hamazon_5, byteArrayOutputStream, ll);
+                break;
             default:
+                if (func.matches("[A-Za-z0-9_]+")) return;
+                audio_index_jump_list.add(audio_index);
+                TextCreating(byteArrayOutputStream.toString(), func, ll, this);
+                byteArrayOutputStream.reset();
+                break;
         }
     }
 }

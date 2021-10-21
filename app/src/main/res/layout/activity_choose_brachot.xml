@@ -10,8 +10,9 @@ tools:context="com.vers1.tfila.ChooseBrachot">
     android:id="@+id/linearLayout"
     android:layout_width="0dp"
     android:layout_height="0dp"
-    android:background="#03A9F4"
     android:orientation="vertical"
+    android:background = "@color/background"
+
     app:layout_constraintBottom_toBottomOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
     app:layout_constraintStart_toStartOf="parent"
@@ -19,25 +20,28 @@ tools:context="com.vers1.tfila.ChooseBrachot">
 
     <Button
         android:id="@+id/ברכת_המזון"
-        style="@android:style/Widget.Button.Small"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/holo_blue_light"
+        style="@android:style/Widget.Button.Small"
+        android:background="@color/background"
+        android:textColor="@color/textColor"
         android:text="ברכת המזון" />
 
     <Button
         android:id="@+id/מעין_שלוש"
-        style="@android:style/Widget.Button.Toggle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/holo_blue_light"
+        style="@android:style/Widget.Button.Small"
+        android:background="@color/background"
+        android:textColor="@color/textColor"
         android:text="מעין שלוש" />
     <Button
         android:id="@+id/בורא_נפשות"
-        style="@android:style/Widget.Button.Toggle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@android:color/holo_blue_light"
+        style="@android:style/Widget.Button.Small"
+        android:background="@color/background"
+        android:textColor="@color/textColor"
         android:text="בורא נפשות" />
 </LinearLayout>
 

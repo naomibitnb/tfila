@@ -1,34 +1,17 @@
 
 package com.vers1.tfila;
 
-        import android.annotation.SuppressLint;
-        import android.graphics.Path;
-        import android.media.MediaPlayer;
+import android.annotation.SuppressLint;
         import android.os.Build;
         import android.os.Bundle;
-        import android.os.Handler;
-        import android.text.Html;
-        import android.view.ContextMenu;
-        import android.view.Menu;
-        import android.view.MenuInflater;
-        import android.view.MenuItem;
         import android.view.View;
         import android.widget.LinearLayout;
-        import android.widget.PopupMenu;
         import android.widget.ScrollView;
-        import android.widget.TextView;
-        import android.widget.Toast;
 
         import androidx.annotation.RequiresApi;
-        import androidx.appcompat.app.AppCompatActivity;
-        import androidx.appcompat.view.menu.MenuBuilder;
 
         import java.io.ByteArrayOutputStream;
-        import java.io.IOException;
-        import java.io.InputStream;
         import java.util.ArrayList;
-        import java.util.Date;
-        import java.util.List;
 
 
 public class AshkenazBirkatHamazon extends TfilaText {
@@ -72,17 +55,8 @@ public class AshkenazBirkatHamazon extends TfilaText {
                              LinearLayout ll) {
 
         switch (func) {
-            case "התחלת הברכה":
-            case "ובנה ירושלים":
-            case "הרחמן":
-                audio_index_jump_list.add(audio_index);
-                TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazBirkatHamazon.this);
-                byteArrayOutputStream.reset();
-                break;
             case "סיום התפילה":
             case "תיבת טקסט חדשה":
-                audio_index_jump_list.remove(audio_index_jump_list.size()-1);
-                audio_index_jump_list.add(audio_index);
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazBirkatHamazon.this);
                 byteArrayOutputStream.reset();
                 break;
@@ -216,7 +190,42 @@ public class AshkenazBirkatHamazon extends TfilaText {
                     fillText(R.raw.a_yesh_mosaf_migdol, byteArrayOutputStream, ll);
                 }
                 break;
+            case "a_birkat_hamazon_1":
+                    //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                    audio_index++;
+                    if(getIntent().getStringExtra("nosach").equals("אשכנז")){
+                        fillText(R.raw.a_birkat_hamazon_1, byteArrayOutputStream, ll);
+                    }
+                    else{
+                        fillText(R.raw.s_birkat_hamazon_1, byteArrayOutputStream, ll);
+                    }
+                break;
+            case "a_birkat_hamazon_2":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.a_birkat_hamazon_2, byteArrayOutputStream, ll);
+                break;
+            case "a_birkat_hamazon_3":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.a_birkat_hamazon_3, byteArrayOutputStream, ll);
+                break;
+            case "a_birkat_hamazon_4":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.a_birkat_hamazon_4, byteArrayOutputStream, ll);
+                break;
+            case "a_birkat_hamazon_5":
+                //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
+                audio_index++;
+                fillText(R.raw.a_birkat_hamazon_5, byteArrayOutputStream, ll);
+                break;
             default:
+                if (func.matches("[A-Za-z0-9_]+")) return;
+                audio_index_jump_list.add(audio_index);
+                TextCreating(byteArrayOutputStream.toString(), func, ll, this);
+                byteArrayOutputStream.reset();
+                break;
         }
     }
 }

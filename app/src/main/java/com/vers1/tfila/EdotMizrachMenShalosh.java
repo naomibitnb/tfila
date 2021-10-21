@@ -129,7 +129,24 @@ public class EdotMizrachMenShalosh extends TfilaText {
                     stopRed(byteArrayOutputStream);
                 }
                 break;
+            case "e_men_shalosh_1":
+                    fillText(R.raw.e_men_shalosh_1,
+                            byteArrayOutputStream, ll);
+//                    audio_id_list.add(R.raw.e_men_shalosh_sukkot_);
+//                    audio_index++;
+                break;
+            case "e_men_shalosh_2":
+                fillText(R.raw.e_men_shalosh_2,
+                        byteArrayOutputStream, ll);
+//                    audio_id_list.add(R.raw.e_men_shalosh_sukkot_);
+//                    audio_index++;
+                break;
             default:
+                if (func.matches("[A-Za-z0-9_]+")) return;
+                audio_index_jump_list.add(audio_index);
+                TextCreating(byteArrayOutputStream.toString(), func, ll, this);
+                byteArrayOutputStream.reset();
+                break;
         }
     }
 }

@@ -19,9 +19,9 @@
 
         <Button
             android:id="@+id/מניין"
-            style="@android:style/Widget.Button.Small"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            style="@android:style/Widget.Button.Small"
             android:background="@color/background"
             android:textColor="@color/textColor"
             android:text="תפילה במניין" />

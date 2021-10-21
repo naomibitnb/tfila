@@ -14,13 +14,6 @@ package com.vers1.tfila;
 public class ChooseBrachot extends ActivityAncester {
 
 
-    @SuppressLint("RestrictedApi")
-    public boolean onCreateOptionsMenu(Menu menu) {
-        super.onCreateOptionsMenu(menu);
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.simple_action_bar, menu);
-        return true;
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,11 +27,13 @@ public class ChooseBrachot extends ActivityAncester {
                 if (OpeningMenu.wich_nosach.equals("אשכנז"))
                 {
                     Intent intent = new Intent(ChooseBrachot.this, AshkenazBirkatHamazon.class);
+                    intent.putExtra("nosach",OpeningMenu.wich_nosach);
                     startActivity(intent);
                 }
                 else if (OpeningMenu.wich_nosach.equals("ספרד"))
                 {
                         Intent intent = new Intent(ChooseBrachot.this, AshkenazBirkatHamazon.class);
+                        intent.putExtra("nosach",OpeningMenu.wich_nosach);
                         startActivity(intent);
                 }
                 else if (OpeningMenu.wich_nosach.equals("עדות המזרח"))
@@ -46,7 +41,7 @@ public class ChooseBrachot extends ActivityAncester {
                     Intent intent = new Intent(ChooseBrachot.this, EdotMizrachBirkatHamazon.class);
                     startActivity(intent);
                 }
-                else if (OpeningMenu.wich_nosach.equals("מרוקאי"))
+                else if (OpeningMenu.wich_nosach.equals("מרוקו"))
                 {
                     Intent intent = new Intent(ChooseBrachot.this, EdotMizrachBirkatHamazon.class);
                     startActivity(intent);
@@ -71,7 +66,7 @@ public class ChooseBrachot extends ActivityAncester {
                     Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
                     startActivity(intent);
                 }
-                else if (OpeningMenu.wich_nosach.equals("מרוקאי"))
+                else if (OpeningMenu.wich_nosach.equals("מרוקו"))
                 {
                     Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
                     startActivity(intent);

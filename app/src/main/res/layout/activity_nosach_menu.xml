@@ -47,7 +47,7 @@
                 android:text="עדות המזרח"
                 />
             <Button
-                android:id="@+id/מרוקאי"
+                android:id="@+id/מרוקו"
                 style="@android:style/Widget.Button.Small"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -107,7 +107,7 @@
 <!--            app:layout_constraintTop_toTopOf="parent" />-->
 
 <!--        <Button-->
-<!--            android:id="@+id/מרוקאי"-->
+<!--            android:id="@+id/מרוקו"-->
 <!--            android:layout_width="127dp"-->
 <!--            android:layout_height="138dp"-->
 <!--            android:layout_marginStart="140dp"-->
@@ -115,7 +115,7 @@
 <!--            android:layout_marginTop="60dp"-->
 <!--            android:background="@drawable/maroco"-->
 <!--            android:shadowColor="#3F51B5"-->
-<!--            android:text="מרוקאי"-->
+<!--            android:text="מרוקו"-->
 <!--            android:textColor="@color/colorPrimaryDark"-->
 <!--            android:textSize="36sp"-->
 <!--            app:layout_constraintStart_toStartOf="parent"-->

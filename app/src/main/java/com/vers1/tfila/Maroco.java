@@ -19,7 +19,7 @@ public class Maroco extends ActivityAncester {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setTitle("מרוקו");
         centerTitle();
-        OpeningMenu.wich_nosach = "מרוקאי";
+        OpeningMenu.wich_nosach = "מרוקו";
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 OpeningMenu.wich_tfila = "שחרית";

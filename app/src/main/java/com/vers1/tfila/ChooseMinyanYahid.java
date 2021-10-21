@@ -55,7 +55,7 @@ public class ChooseMinyanYahid extends ActivityAncester {
 
                     }
                 }
-                if (OpeningMenu.wich_nosach.equals("מרוקאי"))
+                if (OpeningMenu.wich_nosach.equals("מרוקו"))
                 {
                     switch (OpeningMenu.wich_tfila) {
                         case "שחרית":
@@ -147,7 +147,7 @@ public class ChooseMinyanYahid extends ActivityAncester {
                             break;
                     }
                 }
-                else if (OpeningMenu.wich_nosach.equals("מרוקאי"))
+                else if (OpeningMenu.wich_nosach.equals("מרוקו"))
                 {
                     switch (OpeningMenu.wich_tfila) {
                         case "שחרית":
@@ -236,7 +236,7 @@ public class ChooseMinyanYahid extends ActivityAncester {
 
                     }
                 }
-                else if (OpeningMenu.wich_nosach.equals("מרוקאי"))
+                else if (OpeningMenu.wich_nosach.equals("מרוקו"))
                 {
                     switch (OpeningMenu.wich_tfila) {
                         case "שחרית":

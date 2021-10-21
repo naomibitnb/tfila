@@ -44,10 +44,10 @@ public class NosachMenu extends ActivityAncester {
                 startActivity(intent);
             }
         });
-        findViewById(R.id.מרוקאי).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.מרוקו).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-                OpeningMenu.wich_nosach = "מרוקאי";
+                OpeningMenu.wich_nosach = "מרוקו";
                 Intent intent = new Intent(NosachMenu.this, Maroco.class);
                 startActivity(intent);
             }

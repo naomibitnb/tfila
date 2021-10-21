@@ -45,7 +45,7 @@ public class PartialTfilaChooseNoosach extends ActivityAncester {
                 startActivity(intent);
             }
         });
-        findViewById(R.id.מרוקאי).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.מרוקו).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(PartialTfilaChooseNoosach.this, PartialTfilaChooseTfila.class);

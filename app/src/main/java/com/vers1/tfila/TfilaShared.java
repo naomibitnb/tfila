@@ -52,7 +52,6 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     PowerManager.WakeLock wakeLock;
 
 
-
     List<String> notJumpNames = Arrays.asList("חצי קדיש", "קדיש תתקבל", "קדיש", "תיבת טקסט חדשה");
 
 
@@ -78,10 +77,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
     @RequiresApi(api = Build.VERSION_CODES.M)
     public void play(final View v){
-        // *************added by Ittai*************
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
-        //******************************************
         vw = v;
         wakeLock.acquire();
 
@@ -526,7 +523,6 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
                     i = inputStream.read();
                     c = (char) i;
                 }
-                continue;
             }
         }
 //        byteArrayOutputStream.write(i);
