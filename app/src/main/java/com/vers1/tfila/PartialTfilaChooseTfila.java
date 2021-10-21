@@ -12,7 +12,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class PartialTfilaChooseTfila  extends AppCompatActivity {
+public class PartialTfilaChooseTfila  extends ActivityAncester {
     String noosach;
 
     @Override
@@ -46,13 +46,12 @@ public class PartialTfilaChooseTfila  extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.partial_tfila_choose_tfila);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("אני תפילתי                                ");
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
             noosach = extras.getString("noosach");
-            //The key argument here must match that used in the other activity
+            setTitle(noosach);
         }
-
+        centerTitle();
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setTitle("אשכנז                                   ");
         OpeningMenu.wich_nosach = "אשכנז";

@@ -10,7 +10,7 @@ package com.vers1.tfila;
         import android.view.View;
         import android.widget.Toast;
 
-public class EdotMizrach extends AppCompatActivity {
+public class EdotMizrach extends ActivityAncester {
 
 
     @Override
@@ -43,7 +43,8 @@ public class EdotMizrach extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edot_mizrach);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("עדות המזרח                                ");
+        setTitle("עדות המזרח");
+        centerTitle();
         OpeningMenu.wich_nosach = "עדות המזרח";
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

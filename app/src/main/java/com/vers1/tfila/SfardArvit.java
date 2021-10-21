@@ -45,6 +45,7 @@ public class SfardArvit extends TfilaText {
         }
 
         setTitle(title);
+        centerTitle();
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
@@ -74,7 +75,6 @@ public class SfardArvit extends TfilaText {
                     }
                 });
             }
-
         }
     }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,

@@ -10,7 +10,7 @@ package com.vers1.tfila;
         import android.view.View;
         import android.widget.Toast;
 
-public class Maroco extends AppCompatActivity {
+public class Maroco extends ActivityAncester {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -42,7 +42,8 @@ public class Maroco extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maroco);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("מרוקאי                                ");
+        setTitle("מרוקו");
+        centerTitle();
         OpeningMenu.wich_nosach = "מרוקאי";
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

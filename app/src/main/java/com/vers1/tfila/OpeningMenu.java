@@ -28,7 +28,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-public class OpeningMenu extends AppCompatActivity {
+public class OpeningMenu extends ActivityAncester {
     static String wich_tfila = "";
     static String wich_nosach = "";
     static String date_str;
@@ -62,7 +62,8 @@ public class OpeningMenu extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         setContentView(R.layout.activity_opening_menu);
-        setTitle("אני תפילתי                                ");
+        setTitle("אני תפילתי");
+        centerTitle();
          this.date_str = ChangeDates.chosen_date;
 //        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH);

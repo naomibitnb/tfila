@@ -10,7 +10,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
-public class Ashkenaz extends AppCompatActivity {
+public class Ashkenaz extends ActivityAncester {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -42,7 +42,8 @@ public class Ashkenaz extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main5);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("אשכנז                                   ");
+        setTitle("אשכנז");
+        centerTitle();
         OpeningMenu.wich_nosach = "אשכנז";
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

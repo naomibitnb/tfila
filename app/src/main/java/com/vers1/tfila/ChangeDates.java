@@ -29,7 +29,7 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-public class ChangeDates extends AppCompatActivity {
+public class ChangeDates extends ActivityAncester {
     @SuppressLint("SimpleDateFormat")
     static String chosen_date=new SimpleDateFormat("dd/MM/yy").format(new Date());
     static String chosen_date_hebrew;
@@ -69,8 +69,8 @@ public class ChangeDates extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main4);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("בחר תאריך                                ");
-
+        setTitle("בחר תאריך");
+        centerTitle();
         CalendarView simpleCalendarView = (CalendarView) findViewById(R.id.simpleCalendarView); // get the reference of CalendarView
         simpleCalendarView.setMaxDate((long) (simpleCalendarView.getMaxDate()*1.2));
         simpleCalendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {

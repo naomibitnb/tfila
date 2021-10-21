@@ -12,7 +12,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 
-public class ControlSound extends AppCompatActivity {
+public class ControlSound extends ActivityAncester {
     static float speed = 1.0f;
 
 
@@ -50,6 +50,9 @@ public class ControlSound extends AppCompatActivity {
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        setTitle("בחירת מהירות השמעה");
+        centerTitle();
+
         findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 speed = 1.45f;

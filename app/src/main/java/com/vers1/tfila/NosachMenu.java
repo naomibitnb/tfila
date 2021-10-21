@@ -10,7 +10,7 @@ import android.view.View;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class NosachMenu extends AppCompatActivity {
+public class NosachMenu extends ActivityAncester {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -42,7 +42,8 @@ public class NosachMenu extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nosach_menu);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("אני תפילתי                                ");
+        setTitle("בחירת נוסח");
+        centerTitle();
         findViewById(R.id.ספרד).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();

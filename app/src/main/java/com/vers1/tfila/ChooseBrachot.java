@@ -11,7 +11,7 @@ package com.vers1.tfila;
         import android.view.View;
         import android.widget.Toast;
 
-public class ChooseBrachot extends AppCompatActivity {
+public class ChooseBrachot extends ActivityAncester {
 
 
     @Override
@@ -43,8 +43,8 @@ public class ChooseBrachot extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_brachot);
-        setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila+"                      " +
-                "       ");
+        setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
+        centerTitle();
         findViewById(R.id.ברכת_המזון).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();

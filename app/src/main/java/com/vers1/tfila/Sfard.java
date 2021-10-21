@@ -10,7 +10,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
-public class Sfard extends AppCompatActivity {
+public class Sfard extends ActivityAncester {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -42,7 +42,8 @@ public class Sfard extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main3);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("ספרד                                   ");
+        setTitle("ספרד");
+        centerTitle();
         OpeningMenu.wich_nosach = "ספרד";
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

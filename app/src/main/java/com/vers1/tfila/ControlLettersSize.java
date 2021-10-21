@@ -13,7 +13,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 
-public class ControlLettersSize extends AppCompatActivity {
+public class ControlLettersSize extends ActivityAncester {
 //     ADDED BY ITTAI
 //    static SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(OpeningMenu);
 //    static int size = sp.getInt("font_size", 30);
@@ -51,6 +51,8 @@ public class ControlLettersSize extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_control_letters_size);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        setTitle("בחירת גודל כתב");
+        centerTitle();
 
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
