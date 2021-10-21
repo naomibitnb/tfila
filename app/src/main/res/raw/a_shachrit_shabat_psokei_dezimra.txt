@@ -1,8 +1,8 @@
-<t4>
-פסוקי דזימרה של שבת
-</t4>
-@פסוקי דזימרה של שבת@
 
+@פסוקי דזימרה של שבת@
+<t4>
+פסוקי דזימרה של שבת:?
+</t4>
 a_shachrit_shabat_psokei_dezimra1()
 a_shachrit_shabat_psokei_dezimra2()
 a_shachrit_shabat_psokei_dezimra3()

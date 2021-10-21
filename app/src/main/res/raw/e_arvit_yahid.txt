@@ -1,18 +1,20 @@
 @התחלת התפילה@
+~ברכי נפשי(ראש חודש)~
 a_shachrit_rosh_hodesh_barchi_nafshi()
+~מזמורים~
 e_arvit_mizmorim()
 arvit_mizmorim_leil_yom_hazmaut()
-
+~לשם ייחוד~
 e_arvit_leshem()
-
+~ברכות שמע~
 e_arvit_2()
 
 e_arvit_3()
-
+~קריאת שמע~
 e_shma()
-
+~אמת ואמונה~
 e_arvit_4()
-
+~עמידה~
 @עמידה@
 תפילת עמידה::
 e_amida_1()
@@ -69,16 +71,21 @@ e_shachrit_elokai_nechor_ragil()
 e_amida_14()
 
 
-
+~יהי שם~
 e_arvit_yehi_shaem()
-
+~תוספות מוצ"ש~
 e_arvit_mochash_tosafot()
+~הלל ליום העצמאות~
 e_arvit_halel_leil_yom_hazmaut()
+~מגילת אסתר~
 megilat_ester()
+~שיר למעלות אשא עיני~
 e_arvit_5()
 
-
+~עלינו~
 e_aleynoo()
+~ספירת העומר~
 e_sfirat_haomer()
+~אני מאמין(יום העצמאות)~
 arvit_ani_mamin_leil_yom_hazmaut()
 @סיום התפילה@

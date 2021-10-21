@@ -11,7 +11,7 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
-public class ChooseMinyanYahid extends AppCompatActivity {
+public class ChooseMinyanYahid extends ActivityAncester {
     static boolean minyan = false;
     static boolean yahid = false;
     static boolean sound = false;
@@ -55,11 +55,8 @@ public class ChooseMinyanYahid extends AppCompatActivity {
 
 
 
-
-
-
-        setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila+"                      " +
-                "       ");
+        setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
+        centerTitle();
         findViewById(R.id.השמעה).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 minyan = false;

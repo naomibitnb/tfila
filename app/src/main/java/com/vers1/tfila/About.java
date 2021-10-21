@@ -13,7 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import java.util.List;
 
-public class About extends AppCompatActivity {
+public class About extends ActivityAncester {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -48,6 +48,8 @@ public class About extends AppCompatActivity {
 
         setContentView(R.layout.about);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        setTitle("אודות");
+        centerTitle();
 
     }
 }

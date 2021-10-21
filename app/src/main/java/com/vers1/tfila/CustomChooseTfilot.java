@@ -26,7 +26,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CustomChooseTfilot extends AppCompatActivity {
+public class CustomChooseTfilot extends ActivityAncester {
     String noosach;
     String tfila;
     int textFile;
@@ -69,10 +69,11 @@ public class CustomChooseTfilot extends AppCompatActivity {
         setContentView(R.layout.activity_custom_choose_tfilot);
         app = (tfilaApp) getApplication();
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("אני תפילתי");
         Bundle extras = getIntent().getExtras();
         noosach = extras.getString("noosach");
         tfila = extras.getString("tfila");
+        setTitle(noosach+" "+tfila);
+        centerTitle();
         textFile = getTfilaTextFile();
         readText();
         setCurrentTfilaText();

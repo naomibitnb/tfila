@@ -3,7 +3,6 @@
     package="com.vers1.tfila">
 
     <uses-permission android:name="android.permission.WAKE_LOCK" />
-<!--    <uses-permission android:name="android.permission.INTERNET" />-->
 
     <application
         android:name=".tfilaApp"
@@ -13,6 +12,9 @@
         android:screenOrientation="portrait"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+        <activity
+            android:name=".ActivityAncester"
+            android:exported="true" />
         <activity
             android:name=".ChooseZmanimArea"
             android:exported="true" />

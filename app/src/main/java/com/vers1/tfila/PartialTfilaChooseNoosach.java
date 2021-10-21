@@ -12,7 +12,7 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class PartialTfilaChooseNoosach extends AppCompatActivity {
+public class PartialTfilaChooseNoosach extends ActivityAncester {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
@@ -44,7 +44,8 @@ public class PartialTfilaChooseNoosach extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.partial_tfila_choose_noosach);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("אני תפילתי                                ");
+        setTitle("בחרית נוסח");
+        centerTitle();
         findViewById(R.id.ספרד).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();

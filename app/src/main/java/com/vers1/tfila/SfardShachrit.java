@@ -74,6 +74,7 @@ public class SfardShachrit extends TfilaText {
                 });
             }
         }
+        centerTitle();
     }
 
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,

@@ -29,7 +29,7 @@ import java.util.List;
 
 import static java.lang.Character.isDigit;
 
-public abstract class TfilaShared extends AppCompatActivity {
+public abstract class TfilaShared extends ActivityAncester {
 
     int NO_COMMENT = -1;
     int INVISIBLE_COMMENT = 0;
@@ -254,6 +254,9 @@ public abstract class TfilaShared extends AppCompatActivity {
 //                tv[0].setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
                 tv[0].setTextSize( sp.getInt("text_size", 30));
 //                tv[0].setTypeface(null, Typeface.BOLD);
+                if(text.matches("(<b>|<br>|\\r|\\n)+")){
+                    tv[0].setHeight(0);
+                }
                 ll.addView(tv[0]);
                 if(!notJumpNames.contains(name)){
                     text_views_list.add(tv[0]);

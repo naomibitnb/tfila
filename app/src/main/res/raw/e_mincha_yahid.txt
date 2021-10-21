@@ -1,10 +1,12 @@
 @תחילת התפילה@
-
+~פתח אליהו~
 e_patach_eliyahoo()
+~קרבנות~
 e_mincha_korbanot()
+~אשרי~
 e_ashrey()
 e_tikon_tefilati()
-
+~עמידה~
 @עמידה@
 תפילת עמידה::
 e_amida_1()
@@ -59,16 +61,20 @@ e_shachrit_elokai_nechor_ragil()
 
 e_amida_14()
 
-
+~אבינו מלכנו~
 e_shachrit_ayt_avino_malkeno()
+~יהי שם~
 e_shachrit_yehi_shaem_no_tahanoon()
 
-
+~תחנון~
 e_mincha_tahanoon()
+~למנצח בנגינות~
 e_mincha_no_friday_lamenacheach_benginot()
+~ה' מלך גאות לבש~
 e_mincha_friday_geot_lavesh()
+~מזמור לתענית ציבור~
 e_mincha_tanit_chibor_no_ester_tfila_leani()
 e_mincha_mizmor_ayelet_tzum_ester()
-
+~עלינו~
 e_aleynoo()
 @סיום התפילה@

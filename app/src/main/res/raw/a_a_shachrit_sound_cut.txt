@@ -37,7 +37,10 @@ a_shacharit_birkot_shma_yahid_1()
 s_shacharit_birkot_shma_yahid_2()
 ~אמת ויציב עד גאל ישראל~
 a_shacharit_birkot_shma_yahid_3()
-
+@עמידה@
+<t4>
+עמידה:?
+</t4>
 ~עמידה~
 a_shachrit_amida_7()
 
@@ -46,11 +49,7 @@ a_shachrit_ayt_zochreno()
 a_shachrit_amida_8()
 
 a_shachrit_kaich_morid_hatal()
-<t0>
-
-</t0>
 a_shachrit_horef_mashiv()
-??
 a_shachrit_amida_13()
 
 a_shachrit_ayt_ata_kadosh()
@@ -131,11 +130,13 @@ a_shachrit_sukkot_hoshanot()
 ~עלינו לשבת~
 a_shachrit_sound_30()
 ~שיר של יום~
-שיר של יום::
 @שיר של יום@
+
+<t4>
+שיר של יום:?
+</t4>
 a_shachrit_shir_shel_yom()
 a_shachrit_rosh_hodesh_barchi_nafshi()
-??
 ~לדוד ה' אורי וישעי~
 a_shachrit_ledavid_ori()
 ~אין כאלוקינו~

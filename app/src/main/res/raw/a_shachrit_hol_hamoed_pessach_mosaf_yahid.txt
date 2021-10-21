@@ -1,5 +1,7 @@
 @מוסף@
-תפילת מוסף לחול המועד::
+<t4>
+תפילת מוסף לחול המועד:?
+</t4>
 a_mincha_amida_1()
 a_shachrit_amida_7()
 a_shachrit_amida_8()

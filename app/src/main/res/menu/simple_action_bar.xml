@@ -6,7 +6,7 @@
         android:id="@+id/MainMenubutton"
         android:title=""
         app:showAsAction="always"
-
+        android:gravity="center"
         android:icon="@drawable/home"
         />
 

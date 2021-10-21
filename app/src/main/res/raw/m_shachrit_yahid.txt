@@ -1,49 +1,64 @@
 @התחלת התפילה@
 
 תפלת שחרית::
+~ברכות השחר~
 m_birkot_hashachar_1()
+~טלית, תפילין, מה טובו~
 m_birkot_hashachar_2()
+~פתח אליהו~
 e_patach_eliyahoo()
+~תפילת חנה, עקידה~
 e_birkot_hashachar_3()
+~קרבנות~
 e_birkot_hashachar_4()
+~רבי ישמעאל~
 m_birkot_hashachar_3()
 
 פסוקי דזמרה::
+~הודו~
 e_psookey_dezimra_1()
-
+~ארוממך~
 m_shachrit_chanokat_habait_chanukka()
 e_aromimcha()
-
+~קדש לי כל בכור~
 m_psookey_dezimra_1()
-
+~ה' מלך, הושיענו~
 e_shachrit_ayt_hoshana_raba_ho_haelokim()
 m_psookey_dezimra_2()
-
+~השמיים מספרים(הושענה רבה)~
 m_shachrit_hoshana_raba_hol_hamoed_sukkot_hashamaim_mesaprim()
+~למנצח בנגינות~
 m_shachrit_lamenacheach_ragil()
-
+~ברוך שאמר~
 m_psookey_dezimra_3()
-
+~מזמור לתודה~
 a_shachrit_mizmor_letoda()
+~יהי כבוד~
 m_psookey_dezimra_4()
-
-
+~אשרי~
 e_ashrey()
-
+~מזמורי הללויה~
 e_psookey_dezimra_3()
+~ויברך דוד~
 e_psookey_dezimra_4()
-
+~שירת הים~
+e_shirat_hayam()
+~נשמת(הושענה רבה)~
 m_shachrit_nishmat_hoshana_raba()
+~ישתבח~
 e_yishtabach()
-
+~שיר המעלות ממעמקים~
 a_shachrit_shir_hamalot_mimamakim()
 
+~ברכות שמע~
 @ברכות קריאת שמע@
 קריאת שמע וברכותיה::
 e_shacharit_birkot_shma_1()
+~קריאת שמע~
 e_shma()
+~אמת ויציה~
 e_shacharit_birkot_shma_2()
-
+~עמידה~
 @עמידה@
 תפילת עמידה::
 
@@ -94,31 +109,39 @@ e_amida_13()
 e_shachrit_elokai_nechor_ayt()
 e_shachrit_elokai_nechor_ragil()
 e_amida_14()
-
+~הלל~
 m_shachrit_hol_hamoed_sukkot_netilat_lolav()
 m_shachrit_halel_half_bracha()
 e_shachrit_halel_half()
 e_shachrit_halel_shalem()
+
+~אבינו מלכנו~
 m_shachrit_ayt_avino_malkeno()
 
+~תחנון~
 m_shachrit_tachanoon()
+~אשרי~
 e_yehi_chasdecha()
 e_ashrey()
+~למנצח מזמור לדוד~
 a_shachrit_lamenacheach_yancha()
-
+~מגלית אסתר~
 megilat_ester()
+
+~ובא לציון~
 e_shachrit_ba_lezion_no_tisha_beav()
 
 e_end_1()
 
-
+~תפילה לדוד~
 e_shachrit_tfila_ledavid()
+~שיר של יום~
 m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_erev_rosh_hashana_erev_yom_kippur_5tzumot()
 
 <t0>
 מכאן להכניס תנאים לקוד עוד לא הכנסתי כי שבת!!!
 </t0>
-
+~מזמורים לימים מיוחדים~
 m_shachrit_mizmor_erev_rosh_hashana()
 m_shachrit_mizmor_erev_yom_kippur()
 m_shachrit_mizmor_simhat_cohen()
@@ -132,18 +155,19 @@ e_shachrit_mizmor_ayelet_purim_tzum_ester()
 </t0>
 
 e_shachrit_mizmor_leasaf_yz_tamuz()
-
+~מוסף~
 m_shachrit_rosh_hodesh_mosaf()
 m_shachrit_hol_hamoed_pessach_mosaf()
 m_shachrit_hol_hamoed_sukkot_mosaf()
-
+~קוה אל ה', פטום הקטורת~
 e_end_5()
 
-
+~עלינו~
 e_aleynoo()
+~פסוקים לסוף התפילה~
 e_end_6()
-
+~לדוד ה' אורי וישעי~
 a_shachrit_ledavid_ori()
-
+~יג' עיקרים~
 e_end_8()
 @סיום התפילה@

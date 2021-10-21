@@ -186,6 +186,11 @@ public class EdotMizrachShachrit extends TfilaText {
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;
+            case "e_shirat_hayam":
+                fillText(R.raw.e_shirat_hayam, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
 
             case "e_shacharit_birkot_shma_1":
                 fillText(R.raw.e_shacharit_birkot_shma_1, byteArrayOutputStream, ll);
