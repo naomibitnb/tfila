@@ -1,3 +1,4 @@
+@פסוקי דזמרא של שבת@
 s_shacharit_psookey_dezimra_shabbat1()
 s_shacharit_psookey_dezimra_shabbat2()
 s_shacharit_psookey_dezimra_shabbat3()
