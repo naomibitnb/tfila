@@ -34,6 +34,7 @@ public class EdotMizrachShachrit extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
+        audio_index_jump_list = new ArrayList<>();
         LinearLayout rl = (LinearLayout) findViewById(R.id.es);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
@@ -123,6 +124,16 @@ public class EdotMizrachShachrit extends TfilaText {
 
             case "e_patach_eliyahoo":
                 fillText(R.raw.e_patach_eliyahoo, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_hashkamat_haboker":
+                fillText(R.raw.e_hashkamat_haboker, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
+            case "e_ashrey":
+                fillText(R.raw.e_ashrey, byteArrayOutputStream, ll);
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;
@@ -348,6 +359,11 @@ public class EdotMizrachShachrit extends TfilaText {
 //              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
 //              audio_index++;
                 break;
+            case "e_yehi_chasdecha":
+                fillText(R.raw.e_yehi_chasdecha, byteArrayOutputStream, ll);
+//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//              audio_index++;
+                break;
 
             case "a_shachrit_hol_hamoed_tfilin":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach") || OpeningMenu.special_day.equals("hol hamoed sukkot")) {
@@ -478,12 +494,9 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_ayt_hashiva":
-                if (OpeningMenu.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
-                    fillText(R.raw.e_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
+                if (OpeningMenu.aseret_yemei_tshova) { fillText(R.raw.e_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_ragil_hashiva":
@@ -814,6 +827,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_halel_kadish":
+                if(!ChooseMinyanYahid.minyan) break;
                 if (OpeningMenu.special_day.equals("chanoka")) {
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);

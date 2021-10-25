@@ -49,6 +49,7 @@ public class SfardArvit extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
+        audio_index_jump_list = new ArrayList<>();
         LinearLayout rl = (LinearLayout) findViewById(R.id.sa);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
@@ -247,6 +248,15 @@ public class SfardArvit extends TfilaText {
                     stopRed(byteArrayOutputStream);
                 }
                 break;
+            case "s_arvit_atachonantano_mochei_shabat_yomtov":
+                if (OpeningMenu.day_of_week.equals("saturday")) {
+                    fillText(R.raw.s_arvit_atachonantano_mochei_shabat_yomtov, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
+
             case "s_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.s_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
@@ -417,14 +427,16 @@ public class SfardArvit extends TfilaText {
                 }
                 break;
             case "s_shachrit_hechi_kadish_no_ayt":
-                if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
+                if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") &&
+                        OpeningMenu.hebrew_date == 29))&&ChooseMinyanYahid.minyan) {
                     fillText(R.raw.s_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_hechi_kadish":
-                if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
+                if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") &&
+                        OpeningMenu.hebrew_date == 29)&&ChooseMinyanYahid.minyan) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);

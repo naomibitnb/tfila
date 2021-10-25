@@ -1,11 +1,15 @@
 @מוסף@
-מוסף::
+<t4>
+מוסף:?
+</t4>
 e_amida_1()
+e_shachrit_ayt_zochreno()
 e_amida_2()
-e_amida_3_kaitz()
-וְנֶאֱמָן אַתָּה לְהַחֲיות מֵתִים:
-בָּרוּךְ אַתָּה ה', מְחַיֶּה הַמֵּתִים::
 
+e_shachrit_horef_mashiv()
+e_shachrit_kaich_morid_hatal()
+
+a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 
 e_moosaf_part1()

@@ -48,6 +48,7 @@ public class SfardMincha extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
+        audio_index_jump_list = new ArrayList<>();
         LinearLayout rl=(LinearLayout) findViewById(R.id.sm);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
@@ -518,19 +519,17 @@ public class SfardMincha extends TfilaText {
                 }
                 break;
             case "s_shachrit_yatom_kadish_ragil":
-                if (!(OpeningMenu.aseret_yemei_tshova)) {
+                if (!(OpeningMenu.aseret_yemei_tshova) && ChooseMinyanYahid.minyan) {
                     fillText(R.raw.s_shachrit_yatom_kadish_ragil, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_yatom_kadish":
-                if (OpeningMenu.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
+                if (OpeningMenu.aseret_yemei_tshova && ChooseMinyanYahid.minyan) {
                     fillText(R.raw.s_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_ledavid_ori":

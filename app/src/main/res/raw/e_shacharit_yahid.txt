@@ -1,6 +1,9 @@
 @התחלת התפילה@
+~השקמת הבוקר~
+e_hashkamat_haboker()
 ~ברכות השחר~
 e_birkot_hashachar_1()
+~סדר פתח אליהו~
 e_patach_eliyahoo()
 ~אדון עולם, טלית ותפילין~
 e_birkot_hashachar_2()
@@ -41,7 +44,8 @@ e_shacharit_birkot_shma_2()
 
 ~עמידה~
 @עמידה@
-תפילת עמידה::
+<t4>
+תפילת עמידה:?</t4>
 e_amida_1()
 e_shachrit_ayt_zochreno()
 e_amida_2()
@@ -98,6 +102,7 @@ e_shachrit_halel_half()
 e_shachrit_halel_shalem()
 ~אבינו מלכנו~
 e_shachrit_ayt_avino_malkeno()
+~יהי שם~
 e_shachrit_yehi_shaem_no_tahanoon()
 ~תחנון~
 e_shachrit_tachanoon()
@@ -114,17 +119,16 @@ e_end_1()
 ~תפילה לדוד~
 e_shachrit_tfila_ledavid()
 ~בית יעקב, שיר המעלות לדוד~
-
 e_end_2()
-~שיר של יום~
-שיר של יום::
-e_shachrit_shir_shel_yom_opening()
 
+~שיר של יום~
+@שיר של יום@
+<t4>
+שיר של יום:?
+</t4>
+e_shachrit_shir_shel_yom_opening()
 e_shachrit_shir_shel_yom()
 
-<t0>bet avel mizmor</t0>
-~מזמור לבית האבל~
-e_end_3()
 ~הושיענו~
 e_end_4()
 ~מזמורים לימים מיוחדים~

@@ -7,12 +7,8 @@ a_ashrey()
 </t0>
 
 ~עמידה~
-?
 @עמידה@
-<t4>
-עמידה
-</t4>
-?
+
 
 a_mincha_amida_1()
 
@@ -24,22 +20,22 @@ a_shachrit_amida_8()
 a_shachrit_kaich_morid_hatal()
 
 a_shachrit_horef_mashiv()
-??
+
 a_shachrit_amida_13()
 
 a_shachrit_ayt_ata_kadosh()
 
 a_shachrit_regular_ata_kadosh()
-:
+
 a_shachrit_amida_14()
 
 a_shachrit_amida_15()
-??
+
 a_shachrit_amida_16()
 
 a_shachrit_kaich_birkat_hashanim()
 a_shachrit_horef_birkat_hashanim()
-??
+
 
 a_shachrit_amida_17()
 
@@ -49,11 +45,9 @@ a_shachrit_amida_18()
 
 
 a_mincha_amida_18_1()
-<t0>need to add sound for sub 18s </t0>
-<t0>ittai up to here</t0>
 a_shachrit_birkat_yerushalaim_ragil()
 a_shachrit_birkat_yerushalaim_tisha_beav()
-??
+
 a_mincha_amida_18_2()
 
 

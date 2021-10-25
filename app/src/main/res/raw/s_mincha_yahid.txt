@@ -3,7 +3,8 @@ a_ashrey()
 
 ~עמידה~
 @עמידה@
-תפילת העמידה::
+s_amida_1()
+
 s_amida_2()
 a_shachrit_ayt_zochreno()
 s_amida_3()
@@ -23,7 +24,7 @@ s_amida_9()
 
 s_shachrit_kaich_birkat_hashanim()
 s_shachrit_horef_birkat_hashanim()
-??
+
 s_amida_10()
 
 
