@@ -50,6 +50,7 @@ public class EdotMizrachArvit extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
+        audio_index_jump_list = new ArrayList<>();
         LinearLayout rl=(LinearLayout) findViewById(R.id.ea);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
@@ -135,11 +136,9 @@ public class EdotMizrachArvit extends TfilaText {
                 break;
             case "e_arvit_mochash_mizmorim":
                 if (OpeningMenu.day_of_week.equals("saturday")) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.e_arvit_mochash_mizmorim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_amida_1":
@@ -289,6 +288,7 @@ public class EdotMizrachArvit extends TfilaText {
                 break;
 
             case "e_shachrit_hechi_kadish":
+                if(!ChooseMinyanYahid.minyan) break;
                 fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
@@ -333,11 +333,9 @@ public class EdotMizrachArvit extends TfilaText {
                 break;
             case "e_arvit_atachonantano_mochei_shabat_yomtov":
                 if (OpeningMenu.day_of_week.equals("saturday")||OpeningMenu.yom_tov) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.e_arvit_atachonantano_mochei_shabat_yomtov, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_kaich_birkat_hashanim":
@@ -458,11 +456,9 @@ public class EdotMizrachArvit extends TfilaText {
                 break;
             case "e_arvit_mochash_tosafot"://i should also check it is not in 6 days before yomtov
                 if (OpeningMenu.day_of_week.equals("saturday")) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.e_arvit_mochash_tosafot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_titkabal_kadish":
