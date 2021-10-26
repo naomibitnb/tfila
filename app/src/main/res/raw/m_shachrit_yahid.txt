@@ -158,9 +158,11 @@ e_shachrit_mizmor_ayelet_purim_tzum_ester()
 
 e_shachrit_mizmor_leasaf_yz_tamuz()
 ~מוסף~
-m_shachrit_rosh_hodesh_mosaf()
-m_shachrit_hol_hamoed_pessach_mosaf()
-m_shachrit_hol_hamoed_sukkot_mosaf()
+m_rosh_hodesh_moosaf_yahid()
+m_moosaf_sukkot_yahid()
+e_shachrit_mizmor_achrei_mosaf_hol_hamoed_sukkot()
+m_moosaf_pesach_yahid()
+e_shachrit_mizmor_achrei_mosaf_hol_hamoed_pessach()
 ~קוה אל ה', פטום הקטורת~
 e_end_5()
 

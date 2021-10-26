@@ -1,0 +1,26 @@
+
+@מוסף@
+<t4>
+תפילת מוסף:?
+</t4>
+e_amida_1()
+e_shachrit_ayt_zochreno()
+e_amida_2()
+
+e_shachrit_horef_mashiv()
+e_shachrit_kaich_morid_hatal()
+
+a_shachrit_ayt_ata_kadosh()
+a_shachrit_regular_ata_kadosh()
+
+m_moosaf_rh_part()
+
+e_retse()
+e_amida_10()
+e_shachrit_chanoka_al_hanisim()
+e_amida_11()
+e_amida_12()
+e_amida_13()
+e_moosaf_rh_end_tosefet()
+e_shachrit_elokai_nechor_ragil()
+e_amida_14()
