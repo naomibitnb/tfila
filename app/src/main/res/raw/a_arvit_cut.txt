@@ -1,10 +1,14 @@
+@התחלת התפילה@
+
 arvit_mizmorim_leil_yom_hazmaut()
 a_arvit_kriat_shma_1_minyan()
 
 a_shachrit_hechi_kadish_no_ayt()
 a_shachrit_ayt_hechi_kadish()
-@שמע ישראל@
-תפילת העמידה::
+@עמידה@
+<t4>
+תפילת העמידה:?
+</t4>
 a_shachrit_amida_7()
 
 a_shachrit_ayt_zochreno()
@@ -14,24 +18,24 @@ a_shachrit_amida_8()
 a_shachrit_kaich_morid_hatal()
 
 a_shachrit_horef_mashiv()
-??
+
 a_shachrit_amida_13()
 
 a_shachrit_ayt_ata_kadosh()
 
 a_shachrit_regular_ata_kadosh()
-:
+
 a_shachrit_amida_14()
 
 a_arvit_atachonantano_mochei_shabat_yomtov()
 
 a_shachrit_amida_15()
-??
+
 a_shachrit_amida_16()
 
 a_shachrit_kaich_birkat_hashanim()
 a_shachrit_horef_birkat_hashanim()
-??
+
 
 a_shachrit_amida_17()
 a_shachrit_ayt_hashiva()
@@ -55,31 +59,30 @@ a_shachrit_amida_24()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
-@עמידה@
 a_arvit_mochash_vihi_noam()
 
 a_arvit_halel_leil_yom_hazmaut()
-
+?
 a_shachrit_titkabal_kadish_ragil()
 a_shachrit_ayt_titkabal_kadish()
-@קדיש@
 arvit_ptichat_aron_leil_yom_hazmaut()
 
 
 megilat_ester()
 a_sfirat_haomer()
-עלינו לשבח
 a_shachrit_sound_30()
 
 
-
+?
 a_shachrit_ayt_yatom_kadish()
 a_shachrit_yatom_kadish_ragil()
-חזן:?
+
+<t1>
+חזן:?</t1>
 בָּרְכוּ אֶת ה' הַמְברָךְ:?
-קו"ח:?
-בָּרוּךְ ה' הַמְברָךְ לְעולָם ::
-@עלינו לשבח@
+<t1>קהל וחזן:?</t1>
+בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
+
 a_shachrit_ledavid_ori()
 arvit_ani_mamin_leil_yom_hazmaut()
 

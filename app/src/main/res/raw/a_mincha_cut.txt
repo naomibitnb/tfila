@@ -1,5 +1,5 @@
 a_ashrey()
-
+?
 a_shachrit_hechi_kadish_no_ayt()
 a_shachrit_ayt_hechi_kadish()
 a_mincha_tanit_chibor_kria_batora()
@@ -14,21 +14,21 @@ a_shachrit_amida_8()
 a_shachrit_kaich_morid_hatal()
 
 a_shachrit_horef_mashiv()
-??
+
 a_shachrit_amida_13()
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
-:
+
 a_shachrit_amida_14()
 
 a_shachrit_amida_15()
-??
+
 
 a_shachrit_amida_16()
 
 a_shachrit_kaich_birkat_hashanim()
 a_shachrit_horef_birkat_hashanim()
-??
+
 a_shachrit_amida_17()
 
 a_shachrit_ayt_hashiva()
@@ -40,7 +40,7 @@ a_mincha_amida_18_1()
 
 a_shachrit_birkat_yerushalaim_ragil()
 a_shachrit_birkat_yerushalaim_tisha_beav()
-??
+
 a_mincha_amida_18_2()
 
 a_mincha_tanit_chibor_aneno()
@@ -67,9 +67,9 @@ a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
 
 @חזרת השץ@
-
-חזרת השץ::
-
+<t4>
+חזרת השץ:?
+</t4>
 a_mincha_amida_1()
 
 a_shachrit_amida_7()
@@ -80,7 +80,7 @@ a_shachrit_amida_8()
 
 a_shachrit_kaich_morid_hatal()
 a_shachrit_horef_mashiv()
-??
+
 <t4>
 קדושה::
 </t4>
@@ -113,7 +113,7 @@ a_shachrit_horef_mashiv()
 אֱלהֵינוּ מִפִּינוּ לא יָמוּשׁ לְעולָם וָעֶד. כִּי אֵל מֶלֶךְ גָּדול וְקָדושׁ אָתָּה:
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
-:
+
 a_shachrit_amida_14()
 
 a_shachrit_amida_15()
@@ -127,7 +127,7 @@ a_shachrit_amida_15()
 רְאֵה בְעָנְיֵנוּ. וְרִיבָה רִיבֵנוּ. וּגְאָלֵנוּ מְהֵרָה לְמַעַן שְׁמֶךָ. כִּי גּואֵל חָזָק אָתָּה.
 בָּרוּךְ אַתָּה ה', גּואֵל יִשרָאֵל::
 a_shachrit_tanit_chibor_aneno_shliachchibor()
-??
+
 רְפָאֵנוּ ה' וְנֵרָפֵא. הושִׁיעֵנוּ וְנִוָּשֵׁעָה כִּי תְהִלָּתֵנוּ אָתָּה. וְהַעֲלֵה רְפוּאָה שְׁלֵמָה לְכָל מַכּותֵינוּ.
 כִּי אֵל מֶלֶךְ רופֵא נֶאֱמָן וְרַחֲמָן אָתָּה. בָּרוּךְ אַתָּה ה', רופֵא חולֵי עַמּו יִשרָאֵל::
 a_shachrit_kaich_birkat_hashanim()
@@ -145,7 +145,7 @@ a_mincha_amida_18_1()
 <t0>ittai up to here</t0>
 a_shachrit_birkat_yerushalaim_ragil()
 a_shachrit_birkat_yerushalaim_tisha_beav()
-??
+
 a_mincha_amida_18_2()
 
 
@@ -156,7 +156,7 @@ a_shachrit_hol_hamoed_sukkot_yale_veyavo()
 a_shachrit_amida_21()
 a_shachrit_chanoka_al_hanisim()
 a_shachrit_purim_al_hanisim()
-??
+
 a_shachrit_amida_22()
 a_shachrit_ayt_ochtov()
 וְכל הַחַיִּים יודוּךָ סֶּלָה. וִיהַלְלוּ אֶת שִׁמְךָ בֶּאֱמֶת. הָאֵל יְשׁוּעָתֵנוּ וְעֶזְרָתֵנוּ
@@ -180,9 +180,8 @@ a_mincha_tahanoon()
 
 a_shachrit_titkabal_kadish_ragil()
 a_shachrit_ayt_titkabal_kadish()
-@קדיש תתקבל@
 a_shachrit_sound_30()
-
+?
 
 
 a_shachrit_ayt_yatom_kadish()
