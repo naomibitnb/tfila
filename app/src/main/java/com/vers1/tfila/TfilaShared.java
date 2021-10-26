@@ -24,6 +24,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -38,13 +39,13 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     View vw;
     ScrollView sv;
     int current_audio_index = 0;
-    static List<String> text_views_title_list;
-    static List<TextView> text_views_list;
-    static List<Integer> audio_id_list;
-    static List<AssetFileDescriptor> audio_id_list2;
+    static List<String> text_views_title_list = new ArrayList<>();
+    static List<TextView> text_views_list = new ArrayList<>();
+    static List<Integer> audio_id_list = new ArrayList<>();
+    static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
     String hazan;
 
-    static List<Integer> audio_index_jump_list;
+    static List<Integer> audio_index_jump_list = new ArrayList<>();
     boolean writeTfila = true;
     tfilaApp app;
 

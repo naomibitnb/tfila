@@ -1,6 +1,9 @@
 @התחלת התפילה@
-
-תפלת שחרית::
+<t4>
+תפלת שחרית:?
+</t4>
+~השקמת הבוקר~
+m_hashkamat_haboker()
 ~ברכות השחר~
 m_birkot_hashachar_1()
 ~טלית, תפילין, מה טובו~
@@ -14,7 +17,6 @@ e_birkot_hashachar_4()
 ~רבי ישמעאל~
 m_birkot_hashachar_3()
 
-פסוקי דזמרה::
 ~הודו~
 e_psookey_dezimra_1()
 ~ארוממך~
@@ -51,8 +53,6 @@ e_yishtabach()
 a_shachrit_shir_hamalot_mimamakim()
 
 ~ברכות שמע~
-@ברכות קריאת שמע@
-קריאת שמע וברכותיה::
 e_shacharit_birkot_shma_1()
 ~קריאת שמע~
 e_shma()
@@ -60,7 +60,9 @@ e_shma()
 e_shacharit_birkot_shma_2()
 ~עמידה~
 @עמידה@
-תפילת עמידה::
+<t4>
+תפילת עמידה:?
+</t4>
 
 e_amida_1()
 e_shachrit_ayt_zochreno()
@@ -136,7 +138,7 @@ e_end_1()
 ~תפילה לדוד~
 e_shachrit_tfila_ledavid()
 ~שיר של יום~
-m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_erev_rosh_hashana_erev_yom_kippur_5tzumot()
+m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_sukkot_erev_rosh_hashana_erev_yom_kippur_5tzumot()
 
 <t0>
 מכאן להכניס תנאים לקוד עוד לא הכנסתי כי שבת!!!

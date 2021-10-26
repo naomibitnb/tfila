@@ -5,11 +5,13 @@ package com.vers1.tfila;
         import android.view.View;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
+        import android.widget.TextView;
 
         import androidx.annotation.RequiresApi;
 
         import java.io.ByteArrayOutputStream;
         import java.util.ArrayList;
+        import java.util.List;
 
 
 public class MarocoShachrit extends TfilaText {
@@ -30,11 +32,13 @@ public class MarocoShachrit extends TfilaText {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         }
 
+        text_views_title_list.clear();
+        text_views_list.clear();
+        audio_id_list.clear();
+        audio_index_jump_list.clear();
+
         setTitle(title);
         centerTitle();
-        text_views_title_list = new ArrayList<>();
-        text_views_list = new ArrayList<>();
-        audio_id_list = new ArrayList<>();
         LinearLayout rl=(LinearLayout) findViewById(R.id.ms);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
@@ -66,29 +70,29 @@ public class MarocoShachrit extends TfilaText {
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
         switch (func) {
-            case "התחלת התפילה":
-            case "ברכות השחר":
-            case "ברוך שאמר":
-            case "אשרי יושבי":
-            case "קריאת שמע ובירכותיה":
-            case "עמידה":
-            case "חזרת השץ":
-            case "אבינו מלכינו":
-            case "תחנון":
-            case "עלינו לשבח":
-            case "הלל":
-            case "קריאת התורה":
-            case "מוסף":
-            case "הושענות":
-            case "שיר של יום":
-            case "לדוד ה' אורי וישעי":
-            case "אשרי ובא לציון":
-            case "מגילת אסתר":
-            case "הפטרה":
-                //audio_index_jump_list.add(audio_index);
-                TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoShachrit.this);
-                byteArrayOutputStream.reset();
-                break;
+//            case "התחלת התפילה":
+//            case "ברכות השחר":
+//            case "ברוך שאמר":
+//            case "אשרי יושבי":
+//            case "קריאת שמע ובירכותיה":
+//            case "עמידה":
+//            case "חזרת השץ":
+//            case "אבינו מלכינו":
+//            case "תחנון":
+//            case "עלינו לשבח":
+//            case "הלל":
+//            case "קריאת התורה":
+//            case "מוסף":
+//            case "הושענות":
+//            case "שיר של יום":
+//            case "לדוד ה' אורי וישעי":
+//            case "אשרי ובא לציון":
+//            case "מגילת אסתר":
+//            case "הפטרה":
+//                //audio_index_jump_list.add(audio_index);
+//                TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoShachrit.this);
+//                byteArrayOutputStream.reset();
+//                break;
             case "תיבת טקסט חדשה":
             case "חצי קדיש":
             case "קדיש תתקבל":
@@ -993,7 +997,6 @@ public class MarocoShachrit extends TfilaText {
                         "hol hamoed pessach") || OpeningMenu.special_day.equals("hol hamoed " +
                         "sukkot") || OpeningMenu.rosh_hodesh)){
                     fillText(R.raw.m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_sukkot_erev_rosh_hashana_erev_yom_kippur_5tzumot, byteArrayOutputStream, ll);
-
                 }
                 break;
 
@@ -1163,6 +1166,16 @@ public class MarocoShachrit extends TfilaText {
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
+            case "m_hashkamat_haboker":
+                fillText(R.raw.m_hashkamat_haboker, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
+            case "m_birkot_hashachar_1":
+                fillText(R.raw.m_birkot_hashachar_1, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw._);
+                //audio_index++;
+                break;
             case "m_birkot_hashachar_2":
                 fillText(R.raw.m_birkot_hashachar_2, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
@@ -1180,7 +1193,7 @@ public class MarocoShachrit extends TfilaText {
                 break;
 
             case "e_birkot_hashachar_3":
-                fillText(R.raw.m_birkot_hashachar_1, byteArrayOutputStream, ll);
+                fillText(R.raw.e_birkot_hashachar_3, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
@@ -1350,7 +1363,7 @@ public class MarocoShachrit extends TfilaText {
                 //audio_index++;
                 break;
             case "e_yehi_chasdecha":
-                fillText(R.raw.e_amida_10, byteArrayOutputStream, ll);
+                fillText(R.raw.e_yehi_chasdecha, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw._);
                 //audio_index++;
                 break;
@@ -1388,7 +1401,7 @@ public class MarocoShachrit extends TfilaText {
 
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;
-//                audio_index_jump_list.add(audio_index);
+                audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoShachrit.this);
                 byteArrayOutputStream.reset();
                 break;

@@ -1,5 +1,6 @@
 
 תפלת שחרית::
+m_hashkamat_haboker()
 m_birkot_hashachar_1()
 m_birkot_hashachar_2()
 
