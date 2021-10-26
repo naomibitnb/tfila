@@ -25,7 +25,8 @@ e_arvit_4()
 m_yiroo_eynenu()
 ~עמידה~
 @עמידה@
-תפילת עמידה::
+<t4>
+תפילת עמידה:?</t4>
 e_amida_1()
 e_shachrit_ayt_zochreno()
 e_amida_2()

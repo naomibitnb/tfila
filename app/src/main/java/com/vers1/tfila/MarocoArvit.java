@@ -384,7 +384,9 @@ public class MarocoArvit extends TfilaText {
                     //audio_index++;
                 }
                 break;
-
+            case "e_arvit_leshem":
+                fillText(R.raw.e_arvit_leshem, byteArrayOutputStream, ll);
+                break;
             case "e_arvit_purim_titkabal_kadish_no_titkabal":
                 fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 break;
