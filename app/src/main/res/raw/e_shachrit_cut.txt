@@ -1,18 +1,23 @@
+@התחלת התפילה@
+
 e_birkot_hashachar_1()
 e_kadish_al_israel()
+?
 e_birkot_hashachar_2()
+<t1>
 כשנכנס לבית הכנסת יאמר בזמן הליכתו ג' פסוקים אלה:?
+</t1>
+
 ה' צבאות עמנו משגב לנו אלהי יעקב סלה:?
 ה' צבאות אשרי אדם בוטח בך:?
-ה' הושיעה המלך יעננו ביום קראנו:?
+ה' הושיעה המלך יעננו ביום קראנו::
+
 e_birkot_hashachar_3()
 e_birkot_hashachar_4()
 e_birkot_hashachar_5()
-@התחלת התפילה@
 
 
 e_kadish_al_israel()
-פסוקי דזמרה::
 e_psookey_dezimra_1()
 e_aromimcha()
 e_shachrit_ayt_hoshana_raba_ho_haelokim()
