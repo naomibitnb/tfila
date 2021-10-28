@@ -1,4 +1,4 @@
-@קריאת התורה@
+@הוצאת ספר תורה@
 e_shachrit_erech_apaim()
 e_shachrit_yehi_elokeino_no_tachanoon()
 <t4>
@@ -50,7 +50,7 @@ e_shachrit_sukkot_hoshanot()
 </t1>
 בָּרוּךְ אַתָּה ה', אֱלהֵינוּ מֶלֶךְ הָעולָם, אֲשֶׁר בָּחַר בָּנוּ מִכָּל הָעַמִּים וְנָתַן לָנוּ
 אֶת תּורָתו. בָּרוּךְ אַתָּה ה', נותֵן הַתּורָה::
-<t0> להוסיף כאן קריאת התורה </t0>
+@קריאת התורה@
 e_shachrit_which_kria_batora()
 e_shachrit_wich_maftir()
 ?

@@ -1,4 +1,7 @@
 @התחלת התפילה@
+<t4>
+תפילת ערבית:?
+</t4>
 ~ברכי נפשי(ראש חודש)~
 a_shachrit_rosh_hodesh_barchi_nafshi()
 ~מזמורים~
@@ -71,8 +74,11 @@ e_shachrit_elokai_nechor_ragil()
 
 e_amida_14()
 
-
 ~יהי שם~
+@יהי שם@
+<t4>
+יהי שם:?
+</t4>
 e_arvit_yehi_shaem()
 ~תוספות מוצ"ש~
 e_arvit_mochash_tosafot()

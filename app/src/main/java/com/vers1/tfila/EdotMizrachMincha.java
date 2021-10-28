@@ -303,11 +303,9 @@ public class EdotMizrachMincha extends TfilaText {
                 break;
             case "e_shachrit_ayt_hashiva":
                 if (OpeningMenu.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_ragil_hashiva":
@@ -342,6 +340,15 @@ public class EdotMizrachMincha extends TfilaText {
                     stopRed(byteArrayOutputStream);
                 }
                 break;
+
+            case "e_mincha_birkat_cohanim":
+                if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
+                    fillText(R.raw.e_mincha_birkat_cohanim, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+
             case "e_shachrit_rosh_hodesh_yale_veyavo":
                 if (OpeningMenu.rosh_hodesh) {
                     startRed(byteArrayOutputStream);
@@ -507,14 +514,12 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_kadish_yehe_shlama":
-                startRed(byteArrayOutputStream);
                 if(!OpeningMenu.aseret_yemei_tshova){
                     fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
                 }
                 else{
                     fillText(R.raw.e_shachrit_kadish_yehe_shlama_ayt, byteArrayOutputStream, ll);
                 }
-                stopRed(byteArrayOutputStream);
                 break;
             case "e_mincha_tanit_chibor_kria_batora":
                 if (OpeningMenu.special_day.equals("tisha b'av")||OpeningMenu.special_day.equals(
