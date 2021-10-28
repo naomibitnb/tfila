@@ -379,6 +379,9 @@ a_shachrit_ayt_hechi_kadish()
 
 a_shachrit_kriat_shma_6()
 @עמידה@
+<t4>
+עמידה:?
+</t4>
 a_shachrit_amida_7()
 a_shachrit_ayt_zochreno()
 a_shachrit_amida_8()
@@ -427,6 +430,7 @@ a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
 
+@חזרת השץ@
 
 <t4>
 חזרת השץ:?
@@ -438,9 +442,9 @@ a_shachrit_amida_8()
 
 a_shachrit_kaich_morid_hatal()
 a_shachrit_horef_mashiv()
-
+@קדושה@
 <t4>
-קדושה::
+קדושה:?
 </t4>
 נְקַדֵּשׁ אֶת שִׁמְךָ בָּעולָם. כְּשֵׁם שֶׁמַּקְדִּישִׁים אותו בִּשְׁמֵי מָרום. כַּכָּתוּב עַל יַד נְבִיאֶךָ:?
 וְקָרָא זֶה אֶל זֶה וְאָמַר:?
@@ -504,6 +508,7 @@ a_shachrit_hol_hamoed_pesach_yale_veyavo()
 a_shachrit_hol_hamoed_sukkot_yale_veyavo()
 a_shachrit_amida_21()
 ?
+@מודים דרבנן@
 <t4>
 מודים דרבנן:?
 </t4>
@@ -565,7 +570,6 @@ a_shachrit_ayt_besefer_haim()
 
 בָּרוּךְ אַתָּה ה', הַמְבָרֵךְ אֶת עַמּו יִשרָאֵל בַּשָּׁלום::
 יִהְיוּ לְרָצון אִמְרֵי פִי וְהֶגְיון לִבִּי לְפָנֶיךָ. ה' צוּרִי וְגואֲלִי::
-@חזרת השץ@
 
 a_shachrit_hol_hamoed_sukkot_netilat_lolav()
 a_shachrit_halel_half()
