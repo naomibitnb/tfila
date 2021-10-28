@@ -1,12 +1,14 @@
-s_shacharit_end_1()
-
+a_ashrey()
+?
 
 s_shachrit_hechi_kadish_no_ayt()
 s_shachrit_ayt_hechi_kadish()
 @אשרי יושבי@
 s_mincha_tanit_chibor_kria_batora()
-
-תפילת העמידה::
+@עמידה@
+<t4>
+תפילת העמידה:?
+</t4>
 s_amida_2()
 a_shachrit_ayt_zochreno()
 s_amida_3()
@@ -27,10 +29,7 @@ s_amida_9()
 
 s_shachrit_kaich_birkat_hashanim()
 s_shachrit_horef_birkat_hashanim()
-??
 s_amida_10()
-
-
 
 s_shachrit_ayt_hashiva()
 s_shachrit_ragil_hashiva()
@@ -59,9 +58,10 @@ s_amida_17()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 s_amida_18()
-@עמידה@
-
-חזרת השץ::
+@חזרת הש"ץ@
+<t4>
+חזרת השץ:?
+</t4>
 s_amida_2()
 a_shachrit_ayt_zochreno()
 s_amida_3()
@@ -70,15 +70,31 @@ s_amida_3()
 s_shachrit_kaich_morid_hatal()
 s_shachrit_horef_mashiv()
 ??
-
-קדושה בחזרת הש"ץ:
-נַקְדִּישָׁךְ וְנַעֲרִיצָךְ כְּנעַם שיחַ סוד שרְפֵי קדֶשׁ. הַמְשַׁלְּשִׁים לְךָ קְדֻשָּׁה. כַּכָּתוּב עַל יַד נְבִיאֶךָ. וְקָרָא זֶה אֶל זֶה וְאָמַר:
-קו"ח - קָדושׁ. קָדושׁ. קָדושׁ ה' צְבָאות. מְלא כָל הָאָרֶץ כְּבודו:
-חזן - לְעֻמָּתָם מְשַׁבְּחִים וְאומְרִים:
-קו"ח - בָּרוּךְ כְּבוד ה' מִמְּקומו:
-חזן - וּבְדִבְרֵי קָדְשְׁךָ כָּתוּב לֵאמר:
-קו"ח - יִמְלךְ ה' לְעולָם. אֱלהַיִךְ צִיּון לְדר וָדר. הַלְלוּיָהּ:
-s_amida_6()
+<t4>
+קדושה:?
+</t4>
+נַקְדִּישָׁךְ וְנַעֲרִיצָךְ כְּנעַם שיחַ סוד שרְפֵי קדֶשׁ. הַמְשַׁלְּשִׁים לְךָ קְדֻשָּׁה. כַּכָּתוּב עַל יַד נְבִיאֶךָ. וְקָרָא זֶה אֶל זֶה וְאָמַר:?
+<t1>
+קו"ח -
+</t1>
+קָדושׁ. קָדושׁ. קָדושׁ ה' צְבָאות. מְלא כָל הָאָרֶץ כְּבודו:?
+<t1>
+חזן -
+</t1>
+לְעֻמָּתָם מְשַׁבְּחִים וְאומְרִים:?
+<t1>
+קו"ח -
+</t1>
+בָּרוּךְ כְּבוד ה' מִמְּקומו:?
+<t1>
+חזן -
+</t1>
+וּבְדִבְרֵי קָדְשְׁךָ כָּתוּב לֵאמר:?
+<t1>
+קו"ח -
+ </t1>
+ יִמְלךְ ה' לְעולָם. אֱלהַיִךְ צִיּון לְדר וָדר. הַלְלוּיָהּ:
+ s_amida_6()
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 s_amida_7()
@@ -104,8 +120,10 @@ s_shachrit_rosh_hodesh_yale_veyavo()
 s_shachrit_hol_hamoed_pesach_yale_veyavo()
 s_shachrit_hol_hamoed_sukkot_yale_veyavo()
 s_amida_14()
-
-מודים דרבנן::
+?
+<t4>
+מודים דרבנן:?
+</t4>
 מודִים אֲנַחְנוּ לָךְ. שָׁאַתָּה הוּא ה' אֱלהֵינוּ וֵאלהֵי אֲבותֵינוּ. אֱלהֵי כָל בָּשר. יוצְרֵנוּ
 יוצֵר בְּרֵאשִׁית. בְּרָכות וְהודָאות לְשִׁמְךָ הַגָּדול וְהַקָּדושׁ. עַל שֶׁהֶחֱיִיתָנוּ וְקִיַּמְתָּנוּ. כֵּן תְּחַיֵּנוּ וּתְקַיְּמֵנוּ. וְתֶאֱסוף גָּלֻיּותֵינוּ לְחַצְרות קָדְשֶׁךָ. לִשְׁמור חֻקֶּיךָ. וְלַעֲשות רְצונֶךָ. וּלְעָבְדְּךָ בְּלֵבָב שָׁלֵם. עַל שֶׁאֲנַחְנוּ מודִים לָךְ. בָּרוּךְ אֵל הַהודָאות:?
 s_shachrit_chanoka_al_hanisim()
@@ -123,16 +141,13 @@ a_mincha_tishabeav_birkat_cohanim()
 a_shachrit_ayt_besefer_haim()
 בָּרוּךְ אַתָּה ה', הַמְבָרֵךְ אֶת עַמּו יִשרָאֵל בַּשָּׁלום::
 יִהְיוּ לְרָצון אִמְרֵי פִי וְהֶגְיון לִבִּי לְפָנֶיךָ. ה' צוּרִי וְגואֲלִי::
-@חזרת השץ@
-
-
 
 s_shachrit_tachanoon_nefilat_apaim()
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 s_shachrit_tachanoon_end_everyday()
 
-
+?
 s_shachrit_titkabal_kadish_ragil()
 s_shachrit_ayt_titkabal_kadish()
 @קדיש תתקבל@
@@ -140,7 +155,7 @@ s_shachrit_ayt_titkabal_kadish()
 s_shacharit_end_4()
 
 
-
+?
 s_shachrit_ayt_yatom_kadish()
 s_shachrit_yatom_kadish_ragil()
 s_shachrit_ledavid_ori()

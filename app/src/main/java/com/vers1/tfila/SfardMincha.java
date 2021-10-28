@@ -61,7 +61,6 @@ public class SfardMincha extends TfilaText {
         if (ChooseMinyanYahid.minyan)
         {
             this.fillText(R.raw.s_mincha_cut, byteArrayOutputStream, ll);
-
         }
         else
         {
