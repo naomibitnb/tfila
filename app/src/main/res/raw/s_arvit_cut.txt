@@ -1,26 +1,38 @@
+<t4>
+תפילת ערבית:?
+</t4>
+@התחלת התפילה@
 arvit_mizmorim_leil_yom_hazmaut()
 s_arvit_1()
 
-
+?
 s_shachrit_hechi_kadish_no_ayt()
 s_shachrit_ayt_hechi_kadish()
 
 s_arvit_2()
 
 
-חזן - בָּרְכוּ אֶת ה' הַמְברָךְ::
-קהל וחזן - בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
-
+<t1>
+חזן -
+ </t1>
+ בָּרְכוּ אֶת ה' הַמְברָךְ:?
+ <t1>
+קהל וחזן -
+ </t1>
+ בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד:?
 s_arvit_3()
 
 s_shacharit_birkot_shma_yahid_2()
+?
 s_arvit_4()
+?
 s_shachrit_hechi_kadish_no_ayt()
 s_shachrit_ayt_hechi_kadish()
 
-@התחלת התפילה@
-
+@עמידה@
+<t4>
 תפילת העמידה::
+</t4>
 s_amida_2()
 a_shachrit_ayt_zochreno()
 s_amida_3()
@@ -41,10 +53,8 @@ s_amida_9()
 
 s_shachrit_kaich_birkat_hashanim()
 s_shachrit_horef_birkat_hashanim()
-??
+
 s_amida_10()
-
-
 
 s_shachrit_ayt_hashiva()
 s_shachrit_ragil_hashiva()
@@ -72,8 +82,7 @@ s_amida_17()
 a_shachrit_elokai_nechor_ayt()
 a_shachrit_elokai_nechor_ragil()
 s_amida_18()
-@עמידה@
-
+?
 s_arvit_mochash_vihi_noam()
 s_arvit_halel_leil_yom_hazmaut()
 s_shachrit_titkabal_kadish_ragil()
@@ -81,16 +90,22 @@ s_shachrit_ayt_titkabal_kadish()
 arvit_ptichat_aron_leil_yom_hazmaut()
 megilat_ester()
 s_arvit_5()
-
+?
 s_shachrit_ayt_yatom_kadish()
 s_shachrit_yatom_kadish_ragil()
+??
 
-חזן - בָּרְכוּ אֶת ה' הַמְברָךְ:
-קו"ח - בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד:
-@תיבת טקסט חדשה@
+<t1>
+חזן -
+ </t1>
+ בָּרְכוּ אֶת ה' הַמְברָךְ:?
+ <t1>
+קהל וחזן -
+ </t1>
+ בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד:?
 s_sfirat_haomer()
 s_shacharit_end_4()
-
+?
 s_shachrit_ayt_yatom_kadish()
 s_shachrit_yatom_kadish_ragil()
 arvit_ani_mamin_leil_yom_hazmaut()
