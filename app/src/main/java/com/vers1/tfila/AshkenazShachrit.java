@@ -584,7 +584,7 @@ public class AshkenazShachrit extends TfilaText {
                 fillText(R.raw.a_shachrit_barooch_sheamar_3, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_barooch_sheamar_3_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_barooch_sheamar_3_"+".mp3"));
-//                audio_index++;
+                audio_index++;
                 break;
             case "a_shachrit_hodu":
                 fillText(R.raw.a_shachrit_hodu, byteArrayOutputStream, ll);
@@ -601,27 +601,27 @@ public class AshkenazShachrit extends TfilaText {
                 break;
             case "a_haleluyah1":
                 fillText(R.raw.a_haleluyah1, byteArrayOutputStream, ll);
-//                audio_id_list.add(R.raw.a_haleluyah1_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_haleluyah1_"+".mp3"));
-//                audio_index++;
+                audio_id_list.add(R.raw.a_haleluyah1_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_haleluyah1_"+".mp3"));
+                audio_index++;
                 break;
             case "a_haleluyah2":
                 fillText(R.raw.a_haleluyah2, byteArrayOutputStream, ll);
-//                audio_id_list.add(R.raw.a_haleluyah2_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_haleluyah2_"+".mp3"));
-//                audio_index++;
+                audio_id_list.add(R.raw.a_haleluyah2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_haleluyah2_"+".mp3"));
+                audio_index++;
                 break;
             case "a_barooch_veyivarech_david":
                 fillText(R.raw.a_barooch_veyivarech_david, byteArrayOutputStream, ll);
-//                audio_id_list.add(R.raw.a_barooch_veyivarech_david_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_barooch_veyivarech_david_"+".mp3"));
-//                audio_index++;
+                audio_id_list.add(R.raw.a_barooch_veyivarech_david_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_barooch_veyivarech_david_"+".mp3"));
+                audio_index++;
                 break;
             case "a_shirat_hayam":
                 fillText(R.raw.a_shirat_hayam, byteArrayOutputStream, ll);
-//                audio_id_list.add(R.raw.a_shirat_hayam_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shirat_hayam_"+".mp3"));
-//                audio_index++;
+                audio_id_list.add(R.raw.a_shirat_hayam_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shirat_hayam_"+".mp3"));
+                audio_index++;
                 break;
             case "a_shachrit_kriat_shma_6":
                 fillText(R.raw.a_shachrit_kriat_shma_6, byteArrayOutputStream, ll);
