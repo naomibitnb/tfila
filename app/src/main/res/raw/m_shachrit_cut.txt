@@ -129,7 +129,6 @@ e_amida_14()
 e_amida_1()
 e_shachrit_ayt_zochreno()
 e_amida_2()
-e_amida_2()
 
 e_amida_3_kaitz()
 e_amida_3_horef()

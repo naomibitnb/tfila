@@ -126,6 +126,21 @@ public class MarocoMincha extends TfilaText {
                     //audio_index++;
                 }
                 break;
+            case "e_amida_3_kaitz":
+                if (!OpeningMenu.mashiv_haroach) {
+                    fillText(R.raw.e_amida_3_kaitz, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
+            case "e_amida_3_horef":
+                if (OpeningMenu.mashiv_haroach) {
+
+                    fillText(R.raw.e_amida_3_horef, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw._);
+                    //audio_index++;
+                }
+                break;
             case "a_shachrit_regular_ata_kadosh":
                 if (!OpeningMenu.aseret_yemei_tshova) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
@@ -539,12 +554,6 @@ public class MarocoMincha extends TfilaText {
                 break;
             case "e_amida_2":
                 fillText(R.raw.e_amida_2, byteArrayOutputStream, ll);
-                break;
-            case "e_amida_3_horef":
-                fillText(R.raw.e_amida_3_horef, byteArrayOutputStream, ll);
-                break;
-            case "e_amida_3_kaitz":
-                fillText(R.raw.e_amida_3_kaitz, byteArrayOutputStream, ll);
                 break;
             case "e_amida_4":
                 fillText(R.raw.e_amida_4, byteArrayOutputStream, ll);

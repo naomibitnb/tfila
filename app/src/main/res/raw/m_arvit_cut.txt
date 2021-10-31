@@ -1,3 +1,4 @@
+@התחלת התפילה@
 a_shachrit_rosh_hodesh_barchi_nafshi()
 m_arvit_no_yom_meuhad_ori_vishi()
 m_arvit_elul_ayt_hoshanaraba_ledavid_maskil()
@@ -15,15 +16,22 @@ e_shachrit_hechi_kadish()
 
 e_arvit_2()
 
-ואומר החזן - בָּרְכוּ אֶת ה' הַמְברָךְ:?
-ועונים הקהל - בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד:?
-וחוזר הש"ץ:?
-בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
+@ברכו@
+<t1>
+חזן -
+ </t1>
+ בָּרְכוּ אֶת ה' הַמְברָךְ:?
+ <t1>
+קהל וחזן -
+ </t1>
+ בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
+
 e_arvit_3()
 
 e_shma()
+<t1>
 וחוזר הש"ץ - ה' אֱלהֵיכֶם אֱמֶת::
-
+</t1>
 e_arvit_4()
 
 e_shachrit_hechi_kadish()
@@ -31,10 +39,11 @@ e_shachrit_hechi_kadish()
 
 m_yiroo_eynenu()
 
-@התחלת התפילה@
 
-תפילת עמידה::
-
+@עמידה@
+<t4>
+תפילת עמידה:?
+</t4>
 
 e_amida_1()
 e_shachrit_ayt_zochreno()
@@ -88,12 +97,10 @@ e_shachrit_elokai_nechor_ragil()
 e_amida_14()
 
 
-@עמידה@
-
-
 
 e_arvit_mochash_tosafot()
 e_arvit_halel_leil_yom_hazmaut()
+?
 m_shachrit_titkabal_kadish()
 arvit_ptichat_aron_leil_yom_hazmaut()
 megilat_ester()
@@ -101,12 +108,17 @@ e_arvit_5()
 
 e_shachrit_kadish_yehe_shlama()
 
-חזן: בָּרְכוּ אֶת ה' הַמְברָךְ:?
-קהל: בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד:?
-חזן: בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
+<t1>
+חזן -
+ </t1>
+ בָּרְכוּ אֶת ה' הַמְברָךְ:?
+ <t1>
+קהל וחזן -
+ </t1>
+ בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
 
 e_aleynoo()
-
+?
 e_shachrit_hechi_kadish()
 e_sfirat_haomer()
 arvit_ani_mamin_leil_yom_hazmaut()

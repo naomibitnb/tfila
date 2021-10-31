@@ -400,6 +400,11 @@ public class AshkenazShachrit extends TfilaText {
             case "black":
                 stopRed(byteArrayOutputStream);
                 break;
+            case "a_birkat_talit_tfilin":
+                    fillText(R.raw.a_birkat_talit_tfilin, byteArrayOutputStream, ll);
+//                    audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
+//                    audio_index++;
+                break;
             case "a_shachrit_tfilin_tishabeav_msg":
                 if (OpeningMenu.special_day.equals("tishaBeav")) {
                     startRed(byteArrayOutputStream);
@@ -544,10 +549,16 @@ public class AshkenazShachrit extends TfilaText {
                 }
                 break;
 
-            case "a_shachrit_birkot_hashahar_1":
-                fillText(R.raw.a_shachrit_birkot_hashahar_1, byteArrayOutputStream, ll);
-//                audio_id_list.add(R.raw.a_shachrit_birkot_hashahar_1_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashahar_1_"+".mp3"));
+            case "a_shachrit_birkot_hashahar_1_1":
+                fillText(R.raw.a_shachrit_birkot_hashahar_1_1, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.a_shachrit_birkot_hashahar_1_1_);
+//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashahar_1_1_"+".mp3"));
+//                audio_index++;
+                break;
+            case "a_shachrit_birkot_hashahar_1_2":
+                fillText(R.raw.a_shachrit_birkot_hashahar_1_2, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.a_shachrit_birkot_hashahar_1_2_);
+//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashahar_1_2_"+".mp3"));
 //                audio_index++;
                 break;
             case "a_shachrit_birkot_hashahar_2":
@@ -556,10 +567,16 @@ public class AshkenazShachrit extends TfilaText {
 //                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashahar_2_"+".mp3"));
 //                audio_index++;
                 break;
-            case "a_shachrit_birkot_hashahar_3":
-                fillText(R.raw.a_shachrit_birkot_hashahar_3, byteArrayOutputStream, ll);
-//                audio_id_list.add(R.raw.a_shachrit_birkot_hashahar_3_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashahar_3_"+".mp3"));
+            case "a_shachrit_birkot_hashahar_3_1":
+                fillText(R.raw.a_shachrit_birkot_hashahar_3_1, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.a_shachrit_birkot_hashahar_3_1_);
+//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashahar_3_1_"+".mp3"));
+//                audio_index++;
+                break;
+            case "a_shachrit_birkot_hashahar_3_2":
+                fillText(R.raw.a_shachrit_birkot_hashahar_3_2, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.a_shachrit_birkot_hashahar_3_2_);
+//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashahar_3_2_"+".mp3"));
 //                audio_index++;
                 break;
             case "a_shachrit_barooch_sheamar_3":

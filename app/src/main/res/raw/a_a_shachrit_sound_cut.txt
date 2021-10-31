@@ -1,10 +1,16 @@
 @התחלת התפילה@
 ~השקמת הבוקר~
-a_shachrit_birkot_hashahar_1()
+a_shachrit_birkot_hashahar_1_1()
+~טלית תפילין~
+a_birkat_talit_tfilin()
+~אדון עולם ויגדל~
+a_shachrit_birkot_hashahar_1_2()
 ~ברכות השחר~
 a_shachrit_birkot_hashahar_2()
 ~קבלת עול מלכות שמים~
-a_shachrit_birkot_hashahar_3()
+a_shachrit_birkot_hashahar_3_1()
+~רבי ישמעאל אומר, מזמור שיר חנוכת הבית לדוד~
+a_shachrit_birkot_hashahar_3_2()
 ~ברוך שאמר~
 a_shachrit_barooch_sheamar_3()
 ~הודו~
