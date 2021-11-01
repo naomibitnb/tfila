@@ -1,9 +1,19 @@
 ~השקמת הבוקר~
-s_shacharit_birkot_hashachar_1()
+s_hashkamat_haboker()
+~טלית תפילין~
+s_talit_tfilin()
+~מה טובו-יגדל~
+s_birkot_hashachar_piyootim()
 ~ברכות השחר~
 s_shacharit_birkot_hashachar_2()
-~קבלת עול מלכות שמיים וקרבנות~
-s_shacharit_birkot_hashachar_3()
+~עקידה~
+s_akeda()
+~קבלת עול מלכות שמיים~
+s_malchoot_shamaim()
+~קרבנות~
+s_shacharit_koorbanot_1()
+~איזהו מקומן~
+s_shacharit_koorbanot_2()
 ~רבי ישמעאל אומר~
 s_shacharit_birkot_hashachar_4()
 

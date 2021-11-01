@@ -48,6 +48,7 @@ public class SfardShachrit extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
+        audio_id_list2 = new ArrayList<>();
         audio_index_jump_list = new ArrayList<>();
         LinearLayout rl = (LinearLayout) findViewById(R.id.ss);
         sv = new ScrollView(this);
@@ -65,6 +66,11 @@ public class SfardShachrit extends TfilaText {
             this.fillText(R.raw.s_shachrit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
                 audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                try {
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashaher_"+".mp3"));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
                     @RequiresApi(api = Build.VERSION_CODES.M)
                     public void onClick(View v) {
@@ -79,7 +85,7 @@ public class SfardShachrit extends TfilaText {
     }
 
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
-                             LinearLayout ll) {
+                             LinearLayout ll) throws IOException {
         switch (func) {
             case "התחלת התפילה":
             case "ברכות השחר":
@@ -121,20 +127,53 @@ public class SfardShachrit extends TfilaText {
             case "black":
                 stopRed(byteArrayOutputStream);
                 break;
-            case "s_shacharit_birkot_hashachar_1":
-                    fillText(R.raw.s_shacharit_birkot_hashachar_1, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+            case "s_hashkamat_haboker":
+                    fillText(R.raw.s_hashkamat_haboker, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.s_hashkamat_haboker_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_hashkamat_haboker_"+".mp3"));
+                audio_index++;
+                break;
+            case "s_talit_tfilin":
+                fillText(R.raw.s_talit_tfilin, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.s_talit_tfilin_);
+//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_talit_tfilin_"+".mp3"));
+//                audio_index++;
+                break;
+            case "s_birkot_hashachar_piyootim":
+                fillText(R.raw.s_birkot_hashachar_piyootim, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.s_birkot_hashachar_piyootim_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_birkot_hashachar_piyootim_"+".mp3"));
+                audio_index++;
                 break;
             case "s_shacharit_birkot_hashachar_2":
                 fillText(R.raw.s_shacharit_birkot_hashachar_2, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+                audio_id_list.add(R.raw.s_shacharit_birkot_hashachar_2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shacharit_birkot_hashachar_2_"+".mp3"));
+                audio_index++;
                 break;
-            case "s_shacharit_birkot_hashachar_3":
-                fillText(R.raw.s_shacharit_birkot_hashachar_3, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw._);
-                //audio_index++;
+            case "s_akeda":
+                fillText(R.raw.s_akeda, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.s_akeda_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_akeda_"+".mp3"));
+                audio_index++;
+                break;
+            case "s_malchoot_shamaim":
+                fillText(R.raw.s_malchoot_shamaim, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.s_malchoot_shamaim_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_malchoot_shamaim_"+".mp3"));
+                audio_index++;
+                break;
+            case "s_shacharit_koorbanot_1":
+                fillText(R.raw.s_shacharit_koorbanot_1, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.s_shacharit_koorbanot_1_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shacharit_koorbanot_1_"+".mp3"));
+                audio_index++;
+                break;
+            case "s_shacharit_koorbanot_2":
+                fillText(R.raw.s_shacharit_koorbanot_2, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.s_shacharit_koorbanot_2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shacharit_koorbanot_2_"+".mp3"));
+                audio_index++;
                 break;
             case "s_shacharit_birkot_hashachar_4":
                 fillText(R.raw.s_shacharit_birkot_hashachar_4, byteArrayOutputStream, ll);

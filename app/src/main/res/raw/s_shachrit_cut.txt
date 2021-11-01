@@ -1,6 +1,11 @@
-s_shacharit_birkot_hashachar_1()
+s_hashkamat_haboker()
+s_talit_tfilin()
+s_birkot_hashachar_piyootim()
 s_shacharit_birkot_hashachar_2()
-s_shacharit_birkot_hashachar_3()
+s_akeda()
+s_malchoot_shamaim()
+s_shacharit_koorbanot_1()
+s_shacharit_koorbanot_2()
 s_shacharit_birkot_hashachar_4()
 ?
 s_shachrit_ayt_derabanan_kadish()

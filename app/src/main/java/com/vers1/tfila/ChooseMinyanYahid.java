@@ -55,6 +55,28 @@ public class ChooseMinyanYahid extends ActivityAncester {
 
                     }
                 }
+                if (OpeningMenu.wich_nosach.equals("ספרד"))
+                {
+                    switch (OpeningMenu.wich_tfila) {
+                        case "שחרית":
+                            Intent intent = new Intent(ChooseMinyanYahid.this,
+                                    SfardShachrit.class);
+                            startActivity(intent);
+                            break;
+                        case "מנחה":
+                            Intent aintent = new Intent(ChooseMinyanYahid.this,
+                                    SfardMincha.class);
+                            startActivity(aintent);
+                            break;
+
+                        case "ערבית":
+                            Intent sintent = new Intent(ChooseMinyanYahid.this,
+                                    SfardArvit.class);
+                            startActivity(sintent);
+                            break;
+
+                    }
+                }
                 if (OpeningMenu.wich_nosach.equals("מרוקו"))
                 {
                     switch (OpeningMenu.wich_tfila) {
