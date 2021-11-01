@@ -45,6 +45,10 @@ public class BoreNefashot extends TfilaText{
         findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
         setTitle(title);
         centerTitle();
+
+        hazan = "ittai";
+
+
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
@@ -59,6 +63,12 @@ public class BoreNefashot extends TfilaText{
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.bore_nefashot, byteArrayOutputStream, ll);
+        audio_id_list.add(R.raw.bore_nefashot_);
+        try {
+            audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"bore_nefashot_"+".mp3"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 //        audio_id_list.add(R.raw.bore_nefashot_);
         findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.M)
@@ -74,10 +84,12 @@ public class BoreNefashot extends TfilaText{
 
         switch (func) {
             case "התחלת הברכה":
-            case "ובנה ירושלים":
-            case "הרחמן":
                 audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, BoreNefashot.this);
+                byteArrayOutputStream.reset();
+                break;
+            case "סוף  הברכה":
+                TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, BoreNefashot.this);
                 byteArrayOutputStream.reset();
                 break;
             default:

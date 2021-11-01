@@ -43,7 +43,9 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     static List<TextView> text_views_list = new ArrayList<>();
     static List<Integer> audio_id_list = new ArrayList<>();
     static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
-    String hazan;
+    String hazan = "ittai";
+
+
 
     static List<Integer> audio_index_jump_list = new ArrayList<>();
     boolean writeTfila = true;
@@ -158,7 +160,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         if (player != null) {
             player.release();
             player = null;
-            if (current_audio_index < (audio_id_list.size()))//to check
+            if (current_audio_index+1 < (audio_id_list.size()))//to check
             {
                 current_audio_index++;
                 play(v);

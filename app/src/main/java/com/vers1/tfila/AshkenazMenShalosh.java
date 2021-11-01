@@ -69,7 +69,7 @@ public class AshkenazMenShalosh extends TfilaText {
         });
     }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
-                             LinearLayout ll) {
+                             LinearLayout ll) throws IOException {
         switch (func) {
             case "התחלת הברכה":
                 audio_index_jump_list.add(audio_index);
@@ -78,8 +78,6 @@ public class AshkenazMenShalosh extends TfilaText {
                 break;
             case "סיום התפילה":
             case "תיבת טקסט חדשה":
-                audio_index_jump_list.remove(audio_index_jump_list.size()-1);
-                audio_index_jump_list.add(audio_index);
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazMenShalosh.this);
                 byteArrayOutputStream.reset();
                 break;
@@ -101,10 +99,11 @@ public class AshkenazMenShalosh extends TfilaText {
                         fillText(R.raw.message_special_day_until_dark, byteArrayOutputStream, ll);
                     }
                     startRed(byteArrayOutputStream);
-//                    audio_id_list.add(R.raw.a_men_shalosh_rosh_hodesh_);
-                    audio_index++;
                     fillText(R.raw.a_men_shalosh_rosh_hodesh, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
+                    audio_id_list.add(R.raw.a_men_shalosh_rosh_hodesh_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_rosh_hodesh_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "a_men_shalosh_pessach":
@@ -113,32 +112,36 @@ public class AshkenazMenShalosh extends TfilaText {
                     audio_index++;
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_pessach, byteArrayOutputStream, ll);
-
                     stopRed(byteArrayOutputStream);
+                    audio_id_list.add(R.raw.a_men_shalosh_pessach_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_pessach_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "a_men_shalosh_sukkot":
                 if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
-//                    audio_id_list.add(R.raw.a_men_shalosh_sukkot_);
-                    audio_index++;
                     fillText(R.raw.a_men_shalosh_sukkot,
                             byteArrayOutputStream, ll);
-
                     stopRed(byteArrayOutputStream);
+                    audio_id_list.add(R.raw.a_men_shalosh_sukkot_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_sukkot_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "a_men_shalosh_1":
                     fillText(R.raw.a_men_shalosh_1,
                             byteArrayOutputStream, ll);
-//                    audio_id_list.add(R.raw.a_men_shalosh_sukkot_);
-//                    audio_index++;
+                audio_id_list.add(R.raw.a_men_shalosh_1_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_1_"+".mp3"));
+                audio_index++;
                 break;
             case "a_men_shalosh_2":
-                fillText(R.raw.a_men_shalosh_1,
+                fillText(R.raw.a_men_shalosh_2,
                         byteArrayOutputStream, ll);
-//                    audio_id_list.add(R.raw.a_men_shalosh_sukkot_);
-//                    audio_index++;
+                audio_id_list.add(R.raw.a_men_shalosh_2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_2_"+".mp3"));
+                audio_index++;
                 break;
             default:
                 if (func.matches("[A-Za-z0-9_]+")) return;

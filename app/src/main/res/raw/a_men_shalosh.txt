@@ -1,3 +1,4 @@
+@התחלת הברכה@
 a_men_shalosh_1()
 a_men_shalosh_rosh_hodesh()
 a_men_shalosh_sukkot()
