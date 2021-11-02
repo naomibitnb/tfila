@@ -1,6 +1,7 @@
 a_shachrit_birkot_hashahar_1_1()
 a_birkat_talit_tfilin()
 a_shachrit_birkot_hashahar_1_2()
+?
 <t4>
 ברכות השחר:?
 </t4>
@@ -178,8 +179,7 @@ shachrit_rosh_hodesh_krobanot()
 
 הַבְּכור וְהַמַּעֲשר וְהַפֶּסַח קָדָשִׁים קַלִּים. שְׁחִיטָתָן בְּכָל מָקום בָּעֲזָרָה. וְדָמָן טָעוּן מַתָּנָה אֶחָת. וּבִלְבָד שֶׁיִּתֵּן כְּנֶגֶד הַיְסוד. שִׁנָּה בַאֲכִילָתָן. הַבְּכור נֶאֱכָל לַכּהֲנִים. וְהַמַּעֲשר לְכָל אָדָם. וְנֶאֱכָלִין בְּכָל הָעִיר. בְּכָל מַאֲכָל. לִשְׁנֵי יָמִים וְלַיְלָה אֶחָד:
 הַפֶּסַח אֵינו נֶאֱכָל אֶלָּא בַלַּיְלָה. וְאֵינו נֶאֱכָל אֶלָּא עַד חֲצות. וְאֵינו נֶאֱכָל אֶלָּא
-לִמְנוּיָיו. וְאֵינו נֶאֱכָל אֶלָּא צָלִי::
-
+לִמְנוּיָיו. וְאֵינו נֶאֱכָל אֶלָּא צָלִי:?
 @רבי ישמעאל אומר@
 <t4>
 ברייתא דרבי ישמעאל:?
@@ -249,7 +249,7 @@ a_shachrit_ayt_derabanan_kadish()
 a_shachrit_derabanan_kadish_ragil()
 
 <t4>
-פסוקי דזמרה::
+פסוקי דזמרה:?
 </t4>
 @מזמור שיר חנוכת הבית לדוד@
 <t4>
@@ -277,10 +277,13 @@ a_shachrit_yatom_kadish_ragil()
 a_shachrit_barooch_sheamar_3()
 a_shachrit_hodu()
 a_shachrit_shabat_psokei_dezimra()
+?
 a_shachrit_mizmor_letoda()
 a_shachrit_yehi_cvod_4()
 a_ashrey()
+?
 a_haleluyah1()
+?
 a_haleluyah2()
 a_barooch_veyivarech_david()
 a_shirat_hayam()
@@ -305,7 +308,14 @@ a_shachrit_ayt_hechi_kadish()
 </t1>
 בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד:?
 
-a_shachrit_kriat_shma_6()
+a_shacharit_birkot_shma_yahid_1()
+s_shacharit_birkot_shma_yahid_2()
+<t1>
+הש"ץ חוזר ואומר:
+</t1>
+ה' אֱלהֵיכֶם אֱמֶת::
+a_shacharit_birkot_shma_yahid_3()
+
 @עמידה@
 <t4>
 עמידה:?
@@ -435,7 +445,6 @@ a_shachrit_rosh_hodesh_yale_veyavo()
 a_shachrit_hol_hamoed_pesach_yale_veyavo()
 a_shachrit_hol_hamoed_sukkot_yale_veyavo()
 a_shachrit_amida_21()
-?
 @מודים דרבנן@
 <t4>
 מודים דרבנן:?
@@ -521,6 +530,7 @@ a_ashrey()
 a_shachrit_lamenacheach_yancha()
 @ובא לציון@
 a_shachrit_sound_27()
+?
 <t0>
 ביום רגיל למה יש סיומת של ה' אדונ מה אדיר שמך...כי מעולם המה
 </t0>

@@ -623,12 +623,6 @@ public class AshkenazShachrit extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shirat_hayam_"+".mp3"));
                 audio_index++;
                 break;
-            case "a_shachrit_kriat_shma_6":
-                fillText(R.raw.a_shachrit_kriat_shma_6, byteArrayOutputStream, ll);
-                audio_id_list.add(R.raw.a_shachrit_kriat_shma_6_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_kriat_shma_6_"+".mp3"));
-                audio_index++;
-                break;
 
             case "a_shacharit_birkot_shma_yahid_1":
                 fillText(R.raw.a_shacharit_birkot_shma_yahid_1, byteArrayOutputStream, ll);
