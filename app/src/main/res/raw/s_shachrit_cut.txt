@@ -37,8 +37,15 @@ s_shacharit_psookey_dezimra_1()
 s_shacharit_psookey_dezimra_2()
 
 a_shachrit_mizmor_letoda()
-s_shacharit_psookey_dezimra_3()
+a_shachrit_yehi_cvod_4()
 
+a_ashrey()
+a_haleluyah1()
+a_haleluyah2()
+s_barooch_veyivarech_david()
+a_shirat_hayam()
+s_nishmat_ishtabash()
+s_ishtabach_ragil()
 
 s_shachrit_hechi_kadish_no_ayt()
 s_shachrit_ayt_hechi_kadish()
