@@ -48,6 +48,8 @@ public class SfardMincha extends TfilaText {
         text_views_title_list = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
+        audio_id_list2 = new ArrayList<>();
+
         audio_index_jump_list = new ArrayList<>();
         LinearLayout rl=(LinearLayout) findViewById(R.id.sm);
         sv = new ScrollView(this);
@@ -65,8 +67,14 @@ public class SfardMincha extends TfilaText {
         else
         {
             this.fillText(R.raw.s_mincha_yahid, byteArrayOutputStream, ll);
+
             if (ChooseMinyanYahid.sound) {
                 audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                try {
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashaher_"+".mp3"));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
                     @RequiresApi(api = Build.VERSION_CODES.M)
                     public void onClick(View v) {
@@ -135,19 +143,7 @@ public class SfardMincha extends TfilaText {
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
         switch (func) {
-            case "התחלת התפילה":
-            case "אשרי יושבי":
-            case "עמידה":
-            case "חזרת השץ":
-            case "אבינו מלכינו":
-            case "תחנון":
-            case "עלינו לשבח":
-            case "קריאת התורה":
-            case "לדוד ה' אורי וישעי":
-                //audio_index_jump_list.add(audio_index);
-                TextCreating(byteArrayOutputStream.toString(), func, ll, SfardMincha.this);
-                byteArrayOutputStream.reset();
-                break;
+
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "סיום התפילה":
@@ -613,6 +609,8 @@ public class SfardMincha extends TfilaText {
                 break;
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;
+                audio_index_jump_list.add(audio_index);
+
                 TextCreating(byteArrayOutputStream.toString(), func, ll, SfardMincha.this);
                 byteArrayOutputStream.reset();
                 break;
