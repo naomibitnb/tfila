@@ -327,6 +327,12 @@ public class SfardShachrit extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_sound_30_"+".mp3"));
                 audio_index++;
                 break;
+            case "s_shachrit_shir_shelyom_hoshieino":
+                fillText(R.raw.s_shachrit_shir_shelyom_hoshieino, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.s_shachrit_shir_shelyom_hoshieino_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shachrit_shir_shelyom_hoshieino_"+".mp3"));
+                audio_index++;
+                break;
 
 
             case "s_shacharit_birkot_shma_yahid_1":
@@ -760,7 +766,6 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "s_shachrit_tachanoon_end_everyday":
-
                 if (OpeningMenu.no_tachanoon.equals("")) {
                     fillText(R.raw.s_shachrit_tachanoon_end_everyday, byteArrayOutputStream, ll);
                     audio_id_list.add(R.raw.s_shachrit_tachanoon_end_everyday_);
