@@ -1,9 +1,14 @@
 תפילת מוסף לחול המועד סוכות::
 a_mincha_amida_1()
-a_shachrit_amida_7()
-a_shachrit_amida_8()
-a_shachrit_kaich_morid_hatal()
-a_shachrit_amida_13()
+
+s_amida_2()
+s_amida_3()
+
+s_shachrit_kaich_morid_hatal()
+s_shachrit_horef_mashiv()
+s_amida_6()
+
+a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 
 s_shachrit_no_shabat_yomtov_hol_hamoed_mosaf_ata_bahartano()

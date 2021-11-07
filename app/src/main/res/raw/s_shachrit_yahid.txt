@@ -154,6 +154,7 @@ a_shachrit_lamenacheach_yancha()
 s_shacharit_end_2()
 
 ~מוסף~
+@מוסף@
 s_shachrit_rosh_hodesh_mosaf_yahid()
 s_shachrit_hh_pessach_mosaf_yahid()
 s_shachrit_hh_succot_mosaf_yahid()

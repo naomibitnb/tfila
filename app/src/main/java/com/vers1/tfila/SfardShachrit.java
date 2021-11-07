@@ -309,6 +309,7 @@ public class SfardShachrit extends TfilaText {
                 break;
 
 
+
             case "s_shacharit_end_1":
                 fillText(R.raw.s_shacharit_end_1, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_ashrey_);
