@@ -45,6 +45,7 @@ public class AshkenazArvit extends TfilaText {
         setTitle(title);
         centerTitle();
         text_views_title_list = new ArrayList<>();
+        text_views_list_titles_views = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
 

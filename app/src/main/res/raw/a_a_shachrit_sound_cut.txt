@@ -43,11 +43,11 @@ a_shacharit_birkot_shma_yahid_1()
 s_shacharit_birkot_shma_yahid_2()
 ~אמת ויציב עד גאל ישראל~
 a_shacharit_birkot_shma_yahid_3()
+~עמידה~
 @עמידה@
 <t4>
 עמידה:?
 </t4>
-~עמידה~
 a_shachrit_amida_7()
 
 a_shachrit_ayt_zochreno()

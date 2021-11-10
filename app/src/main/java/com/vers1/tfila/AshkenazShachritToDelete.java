@@ -22,6 +22,7 @@ public class AshkenazShachritToDelete extends TfilaText {
         findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         setTitle(title);
         text_views_title_list = new ArrayList<>();
+        text_views_list_titles_views = new ArrayList<>();
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
         LinearLayout rl=(LinearLayout) findViewById(R.id.as);

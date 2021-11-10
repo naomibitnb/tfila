@@ -31,6 +31,8 @@ import java.util.List;
 
 import static java.lang.Character.isDigit;
 
+import org.w3c.dom.Text;
+
 public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
     int NO_COMMENT = -1;
@@ -42,6 +44,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     int current_audio_index = 0;
     static List<String> text_views_title_list = new ArrayList<>();
     static List<TextView> text_views_list = new ArrayList<>();
+    static List<TextView> text_views_list_titles_views = new ArrayList<>();
     static List<Integer> audio_id_list = new ArrayList<>();
     static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
     String hazan = "ittai";
@@ -243,17 +246,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
     private Handler mHandler = new Handler();
 
-    /**
-     * will appear in the menu
-     * @param text
-     * @param name
-     * @param ll
-     * @param context
-     * @return
-     */
-    public TextView TextCreating(final String text, final String name, final LinearLayout ll, final Context context) {
-        final TextView[] tv = new TextView[1];
-        tfilaApp app = (tfilaApp) getApplicationContext();
+    private void addText(final TextView[] tv, final Context context, final String text,
+                         final String name, final LinearLayout ll, final boolean addToMenu){
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
         mHandler.post(new Runnable() {
             @Override
@@ -267,12 +261,29 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
                     tv[0].setHeight(0);
                 }
                 ll.addView(tv[0]);
-                if(!notJumpNames.contains(name)){
-                    text_views_list.add(tv[0]);
-                    text_views_title_list.add(name);
+                if(addToMenu){
+                    if(!notJumpNames.contains(name)){
+                        text_views_list.add(tv[0]);
+                        text_views_title_list.add(name);
+                        text_views_list_titles_views.add(tv[0]);
+                    }
                 }
+                else{
+                    if(!notJumpNames.contains(name)){
+                        text_views_list.add(tv[0]);
+//                    text_views_title_list.add(name);
+                    }
+                }
+
             }
         });
+    }
+
+
+    public TextView TextCreating(String text, final String name, final LinearLayout ll, final Context context) {
+        final TextView[] tv = new TextView[1];
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        addText(tv, context, "<b>"+text+"</b>", name, ll, true);
         return tv[0];
     }
 
@@ -282,19 +293,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         final TextView[] tv = new TextView[1];
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
-        mHandler.post(new Runnable() {
-            @Override
-            public void run() {
-                tv[0] = new TextView(context);
-                tv[0].setText(Html.fromHtml(text));
-                tv[0].setTextSize( sp.getInt("text_size", 30));
-                ll.addView(tv[0]);
-                if(!notJumpNames.contains(name)){
-                    text_views_list.add(tv[0]);
-//                    text_views_title_list.add(name);
-                }
-            }
-        });
+        addText(tv, context, "<b>"+text+"</b>", name, ll, false);
         return tv[0];
     }
 
@@ -609,10 +608,11 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
                 i = inputStream.read();
             }
             inputStream.close();
-            stopTextSettings(byteArrayOutputStream);
         } catch (IOException e) {
             e.printStackTrace();
         }
+//        stopTextSettings(byteArrayOutputStream);
+
     }
 
 
