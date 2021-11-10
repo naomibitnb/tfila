@@ -70,6 +70,8 @@ public abstract class TfilaText extends TfilaShared {
     @SuppressLint("RestrictedApi")
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
+        IDitemSelected = id;
+
         if(ChooseMinyanYahid.sound){
             if(player!=null){
                 stop(vw);

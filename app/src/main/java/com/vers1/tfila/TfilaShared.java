@@ -11,6 +11,7 @@ import android.os.Handler;
 import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.text.Html;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -44,6 +45,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     static List<Integer> audio_id_list = new ArrayList<>();
     static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
     String hazan = "ittai";
+
+    int IDitemSelected;
 
 
 
@@ -163,7 +166,13 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
             if (current_audio_index+1 < (audio_id_list.size()))//to check
             {
                 current_audio_index++;
+                while(text_views_list.get(IDitemSelected).getText().length()==0){
+                    ++IDitemSelected;
+                }
+                sv.scrollTo(0, (int) text_views_list.get(++IDitemSelected).getY());
                 play(v);
+
+
             } else {
                 current_audio_index = 0;
                 findViewById(R.id.Pause).setVisibility(View.GONE);

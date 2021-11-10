@@ -112,7 +112,6 @@ a_shachrit_halel_shalem()
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 ~תחנון~
-@תחנון@
 a_shachrit_tachanoon_no_sheni_hamishi_yahid()
 a_shachrit_tachanoon_sheni_hamishi()
 <t0>
