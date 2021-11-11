@@ -534,6 +534,7 @@ public class AshkenazMinchaSound extends TfilaText {
                     sound = true;
                 }
                 break;
+
             case "a_shachrit_sound_30":
                 fillText(R.raw.a_shachrit_sound_30, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_shachrit_sound_30_);

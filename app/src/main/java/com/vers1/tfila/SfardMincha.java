@@ -50,7 +50,6 @@ public class SfardMincha extends TfilaText {
         text_views_list = new ArrayList<>();
         audio_id_list = new ArrayList<>();
         audio_id_list2 = new ArrayList<>();
-
         audio_index_jump_list = new ArrayList<>();
         LinearLayout rl=(LinearLayout) findViewById(R.id.sm);
         sv = new ScrollView(this);

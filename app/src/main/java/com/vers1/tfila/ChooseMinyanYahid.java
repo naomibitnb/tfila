@@ -99,6 +99,26 @@ public class ChooseMinyanYahid extends ActivityAncester {
 
                     }
                 }
+                else if (OpeningMenu.wich_nosach.equals("עדות המזרח"))
+                {
+                    switch (OpeningMenu.wich_tfila) {
+                        case "שחרית":
+                            Intent lintent = new Intent(ChooseMinyanYahid.this,
+                                    EdotMizrachShachrit.class);
+                            startActivity(lintent);
+                            break;
+                        case "מנחה":
+                            Intent intent = new Intent(ChooseMinyanYahid.this,
+                                    EdotMizrachMincha.class);
+                            startActivity(intent);
+                            break;
+                        case "ערבית":
+                            Intent dintent = new Intent(ChooseMinyanYahid.this,
+                                    EdotMizrachArvit.class);
+                            startActivity(dintent);
+                            break;
+                    }
+                }
             }
         });
         findViewById(R.id.מניין).setOnClickListener(new View.OnClickListener() {
