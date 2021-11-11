@@ -87,37 +87,13 @@ public class SfardShachrit extends TfilaText {
 
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
+        int begining_audio_index =  audio_index;
         switch (func) {
-//            case "התחלת התפילה":
-//            case "ברכות השחר":
-//            case "ברוך שאמר":
-//            case "אשרי יושבי":
-//            case "קריאת שמע ובירכותיה":
-//            case "עמידה":
-//            case "חזרת השץ":
-//            case "אבינו מלכינו":
-//            case "תחנון":
-//            case "עלינו לשבח":
-//            case "הלל":
-//            case "קריאת התורה":
-//            case "מוסף":
-//            case "הושענות":
-//            case "שיר של יום":
-//            case "לדוד ה' אורי וישעי":
-//            case "אשרי ובא לציון":
-//            case "מגילת אסתר":
-//            case "הפטרה":
-//                //audio_index_jump_list.add(audio_index);
-//                TextCreating(byteArrayOutputStream.toString(), func, ll, SfardShachrit.this);
-//                byteArrayOutputStream.reset();
-//                break;
-            case "חצי קדיש":
-            case "קדיש תתקבל":
+
             case "סיום התפילה":
-            case "קדיש":
-            case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, SfardShachrit.this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
             case "blue":
                 OpeningMenu.startBlue(byteArrayOutputStream);
@@ -1741,10 +1717,14 @@ public class SfardShachrit extends TfilaText {
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;
                 audio_index_jump_list.add(audio_index);
-
                 TextCreating(byteArrayOutputStream.toString(), func, ll, SfardShachrit.this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
+        }
+        if ((begining_audio_index != audio_index)&&!ChooseMinyanYahid.minyan) {
+            TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, SfardShachrit.this);
+            byteArrayOutputStream.reset();
         }
     }
 }

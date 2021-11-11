@@ -228,9 +228,9 @@ public class AshkenazBirkatHamazon extends TfilaText {
                     }
                     else{
                         fillText(R.raw.s_birkat_hamazon_1, byteArrayOutputStream, ll);
-//                        audio_id_list.add(R.raw.s_birkat_hamazon_1_);
-//                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_birkat_hamazon_1_"+".mp3"));
-//                        audio_index++;
+                        audio_id_list.add(R.raw.s_birkat_hamazon_1_);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_birkat_hamazon_1_"+".mp3"));
+                        audio_index++;
                     }
                 break;
             case "a_birkat_hamazon_2":

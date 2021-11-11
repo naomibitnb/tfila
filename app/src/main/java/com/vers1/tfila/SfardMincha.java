@@ -143,15 +143,13 @@ public class SfardMincha extends TfilaText {
 //    }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
+        int begining_audio_index =  audio_index;
         switch (func) {
-
-            case "חצי קדיש":
-            case "קדיש תתקבל":
             case "סיום התפילה":
-            case "קדיש":
-            case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, SfardMincha.this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
+
                 break;
             case "blue":
                 OpeningMenu.startBlue(byteArrayOutputStream);
@@ -611,10 +609,14 @@ public class SfardMincha extends TfilaText {
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;
                 audio_index_jump_list.add(audio_index);
-
                 TextCreating(byteArrayOutputStream.toString(), func, ll, SfardMincha.this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
+        }
+        if ((begining_audio_index != audio_index)&&!ChooseMinyanYahid.minyan) {
+            TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, SfardMincha.this);
+            byteArrayOutputStream.reset();
         }
     }
 }

@@ -78,7 +78,6 @@ public class AshkenazArvitSound extends TfilaText {
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
         int begining_audio_index =  audio_index;
-
         switch (func) {
             case "סיום התפילה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazArvitSound.this);

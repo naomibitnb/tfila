@@ -92,10 +92,10 @@ public abstract class TfilaText extends TfilaShared {
         else {
             if(ChooseMinyanYahid.minyan){
                 if(id==text_views_list.size()-1){
-                    sv.scrollTo(0, (int) text_views_list.get(id).getY());
+                    sv.smoothScrollTo(0, (int) text_views_list.get(id).getY());
                 }
                 else{
-                    sv.scrollTo(0, (int) text_views_list.get(id+1).getY());
+                    sv.smoothScrollTo(0, (int) text_views_list.get(id+1).getY());
                 }
             }
             else{
