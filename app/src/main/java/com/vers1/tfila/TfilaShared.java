@@ -91,21 +91,6 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         vw = v;
         wakeLock.acquire();
 
-//        if (player == null) {
-//            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
-//
-//            player.setPlaybackParams(player.getPlaybackParams().setSpeed(ControlSound.speed));
-//            player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
-//
-//            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-//                @Override
-//                public void onCompletion(MediaPlayer mp) {
-//                    stopPlayer(v);
-//                }
-//            });
-//        }
-//        player.start();
-
         if (player == null) {
             AssetFileDescriptor afd = audio_id_list2.get(current_audio_index);
             player = new MediaPlayer();
@@ -127,11 +112,12 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
             }catch (Exception e){
                 e.printStackTrace();
             }
-
-
         }
-
         player.start();
+        if(current_audio_index==0){
+            IDitemSelected = 1;
+            sv.scrollTo(0, (int) text_views_list.get(0).getY());
+        }
     }
 
     public void pause(View v) {
@@ -166,7 +152,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         if (player != null) {
             player.release();
             player = null;
-            if (current_audio_index+1 < (audio_id_list.size()))//to check
+            if (current_audio_index+1 < (audio_id_list.size()-1))//to check
             {
                 current_audio_index++;
                 while(text_views_list.get(IDitemSelected).getText().length()==0){
@@ -178,6 +164,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
             } else {
                 current_audio_index = 0;
+                IDitemSelected= 0;
                 findViewById(R.id.Pause).setVisibility(View.GONE);
                 findViewById(R.id.Play).setVisibility(View.VISIBLE);
             }

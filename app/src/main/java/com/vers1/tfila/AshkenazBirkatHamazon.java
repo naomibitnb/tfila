@@ -64,12 +64,13 @@ public class AshkenazBirkatHamazon extends TfilaText {
     }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
+        int begining_audio_index =  audio_index;
 
         switch (func) {
             case "סיום התפילה":
-            case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazBirkatHamazon.this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
             case "blue":
                 startBlue(byteArrayOutputStream);
@@ -97,9 +98,6 @@ public class AshkenazBirkatHamazon extends TfilaText {
 
                 }
                 break;
-
-
-
             case "a_shachrit_purim_al_hanisim":
                 if (OpeningMenu.special_day.equals("purim")||OpeningMenu.next_day_special_day.equals("purim")) {
                     if(!OpeningMenu.next_day_special_day.equals("purim")){
@@ -160,6 +158,8 @@ public class AshkenazBirkatHamazon extends TfilaText {
                     audio_id_list.add(R.raw.neharot_bavel_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"neharot_bavel_"+".mp3"));
                     audio_index++;
+                    fillText(R.raw.a_zimoon, byteArrayOutputStream, ll);
+
                 }
                 break;
             case "shir_hamalot"://the night before dont suits
@@ -168,8 +168,13 @@ public class AshkenazBirkatHamazon extends TfilaText {
                     audio_id_list.add(R.raw.shir_hamalot_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"shir_hamalot_"+".mp3"));
                     audio_index++;
+                    fillText(R.raw.a_zimoon, byteArrayOutputStream, ll);
+
                 }
                 break;
+//            case "a_zimoon"://the night before dont suits
+//                    fillText(R.raw.a_zimoon, byteArrayOutputStream, ll);
+//                break;
             case "a_rosh_hodesh_harachaman":
                 if (OpeningMenu.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
                     if(OpeningMenu.hebrew_date==29){
@@ -257,7 +262,12 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
+        }
+        if ((begining_audio_index != audio_index)&&!ChooseMinyanYahid.minyan) {
+            TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazBirkatHamazon.this);
+            byteArrayOutputStream.reset();
         }
     }
 }

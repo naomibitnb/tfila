@@ -20,6 +20,8 @@ public class ChooseBrachot extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_brachot);
         setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        ChooseMinyanYahid.sound = true;
         centerTitle();
         findViewById(R.id.ברכת_המזון).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
