@@ -56,6 +56,17 @@
             android:text="אודות"
             tools:text=" אודות" />
 
+        <Button
+            android:id="@+id/button5"
+            style="@android:style/Widget.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:layout_marginTop="200dp"
+            android:textColor="@color/textColor"
+            android:text="לחץ להגדיר תיפלה ככקיצור דרך"
+            tools:text=" לחץ להגדיר תיפלה ככקיצור דרך" />
+
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
