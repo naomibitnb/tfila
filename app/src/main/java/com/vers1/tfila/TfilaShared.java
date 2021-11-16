@@ -234,7 +234,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     private Handler mHandler = new Handler();
 
     private void addText(final TextView[] tv, final Context context, final String text,
-                         final String name, final LinearLayout ll, final boolean addToMenu){
+                         final String name, final LinearLayout ll, final boolean addToMenu, final boolean noHeigth){
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
         mHandler.post(new Runnable() {
             @Override
@@ -244,7 +244,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 //                tv[0].setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
                 tv[0].setTextSize( sp.getInt("text_size", 30));
 //                tv[0].setTypeface(null, Typeface.BOLD);
-                if(text.matches("(<b>|<br>|\\r|\\n)+")){
+                if(text.matches("(<b>|<br>|\\r|\\n)+") || noHeigth){
                     tv[0].setHeight(0);
                 }
                 ll.addView(tv[0]);
@@ -270,7 +270,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     public TextView TextCreating(String text, final String name, final LinearLayout ll, final Context context) {
         final TextView[] tv = new TextView[1];
         tfilaApp app = (tfilaApp) getApplicationContext();
-        addText(tv, context, "<b>"+text+"</b>", name, ll, true);
+        addText(tv, context, "<b>"+text+"</b>", name, ll, true, (name.equals("tilda")));
         return tv[0];
     }
 
@@ -280,7 +280,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         final TextView[] tv = new TextView[1];
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
-        addText(tv, context, "<b>"+text+"</b>", name, ll, false);
+        addText(tv, context, "<b>"+text+"</b>", name, ll, false, name.equals("tilda"));
         return tv[0];
     }
 
