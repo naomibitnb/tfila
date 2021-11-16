@@ -13,6 +13,7 @@ import android.preference.PreferenceManager;
 import android.text.Html;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -51,8 +52,6 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
     int IDitemSelected;
 
-
-
     static List<Integer> audio_index_jump_list = new ArrayList<>();
     boolean writeTfila = true;
     tfilaApp app;
@@ -81,6 +80,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         app = (tfilaApp) getApplication();
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
         wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
 
     }
 
@@ -239,16 +240,12 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         mHandler.post(new Runnable() {
             @Override
             public void run() {
-                if(noHeigth){
-                    return;
-                }
-
                 tv[0] = new TextView(context);
                 tv[0].setText(Html.fromHtml(text));
 //                tv[0].setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
                 tv[0].setTextSize( sp.getInt("text_size", 30));
 //                tv[0].setTypeface(null, Typeface.BOLD);
-                if(addToMenu && !ChooseMinyanYahid.minyan){
+                if((addToMenu && !ChooseMinyanYahid.minyan)||noHeigth){
                     tv[0].setHeight(0);
                 }
                 ll.addView(tv[0]);

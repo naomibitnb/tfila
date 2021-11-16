@@ -288,11 +288,6 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             });
         }
 
-
-
-
-
-
     }
     public String MessageReminder()
     {
