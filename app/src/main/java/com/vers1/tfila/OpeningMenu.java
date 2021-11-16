@@ -11,6 +11,7 @@ import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.Toast;
 import android.widget.Toolbar;
 
@@ -64,6 +65,9 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        tfilaApp app = (tfilaApp) getApplicationContext();
+        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
         setContentView(R.layout.activity_opening_menu);
         setTitle("אני תפילתי  ");
@@ -261,6 +265,29 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 startActivity(intent);
             }
         });
+
+        Button shortcut = findViewById(R.id.button5);
+        shortcut.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(OpeningMenu.this, ShortcutDefinition.class);
+                startActivity(intent);
+            }
+        });
+
+        if(!sp.getString("shortcut_noosach","").equals("")){
+            shortcut.setText(sp.getString("shortcut_noosach","")+" "+
+                            sp.getString("shortcut_tfila","")+" "+
+                            sp.getString("shortcut_tfilaType","")
+                    );
+            shortcut.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    // TODO
+                }
+            });
+        }
+
 
 
 

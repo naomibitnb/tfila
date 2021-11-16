@@ -68,6 +68,13 @@ public class MainActivity7 extends ActivityAncester {
                 startActivity(intent);
             }
         });
+        findViewById(R.id.button6).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity7.this, ShortcutDefinition.class);
+                startActivity(intent);
+            }
+        });
 //        findViewById(R.id.button2).setOnClickListener(new View.OnClickListener() {
 //            public void onClick(View v) {
 ////                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();

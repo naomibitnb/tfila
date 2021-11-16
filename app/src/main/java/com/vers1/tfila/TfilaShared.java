@@ -239,12 +239,16 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         mHandler.post(new Runnable() {
             @Override
             public void run() {
+
                 tv[0] = new TextView(context);
                 tv[0].setText(Html.fromHtml(text));
 //                tv[0].setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
                 tv[0].setTextSize( sp.getInt("text_size", 30));
 //                tv[0].setTypeface(null, Typeface.BOLD);
                 if(text.matches("(<b>|<br>|\\r|\\n)+") || noHeigth){
+                    tv[0].setHeight(0);
+                }
+                if(addToMenu){
                     tv[0].setHeight(0);
                 }
                 ll.addView(tv[0]);
@@ -496,7 +500,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         }
         b.reset();
         setTextSettings(byteArrayOutputStream);
-        TextCreating(byteArrayOutputStream.toString(), "tilda", ll, TfilaShared.this);
+//        TextCreating("byteArrayOutputStream.toString()", "tilda", ll, TfilaShared.this);
         audio_index_jump_list.add(audio_index);
         byteArrayOutputStream.reset();
         return inputStream.read();

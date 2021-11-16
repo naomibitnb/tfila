@@ -13,6 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
+            android:name=".ShortcutDefinition"
+            android:exported="true" />
+        <activity
             android:name=".ActivityAncester"
             android:exported="true" />
         <activity
