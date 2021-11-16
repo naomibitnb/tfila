@@ -662,7 +662,7 @@ public class AshkenazMinchaSound extends TfilaText {
                 ++IDitemSelected;
                 break;
         }
-        if (sound&&!ChooseMinyanYahid.minyan) {
+        if (sound) {
             TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazMinchaSound.this);
             byteArrayOutputStream.reset();
         }

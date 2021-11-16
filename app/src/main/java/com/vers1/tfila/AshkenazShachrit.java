@@ -1483,10 +1483,9 @@ public class AshkenazShachrit extends TfilaText {
                 byteArrayOutputStream.reset();
                 ++IDitemSelected;
                 break;
-            //Toast.makeText(getApplicationContext(), func, Toast.LENGTH_SHORT).show();
-//                    System.out.println(func);
+
         }
-        if (sound && !ChooseMinyanYahid.minyan) {
+        if (sound) {
             TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
             byteArrayOutputStream.reset();
         }

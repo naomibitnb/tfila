@@ -582,7 +582,7 @@ public class SfardArvit extends TfilaText {
                 ++IDitemSelected;
                 break;
         }
-        if ((begining_audio_index != audio_index)&&!ChooseMinyanYahid.minyan) {
+        if ((begining_audio_index != audio_index)) {
             TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, SfardArvit.this);
             byteArrayOutputStream.reset();
         }

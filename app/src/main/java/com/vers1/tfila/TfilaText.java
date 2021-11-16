@@ -90,17 +90,17 @@ public abstract class TfilaText extends TfilaShared {
             return true;
         }
         else {
-            if(ChooseMinyanYahid.minyan){
-                if(id==text_views_list.size()-1){
-                    sv.smoothScrollTo(0, (int) text_views_list.get(id).getY());
-                }
-                else{
-                    sv.smoothScrollTo(0, (int) text_views_list.get(id+1).getY());
-                }
-            }
-            else{
+//            if(ChooseMinyanYahid.minyan){
+//                if(id==text_views_list.size()-1){
+//                    sv.smoothScrollTo(0, (int) text_views_list.get(id).getY());
+//                }
+//                else{
+//                    sv.smoothScrollTo(0, (int) text_views_list.get(id+1).getY());
+//                }
+//            }
+//            else{
                 sv.scrollTo(0, (int) text_views_list_titles_views.get(id).getY());
-            }
+//            }
             IDitemSelected = text_views_list.indexOf(text_views_list_titles_views.get(id));
             if(ChooseMinyanYahid.sound){
                 current_audio_index = audio_index_jump_list.get(id);
