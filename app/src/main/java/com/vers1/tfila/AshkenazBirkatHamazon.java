@@ -44,6 +44,8 @@ public class AshkenazBirkatHamazon extends TfilaText {
         ll.setOrientation(1);
         sv.addView(ll);
         rl.addView(sv);
+        ChooseMinyanYahid.minyan = true; // to make strudels parts have heigth
+
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.a_birkat_hamazon, byteArrayOutputStream, ll);
         audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
@@ -265,7 +267,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 ++IDitemSelected;
                 break;
         }
-        if ((begining_audio_index != audio_index)&&!ChooseMinyanYahid.minyan) {
+        if (begining_audio_index != audio_index) {
             TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazBirkatHamazon.this);
             byteArrayOutputStream.reset();
         }

@@ -248,6 +248,9 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
                 if((addToMenu && !ChooseMinyanYahid.minyan)||noHeigth){
                     tv[0].setHeight(0);
                 }
+                if(noHeigth){
+                    tv[0].setHeight(0);
+                }
                 ll.addView(tv[0]);
                 if(addToMenu){
                     if(!notJumpNames.contains(name)){
