@@ -1,10 +1,12 @@
 package com.vers1.tfila;
 
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.Menu;
@@ -15,6 +17,7 @@ import android.view.View;
 public class ControlSound extends ActivityAncester {
     static float speed = 1.0f;
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -24,7 +27,7 @@ public class ControlSound extends ActivityAncester {
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("בחירת מהירות השמעה");
+        setTitle(R.string.sound_speed);
         centerTitle();
 
         findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {

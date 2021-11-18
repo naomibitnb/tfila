@@ -22,9 +22,8 @@
             android:layout_height="wrap_content"
             android:background="@color/background"
             android:textColor="@color/textColor"
-            android:text="סידור תפילה"
-            android:textColorHighlight="#F8F5F5"
-            tools:text="סידור תפילה" />
+            android:text="@string/sidur"
+            android:textColorHighlight="#F8F5F5" />
 
         <Button
             android:id="@+id/button2"
@@ -33,8 +32,7 @@
             android:layout_height="wrap_content"
             android:background="@color/background"
             android:textColor="@color/textColor"
-            android:text="לבחירת תאריך שונה מהיום"
-            tools:text="לבחירת תאריך שונה מהיום" />
+            android:text="@string/set_date"/>
 
         <Button
             android:id="@+id/button3"
@@ -43,8 +41,7 @@
             android:layout_height="wrap_content"
             android:background="@color/background"
             android:textColor="@color/textColor"
-            android:text="הגדרות"
-            tools:text="הגדרות" />
+            android:text="@string/settings" />
 
         <Button
             android:id="@+id/button4"
@@ -53,19 +50,17 @@
             android:layout_height="wrap_content"
             android:background="@color/background"
             android:textColor="@color/textColor"
-            android:text="אודות"
-            tools:text=" אודות" />
+            android:text="@string/אודות" />
 
         <Button
             android:id="@+id/button5"
             style="@android:style/Widget.Button.Small"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/background"
+            android:layout_height="100dp"
+            android:background="#F7F6F6"
             android:layout_marginTop="200dp"
             android:textColor="@color/textColor"
-            android:text="לחץ להגדיר תיפלה ככקיצור דרך"
-            tools:text=" לחץ להגדיר תיפלה ככקיצור דרך" />
+            android:text="@string/shortcut" />
 
     </LinearLayout>
 

@@ -1,18 +1,47 @@
 <resources>
-    <string name="app_name">tfila</string>
-    <string name="arvit">ערבית</string>
-    <string name="mincha">מנחה</string>
-    <string name="shachrit">שחרית</string>
-    <string name="txtCredits">www.google.com</string>
-    <string name="item_2">Item 2</string>
-    <string name="item_1">Item 1</string>
-    <string name="item_3">Item 3</string>
-    <string name="item_4">Item 4</string>
-    <string name="explain_sound">ההקלטה מתחילה מתחילת התפילה להשמעה מקטע מסויים יש לבחור קטע
-        בתפריט</string>
-    <string name="brachot">ברכות</string>
+    <string name="app_name" translatable="false">tfila</string>
+    <string name="arvit" translatable="false">ערבית</string>
+    <string name="mincha" translatable="false">מנחה</string>
+    <string name="shachrit" translatable="false">שחרית</string>
+    <string name="txtCredits" translatable="false">www.google.com</string>
+<!--    <string name="item_2" translatable="false">Item 2</string>-->
+<!--    <string name="item_1" translatable="false">Item 1</string>-->
+<!--    <string name="item_3" translatable="false">Item 3</string>-->
+<!--    <string name="item_4" translatable="false">Item 4</string>-->
+    <string name="explain_sound">ההקלטה מתחילה מתחילת התפילה להשמעה מקטע מסויים יש לבחור קטע מהתפריט הצדדית</string>
+    <string name="brachot" translatable="false">ברכות</string>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="hello_blank_fragment" translatable="false">Hello blank fragment</string>
     <string name="hashmaa">תפילת יחיד עם השמעה של התפילה</string>
+    <string name="אודות">אודות</string>
+    <string name="shortcut">לחץ להגדיר תפילה כקיצור דרך</string>
+    <string name="settings">הגדרות</string>
+    <string name="set_date">לבחירת תאריך שונה מהיום</string>
+    <string name="sidur">סידור תפילה</string>
+    <string name="partial_tfila">בחירת אילו קטעי תפילה יופיעו</string>
+    <string name="which_purim">איזה פורים אתה חוגג</string>
+    <string name="font_size">בחירת גודל כתב</string>
+    <string name="sound_speed">מהירות השמעה</string>
+    <string name="press_box_explanation">לחצו על הריבוע ליד קטע תפילה כדי\n שקטע זו לא יופיע בתפילה</string>
+    <string name="tfila_will_include">כעת התפילה שלך תכלול:\n</string>
+    <string name="save_and_back_to_menu">לחץ כאן לשמירת העדפות וחזרה לתפריט הראשית</string>
+    <string name="fast">מהיר</string>
+    <string name="normal">רגיל</string>
+    <string name="slow">לאט</string>
+    <string name="small">קטן</string>
+    <string name="Normal">רגיל</string>
+    <string name="Large">גדול</string>
+    <string name="Very_large">גדול מאוד</string>
+    <string name="Jerusalem_purim">פורים ירושלים</string>
+    <string name="out_of_jeruslaem_purim">פורים מחוץ לירושלים</string>
+    <string name="minyan">תפילה במניין</string>
+    <string name="yahid">תפילת יחיד</string>
+    <string name="choose_date">בחר תאריך</string>
+    <string name="you_chose">"בחרת ב "</string>
+    <string name="press_to_accept"> לחץ לאישור</string>
+    <string name="accept">אישור</string>
+    <string name="השמעה">השמעה</string>
+    <string name="tfila_type">אופן תפילה</string>
+    <string name="noosach">נוסח</string>
 
 </resources>

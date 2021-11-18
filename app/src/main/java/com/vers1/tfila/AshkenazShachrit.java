@@ -1482,7 +1482,7 @@ public class AshkenazShachrit extends TfilaText {
                 TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
                 byteArrayOutputStream.reset();
                 ++IDitemSelected;
-                break;
+                return;
 
         }
         if (sound) {

@@ -24,7 +24,7 @@
             style="@android:style/Widget.Button.Small"
             android:background="@color/background"
             android:textColor="@color/textColor"
-            android:text="תפילה במניין" />
+            android:text="@string/minyan" />
 
         <Button
             android:id="@+id/יחיד"
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:background="@color/background"
             android:textColor="@color/textColor"
-            android:text="תפילת יחיד" />
+            android:text="@string/yahid" />
         <Button
             android:id="@+id/השמעה"
             style="@android:style/Widget.Button.Toggle"

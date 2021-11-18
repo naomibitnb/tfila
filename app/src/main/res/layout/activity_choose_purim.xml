@@ -22,7 +22,7 @@ tools:context=".ChoosePurim">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="פורים ירושלים"/>
+        android:text="@string/Jerusalem_purim"/>
 
     <Button
         android:id="@+id/button2"
@@ -31,7 +31,7 @@ tools:context=".ChoosePurim">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="פורים מחוץ לירושלים"/>
+        android:text="@string/out_of_jeruslaem_purim"/>
 </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

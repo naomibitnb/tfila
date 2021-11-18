@@ -34,7 +34,7 @@ android:layout_height="fill_parent"
             android:id="@+id/ishor"
             android:layout_width="116dp"
             android:layout_height="wrap_content"
-            android:text="אישור"
+            android:text="@string/accept"
             android:background="@color/colorPrimary"
             android:visibility="invisible" />
 

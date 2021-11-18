@@ -25,7 +25,7 @@ public class ControlLettersSize extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_control_letters_size);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("בחירת גודל כתב");
+        setTitle(R.string.font_size);
         centerTitle();
 
         tfilaApp app = (tfilaApp) getApplicationContext();

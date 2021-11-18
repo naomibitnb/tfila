@@ -21,7 +21,7 @@ tools:context="com.vers1.tfila.ControlLettersSize">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="קטן"/>
+        android:text="@string/small"/>
     <Button
         android:id="@+id/button1"
         style="@android:style/Widget.Button.Small"
@@ -29,7 +29,7 @@ tools:context="com.vers1.tfila.ControlLettersSize">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="רגיל"/>
+        android:text="@string/Normal"/>
 
     <Button
         android:id="@+id/button2"
@@ -38,7 +38,7 @@ tools:context="com.vers1.tfila.ControlLettersSize">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="גדול"/>
+        android:text="@string/Large"/>
 
     <Button
         android:id="@+id/button3"
@@ -47,8 +47,8 @@ tools:context="com.vers1.tfila.ControlLettersSize">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="גדול מאוד"/>
-    />
+        android:text="@string/Very_large"/>
+
 
 </LinearLayout>
 

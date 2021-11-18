@@ -26,7 +26,7 @@ public class ShortcutDefinition extends ActivityAncester {
         setContentView(R.layout.activity_shortcut_definition);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("בחירת נוסח");
+        setTitle(R.string.partial_tfila);
         centerTitle();
 
         tfilaApp app = (tfilaApp) getApplicationContext();

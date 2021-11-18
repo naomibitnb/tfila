@@ -2,23 +2,27 @@ package com.vers1.tfila;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
+
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class NosachMenu extends ActivityAncester {
 
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nosach_menu);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("בחירת נוסח");
+        setTitle(R.string.noosach);
         centerTitle();
         findViewById(R.id.ספרד).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

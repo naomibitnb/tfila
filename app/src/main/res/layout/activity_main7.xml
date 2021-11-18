@@ -22,7 +22,7 @@ tools:context=".MainActivity7">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="מהירות השמעה"/>
+        android:text="@string/sound_speed"/>
 
     <Button
         android:id="@+id/button2"
@@ -31,7 +31,7 @@ tools:context=".MainActivity7">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="בחירת גודל כתב"/>
+        android:text="@string/font_size"/>
     <Button
         android:id="@+id/button3"
         style="@android:style/Widget.Button.Small"
@@ -39,7 +39,7 @@ tools:context=".MainActivity7">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="איזה פורים אתה חוגג"/>
+        android:text="@string/which_purim"/>
     <Button
         android:id="@+id/button4"
         style="@android:style/Widget.Button.Small"
@@ -47,7 +47,7 @@ tools:context=".MainActivity7">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text=" בחירת אילו קטעי תפילה יופיעו"/>
+        android:text="@string/partial_tfila"/>
     <Button
         android:id="@+id/button5"
         style="@android:style/Widget.Button.Small"
@@ -63,7 +63,7 @@ tools:context=".MainActivity7">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="הגדר קיצור קרך"/>
+        android:text="@string/shortcut"/>
 />
 
 </LinearLayout>

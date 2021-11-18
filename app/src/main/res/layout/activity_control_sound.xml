@@ -22,7 +22,7 @@ tools:context="com.vers1.tfila.ControlSound">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="מהיר"/>
+        android:text="@string/fast"/>
 
     <Button
         android:id="@+id/button2"
@@ -31,7 +31,7 @@ tools:context="com.vers1.tfila.ControlSound">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="רגיל"/>
+        android:text="@string/normal"/>
 
     <Button
         android:id="@+id/button3"
@@ -40,8 +40,8 @@ tools:context="com.vers1.tfila.ControlSound">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="לאט"/>
-    />
+        android:text="@string/slow"/>
+
     <Button
         android:id="@+id/button4"
         style="@android:style/Widget.Button.Small"
@@ -50,7 +50,7 @@ tools:context="com.vers1.tfila.ControlSound">
         android:background="@color/background"
         android:textColor="@color/textColor"
         android:text="טיל בליסטי"/>
-    />
+
 
 </LinearLayout>
 

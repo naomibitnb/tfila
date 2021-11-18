@@ -26,7 +26,7 @@
                 android:gravity="center"
 
 
-                android:text=" לחצו על הריבוע ליד קטע תפילה כדי\n שקטע זו לא יופיע בתפילה"
+                android:text="@string/press_box_explanation"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -124,7 +124,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="40dp"
-                android:text="לחץ כאן לשמירת העדפות וחזרה לתפריט הראשית"
+                android:text="@string/save_and_back_to_menu"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/currentTfila" />

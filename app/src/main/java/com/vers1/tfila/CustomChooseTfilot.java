@@ -73,7 +73,7 @@ public class CustomChooseTfilot extends ActivityAncester {
 
     public void setCurrentTfilaText(){
         TextView textView = findViewById(R.id.currentTfila);
-        String text = "כעת התפילה שלך תכלול:\n";
+        String text = getString(R.string.tfila_will_include);
         for(int i=0; i<headers.size();i++){
             if(checked.get(i)){
                 text += headers.get(i)+"-";

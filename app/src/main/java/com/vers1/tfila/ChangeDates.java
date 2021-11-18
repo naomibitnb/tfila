@@ -39,12 +39,13 @@ public class ChangeDates extends ActivityAncester {
 //    static String dayOfWeekHebrew = month_english_to_hebrew()
 
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main4);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("בחר תאריך");
+        setTitle(getString(R.string.choose_date));
         centerTitle();
         CalendarView simpleCalendarView = (CalendarView) findViewById(R.id.simpleCalendarView); // get the reference of CalendarView
         simpleCalendarView.setMaxDate((long) (simpleCalendarView.getMaxDate()*1.2));
@@ -103,7 +104,8 @@ public class ChangeDates extends ActivityAncester {
                 int hebrew_date_chosen = Integer.parseInt(tokens[2]);
                 final String the_num_hebrew = day_Of_month_to_hebrew(hebrew_date_chosen);
                 TextView textView = (TextView) findViewById(R.id.your_choise_is);
-                textView.setText("בחרת ב"+the_num_hebrew+hebrew_month_chosen_hebrew+"לחץ לאישור"); //set text for text view
+//                textView.setText("בחרת ב"+the_num_hebrew+hebrew_month_chosen_hebrew+"לחץ לאישור"); //set text for text view
+                textView.setText(getString(R.string.you_chose)+the_num_hebrew+hebrew_month_chosen_hebrew+getString(R.string.press_to_accept));
                 final int finalMonth = month;
                 findViewById(R.id.ishor).setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {

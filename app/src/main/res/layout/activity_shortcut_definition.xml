@@ -10,7 +10,7 @@
         android:id="@+id/noosach"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="נוסח"
+        android:text="@string/noosach"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         tools:layout_editor_absoluteY="36dp" />
@@ -29,7 +29,7 @@
         android:id="@+id/tfila_type"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="אופן תפילה"
+        android:text="@string/tfila_type"
         android:layout_marginTop="20dp"
 
         app:layout_constraintEnd_toEndOf="parent"
@@ -124,7 +124,7 @@
         android:id="@+id/minyan"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="מניין"
+        android:text="@string/minyan"
         android:background="#C5C5C5"
 
         android:layout_marginTop="20dp"
@@ -136,7 +136,7 @@
         android:id="@+id/yahid"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="יחיד"
+        android:text="@string/yahid"
         android:layout_marginTop="20dp"
         android:background="#C5C5C5"
 
@@ -151,7 +151,7 @@
         android:layout_marginLeft="20dp"
         android:layout_marginTop="20dp"
         android:background="#C5C5C5"
-        android:text="השמעה"
+        android:text="@string/השמעה"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tfila_type" />
 
@@ -169,7 +169,7 @@
         android:id="@+id/ishoor"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="לחץ לאישור"
+        android:text="@string/accept"
         android:layout_marginTop="100dp"
         android:enabled="false"
 

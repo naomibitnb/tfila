@@ -31,7 +31,7 @@ public class MainActivity7 extends ActivityAncester {
 
         setContentView(R.layout.activity_main7);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("הגדרות");
+        setTitle(R.string.settings);
         centerTitle();
         findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

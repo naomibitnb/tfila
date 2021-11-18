@@ -574,6 +574,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
                     continue;
                 }
                 if (c == '@') {
+                    TextCreatingNoMenu(byteArrayOutputStream.toString(), "", ll, this);
+                    byteArrayOutputStream.reset();
                     i = handleStrudel(byteArrayOutputStream, inputStream, ll);
                     continue;
                 }

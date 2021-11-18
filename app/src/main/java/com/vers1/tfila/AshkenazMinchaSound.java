@@ -542,16 +542,7 @@ public class AshkenazMinchaSound extends TfilaText {
                 audio_index++;
                 sound = true;
                 break;
-            case "הפטרה":
-            case "חזרת השץ":
-                //audio_index_jump_list.add(audio_index);
-                TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazMinchaSound.this);
-                byteArrayOutputStream.reset();
-                break;
-            case "תיבת טקסט חדשה":
-                TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazMinchaSound.this);
-                byteArrayOutputStream.reset();
-                break;
+
             case "a_mincha_tanit_chibor_kria_batora":
                 if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals(
                         "tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet") || OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="אודות">ABOUT</string>
+    <string name="shortcut">DEFINE SHORTCUT TO TFILA</string>
+    <string name="hashmaa">tfilat yahid with sound</string>
+    <string name="explain_sound">To Start From Specific Section, Choose Section From The Menu.</string>
+    <string name="settings">SETTINGS</string>
+    <string name="set_date">CHOOSE DIFFERENT DATE</string>
+    <string name="sidur">SIDDUR TFILA</string>
+    <string name="partial_tfila">CHOOSE WHICH PARTS OF TFILA WILL APPEAR</string>
+    <string name="which_purim">WHICH PURIM DO YOU CELEBRATE</string>
+    <string name="font_size">CHOOSE FONT SIZE</string>
+    <string name="sound_speed">CHOOSE SOUND SPEED</string>
+    <string name="press_box_explanation">A Tfila With A Checked Box Will Appear.\\n To Check/Uncheck A Box - Press It.</string>
+    <string name="tfila_will_include">Your Tfila Will Now Include The Following:\\n</string>
+    <string name="save_and_back_to_menu">To Save And Return To main Menu Press This Button</string>
+    <string name="fast">FAST</string>
+    <string name="normal">NORMAL</string>
+    <string name="slow">SLOW</string>
+    <string name="small">SMALL</string>
+    <string name="Normal">NORMAL</string>
+    <string name="Large">LARGE</string>
+    <string name="Very_large">VERY LARGE</string>
+    <string name="Jerusalem_purim">JERUSALEM PURIM</string>
+    <string name="out_of_jeruslaem_purim">OUT OF JERUSALEM PURIM</string>
+    <string name="minyan">MINYAN</string>
+    <string name="yahid">YAHID</string>
+    <string name="choose_date">CHOOSE DATE</string>
+    <string name="you_chose">"You Chose "</string>
+    <string name="press_to_accept">Press To Accept</string>
+    <string name="accept">ACCEPT</string>
+    <string name="השמעה">SOUND</string>
+    <string name="tfila_type">Tfila Type</string>
+    <string name="noosach">Noosach</string>
+</resources>
