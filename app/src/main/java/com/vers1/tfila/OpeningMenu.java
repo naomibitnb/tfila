@@ -67,6 +67,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         super.onCreate(savedInstanceState);
 
         tfilaApp app = (tfilaApp) getApplicationContext();
+        app.setLocale(this);
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
         setContentView(R.layout.activity_opening_menu);

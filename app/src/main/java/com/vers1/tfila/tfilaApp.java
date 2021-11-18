@@ -30,7 +30,6 @@ public class tfilaApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
-
         info = new UserInfoStore(this);
 //        fetchZmanim();
     }
@@ -93,8 +92,8 @@ public class tfilaApp extends Application {
     }
 
     @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
-    public static void setLocale(Activity activity, String languageCode) {
-        Locale locale = new Locale(languageCode);
+    public void setLocale(Activity activity) {
+        Locale locale = new Locale(info.sp.getString("lng", "IL"));
         Locale.setDefault(locale);
         Resources resources = activity.getResources();
         Configuration config = resources.getConfiguration();

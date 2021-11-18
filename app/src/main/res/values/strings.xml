@@ -4,10 +4,10 @@
     <string name="mincha" translatable="false">מנחה</string>
     <string name="shachrit" translatable="false">שחרית</string>
     <string name="txtCredits" translatable="false">www.google.com</string>
-<!--    <string name="item_2" translatable="false">Item 2</string>-->
-<!--    <string name="item_1" translatable="false">Item 1</string>-->
-<!--    <string name="item_3" translatable="false">Item 3</string>-->
-<!--    <string name="item_4" translatable="false">Item 4</string>-->
+    <!--    <string name="item_2" translatable="false">Item 2</string>-->
+    <!--    <string name="item_1" translatable="false">Item 1</string>-->
+    <!--    <string name="item_3" translatable="false">Item 3</string>-->
+    <!--    <string name="item_4" translatable="false">Item 4</string>-->
     <string name="explain_sound">ההקלטה מתחילה מתחילת התפילה להשמעה מקטע מסויים יש לבחור קטע מהתפריט הצדדית</string>
     <string name="brachot" translatable="false">ברכות</string>
     <!-- TODO: Remove or change this placeholder text -->
@@ -43,5 +43,8 @@
     <string name="השמעה">השמעה</string>
     <string name="tfila_type">אופן תפילה</string>
     <string name="noosach">נוסח</string>
+    <string name="english">ENGLISH</string>
+    <string name="hebrew">עברית</string>
+    <string name="choose_language">בחירת שפה</string>
 
 </resources>

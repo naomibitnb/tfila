@@ -13,6 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
+            android:name=".ChangeLanguage"
+            android:exported="true" />
+        <activity
             android:name=".ShortcutDefinition"
             android:exported="true" />
         <activity

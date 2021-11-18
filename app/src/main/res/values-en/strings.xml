@@ -32,4 +32,7 @@
     <string name="השמעה">SOUND</string>
     <string name="tfila_type">Tfila Type</string>
     <string name="noosach">Noosach</string>
+    <string name="english">ENGLISH</string>
+    <string name="hebrew">עברית</string>
+    <string name="choose_language">CHOOSE LANGUAGE</string>
 </resources>

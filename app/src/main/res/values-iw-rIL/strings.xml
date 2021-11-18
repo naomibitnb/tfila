@@ -32,4 +32,7 @@
     <string name="השמעה">השמעה</string>
     <string name="noosach">נוסח</string>
     <string name="tfila_type">אופן תפילה</string>
+    <string name="english">ENGLISH</string>
+    <string name="hebrew">עברית</string>
+    <string name="choose_language">בחירת שפה</string>
 </resources>
