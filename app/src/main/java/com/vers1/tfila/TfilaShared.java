@@ -465,6 +465,21 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         return inputStream.read();
     }
 
+    public boolean handleStrudelColor(String input, ByteArrayOutputStream byteArrayOutputStream){
+        switch (input){
+            case "blue":
+                startBlue(byteArrayOutputStream);
+                return true;
+            case "red":
+                startRed(byteArrayOutputStream);
+                return true;
+            case "black":
+                stopRed(byteArrayOutputStream);
+                return true;
+        }
+        return false;
+    }
+
     public int handleStrudel(ByteArrayOutputStream byteArrayOutputStream,
                              InputStream inputStream, LinearLayout ll) throws IOException {
         int i = inputStream.read();
@@ -477,7 +492,11 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
             c = (char) i;
         }
         String symbol = b.toString();
-        cases_switch(symbol, byteArrayOutputStream, ll);
+        if(!handleStrudelColor(symbol, byteArrayOutputStream)){
+            TextCreatingNoMenu(byteArrayOutputStream.toString(), "", ll, this);
+            byteArrayOutputStream.reset();
+            cases_switch(symbol, byteArrayOutputStream, ll);
+        }
         b.reset();
         setTextSettings(byteArrayOutputStream);
         return inputStream.read();
@@ -574,8 +593,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
                     continue;
                 }
                 if (c == '@') {
-                    TextCreatingNoMenu(byteArrayOutputStream.toString(), "", ll, this);
-                    byteArrayOutputStream.reset();
+
                     i = handleStrudel(byteArrayOutputStream, inputStream, ll);
                     continue;
                 }
