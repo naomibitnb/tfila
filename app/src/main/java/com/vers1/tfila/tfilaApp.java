@@ -27,11 +27,12 @@ import javax.net.ssl.HttpsURLConnection;
 public class tfilaApp extends Application {
     public UserInfoStore info;
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onCreate() {
         super.onCreate();
         info = new UserInfoStore(this);
-//        fetchZmanim();
+        CalcSunriseSunset();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -47,49 +48,12 @@ public class tfilaApp extends Application {
                 .at(lat, lng)   // set a location
                 .timezone(ALERT_TZ)
                 .execute();     // get the results
-        Log.i("Sunrise: ", String.valueOf(times.getRise()));
-        Log.i("Sunset: ", String.valueOf(times.getSet()));
+//        Log.i("Sunrise: ", String.valueOf(times.getRise()));
+//        Log.i("Sunset: ", String.valueOf(times.getSet()));
+        info.SetZmanim(times.getRise(), times.getSet());
+
     }
 
-    private void fetchZmanim() {
-        DownloadTask task = new DownloadTask();
-        String result;
-        try {
-            result = task.execute("https://www.yeshiva.org.il/calendar/YeshivaTimes.aspx?bgcolor=EFEFEF&place=156").get();
-            info.SetZmanim(result.split(" "));
-        }
-        catch (Exception e){
-            e.printStackTrace();
-        }
-    }
-
-    public static class DownloadTask extends AsyncTask<String, Void, String> {
-        @Override
-        protected String doInBackground(String... urls) {
-            String result = "";
-            URL url;
-            HttpsURLConnection urlConnection = null;
-            try{
-                url = new URL(urls[0]);
-                urlConnection = (HttpsURLConnection) url.openConnection();
-                InputStream in = urlConnection.getInputStream();
-                InputStreamReader reader = new InputStreamReader(in);
-                int data = reader.read();
-                while(data!= -1){
-                    char current = (char)data;
-                    result+=current;
-                    data = reader.read();
-                }
-                org.jsoup.nodes.Document doc = Jsoup.parse(result);
-                org.jsoup.nodes.Element content = doc.getElementById("times5");
-                assert content != null;
-                return content.text();
-            } catch (Exception e){
-                e.printStackTrace();
-                return "Failed";
-            }
-        }
-    }
 
     @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
     public void setLocale(Activity activity) {

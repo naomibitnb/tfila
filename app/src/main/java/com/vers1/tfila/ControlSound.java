@@ -60,15 +60,15 @@ public class ControlSound extends ActivityAncester {
                 startActivity(intent);
             }
         });
-        findViewById(R.id.button4).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                speed = 5f;
-                SharedPreferences.Editor editor = sp.edit();
-                editor.putFloat("speed", 5f);
-                editor.apply();
-                Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
-                startActivity(intent);
-            }
-        });
+//        findViewById(R.id.button4).setOnClickListener(new View.OnClickListener() {
+//            public void onClick(View v) {
+//                speed = 5f;
+//                SharedPreferences.Editor editor = sp.edit();
+//                editor.putFloat("speed", 5f);
+//                editor.apply();
+//                Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
+//                startActivity(intent);
+//            }
+//        });
     }
 }

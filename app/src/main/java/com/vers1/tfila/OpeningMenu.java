@@ -284,7 +284,106 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             shortcut.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    // TODO
+                    Intent intent;
+                    Intent aintent;
+                    Intent sintent;
+                    switch (sp.getString("shortcut_tfilaType","")){
+                        case "תפילת יחיד":
+                            ChooseMinyanYahid.yahid = true;
+                            ChooseMinyanYahid.sound = false;
+                            ChooseMinyanYahid.minyan=false;
+                            break;
+                        case "תפילה במניין":
+                            ChooseMinyanYahid.yahid = false;
+                            ChooseMinyanYahid.sound = false;
+                            ChooseMinyanYahid.minyan=true;
+                            break;
+                        case "השמעה":
+                            ChooseMinyanYahid.yahid = true;
+                            ChooseMinyanYahid.sound = true;
+                            ChooseMinyanYahid.minyan = false;
+                            break;
+                    }
+                    String noosach = sp.getString("shortcut_noosach", "");
+                    switch (noosach) {
+                        case "אשכנז":
+                            String tfila = sp.getString("shortcut_tfila", "");
+                            switch (tfila) {
+                                case "שחרית":
+                                    intent = new Intent(OpeningMenu.this,
+                                            AshkenazShachrit.class);
+                                    startActivity(intent);
+                                    break;
+                                case "מנחה":
+                                    aintent = new Intent(OpeningMenu.this,
+                                            AshkenazMinchaSound.class);
+                                    startActivity(aintent);
+                                    break;
+
+                                case "ערבית":
+                                    sintent = new Intent(OpeningMenu.this,
+                                            AshkenazArvitSound.class);
+                                    startActivity(sintent);
+                                    break;
+                            }
+                        case "ספרד":
+                            switch (sp.getString("shortcut_tfila", "")) {
+                                case "שחרית":
+                                    intent = new Intent(OpeningMenu.this,
+                                            SfardShachrit.class);
+                                    startActivity(intent);
+                                    break;
+                                case "מנחה":
+                                    aintent = new Intent(OpeningMenu.this,
+                                            SfardMincha.class);
+                                    startActivity(aintent);
+                                    break;
+
+                                case "ערבית":
+                                    sintent = new Intent(OpeningMenu.this,
+                                            SfardArvit.class);
+                                    startActivity(sintent);
+                                    break;
+                            }
+                        case "עדות המזרח":
+                            switch (sp.getString("shortcut_tfila", "")) {
+                                case "שחרית":
+                                    intent = new Intent(OpeningMenu.this,
+                                            EdotMizrachShachrit.class);
+                                    startActivity(intent);
+                                    break;
+                                case "מנחה":
+                                    aintent = new Intent(OpeningMenu.this,
+                                            EdotMizrachMincha.class);
+                                    startActivity(aintent);
+                                    break;
+
+                                case "ערבית":
+                                    sintent = new Intent(OpeningMenu.this,
+                                            EdotMizrachArvit.class);
+                                    startActivity(sintent);
+                                    break;
+                            }
+                        case "מרוקו":
+                            switch (sp.getString("shortcut_tfila", "")) {
+                                case "שחרית":
+                                    intent = new Intent(OpeningMenu.this,
+                                            MarocoShachrit.class);
+                                    startActivity(intent);
+                                    break;
+                                case "מנחה":
+                                    aintent = new Intent(OpeningMenu.this,
+                                            MarocoMincha.class);
+                                    startActivity(aintent);
+                                    break;
+
+                                case "ערבית":
+                                    sintent = new Intent(OpeningMenu.this,
+                                            MarocoArvit.class);
+                                    startActivity(sintent);
+                                    break;
+                            }
+                    }
                 }
             });
         }
