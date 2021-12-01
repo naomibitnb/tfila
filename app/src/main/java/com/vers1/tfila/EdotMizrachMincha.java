@@ -36,6 +36,8 @@ public class EdotMizrachMincha extends TfilaText {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edot_mizrach_mincha);
 
+        hazan = "ziv";
+
         if (ChooseMinyanYahid.sound) {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
@@ -590,7 +592,6 @@ public class EdotMizrachMincha extends TfilaText {
                     //audio_index++;
                 }
                 break;
-
 
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;

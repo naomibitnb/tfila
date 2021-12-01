@@ -45,6 +45,9 @@ public class EdotMizrachArvit extends TfilaText {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         }
 
+        hazan = "ziv";
+
+
         setTitle(title);
         centerTitle();
         text_views_title_list = new ArrayList<>();
@@ -80,7 +83,10 @@ public class EdotMizrachArvit extends TfilaText {
         }
     }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
-                             LinearLayout ll) {
+                             LinearLayout ll) throws IOException {
+
+        int begining_audio_index =  audio_index;
+
         switch (func) {
             case "התחלת התפילה":
             case "שמע ישראל":
@@ -115,8 +121,9 @@ public class EdotMizrachArvit extends TfilaText {
                 if (OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_rosh_hodesh_barchi_nafshi_" + ".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -138,8 +145,9 @@ public class EdotMizrachArvit extends TfilaText {
             case "e_arvit_mochash_mizmorim":
                 if (OpeningMenu.day_of_week.equals("saturday")) {
                     fillText(R.raw.e_arvit_mochash_mizmorim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_arvit_mochash_mizmorim_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_arvit_mochash_mizmorim_" + ".mp3"));
+                    audio_index++;
                 }
                 break;
             case "e_amida_1":
@@ -539,10 +547,15 @@ public class EdotMizrachArvit extends TfilaText {
 
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;
-//                audio_index_jump_list.add(audio_index);
+                audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, EdotMizrachArvit.this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
+        }
+        if ((begining_audio_index != audio_index)&&!ChooseMinyanYahid.minyan) {
+            TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, EdotMizrachArvit.this);
+            byteArrayOutputStream.reset();
         }
     }
 
