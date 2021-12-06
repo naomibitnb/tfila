@@ -19,6 +19,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import java.util.Locale;
 
@@ -32,27 +33,10 @@ public class tfilaApp extends Application {
     public void onCreate() {
         super.onCreate();
         info = new UserInfoStore(this);
-        CalcSunriseSunset();
+        info.CalcSunriseSunset();
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    private void CalcSunriseSunset(){
-        Date date = new Date();
-        double lat = 31.78873306995603;
-        double lng =     35.19855913869649;      // geolocation
-        final ZoneId ALERT_TZ = ZoneId.of("Asia/Jerusalem");
 
-
-        SunTimes times = SunTimes.compute()
-                .on(date)       // set a date
-                .at(lat, lng)   // set a location
-                .timezone(ALERT_TZ)
-                .execute();     // get the results
-//        Log.i("Sunrise: ", String.valueOf(times.getRise()));
-//        Log.i("Sunset: ", String.valueOf(times.getSet()));
-        info.SetZmanim(times.getRise(), times.getSet());
-
-    }
 
 
     @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)

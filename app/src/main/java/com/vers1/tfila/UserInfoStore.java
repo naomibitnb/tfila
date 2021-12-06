@@ -10,35 +10,44 @@ import androidx.annotation.RequiresApi;
 import org.shredzone.commons.suncalc.SunTimes;
 
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 
 public class UserInfoStore {
     public int textSize;
     public float speed;
     public SharedPreferences sp;
-    private String[] zmanim;
+    public Zmanim zmanim;
 
-    private LocalTime sunrise;
-    private LocalTime sunset;
-    private int sunrise_hour;
-    private int sunrise_minute;
-    private int sunset_hour;
-    private int sunset_minute;
 
 
     public UserInfoStore(Context context){
         sp = PreferenceManager.getDefaultSharedPreferences(context);
         textSize = sp.getInt("text_size", 30);
         speed = sp.getFloat("speed", 1.0f);
+        zmanim = new Zmanim();
+
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public void SetZmanim(ZonedDateTime newSunrise, ZonedDateTime newSunset){
-        sunrise = newSunrise.toLocalTime();
-        sunrise_hour = sunrise.getHour();
-        sunrise_minute = sunrise.getMinute();
-        sunset = newSunset.toLocalTime();
-        sunset_hour = sunset.getHour();
-        sunset_minute = sunset.getMinute();
+    public void CalcSunriseSunset(){
+        Date date = new Date();
+        double lat = 31.78873306995603;
+        double lng =     35.19855913869649;      // geolocation
+        final ZoneId ALERT_TZ = ZoneId.of("Asia/Jerusalem");
+
+
+        SunTimes times = SunTimes.compute()
+                .on(date)       // set a date
+                .at(lat, lng)   // set a location
+                .timezone(ALERT_TZ)
+                .execute();     // get the results
+//        Log.i("Sunrise: ", String.valueOf(times.getRise()));
+//        Log.i("Sunset: ", String.valueOf(times.getSet()));
+        zmanim.SetZmanim(times.getRise(), times.getSet());
     }
+
+
 }
