@@ -33,7 +33,7 @@ public class tfilaApp extends Application {
     public void onCreate() {
         super.onCreate();
         info = new UserInfoStore(this);
-        info.CalcSunriseSunset();
+
     }
 
 

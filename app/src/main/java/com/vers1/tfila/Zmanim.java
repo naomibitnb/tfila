@@ -7,27 +7,30 @@ import androidx.annotation.RequiresApi;
 import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
+import java.util.Date;
 
 public class Zmanim {
     private double zmanit_hour;
 
-    private LocalTime sunrise;
-    private LocalTime sunset;
-    private int sunrise_hour;
-    private int sunrise_minute;
-    private int sunset_hour;
-    private int sunset_minute;
+    public LocalTime sunrise;
+    public LocalTime sunset;
+    public int sunrise_hour;
+    public int sunrise_minute;
+    public int sunset_hour;
+    public int sunset_minute;
 
-    private int sof_shma_hour;
-    private int sof_shma_minute;
-    private int sof_tfila_hour;
-    private int sof_tfila_minute;
-    private int hazot_hayom_hour;
-    private int hazot_hayom_minute;
-    private int minha_gdola_hour;
-    private int minha_gdola_minute;
-    private int tzet_hakohavim_hour;
-    private int tzet_hakohavim_minute;
+    public int sof_shma_hour;
+    public int sof_shma_minute;
+    public int sof_tfila_hour;
+    public int sof_tfila_minute;
+    public int hazot_hayom_hour;
+    public int hazot_hayom_minute;
+    public int minha_gdola_hour;
+    public int minha_gdola_minute;
+    public int tzet_hakohavim_hour;
+    public int tzet_hakohavim_minute;
+    public int alot_hashachar_hour;
+    public int alot_hashachar_minute;
 
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -58,7 +61,13 @@ public class Zmanim {
     }
 
     private void setOtherTimes() {
+        this.setAlotHashachar();
         this.setSofShma();
+        this.setSofTfila();
+        this.setHazot();
+        this.setMinchaGdola();
+        this.setTzetHakohavim();
+        this.is_before_shkia();
     }
 
     private int[] setAfterShaaZmanit(double after) {
@@ -75,7 +84,7 @@ public class Zmanim {
     private void setSofShma() {
         int[] arr = setAfterShaaZmanit(3);
         this.sof_shma_hour = arr[0];
-        this.sof_shma_hour = arr[1];
+        this.sof_shma_minute = arr[1];
     }
 
     private void setSofTfila() {
@@ -99,12 +108,23 @@ public class Zmanim {
     private void setTzetHakohavim() {
         if (sunset_minute > 42) {
             this.tzet_hakohavim_hour = this.sunset_hour + 1;
-            this.tzet_hakohavim_minute = this.sunrise_minute + 18 % 60;
+            this.tzet_hakohavim_minute = this.sunset_minute + 18 % 60;
         } else {
             this.tzet_hakohavim_hour = this.sunset_hour;
-            this.tzet_hakohavim_minute = this.sunrise_minute;
+            this.tzet_hakohavim_minute = this.sunset_minute;
         }
     }
 
+    private void setAlotHashachar(){ // doesn't seem to be accurate
+        double fraction = this.zmanit_hour / 60;
+        double shaa_minutes = 72*fraction;
+        double alot_minutes = this.sunrise_hour*60+this.sunset_minute - shaa_minutes;
+        this.alot_hashachar_hour = (int) (alot_minutes/60);
+        this.alot_hashachar_minute = (int) (alot_minutes%60);
+    }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public boolean is_before_shkia(){
+        return this.sunset.isAfter(LocalTime.now());
+    }
 }

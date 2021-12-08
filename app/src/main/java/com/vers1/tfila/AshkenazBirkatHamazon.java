@@ -17,6 +17,7 @@ import java.util.ArrayList;
 
 public class AshkenazBirkatHamazon extends TfilaText {
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -64,6 +65,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
             }
         });
     }
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
         int begining_audio_index =  audio_index;
@@ -120,10 +122,14 @@ public class AshkenazBirkatHamazon extends TfilaText {
             case "a_shachrit_rosh_hodesh_yale_veyavo":
                 if (OpeningMenu.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
                     if(OpeningMenu.hebrew_date==29){
-                        fillText(R.raw.special_day_from_dark, byteArrayOutputStream, ll);
+                        if(app.info.zmanim.is_before_shkia()){
+                            return;
+                        }
                     }
                     if(OpeningMenu.hebrew_date==1){
-                        fillText(R.raw.message_special_day_until_dark, byteArrayOutputStream, ll);
+                        if(!app.info.zmanim.is_before_shkia()){
+                            return;
+                        }
                     }
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
@@ -180,10 +186,14 @@ public class AshkenazBirkatHamazon extends TfilaText {
             case "a_rosh_hodesh_harachaman":
                 if (OpeningMenu.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
                     if(OpeningMenu.hebrew_date==29){
-                        fillText(R.raw.special_day_from_dark, byteArrayOutputStream, ll);
+                        if(app.info.zmanim.is_before_shkia()){
+                            return;
+                        }
                     }
                     if(OpeningMenu.hebrew_date==1){
-                        fillText(R.raw.message_special_day_until_dark, byteArrayOutputStream, ll);
+                        if(!app.info.zmanim.is_before_shkia()){
+                            return;
+                        }
                     }
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_rosh_hodesh_harachaman, byteArrayOutputStream, ll);

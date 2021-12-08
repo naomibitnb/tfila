@@ -26,7 +26,6 @@ public class NosachMenu extends ActivityAncester {
         centerTitle();
         findViewById(R.id.ספרד).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
                 OpeningMenu.wich_nosach = "ספרד";
                 Intent intent = new Intent(NosachMenu.this, Sfard.class);
                 startActivity(intent);
@@ -34,7 +33,6 @@ public class NosachMenu extends ActivityAncester {
         });
         findViewById(R.id.אשכנז).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
                 OpeningMenu.wich_nosach = "אשכנז";
                 Intent intent = new Intent(NosachMenu.this, Ashkenaz.class);
                 startActivity(intent);
@@ -42,7 +40,6 @@ public class NosachMenu extends ActivityAncester {
         });
         findViewById(R.id.עדות_המזרח).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
                 OpeningMenu.wich_nosach = "עדות המזרח";
                 Intent intent = new Intent(NosachMenu.this, EdotMizrach.class);
                 startActivity(intent);
@@ -50,7 +47,6 @@ public class NosachMenu extends ActivityAncester {
         });
         findViewById(R.id.מרוקו).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
                 OpeningMenu.wich_nosach = "מרוקו";
                 Intent intent = new Intent(NosachMenu.this, Maroco.class);
                 startActivity(intent);

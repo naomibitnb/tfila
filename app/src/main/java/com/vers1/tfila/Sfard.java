@@ -2,7 +2,11 @@ package com.vers1.tfila;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+
+import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -12,19 +16,23 @@ import android.widget.Toast;
 
 public class Sfard extends ActivityAncester {
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main3);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setTitle("ספרד");
+        tfilaApp app = (tfilaApp) getApplication();
         centerTitle();
         OpeningMenu.wich_nosach = "ספרד";
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 OpeningMenu.wich_tfila = "שחרית";
                 OpeningMenu.wich_nosach = "ספרד";
-                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף שמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית-"+ app.info.zmanim.sof_tfila_hour +":"+app.info.zmanim.sof_tfila_minute+"\n"+
+                                ",סוף זמן קריאת שמע-"  + app.info.zmanim.sof_shma_hour +":"+app.info.zmanim.sof_shma_minute
+                        , Toast.LENGTH_LONG).show();
                 Intent intent = new Intent(Sfard.this, ChooseMinyanYahid.class);
                 startActivity(intent);
             }
@@ -34,8 +42,9 @@ public class Sfard extends ActivityAncester {
                 OpeningMenu.wich_tfila = "מנחה";
                 OpeningMenu.wich_nosach = "ספרד";
 
-                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף שמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(Sfard.this, ChooseMinyanYahid.class);
+                Toast.makeText(getApplicationContext(), "ניתן להתחיל להתפלל מנחה: עד לשקיעה בשעה-" +app.info.zmanim.sunset_hour +":"+ app.info.zmanim.sunset_minute +"\n"+
+                                "ובדיעבד עוד 13 וחצי דקות אחר כך",
+                        Toast.LENGTH_LONG).show();                Intent intent = new Intent(Sfard.this, ChooseMinyanYahid.class);
                 startActivity(intent);
             }
         });
@@ -43,8 +52,8 @@ public class Sfard extends ActivityAncester {
             public void onClick(View v) {
                 OpeningMenu.wich_tfila = "ערבית";
                 OpeningMenu.wich_nosach = "ספרד";
-
-                Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית:11:30,סוף שמן קריאת שמע:9:16", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(), "צאת הכוכבים בשעה-"  +app.info.zmanim.tzet_hakohavim_hour +":"+ app.info.zmanim.tzet_hakohavim_minute
+                        ,Toast.LENGTH_LONG).show();
                 Intent intent = new Intent(Sfard.this, ChooseMinyanYahid.class);
                 startActivity(intent);
             }

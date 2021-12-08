@@ -68,6 +68,7 @@ public class EdotMizrachMenShalosh extends TfilaText {
             }
         });
     }
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) {
         switch (func) {
@@ -97,10 +98,14 @@ public class EdotMizrachMenShalosh extends TfilaText {
             case "e_men_shalosh_rosh_hodesh":
                 if (OpeningMenu.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
                     if(OpeningMenu.hebrew_date==29){
-                        fillText(R.raw.special_day_from_dark, byteArrayOutputStream, ll);
+                        if(app.info.zmanim.is_before_shkia()){
+                            return;
+                        }
                     }
                     if(OpeningMenu.hebrew_date==1){
-                        fillText(R.raw.message_special_day_until_dark, byteArrayOutputStream, ll);
+                        if(!app.info.zmanim.is_before_shkia()){
+                            return;
+                        }
                     }
                     startRed(byteArrayOutputStream);
 //                    audio_id_list.add(R.raw.e_men_shalosh_rosh_hodesh_);

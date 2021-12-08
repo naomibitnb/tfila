@@ -98,10 +98,14 @@ public class AshkenazMenShalosh extends TfilaText {
             case "a_men_shalosh_rosh_hodesh":
                 if (OpeningMenu.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
                     if(OpeningMenu.hebrew_date==29){
-                        fillText(R.raw.special_day_from_dark, byteArrayOutputStream, ll);
+                        if(app.info.zmanim.is_before_shkia()){
+                            return;
+                        }
                     }
                     if(OpeningMenu.hebrew_date==1){
-                        fillText(R.raw.message_special_day_until_dark, byteArrayOutputStream, ll);
+                        if(!app.info.zmanim.is_before_shkia()){
+                            return;
+                        }
                     }
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_rosh_hodesh, byteArrayOutputStream, ll);

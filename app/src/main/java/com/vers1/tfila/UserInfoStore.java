@@ -23,12 +23,13 @@ public class UserInfoStore {
 
 
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public UserInfoStore(Context context){
         sp = PreferenceManager.getDefaultSharedPreferences(context);
         textSize = sp.getInt("text_size", 30);
         speed = sp.getFloat("speed", 1.0f);
         zmanim = new Zmanim();
-
+        CalcSunriseSunset();
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
