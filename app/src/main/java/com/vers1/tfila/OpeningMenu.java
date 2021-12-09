@@ -265,8 +265,13 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 Intent intent = new Intent(OpeningMenu.this, About.class);
                 startActivity(intent);
             }
+        });findViewById(R.id.button6).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(OpeningMenu.this, ZmanimScreen.class);
+                startActivity(intent);
+            }
         });
-
         Button shortcut = findViewById(R.id.button5);
         shortcut.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

@@ -35,4 +35,5 @@
     <string name="english">ENGLISH</string>
     <string name="hebrew">עברית</string>
     <string name="choose_language">CHOOSE LANGUAGE</string>
+    <string name="זמני_היום">daily times</string>
 </resources>

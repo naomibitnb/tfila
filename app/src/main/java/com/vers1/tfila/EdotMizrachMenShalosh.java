@@ -32,6 +32,7 @@ package com.vers1.tfila;
 
 public class EdotMizrachMenShalosh extends TfilaText {
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
