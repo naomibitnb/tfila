@@ -127,4 +127,61 @@ public class Zmanim {
     public boolean is_before_shkia(){
         return this.sunset.isAfter(LocalTime.now());
     }
+
+    public String getSof_shma_minuteString() {
+        if(sof_shma_minute<10){
+            return "0"+Integer.toString(sof_shma_minute);
+        }
+        else return Integer.toString(sof_shma_minute);
+    }
+
+    public String getAlot_hashachar_minuteString() {
+        if(alot_hashachar_minute<10){
+            return "0"+Integer.toString(alot_hashachar_minute);
+        }
+        else return Integer.toString(alot_hashachar_minute);
+    }
+
+    public String getSunrise_minuteString() {
+        if(sunrise_minute<10){
+            return "0"+Integer.toString(sunrise_minute);
+        }
+        else return Integer.toString(sunrise_minute);
+    }
+
+    public String getSunset_minuteString() {
+        if(sunset_minute<10){
+            return "0"+Integer.toString(sunset_minute);
+        }
+        else return Integer.toString(sunset_minute);
+    }
+
+    public String getMinha_gdola_minuteString() {
+        if(minha_gdola_minute<10){
+            return "0"+Integer.toString(minha_gdola_minute);
+        }
+        else return Integer.toString(minha_gdola_minute);
+    }
+
+    public String getSof_tfila_minuteString() {
+        if(sof_tfila_minute<10){
+            return "0"+Integer.toString(sof_tfila_minute);
+        }
+        else return Integer.toString(sof_tfila_minute);
+    }
+
+    public String getHazot_hayom_minuteString() {
+        if(hazot_hayom_minute<10){
+            return "0"+Integer.toString(hazot_hayom_minute);
+        }
+        else return Integer.toString(hazot_hayom_minute);
+    }
+
+    public String getTzet_hakohavim_minuteString() {
+        if(tzet_hakohavim_minute<10){
+            return "0"+Integer.toString(tzet_hakohavim_minute);
+        }
+        else return Integer.toString(tzet_hakohavim_minute);
+    }
+
 }
