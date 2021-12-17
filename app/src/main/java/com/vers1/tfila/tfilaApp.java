@@ -33,11 +33,7 @@ public class tfilaApp extends Application {
     public void onCreate() {
         super.onCreate();
         info = new UserInfoStore(this);
-
     }
-
-
-
 
     @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
     public void setLocale(Activity activity) {

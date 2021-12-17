@@ -30,7 +30,6 @@ public class Ashkenaz extends ActivityAncester {
             public void onClick(View v) {
                 OpeningMenu.wich_tfila = "שחרית";
                 OpeningMenu.wich_nosach = "אשכנז";
-
                 Toast.makeText(getApplicationContext(), "סוף זמן תפילת שחרית-"+ app.info.zmanim.sof_tfila_hour +":"+app.info.zmanim.sof_tfila_minute+"\n"+
                         ",סוף זמן קריאת שמע-"  + app.info.zmanim.sof_shma_hour +":"+app.info.zmanim.sof_shma_minute
                         , Toast.LENGTH_LONG).show();
