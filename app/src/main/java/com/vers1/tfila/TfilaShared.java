@@ -493,7 +493,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         }
         String symbol = b.toString();
         if(!handleStrudelColor(symbol, byteArrayOutputStream)){
-            TextCreatingNoMenu(byteArrayOutputStream.toString(), "", ll, this);
+            TextCreatingNoMenu(byteArrayOutputStream.toString(), "tilda", ll, this);
             byteArrayOutputStream.reset();
             cases_switch(symbol, byteArrayOutputStream, ll);
         }
