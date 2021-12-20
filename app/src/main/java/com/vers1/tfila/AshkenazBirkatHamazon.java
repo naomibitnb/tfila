@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 
-public class AshkenazBirkatHamazon extends TfilaText {
+public class AshkenazBirkatHamazon extends TfilaSound {
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
@@ -55,14 +55,11 @@ public class AshkenazBirkatHamazon extends TfilaText {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.M)
-            public void onClick(View v) {
+        findViewById(R.id.Play).setOnClickListener(v -> {
 
-                findViewById(R.id.Play).setVisibility(View.GONE);
-                findViewById(R.id.Pause).setVisibility(View.VISIBLE);
-                play(v);
-            }
+            findViewById(R.id.Play).setVisibility(View.GONE);
+            findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+            play(v);
         });
     }
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -99,7 +96,6 @@ public class AshkenazBirkatHamazon extends TfilaText {
                     audio_id_list.add(R.raw.a_shachrit_chanoka_al_hanisim_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_chanoka_al_hanisim_"+".mp3"));
                     audio_index++;
-
                 }
                 break;
             case "a_shachrit_purim_al_hanisim":
@@ -113,7 +109,6 @@ public class AshkenazBirkatHamazon extends TfilaText {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_purim_al_hanisim, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
-
                     audio_id_list.add(R.raw.a_shachrit_purim_al_hanisim_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_purim_al_hanisim_"+".mp3"));
                     audio_index++;
@@ -180,9 +175,6 @@ public class AshkenazBirkatHamazon extends TfilaText {
 
                 }
                 break;
-//            case "a_zimoon"://the night before dont suits
-//                    fillText(R.raw.a_zimoon, byteArrayOutputStream, ll);
-//                break;
             case "a_rosh_hodesh_harachaman":
                 if (OpeningMenu.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
                     if(OpeningMenu.hebrew_date==29){

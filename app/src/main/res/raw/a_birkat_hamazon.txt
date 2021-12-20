@@ -3,26 +3,18 @@
 </t4>
 neharot_bavel()
 shir_hamalot()
-
 a_birkat_hamazon_1()
 a_birkat_hamazon_2()
-
-
 a_shachrit_purim_al_hanisim()
 a_shachrit_chanoka_al_hanisim()
 a_birkat_hamazon_3()
-
 a_shachrit_hol_hamoed_pesach_yale_veyavo()
 a_shachrit_hol_hamoed_sukkot_yale_veyavo()
 a_shachrit_rosh_hodesh_yale_veyavo()
-
 a_birkat_hamazon_4()
-
 a_rosh_hodesh_harachaman()
 a_sukkot_harachaman()
-
 a_magdil()
 a_yesh_mosaf_migdol()
-
 a_birkat_hamazon_5()
 @סיום התפילה@

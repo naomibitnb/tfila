@@ -448,14 +448,6 @@ public class AshkenazShachrit extends TfilaText {
                     //audio_index++;
                 }
                 break;
-//            case "a_shachrit_erech_apaim"://should check
-//                if (!(OpeningMenu.rosh_hodesh || OpeningMenu.special_day.equals("chanoka") ||(OpeningMenu.hebrew_month.equals("nissan") && OpeningMenu.hebrew_date==14)|| OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("purim")|| OpeningMenu.special_day.equals("purim katan")|| OpeningMenu.special_day.equals("hol hamoed pessach")|| OpeningMenu.special_day.equals("hol hamoed sukkot"))) {
-//                    fillText(R.raw.a_shachrit_erech_apaim, byteArrayOutputStream, ll);
-//                    //audio_id_list.add(R.raw._);
-//                    //audio_index++;
-//                }
-//                break;
-
             case "a_shachrit_hechi_kadish_no_ayt":
                 if (!(OpeningMenu.aseret_yemei_tshova)) {
                     fillText(R.raw.a_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
