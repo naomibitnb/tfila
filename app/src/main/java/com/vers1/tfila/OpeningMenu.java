@@ -238,47 +238,35 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                Toast.makeText(getApplicationContext(), MessageReminder(),
-                        Toast.LENGTH_LONG).show();
-                Intent intent = new Intent(OpeningMenu.this, NosachMenu.class);
-                startActivity(intent);
-            }
+        findViewById(R.id.button1).setOnClickListener(v -> {
+            Toast.makeText(getApplicationContext(), MessageReminder(),
+                    Toast.LENGTH_LONG).show();
+            Intent intent = new Intent(OpeningMenu.this, NosachMenu.class);
+            startActivity(intent);
         });
-        findViewById(R.id.button2).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
+        findViewById(R.id.button2).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(OpeningMenu.this, ChangeDates.class);
-                startActivity(intent);
-            }
+            Intent intent = new Intent(OpeningMenu.this, ChangeDates.class);
+            startActivity(intent);
         });
-        findViewById(R.id.button3).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
+        findViewById(R.id.button3).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(OpeningMenu.this, MainActivity7.class);
-                startActivity(intent);
-            }
-        });findViewById(R.id.button4).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
+            Intent intent = new Intent(OpeningMenu.this, MainActivity7.class);
+            startActivity(intent);
+        });findViewById(R.id.button4).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(OpeningMenu.this, About.class);
-                startActivity(intent);
-            }
-        });findViewById(R.id.button6).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
+            Intent intent = new Intent(OpeningMenu.this, About.class);
+            startActivity(intent);
+        });findViewById(R.id.button6).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(OpeningMenu.this, ZmanimScreen.class);
-                startActivity(intent);
-            }
+            Intent intent = new Intent(OpeningMenu.this, ZmanimScreen.class);
+            startActivity(intent);
         });
         Button shortcut = findViewById(R.id.button5);
-        shortcut.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
+        shortcut.setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(OpeningMenu.this, ShortcutDefinition.class);
-                startActivity(intent);
-            }
+            Intent intent = new Intent(OpeningMenu.this, ShortcutDefinition.class);
+            startActivity(intent);
         });
 
         if(!sp.getString("shortcut_noosach","").equals("")){
@@ -331,6 +319,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                                     startActivity(sintent);
                                     break;
                             }
+                            break;
                         case "ספרד":
                             switch (sp.getString("shortcut_tfila", "")) {
                                 case "שחרית":
@@ -350,6 +339,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                                     startActivity(sintent);
                                     break;
                             }
+                            break;
                         case "עדות המזרח":
                             switch (sp.getString("shortcut_tfila", "")) {
                                 case "שחרית":
@@ -369,6 +359,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                                     startActivity(sintent);
                                     break;
                             }
+                            break;
                         case "מרוקו":
                             switch (sp.getString("shortcut_tfila", "")) {
                                 case "שחרית":

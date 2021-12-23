@@ -60,6 +60,7 @@ public class Zmanim {
         this.sunset_minute = sunset.getMinute();
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     private void setOtherTimes() {
         this.setAlotHashachar();
         this.setSofShma();
@@ -111,7 +112,7 @@ public class Zmanim {
             this.tzet_hakohavim_minute = this.sunset_minute + 18 % 60;
         } else {
             this.tzet_hakohavim_hour = this.sunset_hour;
-            this.tzet_hakohavim_minute = this.sunset_minute;
+            this.tzet_hakohavim_minute = this.sunset_minute + 18;
         }
     }
 
