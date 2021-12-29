@@ -144,9 +144,9 @@ public class EdotMizrachShachrit extends TfilaText {
 
             case "e_aromimcha":
                 fillText(R.raw.e_aromimcha, byteArrayOutputStream, ll);
-//                audio_id_list.add(R.raw.e_aromimcha_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_aromimcha_" + ".mp3"));
-//                audio_index++;
+                audio_id_list.add(R.raw.e_aromimcha_);
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_aromimcha_" + ".mp3"));
+                audio_index++;
                 break;
 
             case "e_yishtabach":
