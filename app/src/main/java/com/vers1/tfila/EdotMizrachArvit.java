@@ -90,23 +90,23 @@ public class EdotMizrachArvit extends TfilaText {
         int begining_audio_index =  audio_index;
 
         switch (func) {
-            case "התחלת התפילה":
-            case "שמע ישראל":
-            case "עמידה":
-            case "ויהי נעם":
-            case "עלינו לשבח":
-            case "ספירת העומר":
-            case "מגילת אסתר":
-            case "מזמורים":
-                //audio_index_jump_list.add(audio_index);
-                TextCreating(byteArrayOutputStream.toString(), func, ll, EdotMizrachArvit.this);
-                byteArrayOutputStream.reset();
-                break;
-            case "חצי קדיש":
+//            case "התחלת התפילה":
+//            case "שמע ישראל":
+//            case "עמידה":
+//            case "ויהי נעם":
+//            case "עלינו לשבח":
+//            case "ספירת העומר":
+//            case "מגילת אסתר":
+//            case "מזמורים":
+//                //audio_index_jump_list.add(audio_index);
+//                TextCreating(byteArrayOutputStream.toString(), func, ll, EdotMizrachArvit.this);
+//                byteArrayOutputStream.reset();
+//                break;
+//            case "חצי קדיש":
             case "סיום התפילה":
-            case "קדיש תתקבל":
-            case "קדיש":
-            case "תיבת טקסט חדשה":
+//            case "קדיש תתקבל":
+//            case "קדיש":
+//            case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, EdotMizrachArvit.this);
                 byteArrayOutputStream.reset();
                 break;

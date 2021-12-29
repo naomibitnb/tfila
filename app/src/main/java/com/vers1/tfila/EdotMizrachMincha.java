@@ -92,27 +92,10 @@ public class EdotMizrachMincha extends TfilaText {
         int begining_audio_index =  audio_index;
 
         switch (func) {
-//            case "אשרי יושבי":
-//            case "קריאת התורה":
-//            case "הפטרה":
-//            case "עמידה":
-//            case "חזרת השץ":
-//            case "אבינו מלכינו":
-//            case "תחנון":
-//            case "עלינו לשבח":
-//                //audio_index_jump_list.add(audio_index);
-//                TextCreating(byteArrayOutputStream.toString(), func, ll, EdotMizrachMincha.this);
-//                byteArrayOutputStream.reset();
-//                break;
-//            case "חצי קדיש":
-//            case "קדיש תתקבל":
-//            case "קדיש":
             case "סיום התפילה":
-//            case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, EdotMizrachMincha.this);
                 byteArrayOutputStream.reset();
                 ++IDitemSelected;
-
                 break;
             case "blue":
                 OpeningMenu.startBlue(byteArrayOutputStream);
@@ -123,7 +106,6 @@ public class EdotMizrachMincha extends TfilaText {
             case "black":
                 stopRed(byteArrayOutputStream);
                 break;
-
             case "e_amida_1":
                 fillText(R.raw.e_amida_1, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.e_amida_1_);

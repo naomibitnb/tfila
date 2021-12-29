@@ -22,8 +22,7 @@ e_psookey_dezimra_1()
 ~ארוממך~
 m_shachrit_chanokat_habait_chanukka()
 e_aromimcha()
-~קדש לי כל בכור~
-m_psookey_dezimra_1()
+
 ~ה' מלך, הושיענו~
 e_shachrit_ayt_hoshana_raba_ho_haelokim()
 m_psookey_dezimra_2()

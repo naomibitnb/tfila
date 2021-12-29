@@ -24,7 +24,6 @@ e_psookey_dezimra_1()
 m_shachrit_chanokat_habait_chanukka()
 e_aromimcha()
 
-m_psookey_dezimra_1()
 
 e_shachrit_ayt_hoshana_raba_ho_haelokim()
 m_psookey_dezimra_2()
