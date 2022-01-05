@@ -17,6 +17,7 @@ import java.util.ArrayList;
 
 public class AshkenazMinchaSound extends TfilaText {
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

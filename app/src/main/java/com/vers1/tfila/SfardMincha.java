@@ -87,59 +87,7 @@ public class SfardMincha extends TfilaText {
 
         }
 
-        //audio_id_list.add(R.raw._);
-        //audio_index++;
-//        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
-//            player = MediaPlayer.create(this, audio_id_list.get(i));
     }
-//    public void play(final View v) {
-//        if (player == null) {
-//            player = MediaPlayer.create(this, audio_id_list.get(current_audio_index));
-//            player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-//                @Override
-//                public void onCompletion(MediaPlayer mp) {
-//                    stopPlayer(v);
-//                }
-//            });
-//        }
-//        player.start();
-//    }
-//    public void pause(View v) {
-//        if (player != null) {
-//            player.pause();
-//        }
-//    }
-//    public void stop(View v) {
-//        current_audio_index= 0;
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
-//    }
-//    private void stopPlayer(View v) {
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            if (current_audio_index<(audio_id_list.size()-1))
-//            {
-//                current_audio_index++;
-//                play(v);
-//            }
-//            else {
-//                current_audio_index = 0;
-//            }
-//        }
-//    }
-//    @Override
-//    protected void onStop() {
-//        super.onStop();
-//        if (player != null) {
-//            player.release();
-//            player = null;
-//            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
-//    }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
         int begining_audio_index =  audio_index;
