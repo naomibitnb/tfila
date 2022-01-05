@@ -84,23 +84,10 @@ public class AshkenazArvitSound extends TfilaText {
                 byteArrayOutputStream.reset();
                 ++IDitemSelected;
                 break;
-//            case "התחלת התפילה":
-//            case "שמע ישראל":
-//            case "עמידה":
-//            case "ויהי נעם":
-//            case "עלינו לשבח":
-//            case "לדוד ה' אורי וישעי":
-//            case "ספירת העומר":
-//                audio_index_jump_list.add(audio_index);
-//                TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazArvitSound.this);
-//                byteArrayOutputStream.reset();
-//                break;
             case "חצי קדיש":
             case "קדיש תתקבל":
             case "קדיש":
             case "תיבת טקסט חדשה":
-//                audio_index_jump_list.remove(audio_index_jump_list.size()-1);
-//                audio_index_jump_list.add(audio_index);
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazArvitSound.this);
                 byteArrayOutputStream.reset();
                 break;

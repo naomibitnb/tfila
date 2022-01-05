@@ -61,13 +61,6 @@ public class MarocoArvitSound extends TfilaSound {
                              LinearLayout ll) {
         switch (func) {
             case "התחלת התפילה":
-            case "שמע ישראל":
-            case "עמידה":
-            case "ויהי נעם":
-            case "עלינו לשבח":
-            case "ספירת העומר":
-            case "מגילת אסתר":
-            case "מזמורים":
                 audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoArvitSound.this);
                 byteArrayOutputStream.reset();

@@ -5,15 +5,12 @@ package com.vers1.tfila;
         import android.view.View;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
-
         import androidx.annotation.RequiresApi;
-
         import java.io.ByteArrayOutputStream;
         import java.util.ArrayList;
 
 
 public class MarocoArvit extends TfilaText {
-
 
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
@@ -66,14 +63,6 @@ public class MarocoArvit extends TfilaText {
                              LinearLayout ll) {
         switch (func) {
             case "התחלת התפילה":
-            case "שמע ישראל":
-            case "עמידה":
-            case "ויהי נעם":
-            case "עלינו לשבח":
-            case "ספירת העומר":
-            case "מגילת אסתר":
-            case "מזמורים":
-                //audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoArvit.this);
                 byteArrayOutputStream.reset();
                 break;
