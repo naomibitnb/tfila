@@ -7,11 +7,13 @@ package com.vers1.tfila;
         import android.widget.ScrollView;
         import androidx.annotation.RequiresApi;
         import java.io.ByteArrayOutputStream;
+        import java.io.IOException;
         import java.util.ArrayList;
 
 
 public class MarocoArvit extends TfilaText {
 
+    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -47,20 +49,18 @@ public class MarocoArvit extends TfilaText {
             this.fillText(R.raw.m_arvit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
                 audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
-                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-                    @RequiresApi(api = Build.VERSION_CODES.M)
-                    public void onClick(View v) {
-                        findViewById(R.id.Play).setVisibility(View.GONE);
-                        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
-                        play(v);
-                    }
+                findViewById(R.id.Play).setOnClickListener(v -> {
+                    findViewById(R.id.Play).setVisibility(View.GONE);
+                    findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                    play(v);
                 });
             }
         }
     }
 
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
-                             LinearLayout ll) {
+                             LinearLayout ll) throws IOException {
+        int begining_audio_index =  audio_index;
         switch (func) {
             case "התחלת התפילה":
                 TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoArvit.this);
@@ -87,8 +87,9 @@ public class MarocoArvit extends TfilaText {
                 if (OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_arvit_brachi_nafshi_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_brachi_nafshi_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -99,37 +100,43 @@ public class MarocoArvit extends TfilaText {
                         ||(OpeningMenu.special_day.equals("hol hamoed sukkot"))
                         ||(OpeningMenu.next_day_special_day.equals("chanoka")))) {
                     fillText(R.raw.m_arvit_no_rosh_hodesh_ori_vishi, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_arvit_no_rosh_hodesh_ori_vishi_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_no_rosh_hodesh_ori_vishi_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "m_arvit_mochash_mizmorim":
                 if (OpeningMenu.day_of_week.equals("saturday")) {
                     fillText(R.raw.m_arvit_mochash_mizmorim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    // todo: check if said before hsbbat goes out
+//                    audio_id_list.add(R.raw.m_arvit_mochash_mizmorim_);
+//                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_mochash_mizmorim_"+".mp3"));
+//                    audio_index++;
                 }
                 break;
             case "m_arvit_elul_ayt_hoshanaraba_ledavid_maskil":
                 if (OpeningMenu.hebrew_month.equals("elul") || (OpeningMenu.hebrew_month.equals("tishrei") &&  OpeningMenu.hebrew_date<=21)) {
                     fillText(R.raw.m_arvit_elul_ayt_hoshanaraba_ledavid_maskil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_arvit_elul_ayt_hoshanaraba_ledavid_maskil_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_elul_ayt_hoshanaraba_ledavid_maskil_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "m_arvit_mizmorim_no_mochash":
                 if (!OpeningMenu.day_of_week.equals("saturday")) {
                     fillText(R.raw.m_arvit_mizmorim_no_mochash, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_arvit_mizmorim_no_mochash_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_mizmorim_no_mochash_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "m_arvit_purim_ayelet":
                 if (OpeningMenu.special_day.equals("purim")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_mizmor_ayelet_tzum_ester, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_mincha_mizmor_ayelet_tzum_ester_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_mincha_mizmor_ayelet_tzum_ester_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -137,8 +144,10 @@ public class MarocoArvit extends TfilaText {
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_hol_hamoed_pessach_mizmor_hodo, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    //todo: waiting for ziv to send
+//                    audio_id_list.add(R.raw.m_shachrit_hol_hamoed_pessach_mizmor_hodo_);
+//                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_shachrit_hol_hamoed_pessach_mizmor_hodo_"+".mp3"));
+//                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -146,23 +155,38 @@ public class MarocoArvit extends TfilaText {
                 if (OpeningMenu.special_day.equals("hol hamoed sukkot")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_arvit_sukkot_korach_maskil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    // todo: missing. same as m_shachrit_hol_hamoed_sukkot_mizmor_korach
+//                    audio_id_list.add(R.raw.m_shachrit_hol_hamoed_sukkot_mizmor_korach_);
+//                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_shachrit_hol_hamoed_sukkot_mizmor_korach_"+".mp3"));
+//                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "m_arvit_chanuka_mizmor_hanukat":
                 if (OpeningMenu.next_day_special_day.equals("chanoka")) {
                     startRed(byteArrayOutputStream);
-                    fillText(R.raw.m_arvit_chanuka_mizmor_hanukat, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    // todo: might cause error, need to validate
+                    cases_switch("m_shachrit_chanokat_habait_chanukka", byteArrayOutputStream, ll);
+                    cases_switch("e_aromimcha", byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
                 }
                 break;
+            case "m_shachrit_chanokat_habait_chanukka":
+                if (OpeningMenu.next_day_special_day.equals("chanoka")) {
+                    fillText(R.raw.m_shachrit_chanokat_habait_chanukka, byteArrayOutputStream, ll);
+                    audio_id_list.add(R.raw.m_shachrit_chanokat_habait_chanukka_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "m_shachrit_chanokat_habait_chanukka_" + ".mp3"));
+                    audio_index++;
+                }
+                break;
+            case "e_aromimcha":
+                fillText(R.raw.e_aromimcha, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_aromimcha_);
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_aromimcha_" + ".mp3"));
+                audio_index++;
+                break;
             case "e_shachrit_hechi_kadish":
                 fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
-
                 break;
             case "m_kadish_al_israel":
                 if(OpeningMenu.aseret_yemei_tshova){
@@ -174,30 +198,34 @@ public class MarocoArvit extends TfilaText {
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_kaich_morid_hatal_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_kaich_morid_hatal_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "e_shachrit_horef_mashiv":
                 if (OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_horef_mashiv, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_horef_mashiv_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_horef_mashiv_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "a_shachrit_regular_ata_kadosh":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.a_shachrit_regular_ata_kadosh_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_regular_ata_kadosh_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "a_shachrit_ayt_ata_kadosh":
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ata_kadosh, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.a_shachrit_ayt_ata_kadosh_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_ayt_ata_kadosh_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -205,47 +233,53 @@ public class MarocoArvit extends TfilaText {
                 if (OpeningMenu.day_of_week.equals("saturday")||OpeningMenu.yom_tov) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_arvit_atachonantano_mochei_shabat_yomtov, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_arvit_atachonantano_mochei_shabat_yomtov_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_atachonantano_mochei_shabat_yomtov_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_kaich_birkat_hashanim":
                 if (!OpeningMenu.arvit_tal_matar) {
                     fillText(R.raw.e_shachrit_kaich_birkat_hashanim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_kaich_birkat_hashanim_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_kaich_birkat_hashanim_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "e_shachrit_horef_birkat_hashanim":
                 if (OpeningMenu.arvit_tal_matar) {
                     fillText(R.raw.e_shachrit_horef_birkat_hashanim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_horef_birkat_hashanim_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_horef_birkat_hashanim_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "e_shachrit_ayt_hashiva":
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_ayt_hashiva_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_ayt_hashiva_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_ragil_hashiva":
                 if ((!(OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.e_shachrit_ragil_hashiva, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_ragil_hashiva_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_ragil_hashiva_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "m_shachrit_rosh_hodesh_yale_veyavo":
                 if (OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_shachrit_rosh_hodesh_yale_veyavo_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_shachrit_rosh_hodesh_yale_veyavo_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -254,8 +288,9 @@ public class MarocoArvit extends TfilaText {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_hol_hamoed_pesach_yale_veyavo,
                             byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_shachrit_hol_hamoed_pesach_yale_veyavo_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_shachrit_hol_hamoed_pesach_yale_veyavo_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -264,8 +299,9 @@ public class MarocoArvit extends TfilaText {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_shachrit_hol_hamoed_sukkot_yale_veyavo_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_shachrit_hol_hamoed_sukkot_yale_veyavo_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -273,8 +309,9 @@ public class MarocoArvit extends TfilaText {
                 if (OpeningMenu.next_day_special_day.equals("chanoka")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_shachrit_chanoka_al_hanisim_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_shachrit_chanoka_al_hanisim_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -282,8 +319,9 @@ public class MarocoArvit extends TfilaText {
                 if (OpeningMenu.next_day_special_day.equals("purim")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_purim_al_hanisim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_purim_al_hanisim_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_purim_al_hanisim_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -291,8 +329,9 @@ public class MarocoArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ochtov, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.a_shachrit_ayt_ochtov_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_ayt_ochtov_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -300,8 +339,9 @@ public class MarocoArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.m_shachrit_ayt_besefer_haim_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_shachrit_ayt_besefer_haim_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -309,24 +349,27 @@ public class MarocoArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_elokai_nechor_ayt, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_elokai_nechor_ayt_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_elokai_nechor_ayt_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_elokai_nechor_ragil":
                 if ((!(OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.e_shachrit_elokai_nechor_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_elokai_nechor_ragil_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_elokai_nechor_ragil_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "e_arvit_mochash_tosafot"://i should also check it is not in 6 days before yomtov
                 if (OpeningMenu.day_of_week.equals("saturday")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_arvit_mochash_tosafot, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_arvit_mochash_tosafot_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_mochash_tosafot_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -347,8 +390,7 @@ public class MarocoArvit extends TfilaText {
             case "megilat_ester":
                 if (OpeningMenu.next_day_special_day.equals("purim")||OpeningMenu.next_day_special_day.equals("megilat ester")) {
                     fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+
                 }
                 break;
             case "arvit_ani_mamin_leil_yom_hazmaut":
@@ -370,21 +412,30 @@ public class MarocoArvit extends TfilaText {
             case "arvit_ptichat_aron_leil_yom_hazmaut":
                 if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem")) {
                     fillText(R.raw.arvit_ptichat_aron_leil_yom_hazmaut, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+
                 }
                 break;
             case "e_arvit_leshem":
                 fillText(R.raw.e_arvit_leshem, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_arvit_leshem_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_leshem_"+".mp3"));
+                audio_index++;
                 break;
             case "e_arvit_purim_titkabal_kadish_no_titkabal":
                 fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 break;
             case "arvit_veata_kadosh_purim_achrei_kriat_megila":
                 fillText(R.raw.arvit_veata_kadosh_purim_achrei_kriat_megila, byteArrayOutputStream, ll);
+                //todo:add
+                audio_id_list.add(R.raw.blank_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                audio_index++;
                 break;
             case "e_siyomet_vaeata_kadosh":
                 fillText(R.raw.e_siyomet_vaeata_kadosh, byteArrayOutputStream, ll);
+//                audio_id_list.add(R.raw.e_siyomet_vaeata_kadosh_);
+//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_siyomet_vaeata_kadosh_"+".mp3"));
+//                audio_index++;
                 break;
             case "e_mizmorim_achrei_megila":
                 fillText(R.raw.e_mizmorim_achrei_megila, byteArrayOutputStream, ll);
@@ -393,6 +444,7 @@ public class MarocoArvit extends TfilaText {
                 if (OpeningMenu.sfirat_haomer>0)
                 {
                     fillText(R.raw.e_sfirat_haomer, byteArrayOutputStream, ll);
+                    //todo: add
                     //audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
@@ -402,6 +454,8 @@ public class MarocoArvit extends TfilaText {
                 for (byte b : temp) {
                     byteArrayOutputStream.write(b);
                 }
+                //todo: add
+
 //                for (int i = 0; i < OpeningMenu.sfirat_haomer_a.length(); i++) {
 //                    char c = (char) OpeningMenu.sfirat_haomer_a.charAt(i);
 //                    byte [] vOut = new byte[]{(byte)c};
@@ -411,13 +465,17 @@ public class MarocoArvit extends TfilaText {
                 break;
             case "e_amida_1":
                 fillText(R.raw.e_amida_1, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_1_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_1_"+".mp3"));
+                audio_index++;
                 break;
             case "e_shachrit_ayt_zochreno":
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_zochreno, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_ayt_zochreno_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_ayt_zochreno_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
@@ -425,108 +483,185 @@ public class MarocoArvit extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list.add(R.raw.e_shachrit_ayt_mi_camocha_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_ayt_mi_camocha_"+".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_amida_2":
                 fillText(R.raw.e_amida_2, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_2_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_3_horef":
                 fillText(R.raw.e_amida_3_horef, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_3_horef_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_3_horef_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_3_kaitz":
                 fillText(R.raw.e_amida_3_kaitz, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_3_kaitz_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_3_kaitz_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_4":
                 fillText(R.raw.e_amida_4, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_4_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_4_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_5":
                 fillText(R.raw.e_amida_5, byteArrayOutputStream, ll);
-//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
-//              audio_index++;
+                audio_id_list.add(R.raw.e_amida_5_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_5_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_5_1":
                 fillText(R.raw.e_amida_5_1, byteArrayOutputStream, ll);
-//              audio_id_list.add(R.raw.a_shachrit_tfilin_tishabeav_msg_);
-//              audio_index++;
+                audio_id_list.add(R.raw.e_amida_5_1_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_5_1_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_6":
                 fillText(R.raw.e_amida_6, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_6_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_6_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_7":
                 fillText(R.raw.e_amida_7, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_7_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_7_"+".mp3"));
+                audio_index++;
                 break;
             case "m_amida_1":
                 fillText(R.raw.m_amida_1, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.m_amida_1_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_amida_1_"+".mp3"));
+                audio_index++;
                 break;
             case "m_amida_2":
                 fillText(R.raw.m_amida_2, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.m_amida_2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_amida_2_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_9":
                 fillText(R.raw.e_amida_9, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_9_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_9_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_10":
                 fillText(R.raw.e_amida_10, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_10_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_10_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_11":
                 fillText(R.raw.e_amida_11, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_11_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_11__"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_12":
                 fillText(R.raw.e_amida_12, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_12_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_12_"+".mp3"));
+                audio_index++;
                 break;
             case "e_amida_13":
                 fillText(R.raw.e_amida_13, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_13_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_13_"+".mp3"));
+                audio_index++;
                 break;
 
 
 
             case "e_amida_14":
                 fillText(R.raw.e_amida_14, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_amida_14_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_14_"+".mp3"));
+                audio_index++;
                 break;
             case "m_birkat_minim":
                 fillText(R.raw.m_birkat_minim, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.m_birkat_minim_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_birkat_minim_"+".mp3"));
+                audio_index++;
                 break;
             case "e_aleynoo":
                 fillText(R.raw.e_aleynoo, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_aleynoo_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_aleynoo_"+".mp3"));
+                audio_index++;
                 break;
 
 
-            case "m_arvit_leshem":
-                fillText(R.raw.m_arvit_leshem, byteArrayOutputStream, ll);
-                break;
+//            case "m_arvit_leshem":
+//                fillText(R.raw.m_arvit_leshem, byteArrayOutputStream, ll);
+////                audio_id_list.add(R.raw.m_arvit_leshem_);
+////                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_leshem_"+".mp3"));
+////                audio_index++;
+//                break;
             case "e_arvit_2":
                 fillText(R.raw.e_arvit_2, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_arvit_2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_2_"+".mp3"));
+                audio_index++;
                 break;
             case "e_arvit_3":
                 fillText(R.raw.e_arvit_3, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_arvit_3_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_3_"+".mp3"));
+                audio_index++;
                 break;
             case "e_shma":
                 fillText(R.raw.e_shma, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_shma_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shma_"+".mp3"));
+                audio_index++;
                 break;
             case "e_arvit_4":
                 fillText(R.raw.e_arvit_4, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_arvit_4_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_4_"+".mp3"));
+                audio_index++;
                 break;
 
 
             case "m_yiroo_eynenu":
                 fillText(R.raw.m_yiroo_eynenu, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.m_yiroo_eynenu_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_yiroo_eynenu_"+".mp3"));
+                audio_index++;
                 break;
             case "e_arvit_halel_leil_yom_hazmaut":
 //                fillText(R.raw., byteArrayOutputStream, ll);
                 break;
             case "e_arvit_5":
                 fillText(R.raw.e_arvit_5, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.e_arvit_5_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_5_"+".mp3"));
+                audio_index++;
                 break;
 
 
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;
-//                audio_index_jump_list.add(audio_index);
+                audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoArvit.this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
+        }
+        if ((begining_audio_index != audio_index)) {
+            TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, MarocoArvit.this);
+            byteArrayOutputStream.reset();
         }
     }
 }

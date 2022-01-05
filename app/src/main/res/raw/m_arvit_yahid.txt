@@ -13,7 +13,9 @@ m_arvit_mizmorim_no_mochash()
 m_arvit_mochash_mizmorim()
 arvit_mizmorim_leil_yom_hazmaut()
 ~לשם ייחוד~
+<t0>
 e_arvit_leshem()
+</t0>
 ~ברכות שמע~
 e_arvit_2()
 e_arvit_3()
@@ -78,6 +80,7 @@ e_arvit_mochash_tosafot()
 e_arvit_halel_leil_yom_hazmaut()
 ~מגילת אסתר~
 megilat_ester()
+<t0> need to add stuff said after</t0>
 ~שיר למעלות~
 e_arvit_5()
 ~עלינו~
