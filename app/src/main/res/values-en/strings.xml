@@ -36,4 +36,9 @@
     <string name="hebrew">עברית</string>
     <string name="choose_language">CHOOSE LANGUAGE</string>
     <string name="זמני_היום">daily times</string>
+    <string name="push_button_location">.כשתלחצו על הכפתור למטה, יפתח בקשה לאישור שימוש בשירותי מיקום של הפלאפון.</string>
+    <string name="location_reason">"אנו צריכים שירותי מיקום כדי להתאים את זמני היום למיקום הנוכחי שלך. "</string>
+    <string name="location_refusal">"ללא אישור על שירותי מיקום, זמני היום שיופיעו יהיו של ירושלים. "</string>
+    <string name="location_disclaimer">לא יעשה שימוש נוסף במיקומך באפליקציה או מחוצה לה.</string>
+    <string name="LocationButton">Request Location</string>
 </resources>

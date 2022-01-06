@@ -20,11 +20,14 @@ public class UserInfoStore {
     public float speed;
     public SharedPreferences sp;
     public Zmanim zmanim;
+    private tfilaApp app;
+
 
 
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     public UserInfoStore(Context context){
+        app = (tfilaApp) context;
         sp = PreferenceManager.getDefaultSharedPreferences(context);
         textSize = sp.getInt("text_size", 30);
         speed = sp.getFloat("speed", 1.0f);
@@ -33,20 +36,21 @@ public class UserInfoStore {
     }
 
     @RequiresApi(api = Build.VERSION_CODES.O)
+    public void updateLocation(float latitude, float longitude){
+        CalcSunriseSunset();
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public void CalcSunriseSunset(){
         Date date = new Date();
-        double lat = 31.78873306995603;
-        double lng =     35.19855913869649;      // geolocation
         final ZoneId ALERT_TZ = ZoneId.of("Asia/Jerusalem");
 
 
         SunTimes times = SunTimes.compute()
                 .on(date)       // set a date
-                .at(lat, lng)   // set a location
+                .at(app.location.getLatitude(), app.location.getLongitude())   // set a location
                 .timezone(ALERT_TZ)
                 .execute();     // get the results
-//        Log.i("Sunrise: ", String.valueOf(times.getRise()));
-//        Log.i("Sunset: ", String.valueOf(times.getSet()));
         zmanim.SetZmanim(times.getRise(), times.getSet());
     }
 

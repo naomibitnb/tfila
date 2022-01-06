@@ -36,4 +36,9 @@
     <string name="hebrew">עברית</string>
     <string name="choose_language">בחירת שפה</string>
     <string name="זמני_היום">זמני היום</string>
+    <string name="push_button_location">When you press the button bellow, you will be asked for permission to access your location</string>
+    <string name="location_reason">We need your location to calculate the daily times for your location</string>
+    <string name="location_refusal">Otherwise, we will give your the times in Jerusalem as default</string>
+    <string name="location_disclaimer">Your location will not be used for anything else both in and outside the app.</string>
+    <string name="LocationButton">בקשת מיקום</string>
 </resources>

@@ -27,11 +27,13 @@ import javax.net.ssl.HttpsURLConnection;
 
 public class tfilaApp extends Application {
     public UserInfoStore info;
+    public Location location;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onCreate() {
         super.onCreate();
+        location = new Location(this);
         info = new UserInfoStore(this);
     }
 
