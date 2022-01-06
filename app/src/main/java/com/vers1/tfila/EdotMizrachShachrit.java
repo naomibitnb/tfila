@@ -21,26 +21,10 @@ public class EdotMizrachShachrit extends TfilaText {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_edot_mizrach_shachrit);
 
-        if(ChooseMinyanYahid.sound){
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-            findViewById(R.id.Play).setVisibility(View.VISIBLE);
-            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        }
-        else{
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-        }
-
-        setTitle(title);
-        centerTitle();
-
         hazan = "ziv";
 
-        text_views_title_list = new ArrayList<>();
-        text_views_list_titles_views = new ArrayList<>();
-        text_views_list = new ArrayList<>();
-        audio_id_list = new ArrayList<>();
-        audio_index_jump_list = new ArrayList<>();
+        setLayoutVisibilty();
+
         LinearLayout rl = (LinearLayout) findViewById(R.id.es);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));

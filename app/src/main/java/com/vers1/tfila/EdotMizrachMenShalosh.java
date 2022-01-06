@@ -42,13 +42,6 @@ public class EdotMizrachMenShalosh extends TfilaText {
         findViewById(R.id.Play).setVisibility(View.VISIBLE);
         findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
         findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        setTitle(title);
-        centerTitle();
-        text_views_title_list = new ArrayList<>();
-        text_views_list_titles_views = new ArrayList<>();
-        text_views_list = new ArrayList<>();
-        audio_id_list = new ArrayList<>();
-        audio_index_jump_list = new ArrayList<>();
         LinearLayout rl=(LinearLayout) findViewById(R.id.emsh);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));

@@ -18,21 +18,8 @@ public class MarocoMincha extends TfilaText {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maroco_mincha);
-        if(ChooseMinyanYahid.sound){
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-            findViewById(R.id.Play).setVisibility(View.VISIBLE);
-            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        }
-        else{
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-        }
-        setTitle(title);
-        centerTitle();
-        text_views_title_list = new ArrayList<>();
-        text_views_list_titles_views = new ArrayList<>();
-        text_views_list = new ArrayList<>();
-        audio_id_list = new ArrayList<>();
+        setLayoutVisibilty();
+
         LinearLayout rl=(LinearLayout) findViewById(R.id.mm);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));

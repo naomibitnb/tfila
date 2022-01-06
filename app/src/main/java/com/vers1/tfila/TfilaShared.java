@@ -81,7 +81,14 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
         wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-
+        text_views_title_list.clear();
+        text_views_list_titles_views.clear();
+        text_views_list.clear();
+        audio_id_list.clear();
+        audio_id_list2.clear();
+        audio_index_jump_list.clear();
+        setTitle(title);
+        centerTitle();
 
     }
 
@@ -237,36 +244,33 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     private void addText(final TextView[] tv, final Context context, final String text,
                          final String name, final LinearLayout ll, final boolean addToMenu, final boolean noHeigth){
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
-        mHandler.post(new Runnable() {
-            @Override
-            public void run() {
-                tv[0] = new TextView(context);
-                tv[0].setText(Html.fromHtml(text));
+        mHandler.post(() -> {
+            tv[0] = new TextView(context);
+            tv[0].setText(Html.fromHtml(text));
 //                tv[0].setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
-                tv[0].setTextSize( sp.getInt("text_size", 30));
+            tv[0].setTextSize( sp.getInt("text_size", 30));
 //                tv[0].setTypeface(null, Typeface.BOLD);
-                if((addToMenu && !ChooseMinyanYahid.minyan)||noHeigth){
-                    tv[0].setHeight(0);
-                }
-                if(noHeigth){
-                    tv[0].setHeight(0);
-                }
-                ll.addView(tv[0]);
-                if(addToMenu){
-                    if(!notJumpNames.contains(name)){
-                        text_views_list.add(tv[0]);
-                        text_views_title_list.add(name);
-                        text_views_list_titles_views.add(tv[0]);
-                    }
-                }
-                else{
-                    if(!notJumpNames.contains(name)){
-                        text_views_list.add(tv[0]);
-//                    text_views_title_list.add(name);
-                    }
-                }
-
+            if((addToMenu && !ChooseMinyanYahid.minyan)||noHeigth){
+                tv[0].setHeight(0);
             }
+            if(noHeigth){
+                tv[0].setHeight(0);
+            }
+            ll.addView(tv[0]);
+            if(addToMenu){
+                if(!notJumpNames.contains(name)){
+                    text_views_list.add(tv[0]);
+                    text_views_title_list.add(name);
+                    text_views_list_titles_views.add(tv[0]);
+                }
+            }
+            else{
+                if(!notJumpNames.contains(name)){
+                    text_views_list.add(tv[0]);
+//                    text_views_title_list.add(name);
+                }
+            }
+
         });
     }
 
@@ -641,6 +645,19 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         byteArrayOutputStream.write('b');
         byteArrayOutputStream.write('>');
     }
+
+    protected void setLayoutVisibilty(){
+        if (ChooseMinyanYahid.sound) {
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+            findViewById(R.id.Play).setVisibility(View.VISIBLE);
+            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
+        } else {
+            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+        }
+    }
+
+
 }
 
 

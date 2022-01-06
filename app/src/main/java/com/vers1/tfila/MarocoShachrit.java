@@ -24,23 +24,9 @@ public class MarocoShachrit extends TfilaText {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maroco_shachrit);
 
-        if(ChooseMinyanYahid.sound){
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-            findViewById(R.id.Play).setVisibility(View.VISIBLE);
-            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        }
-        else{
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-        }
+        hazan = "ziv";
+        setLayoutVisibilty();
 
-        text_views_title_list.clear();
-        text_views_list.clear();
-        audio_id_list.clear();
-        audio_index_jump_list.clear();
-
-        setTitle(title);
-        centerTitle();
         LinearLayout rl=(LinearLayout) findViewById(R.id.ms);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
@@ -71,6 +57,8 @@ public class MarocoShachrit extends TfilaText {
     }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
+        int begining_audio_index =  audio_index;
+
         switch (func) {
 //            case "התחלת התפילה":
 //                //audio_index_jump_list.add(audio_index);
@@ -1618,7 +1606,12 @@ public class MarocoShachrit extends TfilaText {
                 audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, MarocoShachrit.this);
                 byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
+        }
+        if ((begining_audio_index != audio_index)) {
+            TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, MarocoShachrit.this);
+            byteArrayOutputStream.reset();
         }
     }
 }

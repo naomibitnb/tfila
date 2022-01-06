@@ -15,7 +15,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 
 
-public class AshkenazBirkatHamazon extends TfilaSound {
+public class AshkenazBirkatHamazon extends TfilaText {
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
@@ -249,10 +249,16 @@ public class AshkenazBirkatHamazon extends TfilaSound {
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_birkat_hamazon_3_"+".mp3"));
                 audio_index++;
                 break;
-            case "a_birkat_hamazon_4":
-                fillText(R.raw.a_birkat_hamazon_4, byteArrayOutputStream, ll);
+            case "a_birkat_yerushalayim":
+                fillText(R.raw.a_birkat_yerushalayim, byteArrayOutputStream, ll);
                 audio_id_list.add(R.raw.a_birkat_hamazon_4_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_birkat_hamazon_4_"+".mp3"));
+                audio_index++;
+                break;
+            case "a_birkat_hamazon_4":
+                fillText(R.raw.a_birkat_hamazon_4, byteArrayOutputStream, ll);
+                audio_id_list.add(R.raw.blank_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                 audio_index++;
                 break;
             case "a_birkat_hamazon_5":

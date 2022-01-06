@@ -26,9 +26,5 @@ public class ZmanimScreen extends ActivityAncester {
         shkiaTime.setText(app.info.zmanim.sunset_hour+":"+app.info.zmanim.getSunset_minuteString());
         TextView tzetHakochavimTime = findViewById(R.id.tzetHakochavimTime);
         tzetHakochavimTime.setText(app.info.zmanim.tzet_hakohavim_hour+":"+app.info.zmanim.getTzet_hakohavim_minuteString());
-
-
-
-
     }
 }
