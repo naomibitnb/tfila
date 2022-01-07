@@ -59,7 +59,7 @@ public class AshkenazMenShalosh extends TfilaText {
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.a_men_shalosh, byteArrayOutputStream, ll);
-//        audio_id_list.add(R.raw.a_men_shalosh_);
+//        //audio_id_list.add(R.raw.a_men_shalosh_);
         findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.M)
             public void onClick(View v) {
@@ -110,7 +110,7 @@ public class AshkenazMenShalosh extends TfilaText {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_rosh_hodesh, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
-                    audio_id_list.add(R.raw.a_men_shalosh_rosh_hodesh_);
+                    //audio_id_list.add(R.raw.a_men_shalosh_rosh_hodesh_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_rosh_hodesh_"+".mp3"));
                     audio_index++;
 
@@ -120,12 +120,12 @@ public class AshkenazMenShalosh extends TfilaText {
                 break;
             case "a_men_shalosh_pessach":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
-//                    audio_id_list.add(R.raw.a_men_shalosh_pessach_);
+//                    //audio_id_list.add(R.raw.a_men_shalosh_pessach_);
                     audio_index++;
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_pessach, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
-                    audio_id_list.add(R.raw.a_men_shalosh_pessach_);
+                    //audio_id_list.add(R.raw.a_men_shalosh_pessach_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_pessach_"+".mp3"));
                     audio_index++;
 
@@ -139,7 +139,7 @@ public class AshkenazMenShalosh extends TfilaText {
                     fillText(R.raw.a_men_shalosh_sukkot,
                             byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
-                    audio_id_list.add(R.raw.a_men_shalosh_sukkot_);
+                    //audio_id_list.add(R.raw.a_men_shalosh_sukkot_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_sukkot_"+".mp3"));
                     audio_index++;
 
@@ -150,7 +150,7 @@ public class AshkenazMenShalosh extends TfilaText {
             case "a_men_shalosh_1":
                     fillText(R.raw.a_men_shalosh_1,
                             byteArrayOutputStream, ll);
-                audio_id_list.add(R.raw.a_men_shalosh_1_);
+                //audio_id_list.add(R.raw.a_men_shalosh_1_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_1_"+".mp3"));
                 audio_index++;
 
@@ -160,7 +160,7 @@ public class AshkenazMenShalosh extends TfilaText {
             case "a_men_shalosh_2":
                 fillText(R.raw.a_men_shalosh_2,
                         byteArrayOutputStream, ll);
-                audio_id_list.add(R.raw.a_men_shalosh_2_);
+                //audio_id_list.add(R.raw.a_men_shalosh_2_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_2_"+".mp3"));
                 audio_index++;
 

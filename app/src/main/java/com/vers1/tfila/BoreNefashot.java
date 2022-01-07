@@ -64,13 +64,13 @@ public class BoreNefashot extends TfilaText{
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.bore_nefashot, byteArrayOutputStream, ll);
-        audio_id_list.add(R.raw.bore_nefashot_);
+        //audio_id_list.add(R.raw.bore_nefashot_);
         try {
             audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"bore_nefashot_"+".mp3"));
         } catch (IOException e) {
             e.printStackTrace();
         }
-//        audio_id_list.add(R.raw.bore_nefashot_);
+//        //audio_id_list.add(R.raw.bore_nefashot_);
         findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.M)
             public void onClick(View v) {

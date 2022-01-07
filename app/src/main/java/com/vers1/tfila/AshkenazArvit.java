@@ -58,7 +58,7 @@ public class AshkenazArvit extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        //audio_id_list.add(R.raw._);
+        ////audio_id_list.add(R.raw._);
         //audio_index++;
 //        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
 //            player = MediaPlayer.create(this, audio_id_list.get(i));
@@ -166,7 +166,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_zochreno, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -174,14 +174,14 @@ public class AshkenazArvit extends TfilaText {
             case "a_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.a_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "a_shachrit_horef_mashiv":
                 if (OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.a_shachrit_horef_mashiv, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -189,7 +189,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -197,7 +197,7 @@ public class AshkenazArvit extends TfilaText {
             case "a_shachrit_regular_ata_kadosh":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -205,7 +205,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ata_kadosh, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -213,14 +213,14 @@ public class AshkenazArvit extends TfilaText {
             case "a_shachrit_kaich_birkat_hashanim":
                 if (!OpeningMenu.arvit_tal_matar) {
                     fillText(R.raw.a_shachrit_kaich_birkat_hashanim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "a_shachrit_horef_birkat_hashanim":
                 if (OpeningMenu.arvit_tal_matar) {
                     fillText(R.raw.a_shachrit_horef_birkat_hashanim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -228,7 +228,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -236,7 +236,7 @@ public class AshkenazArvit extends TfilaText {
             case "a_shachrit_ragil_hashiva":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_ragil_hashiva, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -244,7 +244,7 @@ public class AshkenazArvit extends TfilaText {
                 if (OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -253,7 +253,7 @@ public class AshkenazArvit extends TfilaText {
                 if (OpeningMenu.special_day.equals("hol hamoed pessach") || OpeningMenu.special_day.equals("leil haseder")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_hol_hamoed_pesach_yale_veyavo, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
 
@@ -264,7 +264,7 @@ public class AshkenazArvit extends TfilaText {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -273,7 +273,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.next_day_special_day.equals("chanoka"))) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -282,7 +282,7 @@ public class AshkenazArvit extends TfilaText {
                 if (OpeningMenu.next_day_special_day.equals("purim")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_purim_al_hanisim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -291,7 +291,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ochtov, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -300,7 +300,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -309,7 +309,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_elokai_nechor_ayt, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -318,7 +318,7 @@ public class AshkenazArvit extends TfilaText {
                 if (OpeningMenu.day_of_week.equals("saturday")||OpeningMenu.yom_tov) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_arvit_atachonantano_mochei_shabat_yomtov, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -326,7 +326,7 @@ public class AshkenazArvit extends TfilaText {
             case "a_shachrit_elokai_nechor_ragil":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_elokai_nechor_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -334,7 +334,7 @@ public class AshkenazArvit extends TfilaText {
                 if (OpeningMenu.day_of_week.equals("saturday")&&!OpeningMenu.yom_tov&&!OpeningMenu.special_day.equals("hol hamoed pessach")&&!OpeningMenu.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_arvit_mochash_vihi_noam, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -342,7 +342,7 @@ public class AshkenazArvit extends TfilaText {
             case "a_shachrit_hechi_kadish_no_ayt":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -350,7 +350,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -359,7 +359,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -367,14 +367,14 @@ public class AshkenazArvit extends TfilaText {
             case "a_shachrit_titkabal_kadish_ragil":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "a_shachrit_yatom_kadish_ragil":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_yatom_kadish_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -382,7 +382,7 @@ public class AshkenazArvit extends TfilaText {
                 if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -392,7 +392,7 @@ public class AshkenazArvit extends TfilaText {
                         "tishrei") &&  OpeningMenu.hebrew_date<=20)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ledavid_ori, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -401,21 +401,21 @@ public class AshkenazArvit extends TfilaText {
                 if (OpeningMenu.sfirat_haomer>0)
                 {
                     fillText(R.raw.a_sfirat_haomer, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "megilat_ester":
                 if (OpeningMenu.next_day_special_day.equals("purim")||OpeningMenu.next_day_special_day.equals("megilat ester")) {
                     fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "arvit_ani_mamin_leil_yom_hazmaut":
                 if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem")) {
                     fillText(R.raw.arvit_ani_mamin_leil_yom_hazmaut, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -423,7 +423,7 @@ public class AshkenazArvit extends TfilaText {
             case "arvit_mizmorim_leil_yom_hazmaut":
                 if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem")) {
                     fillText(R.raw.arvit_mizmorim_leil_yom_hazmaut, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -431,7 +431,7 @@ public class AshkenazArvit extends TfilaText {
             case "arvit_ptichat_aron_leil_yom_hazmaut":
                 if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem")) {
                     fillText(R.raw.arvit_ptichat_aron_leil_yom_hazmaut, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;

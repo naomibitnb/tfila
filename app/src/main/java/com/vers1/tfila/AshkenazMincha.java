@@ -45,7 +45,7 @@ public class AshkenazMincha extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        //audio_id_list.add(R.raw._);
+        ////audio_id_list.add(R.raw._);
         //audio_index++;
 //        for (int i = current_audio_index; i < audio_id_list.size(); i++) {
 //            player = MediaPlayer.create(this, audio_id_list.get(i));
@@ -94,14 +94,14 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tisha b'av")||OpeningMenu.special_day.equals(
                         "tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
                     fillText(R.raw.a_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "e_shachrit_hachzarat_sefer_tora":
                 if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
                     fillText(R.raw.e_shachrit_hachzarat_sefer_tora, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -109,14 +109,14 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 else if (OpeningMenu.special_day.equals("tisha b'av")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.mincha_tisha_beav_kria_batora_everyone, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -125,13 +125,13 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tisha b'av")){
                     fillText(R.raw.a_before_haftara, byteArrayOutputStream, ll);
                     fillText(R.raw.a_mincha_tisha_beav_haftara_kria_batora, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     fillText(R.raw.a_after_haftara, byteArrayOutputStream, ll);
                 }
                 else if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
                     fillText(R.raw.tanit_chibor_haftara, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -139,7 +139,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_zochreno, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -147,14 +147,14 @@ public class AshkenazMincha extends TfilaText {
             case "a_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.a_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "a_shachrit_horef_mashiv":
                 if (OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.a_shachrit_horef_mashiv, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -162,7 +162,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -170,7 +170,7 @@ public class AshkenazMincha extends TfilaText {
             case "a_shachrit_regular_ata_kadosh":
                 if (!OpeningMenu.aseret_yemei_tshova) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -178,7 +178,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ata_kadosh, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -186,14 +186,14 @@ public class AshkenazMincha extends TfilaText {
             case "a_shachrit_kaich_birkat_hashanim":
                 if (!OpeningMenu.tal_matar) {
                     fillText(R.raw.a_shachrit_kaich_birkat_hashanim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "a_shachrit_horef_birkat_hashanim":
                 if (OpeningMenu.tal_matar) {
                     fillText(R.raw.a_shachrit_horef_birkat_hashanim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -201,7 +201,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -209,7 +209,7 @@ public class AshkenazMincha extends TfilaText {
             case "a_shachrit_ragil_hashiva":
                 if (!OpeningMenu.aseret_yemei_tshova) {
                     fillText(R.raw.a_shachrit_ragil_hashiva, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -217,7 +217,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tisha b'av")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_birkat_yerushalaim_tisha_beav, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -225,7 +225,7 @@ public class AshkenazMincha extends TfilaText {
             case "a_shachrit_birkat_yerushalaim_ragil":
                 if (!OpeningMenu.special_day.equals("tisha b'av")) {
                     fillText(R.raw.a_shachrit_birkat_yerushalaim_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -233,7 +233,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_mincha_tanit_chibor_aneno, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -242,7 +242,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_tanit_chibor_aneno_shliachchibor, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -251,7 +251,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.rosh_hodesh) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -260,7 +260,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_hol_hamoed_pesach_yale_veyavo, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
 
@@ -271,7 +271,7 @@ public class AshkenazMincha extends TfilaText {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -280,7 +280,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("chanoka")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -289,7 +289,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("purim")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_purim_al_hanisim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -298,7 +298,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ochtov, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -307,7 +307,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check no tushabeav
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_mincha_tanit_chibor_birkat_cohanim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -316,7 +316,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tisha b'av")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_mincha_tishabeav_birkat_cohanim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -325,7 +325,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -334,7 +334,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_elokai_nechor_ayt, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -342,7 +342,7 @@ public class AshkenazMincha extends TfilaText {
             case "a_shachrit_elokai_nechor_ragil":
                 if (!OpeningMenu.aseret_yemei_tshova) {
                     fillText(R.raw.a_shachrit_elokai_nechor_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -350,7 +350,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_tanit_chibor_avino_malkeno, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -359,7 +359,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova&&(!OpeningMenu.day_of_week.equals("friday"))) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
 
@@ -368,14 +368,14 @@ public class AshkenazMincha extends TfilaText {
             case "a_mincha_tahanoon":
                 if (OpeningMenu.mincha_no_tachanoon.equals("")) {
                     fillText(R.raw.a_mincha_tahanoon, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "a_shachrit_hechi_kadish_no_ayt":
                 if (!(OpeningMenu.aseret_yemei_tshova)) {
                     fillText(R.raw.a_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -383,7 +383,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -392,7 +392,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.rosh_hodesh|| OpeningMenu.special_day.equals("hol " +
                         "hamoed pessach")|| OpeningMenu.special_day.equals("hol hamoed sukkot")) {
                     fillText(R.raw.a_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -400,7 +400,7 @@ public class AshkenazMincha extends TfilaText {
                 if (!(OpeningMenu.rosh_hodesh|| OpeningMenu.special_day.equals("hol " +
                         "hamoed pessach")|| OpeningMenu.special_day.equals("hol hamoed sukkot")|| OpeningMenu.aseret_yemei_tshova)) {
                     fillText(R.raw.a_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -408,7 +408,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
@@ -416,14 +416,14 @@ public class AshkenazMincha extends TfilaText {
             case "a_shachrit_titkabal_kadish_ragil":
                 if (!OpeningMenu.aseret_yemei_tshova) {
                     fillText(R.raw.a_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "a_shachrit_yatom_kadish_ragil":
                 if (!(OpeningMenu.aseret_yemei_tshova)) {
                     fillText(R.raw.a_shachrit_yatom_kadish_ragil, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
@@ -431,7 +431,7 @@ public class AshkenazMincha extends TfilaText {
                 if (OpeningMenu.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw._);
+                    ////audio_id_list.add(R.raw._);
                     //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
