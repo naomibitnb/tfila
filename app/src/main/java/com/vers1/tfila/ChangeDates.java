@@ -208,4 +208,61 @@ public class ChangeDates extends ActivityAncester {
     public void refreshDate(){
 
     }
+
+    static public String nextMonth(String month) {
+        switch (month) {
+            case "elul":
+                return " tishrei ";
+            case "tishrei":
+                return " heshvan ";
+            case "heshvan":
+                return " kislev ";
+            case "kislev":
+                return " tevet ";
+            case "tevet":
+                return " shvat ";
+            case "shvat":
+                return " adar ";
+            case "adar":
+                return " nissan ";
+            case "nissan":
+                return " iyar ";
+            case "iyar":
+                return " sivan ";
+            case "sivan":
+                return " tamuz ";
+            case "tamuz":
+                return " av ";
+            case "av":
+                return " elul ";
+            case "adar b":
+                return "nissan";
+            case "adar a":
+                return "adar b";
+            default:
+                return "";
+        }
+    }
+
+    static public String next_day_Of_week(String day) {
+        String yom = "יום ";
+        switch(day){
+            case "sunday":
+                return  "moday";
+            case "moday":
+                return  "tuesday";
+            case "tuesday":
+                return  "wednesday";
+            case "wednesday":
+                return "thursday";
+            case "thursday":
+                return  "friday";
+            case "friday":
+                return  "saturday";
+            case "saturday":
+                return  "sunday";
+            default:
+                return "";
+        }
+    }
 }

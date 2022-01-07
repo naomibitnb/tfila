@@ -25,7 +25,7 @@ android:layout_height="fill_parent"
 
         <TextView
             android:id="@+id/your_choise_is"
-            android:layout_width="429dp"
+            android:layout_width="match_parent"
             android:layout_height="56dp"
             android:text=""
             android:textSize="24sp" />
