@@ -33,7 +33,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
         findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
         findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
         setTitle(title);
-        centerTitle();
+
         hazan = "ittai";
 
         text_views_title_list = new ArrayList<>();

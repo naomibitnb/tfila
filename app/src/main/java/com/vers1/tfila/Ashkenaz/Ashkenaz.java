@@ -25,7 +25,7 @@ public class Ashkenaz extends ActivityAncester {
         setContentView(R.layout.activity_main5);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setTitle("אשכנז");
-        centerTitle();
+
         tfilaApp app = (tfilaApp) getApplication();
         OpeningMenu.wich_nosach = "אשכנז";
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {

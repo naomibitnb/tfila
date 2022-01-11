@@ -93,7 +93,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         audio_id_list2.clear();
         audio_index_jump_list.clear();
         setTitle(title);
-        centerTitle();
+
 
     }
 
@@ -165,7 +165,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         if (player != null) {
             player.release();
             player = null;
-            if (current_audio_index+1 < (audio_id_list.size()-1))//to check
+            if (current_audio_index+1 < (audio_id_list2.size()-1))//to check
             {
                 current_audio_index++;
                 while(text_views_list.get(IDitemSelected).getText().length()==0){

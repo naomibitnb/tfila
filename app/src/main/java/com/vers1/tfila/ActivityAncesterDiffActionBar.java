@@ -12,7 +12,7 @@ import androidx.appcompat.widget.AppCompatTextView;
 
 import java.util.ArrayList;
 
-public class ActivityAncesterDiffActionBar extends AppCompatActivity {
+public abstract class ActivityAncesterDiffActionBar extends AppCompatActivity {
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     protected void centerTitle() {
@@ -44,6 +44,7 @@ public class ActivityAncesterDiffActionBar extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        centerTitle();
     }
 
 }

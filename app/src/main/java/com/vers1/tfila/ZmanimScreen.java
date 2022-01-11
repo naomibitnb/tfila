@@ -12,7 +12,7 @@ public class ZmanimScreen extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_zmanim_screen);
         tfilaApp app = (tfilaApp) getApplication();
-        centerTitle();
+
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         TextView zrichaTime = findViewById(R.id.zrichaTime);
         zrichaTime.setText(app.info.zmanim.sunrise_hour+":"+app.info.zmanim.getSunrise_minuteString());

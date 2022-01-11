@@ -44,7 +44,7 @@ public class PermissionRequest extends ActivityAncester {
             finish();
         }
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        centerTitle();
+
         button = findViewById(R.id.button);
 
         button.setOnClickListener(v -> {

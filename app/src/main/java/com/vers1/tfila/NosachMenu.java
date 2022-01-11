@@ -8,6 +8,9 @@ import android.view.View;
 import androidx.annotation.RequiresApi;
 
 import com.vers1.tfila.Ashkenaz.Ashkenaz;
+import com.vers1.tfila.EdotMizrach.EdotMizrach;
+import com.vers1.tfila.Morocco.Maroco;
+import com.vers1.tfila.Sfard.Sfard;
 
 public class NosachMenu extends ActivityAncester {
 
@@ -19,7 +22,7 @@ public class NosachMenu extends ActivityAncester {
         setContentView(R.layout.activity_nosach_menu);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setTitle(R.string.noosach);
-        centerTitle();
+
         findViewById(R.id.ספרד).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 OpeningMenu.wich_nosach = "ספרד";

@@ -7,6 +7,8 @@ package com.vers1.tfila;
 
         import com.vers1.tfila.Ashkenaz.AshkenazBirkatHamazon;
         import com.vers1.tfila.Ashkenaz.AshkenazMenShalosh;
+        import com.vers1.tfila.EdotMizrach.EdotMizrachBirkatHamazon;
+        import com.vers1.tfila.EdotMizrach.EdotMizrachMenShalosh;
 
 public class ChooseBrachot extends ActivityAncester {
 
@@ -19,7 +21,7 @@ public class ChooseBrachot extends ActivityAncester {
         setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         ChooseMinyanYahid.sound = true;
-        centerTitle();
+
         findViewById(R.id.ברכת_המזון).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();

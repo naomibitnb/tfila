@@ -17,7 +17,7 @@ import android.widget.Toolbar;
 
 import java.util.ArrayList;
 
-public class ActivityAncester extends ActivityAncesterDiffActionBar {
+public abstract class ActivityAncester extends ActivityAncesterDiffActionBar {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {

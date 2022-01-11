@@ -15,6 +15,16 @@ import androidx.annotation.RequiresApi;
 import com.vers1.tfila.Ashkenaz.AshkenazArvitSound;
 import com.vers1.tfila.Ashkenaz.AshkenazMinchaSound;
 import com.vers1.tfila.Ashkenaz.AshkenazShachrit;
+import com.vers1.tfila.EdotMizrach.EdotMizrachArvit;
+import com.vers1.tfila.EdotMizrach.EdotMizrachMincha;
+import com.vers1.tfila.EdotMizrach.EdotMizrachShachrit;
+import com.vers1.tfila.Morocco.MarocoArvit;
+import com.vers1.tfila.Morocco.MarocoMincha;
+import com.vers1.tfila.Morocco.MarocoShachrit;
+import com.vers1.tfila.Settings.SettingsMenu;
+import com.vers1.tfila.Sfard.SfardArvit;
+import com.vers1.tfila.Sfard.SfardMincha;
+import com.vers1.tfila.Sfard.SfardShachrit;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
@@ -68,7 +78,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
         setContentView(R.layout.activity_opening_menu);
         setTitle("אני תפילתי  ");
-        centerTitle();
+
          this.date_str = ChangeDates.chosen_date;
 //        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH);
@@ -247,7 +257,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         });
         findViewById(R.id.button3).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(OpeningMenu.this, MainActivity7.class);
+            Intent intent = new Intent(OpeningMenu.this, SettingsMenu.class);
             startActivity(intent);
         });findViewById(R.id.button4).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();

@@ -8,6 +8,16 @@ import android.widget.Toast;
 import com.vers1.tfila.Ashkenaz.AshkenazArvitSound;
 import com.vers1.tfila.Ashkenaz.AshkenazMinchaSound;
 import com.vers1.tfila.Ashkenaz.AshkenazShachrit;
+import com.vers1.tfila.EdotMizrach.EdotMizrachArvit;
+import com.vers1.tfila.EdotMizrach.EdotMizrachMincha;
+import com.vers1.tfila.EdotMizrach.EdotMizrachShachrit;
+import com.vers1.tfila.Morocco.MarocoArvit;
+import com.vers1.tfila.Morocco.MarocoArvitSound;
+import com.vers1.tfila.Morocco.MarocoMincha;
+import com.vers1.tfila.Morocco.MarocoShachrit;
+import com.vers1.tfila.Sfard.SfardArvit;
+import com.vers1.tfila.Sfard.SfardMincha;
+import com.vers1.tfila.Sfard.SfardShachrit;
 
 public class ChooseMinyanYahid extends ActivityAncester {
     public static boolean minyan = false;
@@ -24,7 +34,6 @@ public class ChooseMinyanYahid extends ActivityAncester {
 
 
         setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
-        centerTitle();
         findViewById(R.id.השמעה).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 minyan = false;

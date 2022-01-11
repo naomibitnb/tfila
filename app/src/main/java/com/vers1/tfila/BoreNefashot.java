@@ -44,7 +44,7 @@ public class BoreNefashot extends TfilaText{
         findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
         findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
         setTitle(title);
-        centerTitle();
+        ;
 
         hazan = "ittai";
 

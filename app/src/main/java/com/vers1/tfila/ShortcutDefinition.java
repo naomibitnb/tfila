@@ -27,7 +27,6 @@ public class ShortcutDefinition extends ActivityAncester {
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setTitle(R.string.partial_tfila);
-        centerTitle();
 
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);

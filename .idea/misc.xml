@@ -11,6 +11,8 @@
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_control_letters_size.xml" value="0.18659420289855072" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_control_sound.xml" value="0.2328125" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_custom_choose_tfilot.xml" value="0.18857142857142858" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_intro.xml" value="0.1" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_main.xml" value="0.21302083333333333" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_main4.xml" value="0.18659420289855072" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_main5.xml" value="0.16032608695652173" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_main7.xml" value="0.2328125" />
@@ -19,6 +21,10 @@
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_permission_request.xml" value="0.18857142857142858" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_shortcut_definition.xml" value="0.18659420289855072" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_zmanim_screen.xml" value="0.2328125" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_explanation.xml" value="0.2328125" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_font_size.xml" value="0.1" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_language.xml" value="0.18857142857142858" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_sound_speed.xml" value="0.1" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/partial_tfila.xml" value="0.2328125" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/partial_tfila_choose_tfila.xml" value="0.2328125" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/menu/app_bar_menu.xml" value="0.20555555555555555" />

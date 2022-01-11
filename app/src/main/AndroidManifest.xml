@@ -4,7 +4,6 @@
 
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
@@ -16,7 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
-            android:name=".PermissionRequest"
+            android:name=".Introduction.Intro"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -25,11 +24,20 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".PermissionRequest"
+            android:exported="true"></activity>
+        <activity
             android:name=".ZmanimScreen"
             android:exported="true" />
         <activity
-            android:name=".ChangeLanguage"
-            android:exported="true" />
+            android:name=".Settings.ChangeLanguage"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".ShortcutDefinition"
             android:exported="true" />
@@ -37,61 +45,61 @@
             android:name=".ActivityAncester"
             android:exported="true" />
         <activity
-            android:name=".ChooseZmanimArea"
+            android:name=".Settings.ChooseZmanimArea"
             android:exported="true" />
         <activity
-            android:name=".CustomChooseTfilot"
+            android:name=".Settings.PartialTfila.CustomChooseTfilot"
             android:exported="true" />
-        <activity android:name=".MarocoArvitSound" />
+        <activity android:name=".Morocco.MarocoArvitSound" />
         <activity
-            android:name=".ChoosePurim"
-            android:parentActivityName=".MainActivity7" />
+            android:name=".Settings.ChoosePurim"
+            android:parentActivityName=".Settings.SettingsMenu" />
         <activity
             android:name=".BoreNefashot"
             android:parentActivityName=".ChooseBrachot" />
         <activity
-            android:name=".EdotMizrachMenShalosh"
+            android:name=".EdotMizrach.EdotMizrachMenShalosh"
             android:parentActivityName=".ChooseBrachot" />
         <activity
             android:name=".Ashkenaz.AshkenazMenShalosh"
             android:parentActivityName=".ChooseBrachot" />
         <activity
-            android:name=".EdotMizrachBirkatHamazon"
+            android:name=".EdotMizrach.EdotMizrachBirkatHamazon"
             android:parentActivityName=".ChooseBrachot" />
         <activity
             android:name=".Ashkenaz.AshkenazBirkatHamazon"
             android:parentActivityName=".ChooseBrachot" />
         <activity android:name=".ChooseBrachot" />
         <activity
-            android:name=".ControlLettersSize"
-            android:parentActivityName=".MainActivity7" />
+            android:name=".Settings.ControlLettersSize"
+            android:parentActivityName=".Settings.SettingsMenu" />
         <activity
-            android:name=".ControlSound"
-            android:parentActivityName=".MainActivity7" />
-        <activity android:name=".MarocoArvit" />
-        <activity android:name=".MarocoMincha" />
-        <activity android:name=".MarocoShachrit" />
+            android:name=".Settings.ControlSound"
+            android:parentActivityName=".Settings.SettingsMenu" />
+        <activity android:name=".Morocco.MarocoArvit" />
+        <activity android:name=".Morocco.MarocoMincha" />
+        <activity android:name=".Morocco.MarocoShachrit" />
         <activity
-            android:name=".Maroco"
+            android:name=".Morocco.Maroco"
             android:parentActivityName=".NosachMenu" />
-        <activity android:name=".EdotMizrachArvit" />
-        <activity android:name=".EdotMizrachMincha" />
+        <activity android:name=".EdotMizrach.EdotMizrachArvit" />
+        <activity android:name=".EdotMizrach.EdotMizrachMincha" />
         <activity android:name=".Ashkenaz.AshkenazArvitSound" />
         <activity android:name=".Ashkenaz.AshkenazMinchaSound" />
         <activity android:name=".Ashkenaz.AshkenazShachrit" />
         <activity
-            android:name=".EdotMizrach"
+            android:name=".EdotMizrach.EdotMizrach"
             android:parentActivityName=".NosachMenu" />
-        <activity android:name=".EdotMizrachShachrit" />
-        <activity android:name=".SfardArvit" />
-        <activity android:name=".SfardMincha" />
-        <activity android:name=".SfardShachrit" />
+        <activity android:name=".EdotMizrach.EdotMizrachShachrit" />
+        <activity android:name=".Sfard.SfardArvit" />
+        <activity android:name=".Sfard.SfardMincha" />
+        <activity android:name=".Sfard.SfardShachrit" />
         <activity android:name=".ChooseMinyanYahid" />
         <activity android:name=".Ashkenaz.AshkenazArvit" />
         <activity android:name=".MainActivity" />
         <activity android:name=".Ashkenaz.AshkenazMincha" />
         <activity
-            android:name=".MainActivity7"
+            android:name=".Settings.SettingsMenu"
             android:parentActivityName=".OpeningMenu" />
         <activity
             android:name=".About"
@@ -104,19 +112,18 @@
             android:name=".ChangeDates"
             android:parentActivityName=".OpeningMenu" />
         <activity
-            android:name=".Sfard"
+            android:name=".Sfard.Sfard"
             android:parentActivityName=".NosachMenu" />
         <activity
             android:name=".NosachMenu"
             android:parentActivityName=".OpeningMenu" />
         <activity android:name=".OpeningMenu" />
-
         <activity
-            android:name=".PartialTfilaChooseNoosach"
-            android:parentActivityName=".MainActivity7" />
+            android:name=".Settings.PartialTfila.PartialTfilaChooseNoosach"
+            android:parentActivityName=".Settings.SettingsMenu" />
         <activity
-            android:name=".PartialTfilaChooseTfila"
-            android:parentActivityName=".PartialTfilaChooseNoosach" />
+            android:name=".Settings.PartialTfila.PartialTfilaChooseTfila"
+            android:parentActivityName=".Settings.PartialTfila.PartialTfilaChooseNoosach" />
     </application>
 
 </manifest>

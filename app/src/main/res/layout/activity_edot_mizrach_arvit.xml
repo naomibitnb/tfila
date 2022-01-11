@@ -8,7 +8,7 @@ android:layout_width="match_parent"
 android:layout_height="match_parent"
 android:gravity="center"
 android:orientation="vertical"
-tools:context=".EdotMizrachArvit">
+tools:context=".EdotMizrach.EdotMizrachArvit">
     <RelativeLayout
         android:id="@+id/sound_lauout"
         android:layout_width="wrap_content"

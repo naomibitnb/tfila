@@ -6,7 +6,7 @@ android:layout_width="match_parent"
 android:layout_height="match_parent"
     android:background="@color/background"
     android:textColor="@color/textColor"
-    tools:context="com.vers1.tfila.Maroco">
+    tools:context="com.vers1.tfila.Morocco.Maroco">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
