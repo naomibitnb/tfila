@@ -1,20 +1,18 @@
 package com.vers1.tfila;
 
-import androidx.appcompat.app.AppCompatActivity;
-
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Toast;
 
+import com.vers1.tfila.Ashkenaz.AshkenazArvitSound;
+import com.vers1.tfila.Ashkenaz.AshkenazMinchaSound;
+import com.vers1.tfila.Ashkenaz.AshkenazShachrit;
+
 public class ChooseMinyanYahid extends ActivityAncester {
-    static boolean minyan = false;
-    static boolean yahid = false;
-    static boolean sound = false;
+    public static boolean minyan = false;
+    public static boolean yahid = false;
+    public static boolean sound = false;
     Intent intent;
 
     @Override

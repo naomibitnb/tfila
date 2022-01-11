@@ -1,28 +1,17 @@
-package com.vers1.tfila;
-
-import androidx.appcompat.app.AppCompatActivity;
+package com.vers1.tfila.Ashkenaz;
 
 import android.os.Bundle;
 
 import android.annotation.SuppressLint;
-import android.media.MediaPlayer;
-import android.os.Handler;
-import android.text.Html;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
-import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.TextView;
-import android.widget.Toast;
+
+import com.vers1.tfila.ChooseMinyanYahid;
+import com.vers1.tfila.OpeningMenu;
+import com.vers1.tfila.R;
+import com.vers1.tfila.TfilaText;
 
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
 
 
 public class AshkenazMincha extends TfilaText {

@@ -1,17 +1,13 @@
 package com.vers1.tfila;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
-import androidx.appcompat.app.AppCompatActivity;
+
+import com.vers1.tfila.Ashkenaz.Ashkenaz;
 
 public class NosachMenu extends ActivityAncester {
 

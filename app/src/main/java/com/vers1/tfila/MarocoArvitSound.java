@@ -13,7 +13,7 @@ package com.vers1.tfila;
         import java.util.ArrayList;
 
 
-public class MarocoArvitSound extends TfilaSound {
+public class MarocoArvitSound extends TfilaText {
 
 
     @SuppressLint("WrongConstant")

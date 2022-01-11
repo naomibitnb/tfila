@@ -1,5 +1,5 @@
 
-package com.vers1.tfila;
+package com.vers1.tfila.Ashkenaz;
 
         import android.annotation.SuppressLint;
         import android.os.Build;
@@ -10,9 +10,13 @@ package com.vers1.tfila;
 
         import androidx.annotation.RequiresApi;
 
+        import com.vers1.tfila.ChooseMinyanYahid;
+        import com.vers1.tfila.OpeningMenu;
+        import com.vers1.tfila.R;
+        import com.vers1.tfila.TfilaText;
+
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
-        import java.util.ArrayList;
 
 
 public class AshkenazArvitSound extends TfilaText {

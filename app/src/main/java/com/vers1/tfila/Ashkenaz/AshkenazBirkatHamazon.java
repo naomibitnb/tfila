@@ -1,5 +1,5 @@
 
-package com.vers1.tfila;
+package com.vers1.tfila.Ashkenaz;
 
 import android.annotation.SuppressLint;
         import android.os.Build;
@@ -10,7 +10,12 @@ import android.annotation.SuppressLint;
 
         import androidx.annotation.RequiresApi;
 
-        import java.io.ByteArrayOutputStream;
+import com.vers1.tfila.ChooseMinyanYahid;
+import com.vers1.tfila.OpeningMenu;
+import com.vers1.tfila.R;
+import com.vers1.tfila.TfilaText;
+
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 

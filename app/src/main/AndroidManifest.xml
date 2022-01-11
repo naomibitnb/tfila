@@ -53,13 +53,13 @@
             android:name=".EdotMizrachMenShalosh"
             android:parentActivityName=".ChooseBrachot" />
         <activity
-            android:name=".AshkenazMenShalosh"
+            android:name=".Ashkenaz.AshkenazMenShalosh"
             android:parentActivityName=".ChooseBrachot" />
         <activity
             android:name=".EdotMizrachBirkatHamazon"
             android:parentActivityName=".ChooseBrachot" />
         <activity
-            android:name=".AshkenazBirkatHamazon"
+            android:name=".Ashkenaz.AshkenazBirkatHamazon"
             android:parentActivityName=".ChooseBrachot" />
         <activity android:name=".ChooseBrachot" />
         <activity
@@ -76,9 +76,9 @@
             android:parentActivityName=".NosachMenu" />
         <activity android:name=".EdotMizrachArvit" />
         <activity android:name=".EdotMizrachMincha" />
-        <activity android:name=".AshkenazArvitSound" />
-        <activity android:name=".AshkenazMinchaSound" />
-        <activity android:name=".AshkenazShachrit" />
+        <activity android:name=".Ashkenaz.AshkenazArvitSound" />
+        <activity android:name=".Ashkenaz.AshkenazMinchaSound" />
+        <activity android:name=".Ashkenaz.AshkenazShachrit" />
         <activity
             android:name=".EdotMizrach"
             android:parentActivityName=".NosachMenu" />
@@ -87,9 +87,9 @@
         <activity android:name=".SfardMincha" />
         <activity android:name=".SfardShachrit" />
         <activity android:name=".ChooseMinyanYahid" />
-        <activity android:name=".AshkenazArvit" />
+        <activity android:name=".Ashkenaz.AshkenazArvit" />
         <activity android:name=".MainActivity" />
-        <activity android:name=".AshkenazMincha" />
+        <activity android:name=".Ashkenaz.AshkenazMincha" />
         <activity
             android:name=".MainActivity7"
             android:parentActivityName=".OpeningMenu" />
@@ -97,12 +97,8 @@
             android:name=".About"
             android:parentActivityName=".OpeningMenu" />
         <activity android:name=".TfilaText" />
-        <activity android:name=".TfilaSound" />
         <activity
-            android:name=".AshkenazShachritToDelete"
-            android:parentActivityName=".TfilaText" />
-        <activity
-            android:name=".Ashkenaz"
+            android:name=".Ashkenaz.Ashkenaz"
             android:parentActivityName=".NosachMenu" />
         <activity
             android:name=".ChangeDates"

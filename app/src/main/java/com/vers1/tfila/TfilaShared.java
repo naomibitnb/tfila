@@ -41,20 +41,20 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     int VISIBLE_COMMENT = 1;
     public MediaPlayer player;
     View vw;
-    ScrollView sv;
+    protected ScrollView sv;
     int current_audio_index = 0;
-    static List<String> text_views_title_list = new ArrayList<>();
-    static List<TextView> text_views_list = new ArrayList<>();
-    static List<TextView> text_views_list_titles_views = new ArrayList<>();
-    static List<Integer> audio_id_list = new ArrayList<>();
-    static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
-    String hazan = "ittai";
+    protected static List<String> text_views_title_list = new ArrayList<>();
+    protected static List<TextView> text_views_list = new ArrayList<>();
+    protected static List<TextView> text_views_list_titles_views = new ArrayList<>();
+    protected static List<Integer> audio_id_list = new ArrayList<>();
+    protected static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
+    protected String hazan = "ittai";
 
-    int IDitemSelected;
+    protected int IDitemSelected;
 
-    static List<Integer> audio_index_jump_list = new ArrayList<>();
+    protected static List<Integer> audio_index_jump_list = new ArrayList<>();
     boolean writeTfila = true;
-    tfilaApp app;
+    protected tfilaApp app;
 
     PowerManager powerManager;
     PowerManager.WakeLock wakeLock;
@@ -63,18 +63,18 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     List<String> notJumpNames = Arrays.asList("חצי קדיש", "קדיש תתקבל", "קדיש", "תיבת טקסט חדשה");
 
 
-    String title =
+    protected String title =
             OpeningMenu.special_day_hebrew+" "+ (OpeningMenu.rosh_hodesh?"ראש חודש":"")+" "+
                     ChangeDates.day_Of_month_to_hebrew(OpeningMenu.hebrew_date)+" "+
                     ChangeDates.month_english_to_hebrew(OpeningMenu.hebrew_month)+
                     ChangeDates.day_Of_week_to_hebrew(ChangeDates.dayOfWeek);
 
-    String nextDayTitle = "ליל "+OpeningMenu.next_day_special_day_hebrew+" "+ (OpeningMenu.hebrew_date == 30 || OpeningMenu.hebrew_date == 1?"ראש חודש":"")+" "+
+    protected String nextDayTitle = "ליל "+OpeningMenu.next_day_special_day_hebrew+" "+ (OpeningMenu.hebrew_date == 30 || OpeningMenu.hebrew_date == 1?"ראש חודש":"")+" "+
             ChangeDates.day_Of_month_to_hebrew((OpeningMenu.hebrew_date+1)%30)+" "+//todo: fix case of 29-30 day month
             ChangeDates.month_english_to_hebrew(ChangeDates.nextMonth(OpeningMenu.hebrew_month))+
             ChangeDates.day_Of_week_to_hebrew(ChangeDates.next_day_Of_week(ChangeDates.dayOfWeek));
 
-    int audio_index = 0;
+    protected int audio_index = 0;
 
 
     @SuppressLint("InvalidWakeLockTag")

@@ -1,15 +1,12 @@
 package com.vers1.tfila;
 
-        import androidx.appcompat.app.AppCompatActivity;
-
-        import android.annotation.SuppressLint;
         import android.content.Intent;
         import android.os.Bundle;
-        import android.view.Menu;
-        import android.view.MenuInflater;
-        import android.view.MenuItem;
         import android.view.View;
         import android.widget.Toast;
+
+        import com.vers1.tfila.Ashkenaz.AshkenazBirkatHamazon;
+        import com.vers1.tfila.Ashkenaz.AshkenazMenShalosh;
 
 public class ChooseBrachot extends ActivityAncester {
 
