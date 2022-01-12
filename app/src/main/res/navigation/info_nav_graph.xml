@@ -12,11 +12,10 @@
         android:label="fragment_language"
         tools:layout="@layout/fragment_language" >
         <action
-            android:id="@+id/action_languageFrag_to_fontSizeFrag"
-            app:destination="@id/fontSizeFrag"
+            android:id="@+id/action_languageFrag_to_locationPermission"
+            app:destination="@id/locationPermission"
             app:enterAnim="@navigation/in_right"
             app:exitAnim="@navigation/out_left" />
-
     </fragment>
     <fragment
         android:id="@+id/fontSizeFrag"
@@ -28,10 +27,37 @@
             app:destination="@id/soundSpeedFrag"
             app:enterAnim="@navigation/in_right"
             app:exitAnim="@navigation/out_left" />
+        <action
+            android:id="@+id/action_fontSizeFrag_to_locationPermission"
+            app:destination="@id/locationPermission"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
     </fragment>
     <fragment
         android:id="@+id/soundSpeedFrag"
         android:name="com.vers1.tfila.Introduction.SoundSpeedFrag"
         android:label="fragment_sound_speed"
-        tools:layout="@layout/fragment_sound_speed" />
+        tools:layout="@layout/fragment_sound_speed" >
+        <action
+            android:id="@+id/action_soundSpeedFrag_to_fontSizeFrag"
+            app:destination="@id/fontSizeFrag"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/locationPermission"
+        android:name="com.vers1.tfila.Introduction.LocationPermission"
+        android:label="fragment_location_permission"
+        tools:layout="@layout/fragment_location_permission" >
+        <action
+            android:id="@+id/action_locationPermission_to_fontSizeFrag"
+            app:destination="@id/fontSizeFrag"
+            app:enterAnim="@navigation/in_right"
+            app:exitAnim="@navigation/out_left" />
+        <action
+            android:id="@+id/action_locationPermission_to_languageFrag"
+            app:destination="@id/languageFrag"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
+    </fragment>
 </navigation>

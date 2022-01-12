@@ -16,7 +16,7 @@ public class SettingsMenu extends ActivityAncester {
 
         setContentView(R.layout.activity_settings);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle(R.string.settings);
+        centerTitle();setTitle(R.string.settings);
 
         findViewById(R.id.button1).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();

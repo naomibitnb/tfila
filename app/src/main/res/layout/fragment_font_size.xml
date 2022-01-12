@@ -5,10 +5,50 @@
     android:layout_height="match_parent"
     tools:context=".Introduction.FontSizeFrag">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:background="@color/background"
+        android:orientation="vertical"
+        tools:layout_editor_absoluteX="0dp"
+        tools:layout_editor_absoluteY="0dp">
+
+        <Button
+            android:id="@+id/button0"
+            style="@android:style/Widget.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:text="@string/small"/>
+        <Button
+            android:id="@+id/button1"
+            style="@android:style/Widget.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:text="@string/Normal"/>
+
+        <Button
+            android:id="@+id/button2"
+            style="@android:style/Widget.Button.Toggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:text="@string/Large"/>
+
+        <Button
+            android:id="@+id/button3"
+            style="@android:style/Widget.Button.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:text="@string/Very_large"/>
+
+
+    </LinearLayout>
 
 </FrameLayout>

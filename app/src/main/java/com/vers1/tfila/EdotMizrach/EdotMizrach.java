@@ -32,7 +32,7 @@ public class EdotMizrach extends ActivityAncester {
         setContentView(R.layout.activity_edot_mizrach);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         tfilaApp app = (tfilaApp) getApplication();
-        setTitle("עדות המזרח");
+        centerTitle();setTitle("עדות המזרח");
 
         OpeningMenu.wich_nosach = "עדות המזרח";
         findViewById(R.id.שחרית).setOnClickListener(v -> {

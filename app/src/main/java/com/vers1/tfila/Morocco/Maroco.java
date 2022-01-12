@@ -24,7 +24,7 @@ public class Maroco extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_maroco);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("מרוקו");
+        centerTitle();setTitle("מרוקו");
 
         tfilaApp app = (tfilaApp) getApplication();
         OpeningMenu.wich_nosach = "מרוקו";

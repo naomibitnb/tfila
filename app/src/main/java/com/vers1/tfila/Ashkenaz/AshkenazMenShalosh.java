@@ -30,7 +30,7 @@ public class AshkenazMenShalosh extends TfilaText {
         findViewById(R.id.Play).setVisibility(View.VISIBLE);
         findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
         findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        setTitle(title);
+        centerTitle();setTitle(title);
 
         text_views_title_list = new ArrayList<>();
         text_views_list_titles_views = new ArrayList<>();

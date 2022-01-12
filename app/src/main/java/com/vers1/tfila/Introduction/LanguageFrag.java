@@ -22,13 +22,12 @@ import com.vers1.tfila.Settings.SettingsMenu;
 
 import java.util.Objects;
 
-public class LanguageFrag extends Fragment {
-    SharedIntroViewModel svm;
+public class LanguageFrag extends BaseFrag {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        svm = new ViewModelProvider(getActivity()).get(SharedIntroViewModel.class);
+
     }
 
     @Override
@@ -54,9 +53,11 @@ public class LanguageFrag extends Fragment {
         });
     }
 
-    private void next(){
+    @Override
+    void next(){
+        super.next();
         NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
         NavController navController = navHostFragment.getNavController();
-        navController.navigate(R.id.action_languageFrag_to_fontSizeFrag);
+        navController.navigate(R.id.action_languageFrag_to_locationPermission);
     }
 }

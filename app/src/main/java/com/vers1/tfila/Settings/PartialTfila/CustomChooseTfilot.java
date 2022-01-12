@@ -47,7 +47,7 @@ public class CustomChooseTfilot extends ActivityAncester {
         Bundle extras = getIntent().getExtras();
         noosach = extras.getString("noosach");
         tfila = extras.getString("tfila");
-        setTitle(noosach+" "+tfila);
+        centerTitle();setTitle(noosach+" "+tfila);
 
         textFile = getTfilaTextFile();
         readText();

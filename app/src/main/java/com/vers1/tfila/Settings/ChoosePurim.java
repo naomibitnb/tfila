@@ -17,7 +17,7 @@ public class ChoosePurim extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_purim);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle(R.string.which_purim);
+        centerTitle();setTitle(R.string.which_purim);
 
         findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

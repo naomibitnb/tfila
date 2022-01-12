@@ -48,24 +48,14 @@ public class HeaderFrag extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-//        svm = new ViewModelProvider(getActivity()).get(SharedViewModel.class);
-//        textView = view.findViewById(R.id.head_text);
-//        progressBar = (ProgressBar) view.findViewById(R.id.progressBar);
-//        sViewModel.progress.observe(getViewLifecycleOwner(), new Observer<Integer>() {
-//            @Override
-//            public void onChanged(Integer integer) {
-//                progressBar.setProgress(integer);
-//            }
-//        });
-
-//        svm.done.observe(getViewLifecycleOwner(), new Observer<Boolean>() {
-//            @Override
-//            public void onChanged(Boolean aBoolean) {
-//                if(aBoolean){
-//                    textView.setText("DONE");
-//                }
-//            }
-//        });
+        svm = new ViewModelProvider(getActivity()).get(SharedIntroViewModel.class);
+        progressBar = (ProgressBar) view.findViewById(R.id.progressBar);
+        svm.progress.observe(getViewLifecycleOwner(), new Observer<Integer>() {
+            @Override
+            public void onChanged(Integer integer) {
+                progressBar.setProgress(integer);
+            }
+        });
 
 
     }

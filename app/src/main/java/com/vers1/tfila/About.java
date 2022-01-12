@@ -21,7 +21,7 @@ public class About extends ActivityAncester {
 
         setContentView(R.layout.about);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("אודות");
+        centerTitle();setTitle("אודות");
 
     }
 }

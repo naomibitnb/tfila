@@ -19,7 +19,7 @@ public class ChangeLanguage extends ActivityAncester {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_change_language);
-        setTitle(R.string.choose_language);
+        centerTitle();setTitle(R.string.choose_language);
 
 
         app = (tfilaApp) getApplication();

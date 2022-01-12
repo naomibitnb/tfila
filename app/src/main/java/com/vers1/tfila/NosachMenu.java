@@ -21,7 +21,7 @@ public class NosachMenu extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_nosach_menu);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle(R.string.noosach);
+        centerTitle();setTitle(R.string.noosach);
 
         findViewById(R.id.ספרד).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

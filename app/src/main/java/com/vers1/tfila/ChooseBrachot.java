@@ -18,7 +18,7 @@ public class ChooseBrachot extends ActivityAncester {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_brachot);
-        setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
+        centerTitle();setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         ChooseMinyanYahid.sound = true;
 

@@ -33,7 +33,7 @@ public class ChooseMinyanYahid extends ActivityAncester {
 
 
 
-        setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
+        centerTitle();setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
         findViewById(R.id.השמעה).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 minyan = false;

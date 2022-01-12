@@ -33,7 +33,7 @@ public class AshkenazArvit extends TfilaText {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         }
 
-        setTitle(title);
+        centerTitle();setTitle(title);
 
         text_views_title_list = new ArrayList<>();
         text_views_list_titles_views = new ArrayList<>();

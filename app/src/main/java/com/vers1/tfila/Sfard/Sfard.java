@@ -24,7 +24,7 @@ public class Sfard extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main3);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("ספרד");
+        centerTitle();setTitle("ספרד");
         tfilaApp app = (tfilaApp) getApplication();
 
         OpeningMenu.wich_nosach = "ספרד";

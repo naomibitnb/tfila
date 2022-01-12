@@ -27,7 +27,7 @@ public class ControlSound extends ActivityAncester {
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle(R.string.sound_speed);
+        centerTitle();setTitle(R.string.sound_speed);
 
         findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

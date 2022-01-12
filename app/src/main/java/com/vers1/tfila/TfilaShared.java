@@ -92,7 +92,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         audio_id_list.clear();
         audio_id_list2.clear();
         audio_index_jump_list.clear();
-        setTitle(title);
+        centerTitle();setTitle(title);
 
 
     }

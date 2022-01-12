@@ -1,45 +1,56 @@
 package com.vers1.tfila.Introduction;
 
+import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentContainerView;
 import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.PersistableBundle;
 
+import com.vers1.tfila.ActivityAncesterDiffActionBar;
 import com.vers1.tfila.NosachMenu;
 import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.R;
 import com.vers1.tfila.tfilaApp;
 
-public class Intro extends AppCompatActivity {
+public class Intro extends ActivityAncesterDiffActionBar {
     FragmentManager supportFragManager;
     SharedIntroViewModel svm;
     tfilaApp app;
     HeaderFrag headerFrag;
+    private FragmentContainerView mainFrame;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_intro);
+        centerTitle();
         app = (tfilaApp) getApplication();
+        svm = new ViewModelProvider(this).get(SharedIntroViewModel.class);
+
+        if(savedInstanceState!= null && savedInstanceState.getInt("progress")!= 0){
+            svm.progress.setValue(savedInstanceState.getInt("progress"));
+        }
+
         if(app.info.sp.getBoolean("done", false)){
             Intent intent = new Intent(this, OpeningMenu.class);
             startActivity(intent);
             finish();
         };
-        svm = new ViewModelProvider(this).get(SharedIntroViewModel.class);
         FragmentContainerView topFrame = findViewById(R.id.top_frame);
-        FragmentContainerView mainFrame = findViewById(R.id.nav_host_fragment);
+        mainFrame = findViewById(R.id.nav_host_fragment);
 
         headerFrag = new HeaderFrag();
 //        welcomeFrag = new WelcomeInfoFrag();
 //        doneFragment = new DoneFragment();
 
         supportFragManager = getSupportFragmentManager();
-
         supportFragManager.beginTransaction()
                 .replace(topFrame.getId(), headerFrag)
                 .commit();
@@ -47,15 +58,8 @@ public class Intro extends AppCompatActivity {
     }
 
     @Override
-    public void onBackPressed(){
-        super.onBackPressed();
-//        if(!done){
-//            svm.progress.setValue(svm.progress.getValue()-1);
-//            if(svm.progress.getValue()==0){
-//                headerFrag.textView.setText(WELCOME_MESSAGE);
-//            }
-        }
-
-
-
+    public void onSaveInstanceState(@NonNull Bundle outState, @NonNull PersistableBundle outPersistentState) {
+        super.onSaveInstanceState(outState, outPersistentState);
+        outState.putInt("progress", svm.progress.getValue());
+    }
 }

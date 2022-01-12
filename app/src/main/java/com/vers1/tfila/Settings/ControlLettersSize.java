@@ -23,7 +23,7 @@ public class ControlLettersSize extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_control_letters_size);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle(R.string.font_size);
+        centerTitle();setTitle(R.string.font_size);
 
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);

@@ -17,7 +17,7 @@ public class PartialTfilaChooseNoosach extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.partial_tfila_choose_noosach);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("בחרית נוסח");
+        centerTitle();setTitle("בחרית נוסח");
 
         findViewById(R.id.ספרד).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {

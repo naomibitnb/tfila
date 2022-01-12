@@ -21,11 +21,11 @@ public class PartialTfilaChooseTfila  extends ActivityAncester {
         Bundle extras = getIntent().getExtras();
         if (extras != null) {
             noosach = extras.getString("noosach");
-            setTitle(noosach);
+            centerTitle();setTitle(noosach);
         }
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        setTitle("אשכנז                                   ");
+        centerTitle();setTitle("אשכנז                                   ");
         OpeningMenu.wich_nosach = "אשכנז";
         findViewById(R.id.שחרית).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
