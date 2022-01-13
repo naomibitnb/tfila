@@ -52,5 +52,7 @@
     <string name="location_refusal">ללא אישור על שירותי מיקום, זמני היום שיופיעו יהיו של ירושלים. </string>
     <string name="location_disclaimer">לא יעשה שימוש נוסף במיקומך באפליקציה או מחוצה לה.</string>
     <string name="LocationButton">בקשת מיקום</string>
+    <string name="choose_font_size">בחר גודל כתב</string>
+    <string name="choose_sound_speed">בחר מהירות השמעה</string>
 
 </resources>

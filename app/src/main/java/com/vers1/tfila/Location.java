@@ -50,7 +50,6 @@ public class Location {
     private void locationInit() {
         locationManager = (LocationManager) app.getSystemService(Context.LOCATION_SERVICE);
         locationListener = location -> {
-            Log.d("GGG", String.valueOf(location));
 
             Geocoder geocoder = new Geocoder(app, Locale.getDefault());
             try {

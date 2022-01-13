@@ -29,20 +29,19 @@ public class Intro extends ActivityAncesterDiffActionBar {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        app = (tfilaApp) getApplication();
+
+        CheckIfFirstTime();
         setContentView(R.layout.activity_intro);
         centerTitle();
-        app = (tfilaApp) getApplication();
+        setTitle("אני תפילתי");
+
         svm = new ViewModelProvider(this).get(SharedIntroViewModel.class);
 
         if(savedInstanceState!= null && savedInstanceState.getInt("progress")!= 0){
             svm.progress.setValue(savedInstanceState.getInt("progress"));
         }
 
-        if(app.info.sp.getBoolean("done", false)){
-            Intent intent = new Intent(this, OpeningMenu.class);
-            startActivity(intent);
-            finish();
-        };
         FragmentContainerView topFrame = findViewById(R.id.top_frame);
         mainFrame = findViewById(R.id.nav_host_fragment);
 
@@ -61,5 +60,13 @@ public class Intro extends ActivityAncesterDiffActionBar {
     public void onSaveInstanceState(@NonNull Bundle outState, @NonNull PersistableBundle outPersistentState) {
         super.onSaveInstanceState(outState, outPersistentState);
         outState.putInt("progress", svm.progress.getValue());
+    }
+
+    private void CheckIfFirstTime(){
+        if(!app.info.sp.getBoolean("first", true)){
+            Intent intent = new Intent(this, OpeningMenu.class);
+            startActivity(intent);
+            finish();
+        };
     }
 }

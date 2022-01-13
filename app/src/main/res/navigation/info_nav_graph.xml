@@ -16,6 +16,11 @@
             app:destination="@id/locationPermission"
             app:enterAnim="@navigation/in_right"
             app:exitAnim="@navigation/out_left" />
+        <action
+            android:id="@+id/action_languageFrag_to_fontSizeFrag"
+            app:destination="@id/fontSizeFrag"
+            app:enterAnim="@navigation/in_right"
+            app:exitAnim="@navigation/out_left" />
     </fragment>
     <fragment
         android:id="@+id/fontSizeFrag"
@@ -30,6 +35,11 @@
         <action
             android:id="@+id/action_fontSizeFrag_to_locationPermission"
             app:destination="@id/locationPermission"
+            app:enterAnim="@android:anim/slide_in_left"
+            app:exitAnim="@android:anim/slide_out_right" />
+        <action
+            android:id="@+id/action_fontSizeFrag_to_languageFrag"
+            app:destination="@id/languageFrag"
             app:enterAnim="@android:anim/slide_in_left"
             app:exitAnim="@android:anim/slide_out_right" />
     </fragment>

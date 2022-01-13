@@ -77,7 +77,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
         setContentView(R.layout.activity_opening_menu);
-        centerTitle();setTitle("אני תפילתי  ");
+        centerTitle();
+        setTitle("אני תפילתי");
          this.date_str = ChangeDates.chosen_date;
 //        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH);

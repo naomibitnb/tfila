@@ -1,12 +1,15 @@
 package com.vers1.tfila.Introduction;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
@@ -58,6 +61,14 @@ public class LanguageFrag extends BaseFrag {
         super.next();
         NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
         NavController navController = navHostFragment.getNavController();
-        navController.navigate(R.id.action_languageFrag_to_locationPermission);
+        if (ContextCompat.checkSelfPermission(app, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            navController.navigate(R.id.action_languageFrag_to_locationPermission);
+        }
+        else{
+            super.next();
+            navController.navigate(R.id.action_languageFrag_to_fontSizeFrag);
+
+        }
+
     }
 }

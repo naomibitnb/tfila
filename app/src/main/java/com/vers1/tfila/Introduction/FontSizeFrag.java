@@ -44,10 +44,10 @@ public class FontSizeFrag extends BaseFrag {
         ) {
             @Override
             public void handleOnBackPressed() {
-                svm.progress.setValue(svm.progress.getValue()-1);
+                svm.progress.setValue(svm.progress.getValue()-2);
                 NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
                 NavController navController = navHostFragment.getNavController();
-                navController.navigate(R.id.action_fontSizeFrag_to_locationPermission);
+                navController.navigate(R.id.action_fontSizeFrag_to_languageFrag);
             }
         };
         requireActivity().getOnBackPressedDispatcher().addCallback(

@@ -34,11 +34,13 @@
     <string name="noosach">Noosach</string>
     <string name="english">ENGLISH</string>
     <string name="hebrew">עברית</string>
-    <string name="choose_language">CHOOSE LANGUAGE</string>
+    <string name="choose_language">Choose Language</string>
     <string name="זמני_היום">daily times</string>
-    <string name="push_button_location">.כשתלחצו על הכפתור למטה, יפתח בקשה לאישור שימוש בשירותי מיקום של הפלאפון.</string>
-    <string name="location_reason">"אנו צריכים שירותי מיקום כדי להתאים את זמני היום למיקום הנוכחי שלך. "</string>
-    <string name="location_refusal">"ללא אישור על שירותי מיקום, זמני היום שיופיעו יהיו של ירושלים. "</string>
-    <string name="location_disclaimer">לא יעשה שימוש נוסף במיקומך באפליקציה או מחוצה לה.</string>
+    <string name="push_button_location">When you press the button bellow, you will be asked for permission to access your location</string>
+    <string name="location_reason">We need your location to calculate the daily times for your location</string>
+    <string name="location_refusal">Otherwise, we will give your the times in Jerusalem as default</string>
+    <string name="location_disclaimer">Your location will not be used for anything else both in and outside the app.</string>
     <string name="LocationButton">Request Location</string>
+    <string name="choose_font_size">Choose Font Size</string>
+    <string name="choose_sound_speed">Choose Sound Speed</string>
 </resources>

@@ -41,8 +41,8 @@ public class SoundSpeedFrag extends BaseFrag {
         ) {
             @Override
             public void handleOnBackPressed() {
-                svm.progress.setValue(svm.progress.getValue()-1);
-                NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
+                svm.progress.setValue(svm.progress.getValue() - 1);
+                NavHostFragment navHostFragment = (NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
                 NavController navController = navHostFragment.getNavController();
                 navController.navigate(R.id.action_soundSpeedFrag_to_fontSizeFrag);
             }
@@ -60,7 +60,7 @@ public class SoundSpeedFrag extends BaseFrag {
                 SharedPreferences.Editor editor = sp.edit();
                 editor.putFloat("speed", 1.45f);
                 editor.apply();
-next();
+                next();
             }
         });
         view.findViewById(R.id.button2).setOnClickListener(new View.OnClickListener() {
@@ -68,7 +68,7 @@ next();
                 SharedPreferences.Editor editor = sp.edit();
                 editor.putFloat("speed", 1.0f);
                 editor.apply();
-next();
+                next();
             }
         });
         view.findViewById(R.id.button3).setOnClickListener(new View.OnClickListener() {
@@ -76,26 +76,17 @@ next();
                 SharedPreferences.Editor editor = sp.edit();
                 editor.putFloat("speed", 0.75f);
                 editor.apply();
-next();
+                next();
             }
         });
-//        findViewById(R.id.button4).setOnClickListener(new View.OnClickListener() {
-//            public void onClick(View v) {
-//                speed = 5f;
-//                SharedPreferences.Editor editor = sp.edit();
-//                editor.putFloat("speed", 5f);
-//                editor.apply();
-//                Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
-//                startActivity(intent);
-//            }
-//        });
     }
 
     @Override
-    protected void next(){
+    protected void next() {
+        sp.edit().putBoolean("first", false).apply();
         Intent intent = new Intent(getActivity(), OpeningMenu.class);
         startActivity(intent);
         getActivity().finish();
-        // todo: add next navigaiton
+
     }
 }
