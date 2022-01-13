@@ -293,7 +293,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         final TextView[] tv = new TextView[1];
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
-        addText(tv, context, "<b>"+text+"</b>", name, ll, false, name.equals("tilda"));
+        addText(tv, context, "<b>"+text+"</b>", name, ll, false, name.equals("tilda")&&text.matches("[\\r\\n<b>]+"));
         return tv[0];
     }
 
