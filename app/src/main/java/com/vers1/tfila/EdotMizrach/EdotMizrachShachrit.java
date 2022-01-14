@@ -40,7 +40,6 @@ public class EdotMizrachShachrit extends TfilaText {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         if (ChooseMinyanYahid.minyan) {
             this.fillText(R.raw.e_shachrit_cut, byteArrayOutputStream, ll);
-
         } else {
             this.fillText(R.raw.e_shacharit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {

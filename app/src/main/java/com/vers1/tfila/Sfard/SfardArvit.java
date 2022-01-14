@@ -45,18 +45,15 @@ public class SfardArvit extends TfilaText {
             this.fillText(R.raw.s_arvit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
                 try {
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashaher_"+".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
                 //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
-                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-                    @RequiresApi(api = Build.VERSION_CODES.M)
-                    public void onClick(View v) {
-                        findViewById(R.id.Play).setVisibility(View.GONE);
-                        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
-                        play(v);
-                    }
+                findViewById(R.id.Play).setOnClickListener(v -> {
+                    findViewById(R.id.Play).setVisibility(View.GONE);
+                    findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                    play(v);
                 });
             }
         }

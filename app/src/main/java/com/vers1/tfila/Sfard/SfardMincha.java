@@ -48,7 +48,7 @@ public class SfardMincha extends TfilaText {
             if (ChooseMinyanYahid.sound) {
                 //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
                 try {
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_birkot_hashaher_"+".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                 } catch (IOException e) {
                     e.printStackTrace();
                 }

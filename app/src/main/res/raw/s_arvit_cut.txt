@@ -1,5 +1,5 @@
 <t4>
-תפילת ערבית:?
+תפילת ערבית:
 </t4>
 @התחלת התפילה@
 arvit_mizmorim_leil_yom_hazmaut()
