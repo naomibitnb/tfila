@@ -125,12 +125,12 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 if (OpeningMenu.rosh_hodesh || OpeningMenu.hebrew_date == 29) {
                     if (OpeningMenu.hebrew_date == 29) {
                         if (app.info.zmanim.is_before_shkia()) {
-                            return;
+                            break;
                         }
                     }
                     if (OpeningMenu.hebrew_date == 1) {
                         if (!app.info.zmanim.is_before_shkia()) {
-                            return;
+                            break;
                         }
                     }
                     startRed(byteArrayOutputStream);

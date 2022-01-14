@@ -31,7 +31,6 @@ public class EdotMizrachArvit extends TfilaText {
 
         hazan = "ziv";
 
-
         centerTitle();setTitle(title);
 
         text_views_title_list = new ArrayList<>();
