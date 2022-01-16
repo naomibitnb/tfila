@@ -326,7 +326,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_rosh_hodesh_yale_veyavo":
-                if (OpeningMenu.hebrew_date==29) {
+                if (OpeningMenu.hebrew_date==29|| OpeningMenu.hebrew_date==30) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_rosh_hodesh_yale_veyavo_);

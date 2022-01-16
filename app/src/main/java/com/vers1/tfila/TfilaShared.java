@@ -70,8 +70,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
                     ChangeDates.day_Of_week_to_hebrew(ChangeDates.dayOfWeek);
 
     protected String nextDayTitle = "ליל "+OpeningMenu.next_day_special_day_hebrew+" "+ (OpeningMenu.hebrew_date == 30 || OpeningMenu.hebrew_date == 1?"ראש חודש":"")+" "+
-            ChangeDates.day_Of_month_to_hebrew((OpeningMenu.hebrew_date+1)%30)+" "+//todo: fix case of 29-30 day month
-            ChangeDates.month_english_to_hebrew(ChangeDates.nextMonth(OpeningMenu.hebrew_month))+
+            ChangeDates.day_Of_month_to_hebrew(Integer.parseInt(OpeningMenu.next_day_day))+" "+
+            ChangeDates.month_english_to_hebrew(OpeningMenu.next_day_month)+
             ChangeDates.day_Of_week_to_hebrew(ChangeDates.next_day_Of_week(ChangeDates.dayOfWeek));
 
     protected int audio_index = 0;
@@ -92,7 +92,13 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         audio_id_list.clear();
         audio_id_list2.clear();
         audio_index_jump_list.clear();
-        centerTitle();setTitle(title);
+        if(OpeningMenu.wich_tfila.equals("ערבית")){
+            setTitle(nextDayTitle);
+        }
+        else{
+            setTitle(title);
+        }
+        centerTitle();
 
 
     }

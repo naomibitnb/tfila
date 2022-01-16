@@ -12,25 +12,24 @@ import java.util.Date;
 public class Zmanim {
     private double zmanit_hour;
 
-    public LocalTime sunrise;
-    public LocalTime sunset;
+    private LocalTime sunrise;
+    private LocalTime sunset;
     public int sunrise_hour;
-    public int sunrise_minute;
+    private int sunrise_minute;
     public int sunset_hour;
-    public int sunset_minute;
-
+    private int sunset_minute;
     public int sof_shma_hour;
-    public int sof_shma_minute;
+    private int sof_shma_minute;
     public int sof_tfila_hour;
-    public int sof_tfila_minute;
+    private int sof_tfila_minute;
     public int hazot_hayom_hour;
-    public int hazot_hayom_minute;
-    public int minha_gdola_hour;
-    public int minha_gdola_minute;
+    private int hazot_hayom_minute;
+    private int minha_gdola_hour;
+    private int minha_gdola_minute;
     public int tzet_hakohavim_hour;
-    public int tzet_hakohavim_minute;
-    public int alot_hashachar_hour;
-    public int alot_hashachar_minute;
+    private int tzet_hakohavim_minute;
+    private int alot_hashachar_hour;
+    private int alot_hashachar_minute;
 
 
     @RequiresApi(api = Build.VERSION_CODES.O)
@@ -131,56 +130,56 @@ public class Zmanim {
 
     public String getSof_shma_minuteString() {
         if(sof_shma_minute<10){
-            return "0"+Integer.toString(sof_shma_minute);
+            return "0"+ sof_shma_minute;
         }
         else return Integer.toString(sof_shma_minute);
     }
 
     public String getAlot_hashachar_minuteString() {
         if(alot_hashachar_minute<10){
-            return "0"+Integer.toString(alot_hashachar_minute);
+            return "0"+ alot_hashachar_minute;
         }
         else return Integer.toString(alot_hashachar_minute);
     }
 
     public String getSunrise_minuteString() {
         if(sunrise_minute<10){
-            return "0"+Integer.toString(sunrise_minute);
+            return "0"+ sunrise_minute;
         }
         else return Integer.toString(sunrise_minute);
     }
 
     public String getSunset_minuteString() {
         if(sunset_minute<10){
-            return "0"+Integer.toString(sunset_minute);
+            return "0"+ sunset_minute;
         }
         else return Integer.toString(sunset_minute);
     }
 
     public String getMinha_gdola_minuteString() {
         if(minha_gdola_minute<10){
-            return "0"+Integer.toString(minha_gdola_minute);
+            return "0"+ minha_gdola_minute;
         }
         else return Integer.toString(minha_gdola_minute);
     }
 
     public String getSof_tfila_minuteString() {
         if(sof_tfila_minute<10){
-            return "0"+Integer.toString(sof_tfila_minute);
+            return "0"+ sof_tfila_minute;
         }
         else return Integer.toString(sof_tfila_minute);
     }
 
     public String getHazot_hayom_minuteString() {
         if(hazot_hayom_minute<10){
-            return "0"+Integer.toString(hazot_hayom_minute);
+            return "0"+ hazot_hayom_minute;
         }
         else return Integer.toString(hazot_hayom_minute);
     }
 
     public String getTzet_hakohavim_minuteString() {
         if(tzet_hakohavim_minute<10){
-            return "0"+Integer.toString(tzet_hakohavim_minute);
+            return "0"+ tzet_hakohavim_minute;
         }
         else return Integer.toString(tzet_hakohavim_minute);
     }

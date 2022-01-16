@@ -53,6 +53,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static String special_day_hebrew;
     public static String next_day_special_day = "";
     public static String next_day_special_day_hebrew = "";
+    public static String next_day_month = "";
+    public static String next_day_day = "";
     public static String no_tachanoon;
     public static String kriat_hatora;
     public static Boolean aseret_yemei_tshova;
@@ -201,6 +203,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 if(true)
                  {
                      String[] next_day_tokens = line.split(",");
+                     next_day_month = next_day_tokens[1];
+                     next_day_day = next_day_tokens[2];
                      this.next_day_special_day = next_day_tokens[3].equals("") ?
                              this.speical_day(next_day_tokens[1],
                                      Integer.parseInt(next_day_tokens[2])):
