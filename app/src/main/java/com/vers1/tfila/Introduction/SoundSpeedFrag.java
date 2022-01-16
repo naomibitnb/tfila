@@ -36,20 +36,6 @@ public class SoundSpeedFrag extends BaseFrag {
 
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        OnBackPressedCallback callback = new OnBackPressedCallback(
-                true // default to enabled
-        ) {
-            @Override
-            public void handleOnBackPressed() {
-                svm.progress.setValue(svm.progress.getValue() - 1);
-                NavHostFragment navHostFragment = (NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
-                NavController navController = navHostFragment.getNavController();
-                navController.navigate(R.id.action_soundSpeedFrag_to_fontSizeFrag);
-            }
-        };
-        requireActivity().getOnBackPressedDispatcher().addCallback(
-                this, // LifecycleOwner
-                callback);
     }
 
     @Override
@@ -88,5 +74,21 @@ public class SoundSpeedFrag extends BaseFrag {
         startActivity(intent);
         getActivity().finish();
 
+    }
+
+    @Override
+    void previous() {
+        OnBackPressedCallback callback = new OnBackPressedCallback(
+                true // default to enabled
+        ) {
+            @Override
+            public void handleOnBackPressed() {
+                subtractFromProgressBar();
+                navController.navigate(R.id.action_soundSpeedFrag_to_fontSizeFrag);
+            }
+        };
+        requireActivity().getOnBackPressedDispatcher().addCallback(
+                this, // LifecycleOwner
+                callback);
     }
 }

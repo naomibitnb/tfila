@@ -46,27 +46,28 @@ public class LocationPermission extends BaseFrag {
 
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
+        previous();
+    }
+
+    @Override
+    void next() {
+        addToProgressBar();
+        navController.navigate(R.id.action_locationPermission_to_fontSizeFrag);
+    }
+
+    @Override
+    void previous() {
         OnBackPressedCallback callback = new OnBackPressedCallback(
                 true // default to enabled
         ) {
             @Override
             public void handleOnBackPressed() {
-                svm.progress.setValue(svm.progress.getValue()-1);
-                NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
-                NavController navController = navHostFragment.getNavController();
+                subtractFromProgressBar();
                 navController.navigate(R.id.action_locationPermission_to_languageFrag);
             }
         };
         requireActivity().getOnBackPressedDispatcher().addCallback(
                 this, // LifecycleOwner
                 callback);
-    }
-
-    @Override
-    void next() {
-        super.next();
-        NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
-        NavController navController = navHostFragment.getNavController();
-        navController.navigate(R.id.action_locationPermission_to_fontSizeFrag);
     }
 }

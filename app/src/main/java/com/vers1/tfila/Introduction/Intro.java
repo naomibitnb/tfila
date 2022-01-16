@@ -63,6 +63,8 @@ public class Intro extends ActivityAncesterDiffActionBar {
     }
 
     private void CheckIfFirstTime(){
+//        app.info.sp.edit().clear().apply();
+
         if(!app.info.sp.getBoolean("first", true)){
             Intent intent = new Intent(this, OpeningMenu.class);
             startActivity(intent);

@@ -58,17 +58,19 @@ public class LanguageFrag extends BaseFrag {
 
     @Override
     void next(){
-        super.next();
-        NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
-        NavController navController = navHostFragment.getNavController();
+        addToProgressBar();
         if (ContextCompat.checkSelfPermission(app, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             navController.navigate(R.id.action_languageFrag_to_locationPermission);
         }
         else{
-            super.next();
+            addToProgressBar();
             navController.navigate(R.id.action_languageFrag_to_fontSizeFrag);
 
         }
 
+    }
+
+    @Override
+    void previous() {
     }
 }

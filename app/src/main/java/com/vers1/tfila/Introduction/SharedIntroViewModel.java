@@ -12,7 +12,6 @@ import com.vers1.tfila.tfilaApp;
 
 public class SharedIntroViewModel extends AndroidViewModel {
     tfilaApp app;
-
     public MutableLiveData<Integer> progress = new MutableLiveData<>(0);
 
     public SharedIntroViewModel(@NonNull Application application) {

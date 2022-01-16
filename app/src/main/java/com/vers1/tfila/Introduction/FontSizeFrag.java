@@ -39,20 +39,7 @@ public class FontSizeFrag extends BaseFrag {
 
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        OnBackPressedCallback callback = new OnBackPressedCallback(
-                true // default to enabled
-        ) {
-            @Override
-            public void handleOnBackPressed() {
-                svm.progress.setValue(svm.progress.getValue()-2);
-                NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
-                NavController navController = navHostFragment.getNavController();
-                navController.navigate(R.id.action_fontSizeFrag_to_languageFrag);
-            }
-        };
-        requireActivity().getOnBackPressedDispatcher().addCallback(
-                this, // LifecycleOwner
-                callback);
+        previous();
     }
 
     @Override
@@ -93,9 +80,23 @@ public class FontSizeFrag extends BaseFrag {
 
     @Override
     protected void next(){
-        super.next();
-        NavHostFragment navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
-        NavController navController = navHostFragment.getNavController();
+        addToProgressBar();
         navController.navigate(R.id.action_fontSizeFrag_to_soundSpeedFrag);
+    }
+
+    @Override
+    void previous() {
+        OnBackPressedCallback callback = new OnBackPressedCallback(
+                true // default to enabled
+        ) {
+            @Override
+            public void handleOnBackPressed() {
+                svm.progress.setValue(svm.progress.getValue()-2);
+                navController.navigate(R.id.action_fontSizeFrag_to_languageFrag);
+            }
+        };
+        requireActivity().getOnBackPressedDispatcher().addCallback(
+                this, // LifecycleOwner
+                callback);
     }
 }
