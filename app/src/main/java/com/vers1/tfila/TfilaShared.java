@@ -77,6 +77,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     protected int audio_index = 0;
 
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     @SuppressLint("InvalidWakeLockTag")
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -92,7 +93,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         audio_id_list.clear();
         audio_id_list2.clear();
         audio_index_jump_list.clear();
-        if(OpeningMenu.wich_tfila.equals("ערבית")){
+        if(OpeningMenu.wich_tfila.equals("ערבית") ||
+                (OpeningMenu.wich_tfila.equals("ברכות")&& !app.info.zmanim.is_before_shkia())){
             setTitle(nextDayTitle);
         }
         else{

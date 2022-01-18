@@ -24,9 +24,6 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".PermissionRequest"
-            android:exported="true"></activity>
-        <activity
             android:name=".ZmanimScreen"
             android:label="@string/daily_times"
             android:exported="true" />

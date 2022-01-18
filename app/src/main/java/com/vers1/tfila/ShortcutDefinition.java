@@ -52,17 +52,14 @@ public class ShortcutDefinition extends ActivityAncester {
         final List<Button> tfilaTypeButtons = new ArrayList<>(Arrays.asList(minyan, yahid, sound));
 
         for(final Button btn:noosachButtons){
-            btn.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    for(Button other_btn:noosachButtons){
-                        other_btn.setBackgroundColor(Color.parseColor("#C5C5C5"));
-                    }
-                    btn.setBackgroundColor(Color.parseColor("#FFC107"));
-                    noosach[0] = (String) btn.getText();
-                    if(!noosach[0].equals("")&&!tfila[0].equals("")&&!tfilaType[0].equals("")){
-                        findViewById(R.id.ishoor).setEnabled(true);
-                    }
+            btn.setOnClickListener(view -> {
+                for(Button other_btn:noosachButtons){
+                    other_btn.setBackgroundColor(Color.parseColor("#C5C5C5"));
+                }
+                btn.setBackgroundColor(Color.parseColor("#FFC107"));
+                noosach[0] = (String) btn.getText();
+                if(!noosach[0].equals("")&&!tfila[0].equals("")&&!tfilaType[0].equals("")){
+                    findViewById(R.id.ishoor).setEnabled(true);
                 }
             });
         }
@@ -82,17 +79,14 @@ public class ShortcutDefinition extends ActivityAncester {
             });
         }
         for(final Button btn:tfilaTypeButtons){
-            btn.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    for(Button other_btn:tfilaTypeButtons){
-                        other_btn.setBackgroundColor(Color.parseColor("#C5C5C5"));
-                    }
-                    btn.setBackgroundColor(Color.parseColor("#FFC107"));
-                    tfilaType[0] = (String) btn.getText();
-                    if(!noosach[0].equals("")&&!tfila[0].equals("")&&!tfilaType[0].equals("")){
-                        findViewById(R.id.ishoor).setEnabled(true);
-                    }
+            btn.setOnClickListener(view -> {
+                for(Button other_btn:tfilaTypeButtons){
+                    other_btn.setBackgroundColor(Color.parseColor("#C5C5C5"));
+                }
+                btn.setBackgroundColor(Color.parseColor("#FFC107"));
+                tfilaType[0] = (String) btn.getText();
+                if(!noosach[0].equals("")&&!tfila[0].equals("")&&!tfilaType[0].equals("")){
+                    findViewById(R.id.ishoor).setEnabled(true);
                 }
             });
         }
@@ -112,15 +106,5 @@ public class ShortcutDefinition extends ActivityAncester {
                 startActivity(intent);
             }
         });
-
-
-
-
-
-
-
-
-
-
     }
 }

@@ -1,11 +1,13 @@
 package com.vers1.tfila.Introduction;
 
 import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -31,6 +33,11 @@ public class LanguageFrag extends BaseFrag {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+    }
+
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        previous();
     }
 
     @Override
@@ -72,5 +79,17 @@ public class LanguageFrag extends BaseFrag {
 
     @Override
     void previous() {
+        OnBackPressedCallback callback = new OnBackPressedCallback(
+                true // default to enabled
+        ) {
+            @Override
+            public void handleOnBackPressed() {
+                getActivity().finish();
+            }
+        };
+        requireActivity().getOnBackPressedDispatcher().addCallback(
+                this, // LifecycleOwner
+                callback);
     }
+    
 }
