@@ -47,7 +47,7 @@ public abstract class ChooseWhichTfila extends ActivityAncester{
         });
         findViewById(R.id.ברכות).setOnClickListener(v -> {
             OpeningMenu.wich_tfila = "ברכות";
-            startActivity(intent);
+            startActivity(new Intent(this, ChooseBrachot.class));
         });
     }
 }

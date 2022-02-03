@@ -8,6 +8,7 @@ import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.TimeZone;
 
 public class Zmanim {
     private double zmanit_hour;
@@ -125,7 +126,7 @@ public class Zmanim {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     public boolean is_before_shkia(){
-        return this.sunset.isAfter(LocalTime.now());
+        return this.sunset.isAfter(LocalTime.now(TimeZone.getDefault().toZoneId()));
     }
 
     public String getSof_shma_minuteString() {

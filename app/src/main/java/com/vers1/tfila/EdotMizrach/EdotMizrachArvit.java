@@ -30,9 +30,6 @@ public class EdotMizrachArvit extends TfilaText {
         setLayoutVisibilty();
 
         hazan = "ziv";
-
-        centerTitle();setTitle(title);
-
         text_views_title_list = new ArrayList<>();
         text_views_list_titles_views = new ArrayList<>();
         text_views_list = new ArrayList<>();
