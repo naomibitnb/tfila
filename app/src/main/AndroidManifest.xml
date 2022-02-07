@@ -25,101 +25,156 @@
         </activity>
         <activity
             android:name=".ZmanimScreen"
-            android:label="@string/daily_times"
-            android:exported="true" />
+            android:exported="true"
+            android:label="@string/daily_times" />
         <activity
             android:name=".Settings.ChangeLanguage"
             android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".ShortcutDefinition"
-            android:exported="true" />
+            android:exported="true"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".ActivityAncester"
-            android:exported="true" />
+            android:exported="true"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.ChooseZmanimArea"
-            android:exported="true" />
+            android:exported="true"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.PartialTfila.CustomChooseTfilot"
-            android:exported="true" />
+            android:exported="true"
+            android:screenOrientation="portrait" />
         <activity android:name=".Morocco.MarocoArvitSound" />
         <activity
             android:name=".Settings.ChoosePurim"
-            android:parentActivityName=".Settings.SettingsMenu" />
+            android:parentActivityName=".Settings.SettingsMenu"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".BoreNefashot"
-            android:parentActivityName=".ChooseBrachot" />
+            android:parentActivityName=".ChooseBrachot"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".EdotMizrach.EdotMizrachMenShalosh"
-            android:parentActivityName=".ChooseBrachot" />
+            android:parentActivityName=".ChooseBrachot"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Ashkenaz.AshkenazMenShalosh"
-            android:parentActivityName=".ChooseBrachot" />
+            android:parentActivityName=".ChooseBrachot"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".EdotMizrach.EdotMizrachBirkatHamazon"
-            android:parentActivityName=".ChooseBrachot" />
+            android:parentActivityName=".ChooseBrachot"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Ashkenaz.AshkenazBirkatHamazon"
-            android:parentActivityName=".ChooseBrachot" />
+            android:parentActivityName=".ChooseBrachot"
+            android:screenOrientation="portrait" />
         <activity android:name=".ChooseBrachot" />
         <activity
             android:name=".Settings.ControlLettersSize"
-            android:parentActivityName=".Settings.SettingsMenu" />
+            android:parentActivityName=".Settings.SettingsMenu"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.ControlSound"
-            android:parentActivityName=".Settings.SettingsMenu" />
-        <activity android:name=".Morocco.MarocoArvit" />
-        <activity android:name=".Morocco.MarocoMincha" />
-        <activity android:name=".Morocco.MarocoShachrit" />
+            android:parentActivityName=".Settings.SettingsMenu"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Morocco.MarocoArvit"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Morocco.MarocoMincha"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Morocco.MarocoShachrit"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Morocco.Maroco"
-            android:parentActivityName=".NosachMenu" />
-        <activity android:name=".EdotMizrach.EdotMizrachArvit" />
-        <activity android:name=".EdotMizrach.EdotMizrachMincha" />
-        <activity android:name=".Ashkenaz.AshkenazArvitSound" />
-        <activity android:name=".Ashkenaz.AshkenazMinchaSound" />
-        <activity android:name=".Ashkenaz.AshkenazShachrit" />
+
+            android:parentActivityName=".NosachMenu"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".EdotMizrach.EdotMizrachArvit"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".EdotMizrach.EdotMizrachMincha"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Ashkenaz.AshkenazArvitSound"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Ashkenaz.AshkenazMinchaSound"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Ashkenaz.AshkenazShachrit"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".EdotMizrach.EdotMizrach"
-            android:parentActivityName=".NosachMenu" />
-        <activity android:name=".EdotMizrach.EdotMizrachShachrit" />
-        <activity android:name=".Sfard.SfardArvit" />
-        <activity android:name=".Sfard.SfardMincha" />
-        <activity android:name=".Sfard.SfardShachrit" />
-        <activity android:name=".ChooseMinyanYahid" />
-        <activity android:name=".MainActivity" />
+            android:parentActivityName=".NosachMenu"
+
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".EdotMizrach.EdotMizrachShachrit"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Sfard.SfardArvit"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Sfard.SfardMincha"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".Sfard.SfardShachrit"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".ChooseMinyanYahid"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".MainActivity"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.SettingsMenu"
-            android:parentActivityName=".OpeningMenu" />
+            android:parentActivityName=".OpeningMenu"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".About"
-            android:parentActivityName=".OpeningMenu" />
-        <activity android:name=".TfilaText" />
+            android:parentActivityName=".OpeningMenu"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".TfilaText"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Ashkenaz.Ashkenaz"
-            android:parentActivityName=".NosachMenu" />
+
+            android:parentActivityName=".NosachMenu"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".ChangeDates"
-            android:parentActivityName=".OpeningMenu" />
+
+            android:parentActivityName=".OpeningMenu"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Sfard.Sfard"
             android:parentActivityName=".NosachMenu" />
         <activity
             android:name=".NosachMenu"
-            android:parentActivityName=".OpeningMenu" />
-        <activity android:name=".OpeningMenu" />
+
+            android:parentActivityName=".OpeningMenu"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".OpeningMenu"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.PartialTfila.PartialTfilaChooseNoosach"
-            android:parentActivityName=".Settings.SettingsMenu" />
+
+            android:parentActivityName=".Settings.SettingsMenu"
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.PartialTfila.PartialTfilaChooseTfila"
-            android:parentActivityName=".Settings.PartialTfila.PartialTfilaChooseNoosach" />
+
+            android:parentActivityName=".Settings.PartialTfila.PartialTfilaChooseNoosach"
+            android:screenOrientation="portrait" />
     </application>
 
 </manifest>
