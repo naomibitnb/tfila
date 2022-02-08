@@ -1394,6 +1394,7 @@ public class AshkenazShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_shir_shel_yom":
+                fillText(R.raw.shir_shel_yom_heading, byteArrayOutputStream, ll);
                 switch (OpeningMenu.day_of_week) {
                     case "sunday":
                         fillText(R.raw.a_shachrit_shir_shelyom_sunday, byteArrayOutputStream, ll);
@@ -1432,6 +1433,8 @@ public class AshkenazShachrit extends TfilaText {
                         audio_index++;
                         break;
                 }
+                sound = true;
+
                 break;
             case "a_shachrit_rosh_hodesh_barchi_nafshi":
                 if (OpeningMenu.rosh_hodesh) {

@@ -505,10 +505,6 @@ a_shachrit_sound_30()
 a_shachrit_ayt_yatom_kadish()
 a_shachrit_yatom_kadish_ragil()
 
-@שיר של יום@
-<t4>
-שיר של יום:?
-</t4>
 a_shachrit_shir_shel_yom()
 a_shachrit_rosh_hodesh_barchi_nafshi()
 ?

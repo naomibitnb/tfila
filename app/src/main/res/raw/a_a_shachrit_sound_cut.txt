@@ -133,11 +133,6 @@ a_shachrit_sukkot_hoshanot()
 ~עלינו לשבת~
 a_shachrit_sound_30()
 ~שיר של יום~
-@שיר של יום@
-
-<t4>
-שיר של יום:?
-</t4>
 a_shachrit_shir_shel_yom()
 a_shachrit_rosh_hodesh_barchi_nafshi()
 ~לדוד ה' אורי וישעי~

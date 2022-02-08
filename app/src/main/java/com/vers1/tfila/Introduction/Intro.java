@@ -46,8 +46,6 @@ public class Intro extends ActivityAncesterDiffActionBar {
         mainFrame = findViewById(R.id.nav_host_fragment);
 
         headerFrag = new HeaderFrag();
-//        welcomeFrag = new WelcomeInfoFrag();
-//        doneFragment = new DoneFragment();
 
         supportFragManager = getSupportFragmentManager();
         supportFragManager.beginTransaction()
