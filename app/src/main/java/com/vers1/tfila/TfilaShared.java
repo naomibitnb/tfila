@@ -66,13 +66,13 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     protected String title =
             OpeningMenu.special_day_hebrew+" "+ (OpeningMenu.rosh_hodesh?"ראש חודש":"")+" "+
                     ChangeDates.day_Of_month_to_hebrew(OpeningMenu.hebrew_date)+" "+
-                    ChangeDates.month_english_to_hebrew(OpeningMenu.hebrew_month)+
-                    ChangeDates.day_Of_week_to_hebrew(ChangeDates.dayOfWeek);
+                    ChangeDates.month_english_to_hebrew(OpeningMenu.hebrew_month);
+//                    ChangeDates.day_Of_week_to_hebrew(ChangeDates.dayOfWeek);
 
     protected String nextDayTitle = "ליל "+OpeningMenu.next_day_special_day_hebrew+" "+ (OpeningMenu.hebrew_date == 30 || OpeningMenu.hebrew_date == 1?"ראש חודש":"")+" "+
             ChangeDates.day_Of_month_to_hebrew(Integer.parseInt(OpeningMenu.next_day_day))+" "+
-            ChangeDates.month_english_to_hebrew(OpeningMenu.next_day_month)+
-            ChangeDates.day_Of_week_to_hebrew(ChangeDates.next_day_Of_week(ChangeDates.dayOfWeek));
+            ChangeDates.month_english_to_hebrew(OpeningMenu.next_day_month);
+//            ChangeDates.day_Of_week_to_hebrew(ChangeDates.next_day_Of_week(ChangeDates.dayOfWeek));
 
     protected int audio_index = 0;
 

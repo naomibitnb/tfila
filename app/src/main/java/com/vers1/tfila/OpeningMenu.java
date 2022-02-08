@@ -271,6 +271,10 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(OpeningMenu.this, ZmanimScreen.class);
             startActivity(intent);
+        });findViewById(R.id.button7).setOnClickListener(v -> {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(OpeningMenu.this, ContactUsScreen.class);
+            startActivity(intent);
         });
         Button shortcut = findViewById(R.id.button5);
         shortcut.setOnClickListener(v -> {

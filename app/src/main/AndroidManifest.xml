@@ -15,6 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
+            android:name=".ContactUsScreen"
+            android:exported="true" />
+        <activity
             android:name=".Introduction.Intro"
             android:exported="true">
             <intent-filter>
@@ -29,8 +32,7 @@
             android:label="@string/daily_times" />
         <activity
             android:name=".Settings.ChangeLanguage"
-            android:exported="true">
-        </activity>
+            android:exported="true"></activity>
         <activity
             android:name=".ShortcutDefinition"
             android:exported="true"
@@ -92,7 +94,6 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".Morocco.Maroco"
-
             android:parentActivityName=".NosachMenu"
             android:screenOrientation="portrait" />
         <activity
@@ -113,7 +114,6 @@
         <activity
             android:name=".EdotMizrach.EdotMizrach"
             android:parentActivityName=".NosachMenu"
-
             android:screenOrientation="portrait" />
         <activity
             android:name=".EdotMizrach.EdotMizrachShachrit"
@@ -146,12 +146,10 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".Ashkenaz.Ashkenaz"
-
             android:parentActivityName=".NosachMenu"
             android:screenOrientation="portrait" />
         <activity
             android:name=".ChangeDates"
-
             android:parentActivityName=".OpeningMenu"
             android:screenOrientation="portrait" />
         <activity
@@ -159,7 +157,6 @@
             android:parentActivityName=".NosachMenu" />
         <activity
             android:name=".NosachMenu"
-
             android:parentActivityName=".OpeningMenu"
             android:screenOrientation="portrait" />
         <activity
@@ -167,12 +164,10 @@
             android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.PartialTfila.PartialTfilaChooseNoosach"
-
             android:parentActivityName=".Settings.SettingsMenu"
             android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.PartialTfila.PartialTfilaChooseTfila"
-
             android:parentActivityName=".Settings.PartialTfila.PartialTfilaChooseNoosach"
             android:screenOrientation="portrait" />
     </application>

@@ -44,4 +44,6 @@
     <string name="choose_font_size">Choose Font Size</string>
     <string name="choose_sound_speed">Choose Sound Speed</string>
     <string name="daily_times">Daily Times</string>
+    <string name="צור_קשר">Contact Us</string>
+    <string name="צור_קשר_תוכן">Please send comments and requests to our email address: kol.tfila@gmail.com</string>
 </resources>

@@ -21,22 +21,15 @@
             tools:layout_editor_absoluteX="0dp"
             tools:layout_editor_absoluteY="0dp">
             <Button
-                android:id="@+id/אשכנז"
+                android:id="@+id/מרוקו"
                 style="@android:style/Widget.Button.Small"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/background"
                 android:textColor="@color/textColor"
-                android:text="אשכנז" />
+                android:text="מרוקו"
+                />
 
-            <Button
-                android:id="@+id/ספרד"
-                style="@android:style/Widget.Button.Small"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/background"
-                android:textColor="@color/textColor"
-                android:text="ספרד" />
             <Button
                 android:id="@+id/עדות_המזרח"
                 style="@android:style/Widget.Button.Small"
@@ -47,14 +40,23 @@
                 android:text="עדות המזרח"
                 />
             <Button
-                android:id="@+id/מרוקו"
+                android:id="@+id/ספרד"
                 style="@android:style/Widget.Button.Small"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/background"
                 android:textColor="@color/textColor"
-                android:text="מרוקו"
-                />
+                android:text="ספרד" />
+
+            <Button
+                android:id="@+id/אשכנז"
+                style="@android:style/Widget.Button.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="אשכנז" />
+
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
