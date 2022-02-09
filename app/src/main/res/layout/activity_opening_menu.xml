@@ -6,42 +6,47 @@
     android:layout_height="match_parent"
     tools:context=".OpeningMenu">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+
+    <Button
+        android:id="@+id/button5"
+        style="@android:style/Widget.Button.Small"
+        android:layout_width="145dp"
+        android:layout_height="146dp"
+
         android:background="@color/background"
+        android:elevation="10dp"
+        android:shadowRadius="20"
+        android:text="שחרית נוסח אשכנז \nיחיד"
         android:textColor="@color/textColor"
-        android:orientation="vertical"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="0dp">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-        <Button
-            android:id="@+id/button1"
-            style="@android:style/Widget.Button.Small"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/background"
-            android:textColor="@color/textColor"
-            android:text="@string/sidur"
-            android:textColorHighlight="#F8F5F5" />
+    <Button
+        android:id="@+id/button1"
+        style="@android:style/Widget.Button.Small"
+        android:layout_width="145dp"
+        android:layout_height="80dp"
+        android:background="@color/background"
+        android:text="@string/sidur"
+        android:textColor="@color/textColor"
+        android:textColorHighlight="#F8F5F5"
+        android:layout_marginTop="20dp"
 
-        <Button
-            android:id="@+id/button2"
-            style="@android:style/Widget.Button.Toggle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/background"
-            android:textColor="@color/textColor"
-            android:text="@string/set_date"/>
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button5" />
 
-        <Button
+    <Button
             android:id="@+id/button3"
             style="@android:style/Widget.Button.Small"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/background"
             android:textColor="@color/textColor"
-            android:text="@string/settings" />
+            android:text="@string/settings"
+            android:layout_marginBottom="10dp"
+            app:layout_constraintBottom_toTopOf="@+id/button4"/>
 
         <Button
             android:id="@+id/button4"
@@ -50,34 +55,7 @@
             android:layout_height="wrap_content"
             android:background="@color/background"
             android:textColor="@color/textColor"
-            android:text="@string/אודות" />
-        <Button
-            android:id="@+id/button6"
-            style="@android:style/Widget.Button.Small"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/background"
-            android:textColor="@color/textColor"
-            android:text="@string/זמני_היום" />
-        <Button
-            android:id="@+id/button7"
-            style="@android:style/Widget.Button.Small"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/background"
-            android:textColor="@color/textColor"
-            android:text="@string/צור_קשר" />
-
-        <Button
-            android:id="@+id/button5"
-            style="@android:style/Widget.Button.Small"
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:background="#F7F6F6"
-            android:layout_marginTop="200dp"
-            android:textColor="@color/textColor"
-            android:text="@string/shortcut" />
-
-    </LinearLayout>
+            android:text="@string/אודות"
+            app:layout_constraintBottom_toBottomOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

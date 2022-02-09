@@ -8,6 +8,7 @@
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_choose_brachot.xml" value="0.18704710144927536" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_choose_minyan_yahid.xml" value="0.178125" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_choose_purim.xml" value="0.18659420289855072" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_contact_us_screen.xml" value="0.14947916666666666" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_control_letters_size.xml" value="0.18659420289855072" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_control_sound.xml" value="0.2328125" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_custom_choose_tfilot.xml" value="0.18857142857142858" />
@@ -21,11 +22,15 @@
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_nosach_menu.xml" value="0.16032608695652173" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_opening_menu.xml" value="0.18857142857142858" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_permission_request.xml" value="0.18857142857142858" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_settings.xml" value="0.12571428571428572" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_shortcut_definition.xml" value="0.18659420289855072" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_zmanim_screen.xml" value="0.2328125" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_choose_noosach.xml" value="0.19882246376811594" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_choose_tfila_type.xml" value="0.19882246376811594" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_explanation.xml" value="0.2328125" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_font_size.xml" value="0.1" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_header.xml" value="0.2328125" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_intro_explanation.xml" value="0.19384057971014493" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_language.xml" value="0.18857142857142858" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_location_permission.xml" value="0.2328125" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_sound_speed.xml" value="0.1" />

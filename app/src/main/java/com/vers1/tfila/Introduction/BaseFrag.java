@@ -33,8 +33,6 @@ public abstract class BaseFrag extends Fragment {
 
     abstract void next();
 
-    abstract void previous();
-
     void addToProgressBar(){
         svm.progress.setValue(svm.progress.getValue()+1);
     }

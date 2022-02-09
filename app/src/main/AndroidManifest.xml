@@ -42,10 +42,6 @@
             android:exported="true"
             android:screenOrientation="portrait" />
         <activity
-            android:name=".Settings.ChooseZmanimArea"
-            android:exported="true"
-            android:screenOrientation="portrait" />
-        <activity
             android:name=".Settings.PartialTfila.CustomChooseTfilot"
             android:exported="true"
             android:screenOrientation="portrait" />

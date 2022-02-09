@@ -46,7 +46,6 @@ public class LocationPermission extends BaseFrag {
 
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        previous();
     }
 
     @Override
@@ -55,19 +54,4 @@ public class LocationPermission extends BaseFrag {
         navController.navigate(R.id.action_locationPermission_to_fontSizeFrag);
     }
 
-    @Override
-    void previous() {
-        OnBackPressedCallback callback = new OnBackPressedCallback(
-                true // default to enabled
-        ) {
-            @Override
-            public void handleOnBackPressed() {
-                subtractFromProgressBar();
-                navController.navigate(R.id.action_locationPermission_to_languageFrag);
-            }
-        };
-        requireActivity().getOnBackPressedDispatcher().addCallback(
-                this, // LifecycleOwner
-                callback);
-    }
 }

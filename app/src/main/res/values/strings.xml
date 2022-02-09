@@ -15,9 +15,9 @@
     <string name="hashmaa">תפילת יחיד עם השמעה של התפילה</string>
     <string name="אודות">אודות</string>
     <string name="shortcut">לחץ להגדיר תפילה כקיצור דרך</string>
-    <string name="settings">הגדרות</string>
+    <string name="settings">הגדרות וזמני היום</string>
     <string name="set_date">לבחירת תאריך שונה מהיום</string>
-    <string name="sidur">סידור תפילה</string>
+    <string name="sidur">כן</string>
     <string name="partial_tfila">בחירת אילו קטעי תפילה יופיעו</string>
     <string name="which_purim">איזה פורים אתה חוגג</string>
     <string name="font_size">בחירת גודל כתב</string>
@@ -52,7 +52,7 @@
     <string name="location_refusal">ללא אישור על שירותי מיקום, זמני היום שיופיעו יהיו של ירושלים. </string>
     <string name="location_disclaimer">לא יעשה שימוש נוסף במיקומך באפליקציה או מחוצה לה.</string>
     <string name="LocationButton">בקשת מיקום</string>
-    <string name="choose_font_size">בחר גודל כתב</string>
+    <string name="choose_font_size">בחר גודל הכתב בסידור</string>
     <string name="choose_sound_speed">בחר מהירות השמעה</string>
     <string name="daily_times">זמני היום</string>
     <string name="bsd" translatable="false">"בס\"ד"</string>
@@ -73,5 +73,11 @@
 בהערות על הסידור או בבקשות  לשינויים ניתן לפנות אלינו במייל: kol.tfila@gmail.com"</string>
     <string name="צור_קשר">צור קשר</string>
     <string name="צור_קשר_תוכן">בהערות על הסידור או בבקשות לשינויים ניתן לפנות אלינו במייל: kol.tfila@gmail.com</string>
+    <string name="intro_explanation">ברוכים הבאים, בגלל שזו הכניסה הראשונה לאפליקציה נרצה להגדיר העדפות שלך. בפעמים הבאות תגיע ישירות למסך הראשי.</string>
+    <string name="המשך">המשך</string>
+    <string name="האם_השמעה">האם אתה זקוק להקראת התפילה?</string>
+    <string name="no">לא</string>
+    <string name="yes">כן</string>
+    <string name="בחר_נוסח">תבחר את הנוסח שלך</string>
 
 </resources>

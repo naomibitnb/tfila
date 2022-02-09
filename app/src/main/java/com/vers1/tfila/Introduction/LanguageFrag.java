@@ -37,7 +37,6 @@ public class LanguageFrag extends BaseFrag {
 
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        previous();
     }
 
     @Override
@@ -65,30 +64,7 @@ public class LanguageFrag extends BaseFrag {
 
     @Override
     void next(){
-        addToProgressBar();
-        if (ContextCompat.checkSelfPermission(app, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            navController.navigate(R.id.action_languageFrag_to_locationPermission);
-        }
-        else{
-            addToProgressBar();
-            navController.navigate(R.id.action_languageFrag_to_fontSizeFrag);
-
-        }
-
+        navController.navigate(R.id.action_languageFrag_to_introExplanationFrag);
     }
 
-    @Override
-    void previous() {
-        OnBackPressedCallback callback = new OnBackPressedCallback(
-                true // default to enabled
-        ) {
-            @Override
-            public void handleOnBackPressed() {
-                getActivity().finish();
-            }
-        };
-        requireActivity().getOnBackPressedDispatcher().addCallback(
-                this, // LifecycleOwner
-                callback);
-    }
 }

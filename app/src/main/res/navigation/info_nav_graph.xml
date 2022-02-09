@@ -12,15 +12,12 @@
         android:label="fragment_language"
         tools:layout="@layout/fragment_language" >
         <action
-            android:id="@+id/action_languageFrag_to_locationPermission"
-            app:destination="@id/locationPermission"
+            android:id="@+id/action_languageFrag_to_introExplanationFrag"
+            app:destination="@id/introExplanationFrag"
             app:enterAnim="@navigation/in_right"
-            app:exitAnim="@navigation/out_left" />
-        <action
-            android:id="@+id/action_languageFrag_to_fontSizeFrag"
-            app:destination="@id/fontSizeFrag"
-            app:enterAnim="@navigation/in_right"
-            app:exitAnim="@navigation/out_left" />
+            app:exitAnim="@navigation/out_left"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
     </fragment>
     <fragment
         android:id="@+id/fontSizeFrag"
@@ -28,32 +25,18 @@
         android:label="fragment_font_size"
         tools:layout="@layout/fragment_font_size" >
         <action
-            android:id="@+id/action_fontSizeFrag_to_soundSpeedFrag"
-            app:destination="@id/soundSpeedFrag"
+            android:id="@+id/action_fontSizeFrag_to_chooseNoosach"
+            app:destination="@id/chooseNoosach"
             app:enterAnim="@navigation/in_right"
-            app:exitAnim="@navigation/out_left" />
-        <action
-            android:id="@+id/action_fontSizeFrag_to_locationPermission"
-            app:destination="@id/locationPermission"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/slide_out_right" />
-        <action
-            android:id="@+id/action_fontSizeFrag_to_languageFrag"
-            app:destination="@id/languageFrag"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/slide_out_right" />
+            app:exitAnim="@navigation/out_left"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right"/>
     </fragment>
     <fragment
         android:id="@+id/soundSpeedFrag"
         android:name="com.vers1.tfila.Introduction.SoundSpeedFrag"
         android:label="fragment_sound_speed"
-        tools:layout="@layout/fragment_sound_speed" >
-        <action
-            android:id="@+id/action_soundSpeedFrag_to_fontSizeFrag"
-            app:destination="@id/fontSizeFrag"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/slide_out_right" />
-    </fragment>
+        tools:layout="@layout/fragment_sound_speed" />
     <fragment
         android:id="@+id/locationPermission"
         android:name="com.vers1.tfila.Introduction.LocationPermission"
@@ -63,11 +46,54 @@
             android:id="@+id/action_locationPermission_to_fontSizeFrag"
             app:destination="@id/fontSizeFrag"
             app:enterAnim="@navigation/in_right"
-            app:exitAnim="@navigation/out_left" />
+            app:exitAnim="@navigation/out_left"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/chooseNoosach"
+        android:name="com.vers1.tfila.Introduction.ChooseNoosach"
+        android:label="fragment_choose_noosach"
+        tools:layout="@layout/fragment_choose_noosach" >
         <action
-            android:id="@+id/action_locationPermission_to_languageFrag"
-            app:destination="@id/languageFrag"
-            app:enterAnim="@android:anim/slide_in_left"
-            app:exitAnim="@android:anim/slide_out_right" />
+            android:id="@+id/action_chooseNoosach_to_chooseTfilaTypeFrag"
+            app:destination="@id/chooseTfilaTypeFrag"
+            app:enterAnim="@navigation/in_right"
+            app:exitAnim="@navigation/out_left"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+    </fragment>
+    <fragment
+        android:id="@+id/chooseTfilaTypeFrag"
+        android:name="com.vers1.tfila.Introduction.ChooseTfilaTypeFrag"
+        android:label="fragment_choose_tfila_type"
+        tools:layout="@layout/fragment_choose_tfila_type" >
+        <action
+            android:id="@+id/action_chooseTfilaTypeFrag_to_soundSpeedFrag"
+            app:destination="@id/soundSpeedFrag"
+            app:enterAnim="@navigation/in_right"
+            app:exitAnim="@navigation/out_left"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right"/>
+    </fragment>
+    <fragment
+        android:id="@+id/introExplanationFrag"
+        android:name="com.vers1.tfila.Introduction.IntroExplanationFrag"
+        android:label="fragment_intro_explanation"
+        tools:layout="@layout/fragment_intro_explanation" >
+        <action
+            android:id="@+id/action_introExplanationFrag_to_locationPermission"
+            app:destination="@id/locationPermission"
+            app:enterAnim="@navigation/in_right"
+            app:exitAnim="@navigation/out_left"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
+        <action
+            android:id="@+id/action_introExplanationFrag_to_fontSizeFrag"
+            app:destination="@id/fontSizeFrag"
+            app:enterAnim="@navigation/in_right"
+            app:exitAnim="@navigation/out_left"
+            app:popEnterAnim="@android:anim/slide_in_left"
+            app:popExitAnim="@android:anim/slide_out_right" />
     </fragment>
 </navigation>

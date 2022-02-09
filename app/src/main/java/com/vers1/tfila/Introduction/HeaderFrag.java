@@ -49,13 +49,13 @@ public class HeaderFrag extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         svm = new ViewModelProvider(getActivity()).get(SharedIntroViewModel.class);
-        progressBar = (ProgressBar) view.findViewById(R.id.progressBar);
-        svm.progress.observe(getViewLifecycleOwner(), new Observer<Integer>() {
-            @Override
-            public void onChanged(Integer integer) {
-                progressBar.setProgress(integer);
-            }
-        });
+//        progressBar = (ProgressBar) view.findViewById(R.id.progressBar);
+//        svm.progress.observe(getViewLifecycleOwner(), new Observer<Integer>() {
+//            @Override
+//            public void onChanged(Integer integer) {
+//                progressBar.setProgress(integer);
+//            }
+//        });
 
 
     }

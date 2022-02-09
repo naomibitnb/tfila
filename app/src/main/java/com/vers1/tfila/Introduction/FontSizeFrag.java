@@ -39,7 +39,6 @@ public class FontSizeFrag extends BaseFrag {
 
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        previous();
     }
 
     @Override
@@ -81,22 +80,7 @@ public class FontSizeFrag extends BaseFrag {
     @Override
     protected void next(){
         addToProgressBar();
-        navController.navigate(R.id.action_fontSizeFrag_to_soundSpeedFrag);
+        navController.navigate(R.id.action_fontSizeFrag_to_chooseNoosach);
     }
 
-    @Override
-    void previous() {
-        OnBackPressedCallback callback = new OnBackPressedCallback(
-                true // default to enabled
-        ) {
-            @Override
-            public void handleOnBackPressed() {
-                svm.progress.setValue(svm.progress.getValue()-2);
-                navController.navigate(R.id.action_fontSizeFrag_to_languageFrag);
-            }
-        };
-        requireActivity().getOnBackPressedDispatcher().addCallback(
-                this, // LifecycleOwner
-                callback);
-    }
 }

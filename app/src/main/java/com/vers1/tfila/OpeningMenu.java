@@ -254,11 +254,6 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             Intent intent = new Intent(OpeningMenu.this, NosachMenu.class);
             startActivity(intent);
         });
-        findViewById(R.id.button2).setOnClickListener(v -> {
-//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(OpeningMenu.this, ChangeDates.class);
-            startActivity(intent);
-        });
         findViewById(R.id.button3).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(OpeningMenu.this, SettingsMenu.class);
@@ -266,14 +261,6 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         });findViewById(R.id.button4).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(OpeningMenu.this, About.class);
-            startActivity(intent);
-        });findViewById(R.id.button6).setOnClickListener(v -> {
-//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(OpeningMenu.this, ZmanimScreen.class);
-            startActivity(intent);
-        });findViewById(R.id.button7).setOnClickListener(v -> {
-//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(OpeningMenu.this, ContactUsScreen.class);
             startActivity(intent);
         });
         Button shortcut = findViewById(R.id.button5);

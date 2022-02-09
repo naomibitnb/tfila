@@ -4,7 +4,7 @@
     <string name="shortcut">DEFINE SHORTCUT TO TFILA</string>
     <string name="hashmaa">tfilat yahid with sound</string>
     <string name="explain_sound">To Start From Specific Section, Choose Section From The Menu.</string>
-    <string name="settings">SETTINGS</string>
+    <string name="settings">SETTINGS AND TIMES</string>
     <string name="set_date">CHOOSE DIFFERENT DATE</string>
     <string name="sidur">SIDDUR TFILA</string>
     <string name="partial_tfila">CHOOSE WHICH PARTS OF TFILA WILL APPEAR</string>
@@ -46,4 +46,10 @@
     <string name="daily_times">Daily Times</string>
     <string name="צור_קשר">Contact Us</string>
     <string name="צור_קשר_תוכן">Please send comments and requests to our email address: kol.tfila@gmail.com</string>
+    <string name="intro_explanation">"Welcome! In the next few screens we will define some of your preferences. After defining them, entering the app will lead you straight to the main menu. "</string>
+    <string name="המשך">continue</string>
+    <string name="האם_השמעה">Do you need the tfila to be read aloud?</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="בחר_נוסח">Choose Your Noosach</string>
 </resources>

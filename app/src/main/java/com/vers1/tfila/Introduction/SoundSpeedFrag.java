@@ -76,19 +76,4 @@ public class SoundSpeedFrag extends BaseFrag {
 
     }
 
-    @Override
-    void previous() {
-        OnBackPressedCallback callback = new OnBackPressedCallback(
-                true // default to enabled
-        ) {
-            @Override
-            public void handleOnBackPressed() {
-                subtractFromProgressBar();
-                navController.navigate(R.id.action_soundSpeedFrag_to_fontSizeFrag);
-            }
-        };
-        requireActivity().getOnBackPressedDispatcher().addCallback(
-                this, // LifecycleOwner
-                callback);
-    }
 }

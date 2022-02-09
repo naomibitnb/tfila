@@ -4,9 +4,12 @@ import android.os.Bundle;
 
 
 import com.vers1.tfila.ActivityAncester;
+import com.vers1.tfila.ChangeDates;
+import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.Settings.PartialTfila.PartialTfilaChooseNoosach;
 import com.vers1.tfila.R;
 import com.vers1.tfila.ShortcutDefinition;
+import com.vers1.tfila.ZmanimScreen;
 
 public class SettingsMenu extends ActivityAncester {
 
@@ -40,7 +43,7 @@ public class SettingsMenu extends ActivityAncester {
         });
         findViewById(R.id.button5).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(SettingsMenu.this, ChooseZmanimArea.class);
+            Intent intent = new Intent(SettingsMenu.this, ChangeDates.class);
             startActivity(intent);
         });
         findViewById(R.id.button6).setOnClickListener(v -> {
@@ -53,12 +56,17 @@ public class SettingsMenu extends ActivityAncester {
             Intent intent = new Intent(SettingsMenu.this, ChangeLanguage.class);
             startActivity(intent);
         });
+        findViewById(R.id.times).setOnClickListener(v -> {
+//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(SettingsMenu.this, ZmanimScreen.class);
+            startActivity(intent);
 //        findViewById(R.id.button3).setOnClickListener(new View.OnClickListener() {
 //            public void onClick(View v) {
 ////                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
 //                Intent intent = new Intent(MainActivity7.this, MainActivity7.class);
 //                startActivity(intent);
 //            }
-//        });
+        });
+
     }
 }

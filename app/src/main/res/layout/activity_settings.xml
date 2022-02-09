@@ -55,7 +55,7 @@ tools:context=".Settings.SettingsMenu">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text=" בחירת מיקום עובר זמני היום"/>
+        android:text="@string/set_date"/>
     <Button
         android:id="@+id/button6"
         style="@android:style/Widget.Button.Small"
@@ -72,6 +72,14 @@ tools:context=".Settings.SettingsMenu">
         android:background="@color/background"
         android:textColor="@color/textColor"
         android:text="@string/choose_language"/>
+    <Button
+        android:id="@+id/times"
+        style="@android:style/Widget.Button.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background"
+        android:textColor="@color/textColor"
+        android:text="@string/זמני_היום" />
 
 
 </LinearLayout>
