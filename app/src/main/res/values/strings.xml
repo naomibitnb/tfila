@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">שומע תפילה</string>
+    <string name="app_name" translatable="false">שמע קולי</string>
     <string name="arvit" translatable="false">ערבית</string>
     <string name="mincha" translatable="false">מנחה</string>
     <string name="shachrit" translatable="false">שחרית</string>
