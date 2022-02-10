@@ -25,6 +25,8 @@ public class MarocoArvit extends TfilaText {
         setContentView(R.layout.activity_maroco_arvit);
         setLayoutVisibilty();
 
+        hazan = "ziv";
+
         LinearLayout rl=(LinearLayout) findViewById(R.id.ma);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));

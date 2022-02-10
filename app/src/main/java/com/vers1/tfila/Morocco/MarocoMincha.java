@@ -25,6 +25,9 @@ public class MarocoMincha extends TfilaText {
         setContentView(R.layout.activity_maroco_mincha);
         setLayoutVisibilty();
 
+        hazan = "ziv";
+
+
         LinearLayout rl=(LinearLayout) findViewById(R.id.mm);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
