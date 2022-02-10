@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
@@ -248,11 +249,28 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         Button shortcut = findViewById(R.id.button5);
 
         String currentTfila = app.info.zmanim.getCurrentTfila();
+        TextView zmanim = findViewById(R.id.zmanim_string);
+        switch (currentTfila){
+            case "שחרית":
+                zmanim.setText("סוף זמן תפילת שחרית-"+ app.info.zmanim.sof_tfila_hour +":"+app.info.zmanim.getSof_tfila_minuteString()+"\n"+
+                        ",סוף זמן קריאת שמע-"  + app.info.zmanim.sof_shma_hour +":"+app.info.zmanim.getSof_shma_minuteString());
+                break;
+            case "מנחה":
+                zmanim.setText( "ניתן להתחיל להתפלל מנחה בשעה-" + app.info.zmanim.getMinha_gdola_hourString()+":"+app.info.zmanim.getMinha_gdola_minuteString()+"\n"+
+                        " עד לשקיעה בשעה-" +app.info.zmanim.sunset_hour +":"+ app.info.zmanim.getSunset_minuteString() +"\n"+
+                        "ובדיעבד 13 וחצי דקות אחר כך");
+                break;
+            case "ערבית":
+                zmanim.setText("צאת הכוכבים בשעה-"  +app.info.zmanim.tzet_hakohavim_hour +":"+ app.info.zmanim.getTzet_hakohavim_minuteString());
+                break;
+        }
+
+
         String tfilaType = sp.getString("shortcut_tfilaType", "השמעה");
         String noosach = sp.getString("shortcut_noosach", "מרוקו");
 
 
-        shortcut.setText("תפילת "+ currentTfila+"\n"+" נוסח " +noosach);
+        shortcut.setText("תפילת " + currentTfila + "\n" + " נוסח " + noosach);
         shortcut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -271,84 +289,79 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                         ChooseMinyanYahid.minyan = false;
                         break;
                 }
-                switch (noosach) {
-                    case "אשכנז":
-                        switch (currentTfila) {
-                            case "שחרית":
+
+                switch (currentTfila) {
+                    case "שחרית":
+
+                        switch (noosach) {
+                            case "אשכנז":
                                 intent = new Intent(OpeningMenu.this,
                                         AshkenazShachrit.class);
                                 startActivity(intent);
                                 break;
-                            case "מנחה":
-                                aintent = new Intent(OpeningMenu.this,
-                                        AshkenazMinchaSound.class);
-                                startActivity(aintent);
-                                break;
-
-                            case "ערבית":
-                                sintent = new Intent(OpeningMenu.this,
-                                        AshkenazArvitSound.class);
-                                startActivity(sintent);
-                                break;
-                        }
-                        break;
-                    case "ספרד":
-                        switch (currentTfila) {
-                            case "שחרית":
+                            case "ספרד":
                                 intent = new Intent(OpeningMenu.this,
                                         SfardShachrit.class);
                                 startActivity(intent);
                                 break;
-                            case "מנחה":
-                                aintent = new Intent(OpeningMenu.this,
-                                        SfardMincha.class);
-                                startActivity(aintent);
-                                break;
-
-                            case "ערבית":
-                                sintent = new Intent(OpeningMenu.this,
-                                        SfardArvit.class);
-                                startActivity(sintent);
-                                break;
-                        }
-                        break;
-                    case "עדות המזרח":
-                        switch (currentTfila) {
-                            case "שחרית":
+                            case "עדות המזרח":
                                 intent = new Intent(OpeningMenu.this,
                                         EdotMizrachShachrit.class);
                                 startActivity(intent);
                                 break;
-                            case "מנחה":
-                                aintent = new Intent(OpeningMenu.this,
-                                        EdotMizrachMincha.class);
-                                startActivity(aintent);
-                                break;
-
-                            case "ערבית":
-                                sintent = new Intent(OpeningMenu.this,
-                                        EdotMizrachArvit.class);
-                                startActivity(sintent);
-                                break;
-                        }
-                        break;
-                    case "מרוקו":
-                        switch (currentTfila) {
-                            case "שחרית":
+                            case "מרוקו":
                                 intent = new Intent(OpeningMenu.this,
                                         MarocoShachrit.class);
                                 startActivity(intent);
                                 break;
-                            case "מנחה":
-                                aintent = new Intent(OpeningMenu.this,
+
+                        }
+                        break;
+                    case "מנחה":
+                        switch (noosach) {
+                            case "אשכנז":
+                                intent = new Intent(OpeningMenu.this,
+                                        AshkenazMinchaSound.class);
+                                startActivity(intent);
+                                break;
+                            case "ספרד":
+                                intent = new Intent(OpeningMenu.this,
+                                        SfardMincha.class);
+                                startActivity(intent);
+                                break;
+                            case "עדות המזרח":
+                                intent = new Intent(OpeningMenu.this,
+                                        EdotMizrachMincha.class);
+                                startActivity(intent);
+                                break;
+                            case "מרוקו":
+                                intent = new Intent(OpeningMenu.this,
                                         MarocoMincha.class);
-                                startActivity(aintent);
+                                startActivity(intent);
                                 break;
 
-                            case "ערבית":
-                                sintent = new Intent(OpeningMenu.this,
+                        }
+                    case "ערבית":
+                        switch (noosach) {
+                            case "אשכנז":
+                                intent = new Intent(OpeningMenu.this,
+                                        AshkenazArvitSound.class);
+                                startActivity(intent);
+                                break;
+                            case "ספרד":
+                                intent = new Intent(OpeningMenu.this,
+                                        SfardArvit.class);
+                                startActivity(intent);
+                                break;
+                            case "עדות המזרח":
+                                intent = new Intent(OpeningMenu.this,
+                                        EdotMizrachArvit.class);
+                                startActivity(intent);
+                                break;
+                            case "מרוקו":
+                                intent = new Intent(OpeningMenu.this,
                                         MarocoArvit.class);
-                                startActivity(sintent);
+                                startActivity(intent);
                                 break;
                         }
                 }

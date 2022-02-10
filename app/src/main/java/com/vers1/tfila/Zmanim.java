@@ -163,6 +163,10 @@ public class Zmanim {
         }
         else return Integer.toString(minha_gdola_minute);
     }
+    public String getMinha_gdola_hourString() {
+
+        return Integer.toString(minha_gdola_hour);
+    }
 
     public String getSof_tfila_minuteString() {
         if(sof_tfila_minute<10){
