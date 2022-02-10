@@ -56,15 +56,15 @@ public class ChooseNoosach extends BaseFrag {
             next();
         });
         view.findViewById(R.id.אשכנז).setOnClickListener(v -> {
-            sp.edit().putString("shortcut_noosach","ספרד" ).apply();
+            sp.edit().putString("shortcut_noosach","אשכנז" ).apply();
             next();
         });
         view.findViewById(R.id.עדות_המזרח).setOnClickListener(v -> {
-            sp.edit().putString("shortcut_noosach","ספרד" ).apply();
+            sp.edit().putString("shortcut_noosach","עדות_המזרח" ).apply();
             next();
         });
         view.findViewById(R.id.מרוקו).setOnClickListener(v -> {
-            sp.edit().putString("shortcut_noosach","ספרד" ).apply();
+            sp.edit().putString("shortcut_noosach","מרוקו" ).apply();
             next();
         });
     }
