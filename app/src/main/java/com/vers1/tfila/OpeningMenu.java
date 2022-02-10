@@ -275,8 +275,6 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             @Override
             public void onClick(View view) {
                 Intent intent;
-                Intent aintent;
-                Intent sintent;
                 switch (tfilaType) {
                     case "יחיד":
                         ChooseMinyanYahid.yahid = true;
@@ -341,6 +339,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                                 break;
 
                         }
+                        break;
                     case "ערבית":
                         switch (noosach) {
                             case "אשכנז":
