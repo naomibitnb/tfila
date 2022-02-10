@@ -17,7 +17,7 @@
     <string name="shortcut">לחץ להגדיר תפילה כקיצור דרך</string>
     <string name="settings">הגדרות וזמני היום</string>
     <string name="set_date">לבחירת תאריך שונה מהיום</string>
-    <string name="sidur">כן</string>
+    <string name="sidur">סידור תפילה</string>
     <string name="partial_tfila">בחירת אילו קטעי תפילה יופיעו</string>
     <string name="which_purim">איזה פורים אתה חוגג</string>
     <string name="font_size">בחירת גודל כתב</string>
@@ -79,5 +79,8 @@
     <string name="no">לא</string>
     <string name="yes">כן</string>
     <string name="בחר_נוסח">תבחר את הנוסח שלך</string>
+    <string name="sound_settings">הגדרות שמע</string>
+    <string name="tfila_with_sound">תפילה עם השמעה</string>
+    <string name="tfila_without_sound">תפילה ללא השמעה</string>
 
 </resources>

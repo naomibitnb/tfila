@@ -1,73 +1,109 @@
 package com.vers1.tfila.Settings;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.PersistableBundle;
 import android.preference.PreferenceManager;
 import android.view.View;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 
 import com.vers1.tfila.ActivityAncester;
 import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.R;
 import com.vers1.tfila.tfilaApp;
 
+import java.util.Objects;
+
 public class ControlSound extends ActivityAncester {
-    static float speed = 1.0f;
+    static float speed = 0f;
+    static boolean with_sound;
+
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_control_sound);
-
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        centerTitle();setTitle(R.string.sound_speed);
+        if(savedInstanceState!= null){
+            speed= savedInstanceState.getFloat("speed", 0f);
+            with_sound = savedInstanceState.getBoolean("sound", Objects.equals(sp.getString("shortcut_tfilaType", "השמעה"), "השמעה"));
+        }
+        else{
+            with_sound = Objects.equals(sp.getString("shortcut_tfilaType", "השמעה"), "השמעה");
+        }
 
-        findViewById(R.id.button1).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                speed = 1.45f;
-                SharedPreferences.Editor editor = sp.edit();
-                editor.putFloat("speed", 1.45f);
-                editor.apply();
-                Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
-                startActivity(intent);
+        CheckBox withSoundCheckbox = findViewById(R.id.check_with_sound);
+        CheckBox withoutSoundCheckBox = findViewById(R.id.check_without_sound);
+
+        if(with_sound){
+            withSoundCheckbox.setChecked(true);
+            withoutSoundCheckBox.setChecked(false);
+        }else{
+            withSoundCheckbox.setChecked(false);
+            withoutSoundCheckBox.setChecked(true);
+        }
+
+
+
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        centerTitle();
+        setTitle(R.string.sound_speed);
+
+        findViewById(R.id.button1).setOnClickListener(v -> {
+            speed = 1.45f;
+        });
+        findViewById(R.id.button2).setOnClickListener(v -> {
+            speed = 1.0f;
+        });
+        findViewById(R.id.button3).setOnClickListener(v -> {
+            speed = 0.75f;
+        });
+        withSoundCheckbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                withoutSoundCheckBox.setChecked(!isChecked);
+                with_sound = isChecked;
             }
         });
-        findViewById(R.id.button2).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                speed = 1.0f;
-                SharedPreferences.Editor editor = sp.edit();
-                editor.putFloat("speed", 1.0f);
-                editor.apply();
-                Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
-                startActivity(intent);
+        withoutSoundCheckBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                withSoundCheckbox.setChecked(!isChecked);
+                with_sound = !isChecked;
             }
         });
-        findViewById(R.id.button3).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                speed = 0.75f;
-                SharedPreferences.Editor editor = sp.edit();
-                editor.putFloat("speed", 0.75f);
-                editor.apply();
-                Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
-                startActivity(intent);
+        findViewById(R.id.accept).setOnClickListener(v->{
+            if(speed != 0f){
+                sp.edit().putFloat("speed", speed);
             }
+            if(with_sound){
+                sp.edit().putString("shortcut_tfilaType", "השמעה");
+            }
+            else{
+                sp.edit().putString("shortcut_tfilaType", "יחיד");
+            }
+            sp.edit().apply();
+
+            Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
+            startActivity(intent);
+            finish();
         });
-//        findViewById(R.id.button4).setOnClickListener(new View.OnClickListener() {
-//            public void onClick(View v) {
-//                speed = 5f;
-//                SharedPreferences.Editor editor = sp.edit();
-//                editor.putFloat("speed", 5f);
-//                editor.apply();
-//                Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
-//                startActivity(intent);
-//            }
-//        });
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState, @NonNull PersistableBundle outPersistentState) {
+        super.onSaveInstanceState(outState, outPersistentState);
+        outState.putFloat("speed", speed);
+        outState.putBoolean("sound", with_sound);
     }
 }

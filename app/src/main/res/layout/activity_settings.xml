@@ -22,7 +22,7 @@ tools:context=".Settings.SettingsMenu">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="@string/sound_speed"/>
+        android:text="@string/sound_settings"/>
 
     <Button
         android:id="@+id/button2"

@@ -53,4 +53,7 @@
     <string name="no">לא</string>
     <string name="yes">כן</string>
     <string name="בחר_נוסח">תבחר את הנוסח שלך</string>
+    <string name="sound_settings">הגדרות שמע</string>
+    <string name="tfila_with_sound">תפילה עם השמעה</string>
+    <string name="tfila_without_sound">תפילה ללא השמעה</string>
 </resources>

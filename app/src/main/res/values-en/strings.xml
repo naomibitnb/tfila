@@ -52,4 +52,7 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="בחר_נוסח">Choose Your Noosach</string>
+    <string name="sound_settings">sound settings</string>
+    <string name="tfila_with_sound">תפילה עם השמעה</string>
+    <string name="tfila_without_sound">תפילה ללא השמעה</string>
 </resources>

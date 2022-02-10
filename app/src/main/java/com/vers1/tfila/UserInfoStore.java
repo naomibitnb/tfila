@@ -29,7 +29,7 @@ public class UserInfoStore {
     public UserInfoStore(Context context){
         app = (tfilaApp) context;
         sp = PreferenceManager.getDefaultSharedPreferences(context);
-        sp.edit().clear().apply();
+//        sp.edit().clear().apply();
         textSize = sp.getInt("text_size", 30);
         speed = sp.getFloat("speed", 1.0f);
         zmanim = new Zmanim();
