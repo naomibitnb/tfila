@@ -185,4 +185,41 @@ public class Zmanim {
         else return Integer.toString(tzet_hakohavim_minute);
     }
 
+    public String getCurrentTfila(){
+        int currentHour = LocalTime.now(TimeZone.getDefault().toZoneId()).getHour();
+        int currentMinute = LocalTime.now(TimeZone.getDefault().toZoneId()).getMinute();
+
+        if(currentHour< this.alot_hashachar_hour){
+            return "ערבית";
+        }
+        if(currentHour==this.alot_hashachar_hour){
+            if(currentMinute<this.alot_hashachar_minute){
+                return "ערבית";
+            }
+            return "שחרית";
+        }
+        if(currentHour<this.minha_gdola_hour){
+            return "שחרית";
+        }
+        if(currentHour==this.minha_gdola_hour){
+            if(currentMinute<this.minha_gdola_minute){
+                return "שחרית" ;
+            }
+            return "מנחה";
+        }
+        if(currentHour<this.tzet_hakohavim_hour){
+            return "מנחה";
+        }
+        if(currentHour==this.tzet_hakohavim_hour){
+            if(currentMinute<tzet_hakohavim_minute){
+                return "מנחה";
+            }
+            return "ערבית";
+        }
+        return "ערבית";
+
+
+
+    }
+
 }

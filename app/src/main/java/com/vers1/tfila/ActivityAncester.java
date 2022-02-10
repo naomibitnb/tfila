@@ -47,5 +47,6 @@ public abstract class ActivityAncester extends ActivityAncesterDiffActionBar {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        centerTitle();
     }
 }

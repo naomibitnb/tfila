@@ -63,7 +63,7 @@ tools:context=".Settings.SettingsMenu">
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:textColor="@color/textColor"
-        android:text="@string/shortcut"/>
+        android:text="@string/בחר_נוסח"/>
     <Button
         android:id="@+id/language"
         style="@android:style/Widget.Button.Small"
