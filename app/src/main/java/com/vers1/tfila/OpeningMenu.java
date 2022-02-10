@@ -82,7 +82,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
         setContentView(R.layout.activity_opening_menu);
         centerTitle();
-        setTitle("אני תפילתי");
+        setTitle("שומע תפילה");
         this.date_str = ChangeDates.chosen_date;
 //        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH);

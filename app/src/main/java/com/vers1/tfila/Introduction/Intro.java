@@ -34,7 +34,7 @@ public class Intro extends ActivityAncesterDiffActionBar {
         CheckIfFirstTime();
         setContentView(R.layout.activity_intro);
         centerTitle();
-        setTitle("אני תפילתי");
+        setTitle("שומע תפילה");
 
         svm = new ViewModelProvider(this).get(SharedIntroViewModel.class);
 
