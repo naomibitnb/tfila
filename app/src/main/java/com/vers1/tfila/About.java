@@ -3,9 +3,12 @@ package com.vers1.tfila;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Html;
+import android.text.method.LinkMovementMethod;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.widget.TextView;
 
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,7 +24,15 @@ public class About extends ActivityAncester {
 
         setContentView(R.layout.about);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        centerTitle();setTitle("אודות");
+        centerTitle();
+        setTitle("אודות");
+
+        TextView feedback = (TextView) findViewById(R.id.email_link);
+        feedback.setText(Html.fromHtml("<a href=\"mailto:kol.tfila@gmail.com\">kol.tfila@gmail.com</a>"));
+        feedback.setMovementMethod(LinkMovementMethod.getInstance());
+
+
+
 
     }
 }
