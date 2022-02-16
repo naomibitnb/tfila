@@ -56,4 +56,5 @@
     <string name="tfila_with_sound">תפילה עם השמעה</string>
     <string name="tfila_without_sound">תפילה ללא השמעה</string>
     <string name="about" translatable="false">" This siddur is special in its ability to read aloud the tfila for those with trouble seeing or reading. The siddur includes tfilot in noosach Moroco, Edot Hamizrach, Sfard and Ashkenaz. We hope to add more noosachim in the future. The siddur also includes halachic daily time calculations based on the devices location. We tried to be as accurate as possible with the tifla noosach and we used many different siddurim and widely accepted halachic psikot. For our sources please change to Hebrew and open the about page. This siddur was developed in memory of my late mother Mazal Bitton z\"l who passed was b' iyar 2020. We hope this siddur will helpful to many people and especially to those with difficulty reading or seeing. For comments or requests please contact our email:  "</string>
+    <string name="בחר_סוג_תפילה">Choose Shortcut Tfila</string>
 </resources>

@@ -3,7 +3,6 @@ a_ashrey()
 
 s_shachrit_hechi_kadish_no_ayt()
 s_shachrit_ayt_hechi_kadish()
-@אשרי יושבי@
 s_mincha_tanit_chibor_kria_batora()
 @עמידה@
 <t4>
@@ -21,10 +20,7 @@ a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 
 s_amida_7()
-a_arvit_atachonantano_mochei_shabat_yomtov()
 s_amida_8()
-
-
 s_amida_9()
 
 s_shachrit_kaich_birkat_hashanim()
@@ -98,7 +94,6 @@ s_shachrit_horef_mashiv()
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 s_amida_7()
-a_arvit_atachonantano_mochei_shabat_yomtov()
 s_amida_8()
 s_shachrit_tanit_chibor_aneno_shliachchibor()
 s_amida_9()

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">שמע קולי</string>
+    <string name="app_name" translatable="false">שומע קול תפילה</string>
     <string name="arvit" translatable="false">ערבית</string>
     <string name="mincha" translatable="false">מנחה</string>
     <string name="shachrit" translatable="false">שחרית</string>
@@ -69,5 +69,6 @@
     <string name="sound_settings">הגדרות שמע</string>
     <string name="tfila_with_sound">תפילה עם השמעה</string>
     <string name="tfila_without_sound">תפילה ללא השמעה</string>
+    <string name="בחר_סוג_תפילה">בחר סוג תפילה שתרצה בקיצור דרך</string>
 
 </resources>

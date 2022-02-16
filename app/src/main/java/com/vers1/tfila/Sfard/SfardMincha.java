@@ -137,6 +137,7 @@ public class SfardMincha extends TfilaText {
                 //audio_id_list.add(R.raw.s_amida_7_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_amida_7_"+".mp3"));
                 audio_index++;
+                break;
             case "s_amida_8":
                 fillText(R.raw.s_amida_8, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.s_amida_8_);
