@@ -12,7 +12,6 @@ import com.vers1.tfila.EdotMizrach.EdotMizrachArvit;
 import com.vers1.tfila.EdotMizrach.EdotMizrachMincha;
 import com.vers1.tfila.EdotMizrach.EdotMizrachShachrit;
 import com.vers1.tfila.Morocco.MarocoArvit;
-import com.vers1.tfila.Morocco.MarocoArvitSound;
 import com.vers1.tfila.Morocco.MarocoMincha;
 import com.vers1.tfila.Morocco.MarocoShachrit;
 import com.vers1.tfila.Sfard.SfardArvit;
@@ -100,7 +99,7 @@ public class ChooseMinyanYahid extends ActivityAncester {
 
                         case "ערבית":
                             Intent sintent = new Intent(ChooseMinyanYahid.this,
-                                    MarocoArvitSound.class);
+                                    MarocoArvit.class);
                             startActivity(sintent);
                             break;
 

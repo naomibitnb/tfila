@@ -46,7 +46,11 @@ public class AshkenazMenShalosh extends TfilaText {
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.a_men_shalosh, byteArrayOutputStream, ll);
-//        //audio_id_list.add(R.raw.a_men_shalosh_);
+        try {
+            audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.M)
             public void onClick(View v) {
@@ -58,20 +62,18 @@ public class AshkenazMenShalosh extends TfilaText {
     }
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,
                              LinearLayout ll) throws IOException {
-        boolean wasSpecial = false;
+        int begining_audio_index = audio_index;
         switch (func) {
             case "התחלת הברכה":
                 audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazMenShalosh.this);
                 byteArrayOutputStream.reset();
                 ++IDitemSelected;
-                wasSpecial = true;
                 break;
             case "סיום התפילה":
             case "תיבת טקסט חדשה":
                 TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazMenShalosh.this);
                 ++IDitemSelected;
-
                 break;
             case "blue":
                 startBlue(byteArrayOutputStream);
@@ -100,24 +102,17 @@ public class AshkenazMenShalosh extends TfilaText {
                     //audio_id_list.add(R.raw.a_men_shalosh_rosh_hodesh_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_rosh_hodesh_"+".mp3"));
                     audio_index++;
-
-
-
                 }
                 break;
             case "a_men_shalosh_pessach":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
 //                    //audio_id_list.add(R.raw.a_men_shalosh_pessach_);
-                    audio_index++;
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_pessach, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
                     //audio_id_list.add(R.raw.a_men_shalosh_pessach_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_pessach_"+".mp3"));
                     audio_index++;
-
-
-
                 }
                 break;
             case "a_men_shalosh_sukkot":
@@ -129,9 +124,6 @@ public class AshkenazMenShalosh extends TfilaText {
                     //audio_id_list.add(R.raw.a_men_shalosh_sukkot_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_sukkot_"+".mp3"));
                     audio_index++;
-
-
-
                 }
                 break;
             case "a_men_shalosh_1":
@@ -140,9 +132,6 @@ public class AshkenazMenShalosh extends TfilaText {
                 //audio_id_list.add(R.raw.a_men_shalosh_1_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_1_"+".mp3"));
                 audio_index++;
-
-
-
                 break;
             case "a_men_shalosh_2":
                 fillText(R.raw.a_men_shalosh_2,
@@ -150,18 +139,16 @@ public class AshkenazMenShalosh extends TfilaText {
                 //audio_id_list.add(R.raw.a_men_shalosh_2_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_2_"+".mp3"));
                 audio_index++;
-
-
                 break;
             default:
                 if (func.matches("[A-Za-z0-9_]+")) return;
                 audio_index_jump_list.add(audio_index);
                 TextCreating(byteArrayOutputStream.toString(), func, ll, this);
-                wasSpecial = true;
-
+                byteArrayOutputStream.reset();
+                ++IDitemSelected;
                 break;
         }
-        if(!wasSpecial){
+        if (begining_audio_index != audio_index) {
             TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, AshkenazMenShalosh.this);
             byteArrayOutputStream.reset();
         }

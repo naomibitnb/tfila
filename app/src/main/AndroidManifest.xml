@@ -50,7 +50,6 @@
             android:name=".Settings.PartialTfila.CustomChooseTfilot"
             android:exported="true"
             android:screenOrientation="portrait" />
-        <activity android:name=".Morocco.MarocoArvitSound" />
         <activity
             android:name=".Settings.ChoosePurim"
             android:parentActivityName=".Settings.SettingsMenu"
