@@ -14,6 +14,7 @@ package com.vers1.tfila.EdotMizrach;
         import com.vers1.tfila.TfilaText;
 
         import java.io.ByteArrayOutputStream;
+        import java.io.IOException;
 
 
 public class EdotMizrachMenShalosh extends TfilaText {
@@ -38,7 +39,11 @@ public class EdotMizrachMenShalosh extends TfilaText {
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.e_men_shalosh, byteArrayOutputStream, ll);
-//        //audio_id_list.add(R.raw.a_men_shalosh_);
+        try {
+            audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
             @RequiresApi(api = Build.VERSION_CODES.M)
             public void onClick(View v) {
