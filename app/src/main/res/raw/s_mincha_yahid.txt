@@ -36,7 +36,8 @@ s_amida_11()
 
 s_amida_12()
 
-a_mincha_tanit_chibor_aneno()
+
+()
 s_amida_13()
 
 s_shachrit_rosh_hodesh_yale_veyavo()

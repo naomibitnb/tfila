@@ -225,11 +225,11 @@ public class AshkenazArvitSound extends TfilaText {
                 //audio_id_list.add(R.raw.a_shachrit_amida_22_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_amida_22_"+".mp3"));
                 break;
-            case "a_shachrit_amida_23":
-                fillText(R.raw.a_shachrit_amida_23, byteArrayOutputStream, ll);
+            case "a_shachrit_amida_23_shalom_rav":
+                fillText(R.raw.a_shachrit_amida_23_shalom_rav, byteArrayOutputStream, ll);
                 this.audio_index++;
                 //audio_id_list.add(R.raw.a_shachrit_amida_23_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_amida_23_"+".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_amida_23_shalom_rav_"+".mp3"));
                 break;
             case "a_shachrit_amida_24":
                 fillText(R.raw.a_shachrit_amida_24, byteArrayOutputStream, ll);

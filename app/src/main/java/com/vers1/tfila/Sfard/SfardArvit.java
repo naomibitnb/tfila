@@ -167,10 +167,9 @@ public class SfardArvit extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_amida_15_"+".mp3"));
                 audio_index++;
                 break;
-            case "s_amida_16":
-                fillText(R.raw.s_amida_16, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw.s_amida_16_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_amida_16_"+".mp3"));
+            case "s_amida_16_shalom_rav":
+                fillText(R.raw.s_amida_16_shalom_rav, byteArrayOutputStream, ll);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_amida_16_shalom_rav_"+".mp3"));
                 audio_index++;
                 break;
             case "s_amida_17":

@@ -54,7 +54,7 @@ s_shachrit_chanoka_al_hanisim()
 s_shachrit_purim_al_hanisim()
 s_amida_15()
 a_shachrit_ayt_ochtov()
-s_amida_16()
+s_amida_16_shalom_rav()
 
 s_shachrit_ayt_besefer_haim()
 s_amida_17()

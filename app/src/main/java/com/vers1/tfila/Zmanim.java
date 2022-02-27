@@ -107,7 +107,7 @@ public class Zmanim {
     }
 
     private void setTzetHakohavim() {
-        if (sunset_minute > 42) {
+        if (sunset_minute >= 42) {
             this.tzet_hakohavim_hour = this.sunset_hour + 1;
             this.tzet_hakohavim_minute = this.sunset_minute + 18 % 60;
         } else {

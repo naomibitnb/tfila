@@ -1,5 +1,5 @@
 @התחלת התפילה@
-~השקמת הבוקר~
+~השכמת הבוקר~
 a_shachrit_birkot_hashahar_1_1()
 ~טלית תפילין~
 a_birkat_talit_tfilin()

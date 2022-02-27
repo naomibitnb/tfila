@@ -52,7 +52,7 @@ a_shachrit_chanoka_al_hanisim()
 a_shachrit_purim_al_hanisim()
 a_shachrit_amida_22()
 a_shachrit_ayt_ochtov()
-a_shachrit_amida_23()
+a_shachrit_amida_23_shalom_rav()
 
 a_shachrit_ayt_besefer_haim()
 a_shachrit_amida_24()

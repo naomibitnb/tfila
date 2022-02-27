@@ -1,5 +1,5 @@
 @התחלת התפילה@
-~השקמת הבוקר~
+~השכמת הבוקר~
 e_hashkamat_haboker()
 ~ברכות השחר~
 e_birkot_hashachar_1()

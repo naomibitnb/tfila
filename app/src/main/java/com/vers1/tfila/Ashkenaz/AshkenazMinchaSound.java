@@ -260,9 +260,14 @@ public class AshkenazMinchaSound extends TfilaText {
                 sound = true;
                 break;
             case "a_shachrit_amida_23":
-                fillText(R.raw.a_shachrit_amida_23, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw.a_shachrit_amida_23_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_amida_23_" + ".mp3"));
+                if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet") || OpeningMenu.special_day.equals("17 tamuz")) {
+                    fillText(R.raw.a_shachrit_amida_23, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_amida_23_" + ".mp3"));
+                }
+                else{
+                    fillText(R.raw.a_shachrit_amida_23_shalom_rav, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_amida_23_shalom_rav_"+".mp3"));
+                }
                 audio_index++;
                 sound = true;
                 break;
