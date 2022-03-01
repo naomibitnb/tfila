@@ -21,18 +21,12 @@ public class About extends ActivityAncester {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         setContentView(R.layout.about);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         centerTitle();
         setTitle("אודות");
-
         TextView feedback = (TextView) findViewById(R.id.email_link);
         feedback.setText(Html.fromHtml("<a href=\"mailto:kol.tefila@gmail.com\">kol.tefila@gmail.com</a>"));
         feedback.setMovementMethod(LinkMovementMethod.getInstance());
-
-
-
-
     }
 }

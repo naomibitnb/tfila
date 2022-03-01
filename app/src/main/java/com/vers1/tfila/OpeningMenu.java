@@ -1,4 +1,3 @@
-//to add buttons of go aheadand back
 package com.vers1.tfila;
 
 import android.content.Context;
@@ -270,10 +269,13 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         String noosach = sp.getString("shortcut_noosach", "מרוקו");
 
 
-        shortcut.setText("תפילת " + currentTfila + "\n" + " נוסח " + noosach);
+        shortcut.setText("תפילת " + currentTfila + "\n" + " נוסח " + noosach.replace('_', ' '));
         shortcut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                wich_tfila = currentTfila;
+                wich_nosach = noosach;
+
                 Intent intent;
                 switch (tfilaType) {
                     case "יחיד":
@@ -290,7 +292,6 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
                 switch (currentTfila) {
                     case "שחרית":
-
                         switch (noosach) {
                             case "אשכנז":
                                 intent = new Intent(OpeningMenu.this,

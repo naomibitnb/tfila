@@ -83,16 +83,17 @@ public class ControlSound extends ActivityAncester {
             }
         });
         findViewById(R.id.accept).setOnClickListener(v->{
+            SharedPreferences.Editor editor = sp.edit();
             if(speed != 0f){
-                sp.edit().putFloat("speed", speed);
+                editor.putFloat("speed", speed);
             }
             if(with_sound){
-                sp.edit().putString("shortcut_tfilaType", "השמעה");
+                editor.putString("shortcut_tfilaType", "השמעה");
             }
             else{
-                sp.edit().putString("shortcut_tfilaType", "יחיד");
+                editor.putString("shortcut_tfilaType", "יחיד");
             }
-            sp.edit().apply();
+            editor.apply();
 
             Intent intent = new Intent(ControlSound.this, OpeningMenu.class);
             startActivity(intent);

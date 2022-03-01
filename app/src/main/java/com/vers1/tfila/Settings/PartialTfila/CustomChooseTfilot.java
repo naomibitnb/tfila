@@ -47,7 +47,8 @@ public class CustomChooseTfilot extends ActivityAncester {
         Bundle extras = getIntent().getExtras();
         noosach = extras.getString("noosach");
         tfila = extras.getString("tfila");
-        centerTitle();setTitle(noosach+" "+tfila);
+        centerTitle();
+        setTitle(noosach+" "+tfila);
 
         textFile = getTfilaTextFile();
         readText();
@@ -62,11 +63,12 @@ public class CustomChooseTfilot extends ActivityAncester {
             public void onClick(View v) {
                 for(String header: headers){
                     app.info.sp.edit().putBoolean(noosach+tfila+header, checked.get(headers.indexOf(header))).apply();
-                    Intent intent = new Intent(CustomChooseTfilot.this,
-                            OpeningMenu.class);
-                    startActivity(intent);
-                    finish();
+
                 }
+                Intent intent = new Intent(CustomChooseTfilot.this,
+                        OpeningMenu.class);
+                startActivity(intent);
+                finish();
             }
         });
     }
