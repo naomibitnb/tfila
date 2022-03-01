@@ -13,6 +13,7 @@ package com.vers1.tfila.Morocco;
         import com.vers1.tfila.ChooseBrachot;
         import com.vers1.tfila.ChooseMinyanYahid;
         import com.vers1.tfila.ChooseWhichTfila;
+        import com.vers1.tfila.Enums.Noosach;
         import com.vers1.tfila.OpeningMenu;
         import com.vers1.tfila.R;
         import com.vers1.tfila.tfilaApp;
@@ -25,5 +26,8 @@ public class Maroco extends ChooseWhichTfila {
         super.onCreate(savedInstanceState);
         setTitle("מרוקו");
         OpeningMenu.wich_nosach = "מרוקו";
+        OpeningMenu.current_noosach = Noosach.Morocco;
+
+
     }
 }

@@ -7,6 +7,7 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 import com.vers1.tfila.ActivityAncester;
+import com.vers1.tfila.Enums.Noosach;
 import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.R;
 
@@ -24,6 +25,7 @@ public class PartialTfilaChooseTfila  extends ActivityAncester {
             centerTitle();
             setTitle(noosach);
             OpeningMenu.wich_nosach = noosach;
+
 
         }
 

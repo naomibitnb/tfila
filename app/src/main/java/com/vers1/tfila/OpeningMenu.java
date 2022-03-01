@@ -19,6 +19,7 @@ import com.vers1.tfila.Ashkenaz.AshkenazShachrit;
 import com.vers1.tfila.EdotMizrach.EdotMizrachArvit;
 import com.vers1.tfila.EdotMizrach.EdotMizrachMincha;
 import com.vers1.tfila.EdotMizrach.EdotMizrachShachrit;
+import com.vers1.tfila.Enums.Noosach;
 import com.vers1.tfila.Morocco.MarocoArvit;
 import com.vers1.tfila.Morocco.MarocoMincha;
 import com.vers1.tfila.Morocco.MarocoShachrit;
@@ -42,6 +43,8 @@ import java.util.Locale;
 public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static String wich_tfila = "";
     public static String wich_nosach = "";
+    public static Noosach current_noosach;
+
     public static String date_str;
     public static String day_of_week;
     public static String hebrew_month;
@@ -267,6 +270,17 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
         String tfilaType = sp.getString("shortcut_tfilaType", "השמעה");
         String noosach = sp.getString("shortcut_noosach", "מרוקו");
+
+        switch (noosach){
+            case "מרוקו":
+                current_noosach = Noosach.Morocco;
+            case "ספרד":
+                current_noosach = Noosach.SFARD;
+            case "עדות המזרח":
+                current_noosach = Noosach.EM;
+            case "אשכנז":
+                current_noosach = Noosach.ASHKENAZ;
+        }
 
 
         shortcut.setText("תפילת " + currentTfila + "\n" + " נוסח " + noosach.replace('_', ' '));

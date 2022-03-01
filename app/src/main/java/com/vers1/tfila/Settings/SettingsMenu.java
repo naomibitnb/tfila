@@ -5,6 +5,7 @@ import android.os.Bundle;
 
 import com.vers1.tfila.ActivityAncester;
 import com.vers1.tfila.ChangeDates;
+import com.vers1.tfila.DownloadAudio;
 import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.Settings.PartialTfila.PartialTfilaChooseNoosach;
 import com.vers1.tfila.R;
@@ -52,6 +53,10 @@ public class SettingsMenu extends ActivityAncester {
         });
         findViewById(R.id.times).setOnClickListener(v -> {
             Intent intent = new Intent(SettingsMenu.this, ZmanimScreen.class);
+            startActivity(intent);
+        });
+        findViewById(R.id.download_sound_button).setOnClickListener(v -> {
+            Intent intent = new Intent(SettingsMenu.this, DownloadAudio.class);
             startActivity(intent);
         });
 

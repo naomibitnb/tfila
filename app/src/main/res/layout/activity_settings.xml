@@ -80,6 +80,14 @@ tools:context=".Settings.SettingsMenu">
         android:background="@color/background"
         android:textColor="@color/textColor"
         android:text="@string/זמני_היום" />
+    <Button
+        android:id="@+id/download_sound_button"
+        style="@android:style/Widget.Button.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background"
+        android:textColor="@color/textColor"
+        android:text="הורדת קבצי השמעה" />
 
 
 </LinearLayout>

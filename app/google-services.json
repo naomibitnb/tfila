@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "138257508184",
+    "project_id": "tfila-9f7f9",
+    "storage_bucket": "tfila-9f7f9.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:138257508184:android:33190ce9977d2ffdbfe72d",
+        "android_client_info": {
+          "package_name": "com.example.filestoragedemo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "138257508184-gthds78t5kr25be6dlhb34ah94imp05n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwNwcD520AVFEp0bv4Mhz5ZwnRT018WCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "138257508184-gthds78t5kr25be6dlhb34ah94imp05n.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:138257508184:android:c9c7956fa7a0c83ebfe72d",
+        "android_client_info": {
+          "package_name": "com.vers1.tfila"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "138257508184-gthds78t5kr25be6dlhb34ah94imp05n.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAwNwcD520AVFEp0bv4Mhz5ZwnRT018WCM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "138257508184-gthds78t5kr25be6dlhb34ah94imp05n.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

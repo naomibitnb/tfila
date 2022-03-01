@@ -16,6 +16,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.vers1.tfila.DownloadAudio;
 import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.R;
 import com.vers1.tfila.Settings.ControlSound;
@@ -70,7 +71,9 @@ public class SoundSpeedFrag extends BaseFrag {
     @Override
     protected void next() {
         sp.edit().putBoolean("first", false).apply();
-        Intent intent = new Intent(getActivity(), OpeningMenu.class);
+//        Intent intent = new Intent(getActivity(), OpeningMenu.class);
+        Intent intent = new Intent(getActivity(), DownloadAudio.class);
+
         startActivity(intent);
         getActivity().finish();
 

@@ -2,6 +2,7 @@ package com.vers1.tfila;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.AssetFileDescriptor;
 import android.media.MediaPlayer;
@@ -11,9 +12,12 @@ import android.os.Handler;
 import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.text.Html;
+import android.util.Log;
+import android.view.Gravity;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -22,8 +26,10 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.coordinatorlayout.widget.CoordinatorLayout;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -31,6 +37,10 @@ import java.util.Arrays;
 import java.util.List;
 
 import static java.lang.Character.isDigit;
+
+import com.google.android.material.snackbar.Snackbar;
+import com.vers1.tfila.Ashkenaz.AshkenazShachrit;
+import com.vers1.tfila.Enums.Noosach;
 
 import org.w3c.dom.Text;
 
@@ -47,6 +57,10 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     protected static List<TextView> text_views_list = new ArrayList<>();
     protected static List<TextView> text_views_list_titles_views = new ArrayList<>();
     protected static List<Integer> audio_id_list = new ArrayList<>();
+    protected static List<File> audio_file_list = new ArrayList<>();
+    protected static FileDownloader fileDownloader= FileDownloader.getInstance();
+
+
     protected static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
     protected String hazan = "ittai";
 
@@ -107,16 +121,35 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
     @RequiresApi(api = Build.VERSION_CODES.M)
     public void play(final View v){
+
+        if(!fileDownloader.checkIfDirectoryExists(this, OpeningMenu.current_noosach)){
+            Snackbar snackbar = Snackbar
+                    .make(this.getWindow().getDecorView(), "לא הורדו קבצי השמעה מתאימים", Snackbar.LENGTH_INDEFINITE)
+                    .setAction("להורדה לחץ כאן", new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            Log.i("Pressed", "!!!");
+                            Intent intent = new Intent(TfilaShared.this,
+                                    DownloadAudio.class);
+                            startActivity(intent);
+                        }
+                    });
+            View view = snackbar.getView();
+            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams)view.getLayoutParams();
+            params.gravity = Gravity.BOTTOM;
+            params.setMargins(0, 0, 0, 150);
+            view.setLayoutParams(params);
+            snackbar.show();
+        }
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
         vw = v;
         wakeLock.acquire();
 
         if (player == null) {
-            AssetFileDescriptor afd = audio_id_list2.get(current_audio_index);
             player = new MediaPlayer();
             try{
-                player.setDataSource(afd.getFileDescriptor(),afd.getStartOffset(),afd.getLength());
+                player.setDataSource(audio_file_list.get(current_audio_index).getPath());
                 player.prepare();
                 player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
 
@@ -140,6 +173,42 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
             sv.smoothScrollTo(0, (int) text_views_list.get(0).getY());
         }
     }
+
+//    @RequiresApi(api = Build.VERSION_CODES.M)
+//    public void play(final View v){
+//        tfilaApp app = (tfilaApp) getApplicationContext();
+//        final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+//        vw = v;
+//        wakeLock.acquire();
+//
+//        if (player == null) {
+//            AssetFileDescriptor afd = audio_id_list2.get(current_audio_index);
+//            player = new MediaPlayer();
+//            try{
+//                player.setDataSource(afd.getFileDescriptor(),afd.getStartOffset(),afd.getLength());
+//                player.prepare();
+//                player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
+//
+//                player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
+//                    @Override
+//                    public void onCompletion(MediaPlayer mp) {
+//                        try {
+//                            stopPlayer(v);
+//                        } catch (IOException e) {
+//                            e.printStackTrace();
+//                        }
+//                    }
+//                });
+//            }catch (Exception e){
+//                e.printStackTrace();
+//            }
+//        }
+//        player.start();
+//        if(current_audio_index==0){
+//            IDitemSelected = 1;
+//            sv.smoothScrollTo(0, (int) text_views_list.get(0).getY());
+//        }
+//    }
 
     public void pause(View v) {
         if (player != null) {
@@ -668,6 +737,13 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         } else {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         }
+    }
+
+
+    protected void addToFileList(Noosach noosach, String fileName){
+        audio_file_list.add(new File(fileDownloader.getAppSpecificStorageDir(this, fileDownloader.getHazan(noosach)),fileName + ".mp3" ));
+
+
     }
 
 
