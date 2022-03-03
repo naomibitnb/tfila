@@ -68,6 +68,9 @@ public class ControlSound extends ActivityAncester {
         findViewById(R.id.button3).setOnClickListener(v -> {
             speed = 0.75f;
         });
+        findViewById(R.id.button4).setOnClickListener(v -> {
+            speed = 3f;
+        });
         withSoundCheckbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {

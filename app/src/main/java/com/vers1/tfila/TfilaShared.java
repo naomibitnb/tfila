@@ -57,7 +57,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     protected tfilaApp app;
 
     PowerManager powerManager;
-    PowerManager.WakeLock wakeLock;
+//    PowerManager.WakeLock wakeLock;
 
 
     List<String> notJumpNames = Arrays.asList("חצי קדיש", "קדיש תתקבל", "קדיש", "תיבת טקסט חדשה");
@@ -85,7 +85,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         app = (tfilaApp) getApplication();
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
-        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
+//        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         text_views_title_list.clear();
         text_views_list_titles_views.clear();
@@ -110,7 +110,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
         vw = v;
-        wakeLock.acquire();
+//        wakeLock.acquire();
 
         if (player == null) {
             AssetFileDescriptor afd = audio_id_list2.get(current_audio_index);
@@ -143,7 +143,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
     public void pause(View v) {
         if (player != null) {
-            wakeLock.release();
+//            wakeLock.release();
             findViewById(R.id.Pause).setVisibility(View.GONE);
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
 //            findViewById(R.id.Play).setAlpha(0);
@@ -195,11 +195,15 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     @Override
     protected void onStop() {
         super.onStop();
-        if (player != null) {
-            player.release();
-            player = null;
-            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-        }
+
+        pause(vw);
+
+//        if (player != null) {
+////            player.release();
+//            player.pause();
+////            player = null;
+////            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
+//        }
     }
 
 
@@ -667,6 +671,15 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
             findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
         } else {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
+        }
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (player != null){
+            player.release();
+            player = null;
         }
     }
 
