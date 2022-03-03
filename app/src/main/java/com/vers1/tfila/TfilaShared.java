@@ -195,15 +195,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     @Override
     protected void onStop() {
         super.onStop();
-
         pause(vw);
-
-//        if (player != null) {
-////            player.release();
-//            player.pause();
-////            player = null;
-////            Toast.makeText(this, "MediaPlayer released", Toast.LENGTH_SHORT).show();
-//        }
     }
 
 
