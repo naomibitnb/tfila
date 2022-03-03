@@ -3,6 +3,7 @@ package com.vers1.tfila;
 import android.content.Context;
 import android.os.Environment;
 import android.util.Log;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -11,9 +12,12 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.firebase.FirebaseException;
 import com.google.firebase.storage.FileDownloadTask;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.ListResult;
+import com.google.firebase.storage.StorageException;
 import com.google.firebase.storage.StorageReference;
 import com.vers1.tfila.Enums.Noosach;
 
@@ -46,11 +50,10 @@ public class FileDownloader {
 
     public void downloadAshkenazAndSfard(Context context){
         File fileFolder = getAppSpecificStorageDir(context, getHazan(Noosach.ASHKENAZ));
-        ittaiRef.listAll().addOnCompleteListener(new OnCompleteListener<ListResult>() {
+        ittaiRef.listAll().addOnSuccessListener(new OnSuccessListener<ListResult>() {
             @Override
-            public void onComplete(@NonNull Task<ListResult> task) {
-
-                for(StorageReference ref: task.getResult().getItems()){
+            public void onSuccess(ListResult listResult) {
+                for(StorageReference ref: listResult.getItems()){
                     File file = new File(fileFolder, ref.getName());
                     if(!file.exists()){
                         ref.getFile(file)
@@ -59,9 +62,20 @@ public class FileDownloader {
                     }else{
                         Log.i("EXISTS", ref.getName());
                     }
-
                 }
-                Log.i("FINISHED", "NOW");
+            }
+
+        })
+        .addOnFailureListener(new OnFailureListener() {
+            public void onFailure(@NonNull Exception e) {
+                StorageException error = (StorageException)e;
+                switch (error.getErrorCode()) {
+                    case StorageException.ERROR_QUOTA_EXCEEDED:
+                        //TODO: present message that quota passed and to try again tommorow.
+                        break;
+                    default:
+                        //TODO: present message that error occured, maybe check internet connection
+                }
             }
         });
     }
