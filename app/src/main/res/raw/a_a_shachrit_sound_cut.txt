@@ -103,8 +103,9 @@ a_shachrit_amida_25()
 
 a_shachrit_hol_hamoed_sukkot_netilat_lolav()
 ~הלל~
-a_shachrit_halel_half()
-a_shachrit_halel_shalem()
+a_shachrit_halel_half_part1()
+a_shachrit_halel_shalem_part1()
+a_shachrit_halel_half_part2()
 ~אבינו מלכנו~
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()

@@ -1061,23 +1061,20 @@ public class AshkenazShachrit extends TfilaText {
                     sound = true;
                 }
                 break;
-            case "a_shachrit_halel_half":
+            case "a_shachrit_halel_half_part1":
                 if (OpeningMenu.rosh_hodesh || OpeningMenu.special_day.equals(
                         "hol hamoed pessach") || OpeningMenu.special_day.equals("shvi shelpessach")) {
-                    fillText(R.raw.a_shachrit_halel_half, byteArrayOutputStream, ll);
+                    fillText(R.raw.a_shachrit_halel_half_part1, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_halel_half_part1_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_halel_half_part1_" + ".mp3"));
                     audio_index++;
                     sound = true;
-                    //audio_id_list.add(R.raw.a_shachrit_halel_half_part2_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_halel_half_part2_" + ".mp3"));
-                    audio_index++;
                 }
                 break;
-            case "a_shachrit_halel_shalem":
+            case "a_shachrit_halel_shalem_part1":
                 if (OpeningMenu.special_day.equals(
                         "yom hazmaut") || OpeningMenu.special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("leil haseder") || OpeningMenu.special_day.equals("shavoot") || OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshanaRaba") || OpeningMenu.special_day.equals("simhat tora") || OpeningMenu.special_day.equals("chanoka")) {
-                    fillText(R.raw.a_shachrit_halel_shalem, byteArrayOutputStream, ll);
+                    fillText(R.raw.a_shachrit_halel_shalem_part1, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_halel_shalem_part1_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_halel_shalem_part1_" + ".mp3"));
                     audio_index++;
@@ -1087,9 +1084,15 @@ public class AshkenazShachrit extends TfilaText {
                     audio_index++;
                 }
                 break;
-            case "a_shachrit_rosh_hodesh_avraham_zaken":
-                if (OpeningMenu.rosh_hodesh) {
-                    fillText(R.raw.a_shachrit_rosh_hodesh_avraham_zaken, byteArrayOutputStream, ll);
+            case "a_shachrit_halel_half_part2":
+                if ((OpeningMenu.rosh_hodesh || OpeningMenu.special_day.equals(
+                        "hol hamoed pessach") || OpeningMenu.special_day.equals("shvi shelpessach"))||(OpeningMenu.special_day.equals(
+                        "yom hazmaut") || OpeningMenu.special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("leil haseder") || OpeningMenu.special_day.equals("shavoot") || OpeningMenu.special_day.equals("hol hamoed sukkot") || OpeningMenu.special_day.equals("hoshanaRaba") || OpeningMenu.special_day.equals("simhat tora") || OpeningMenu.special_day.equals("chanoka"))) {
+                    fillText(R.raw.a_shachrit_halel_half_part2, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw.a_shachrit_halel_shalem_part1_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_halel_half_part2_" + ".mp3"));
+                    audio_index++;
+                    sound = true;
                 }
                 break;
             case "a_shachrit_tanit_chibor_avino_malkeno":

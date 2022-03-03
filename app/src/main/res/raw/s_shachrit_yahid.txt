@@ -132,8 +132,9 @@ s_amida_18()
 
 s_shachrit_hol_hamoed_sukkot_netilat_lolav()
 ~הלל~
-s_shachrit_halel_half()
-s_shachrit_halel_shalem()
+a_shachrit_halel_half_part1()
+a_shachrit_halel_shalem_part1()
+s_shachrit_halel_half_part2()
 ~הושענות~
 a_shachrit_sukkot_hoshanot()
 ~תחנון~

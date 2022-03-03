@@ -467,8 +467,9 @@ a_shachrit_ayt_besefer_haim()
 יִהְיוּ לְרָצון אִמְרֵי פִי וְהֶגְיון לִבִּי לְפָנֶיךָ. ה' צוּרִי וְגואֲלִי::
 
 a_shachrit_hol_hamoed_sukkot_netilat_lolav()
-a_shachrit_halel_half()
-a_shachrit_halel_shalem()
+a_shachrit_halel_half_part1()
+a_shachrit_halel_shalem_part1()
+a_shachrit_halel_half_part2()
 
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
