@@ -17,19 +17,21 @@ public class DownloadAudio extends ActivityAncester {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_download_audio);
-        tfilaApp tfilaApp = (tfilaApp) getApplication();
-        SharedPreferences sp = tfilaApp.info.sp;
 
         CheckBox ashkenaz_sfard_checkbox = findViewById(R.id.ashkenaz_sfard);
         CheckBox em_moroco_checkbox = findViewById(R.id.em_moroco);
 
+        if(savedInstanceState!= null){
+            ashkenaz_sfard_checkbox.setChecked(savedInstanceState.getBoolean("a_s_checked", false));
+            em_moroco_checkbox.setChecked(savedInstanceState.getBoolean("a_s_checked", false));
 
-
+        }
 
 
         findViewById(R.id.accept_button).setOnClickListener(v -> {
             FileDownloader fileDownloader = FileDownloader.getInstance();
             if(ashkenaz_sfard_checkbox.isChecked()){
+                // todo: add check that hasn't been already downloaded before release
                 fileDownloader.downloadAshkenazAndSfard(this);
             }
             if(em_moroco_checkbox.isChecked()){
