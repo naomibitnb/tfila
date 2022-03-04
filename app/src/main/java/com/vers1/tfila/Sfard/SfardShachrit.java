@@ -680,7 +680,9 @@ public class SfardShachrit extends TfilaText {
                 break;
             case "s_shachrit_halel_half_part2":
                 if (OpeningMenu.special_day.equals(
-                        "yom hazmaut")|| OpeningMenu.special_day.equals("yom yrushalem")|| OpeningMenu.special_day.equals("leil haseder")|| OpeningMenu.special_day.equals("shavoot")|| OpeningMenu.special_day.equals("hol hamoed sukkot")|| OpeningMenu.special_day.equals("hoshanaRaba")|| OpeningMenu.special_day.equals("simhat tora")|| OpeningMenu.special_day.equals("chanoka")) {
+                        "yom hazmaut")|| OpeningMenu.special_day.equals("yom yrushalem")|| OpeningMenu.special_day.equals("leil haseder")|| OpeningMenu.special_day.equals("shavoot")|| OpeningMenu.special_day.equals("hol hamoed sukkot")|| OpeningMenu.special_day.equals("hoshanaRaba")|| OpeningMenu.special_day.equals("simhat tora")|| OpeningMenu.special_day.equals("chanoka")
+                ||(OpeningMenu.rosh_hodesh|| OpeningMenu.special_day.equals(
+                    "hol hamoed pessach")|| OpeningMenu.special_day.equals("shvi shelpessach"))){
                     fillText(R.raw.s_shachrit_halel_half_part2, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shachrit_halel_half_part2_"+".mp3"));
                     audio_index++;
@@ -1580,6 +1582,14 @@ public class SfardShachrit extends TfilaText {
                             //audio_index++;
                             break;
                     }
+                if (OpeningMenu.rosh_hodesh) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_rosh_hodesh_barchi_nafshi_"+".mp3"));
+                    audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
                 break;
             case "s_shachrit_shir_shel_yom_no_mosaf":
                 if (OpeningMenu.special_day.equals("tisha b'av")||OpeningMenu.rosh_hodesh|| OpeningMenu.special_day.equals("hol " +
@@ -1646,16 +1656,7 @@ public class SfardShachrit extends TfilaText {
                         //audio_index++;
                         break;
                 }
-                break;
-            case "a_shachrit_rosh_hodesh_barchi_nafshi":
-                if (OpeningMenu.rosh_hodesh) {
-                    startRed(byteArrayOutputStream);
-                    fillText(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_rosh_hodesh_barchi_nafshi_"+".mp3"));
-                    audio_index++;
-                    stopRed(byteArrayOutputStream);
-                }
+
                 break;
             case "s_shachrit_ledavid_ori":
                 if (OpeningMenu.hebrew_month.equals("elul") || (OpeningMenu.hebrew_month.equals("tishrei") &&  OpeningMenu.hebrew_date<=21)) {
