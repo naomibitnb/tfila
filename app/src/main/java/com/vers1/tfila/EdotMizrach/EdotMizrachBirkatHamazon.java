@@ -24,8 +24,8 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_edot_mizrach_birkat_hamazon);
-
+        setContentView(R.layout.general_tfila_layout);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.tl);
         findViewById(R.id.sound_lauout).setVisibility(View.GONE);
         findViewById(R.id.Play).setVisibility(View.VISIBLE);
         findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
@@ -33,7 +33,6 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
 
         hazan = "ziv";
 
-        LinearLayout rl = (LinearLayout) findViewById(R.id.eb);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);

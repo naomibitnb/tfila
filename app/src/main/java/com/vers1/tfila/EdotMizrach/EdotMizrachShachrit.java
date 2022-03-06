@@ -23,13 +23,13 @@ public class EdotMizrachShachrit extends TfilaText {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_edot_mizrach_shachrit);
+        setContentView(R.layout.general_tfila_layout);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.tl);
 
         hazan = "ziv";
 
         setLayoutVisibilty();
 
-        LinearLayout rl = (LinearLayout) findViewById(R.id.es);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);

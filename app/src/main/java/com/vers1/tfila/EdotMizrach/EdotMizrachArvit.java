@@ -25,8 +25,8 @@ public class EdotMizrachArvit extends TfilaText {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_edot_mizrach_arvit);
-
+        setContentView(R.layout.general_tfila_layout);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.tl);
         setLayoutVisibilty();
 
         hazan = "ziv";
@@ -37,7 +37,6 @@ public class EdotMizrachArvit extends TfilaText {
         audio_id_list2 = new ArrayList<>();
 
         audio_index_jump_list = new ArrayList<>();
-        LinearLayout rl=(LinearLayout) findViewById(R.id.ea);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
