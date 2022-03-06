@@ -24,12 +24,11 @@ public class AshkenazArvitSound extends TfilaText {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_ashkenaz_arvit_sound);
-
+        setContentView(R.layout.general_tfila_layout);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.tl);
         setLayoutVisibilty();
 
         hazan = "ittai";
-        LinearLayout rl=(LinearLayout) findViewById(R.id.ashkenaz_arvit);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);

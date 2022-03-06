@@ -23,12 +23,12 @@ public class AshkenazShachrit extends TfilaText {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_ashakenaz_shachrit_sound);
+        setContentView(R.layout.general_tfila_layout);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.tl);
 
         setLayoutVisibilty();
         hazan = "ittai";
 
-        LinearLayout rl = (LinearLayout) findViewById(R.id.as);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
@@ -72,17 +72,6 @@ public class AshkenazShachrit extends TfilaText {
                 byteArrayOutputStream.reset();
                 ++IDitemSelected;
                 break;
-//            case "חזרת השץ":
-//            case "הלל":
-//            case "הפטרה":
-//            case "מגילת אסתר":
-//            case "חצי קדיש":
-//            case "קדיש תתקבל":
-//            case "קדיש":
-//            case "תיבת טקסט חדשה":
-//                TextCreating(byteArrayOutputStream.toString(), func, ll, AshkenazShachrit.this);
-//                byteArrayOutputStream.reset();
-//                break;
             case "a_shachrit_wich_maftir":
                 if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
                     fillText(R.raw.shachrit_pessach_kria_batora_maftir, byteArrayOutputStream, ll);

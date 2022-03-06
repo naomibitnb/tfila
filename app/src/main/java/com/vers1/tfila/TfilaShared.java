@@ -657,7 +657,6 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
     protected void setLayoutVisibilty(){
         if (ChooseMinyanYahid.sound) {
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
             findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
             findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);

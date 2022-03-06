@@ -26,21 +26,13 @@ public class AshkenazMinchaSound extends TfilaText {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_ashkenaz_mincha_sound);
-
-        if (ChooseMinyanYahid.sound) {
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-            findViewById(R.id.Play).setVisibility(View.VISIBLE);
-            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-            findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-        } else {
-            findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-        }
+        setContentView(R.layout.general_tfila_layout);
+        LinearLayout rl = (LinearLayout) findViewById(R.id.tl);
+        setLayoutVisibilty();
 
         hazan = "ittai";
 
         audio_index_jump_list = new ArrayList<>();
-        LinearLayout rl = (LinearLayout) findViewById(R.id.ashkenaz_mincha);
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         LinearLayout ll = new LinearLayout(this);
