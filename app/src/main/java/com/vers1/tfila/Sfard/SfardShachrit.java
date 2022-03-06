@@ -92,8 +92,8 @@ public class SfardShachrit extends TfilaText {
             case "s_talit_tfilin":
                 fillText(R.raw.s_talit_tfilin, byteArrayOutputStream, ll);
 //                //audio_id_list.add(R.raw.s_talit_tfilin_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_talit_tfilin_"+".mp3"));
-//                audio_index++;
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                audio_index++;
                 break;
             case "s_birkot_hashachar_piyootim":
                 fillText(R.raw.s_birkot_hashachar_piyootim, byteArrayOutputStream, ll);
@@ -420,14 +420,14 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "s_shacharit_psookey_dezimra_shabbat":
-                if ((OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
+                if ((OpeningMenu.special_day.equals("yom hazmaut")||OpeningMenu.special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
                     fillText(R.raw.s_shacharit_psookey_dezimra_shabbat, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "s_shacharit_psookey_dezimra_shabbat1":
-                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                if (OpeningMenu.special_day.equals("yom hazmaut")||OpeningMenu.special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
                     fillText(R.raw.s_shacharit_psookey_dezimra_shabbat1, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shacharit_psookey_dezimra_shabbat1_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shacharit_psookey_dezimra_shabbat1_"+".mp3"));
@@ -435,7 +435,7 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "s_shacharit_psookey_dezimra_shabbat2":
-                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                if ((OpeningMenu.special_day.equals("yom hazmaut")||OpeningMenu.special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
                     fillText(R.raw.s_shacharit_psookey_dezimra_shabbat2, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shacharit_psookey_dezimra_shabbat2_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shacharit_psookey_dezimra_shabbat2_"+".mp3"));
@@ -443,7 +443,7 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "s_shacharit_psookey_dezimra_shabbat3":
-                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                if ((OpeningMenu.special_day.equals("yom hazmaut")||OpeningMenu.special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
                     fillText(R.raw.s_shacharit_psookey_dezimra_shabbat3, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shacharit_psookey_dezimra_shabbat3_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shacharit_psookey_dezimra_shabbat3_"+".mp3"));
@@ -451,7 +451,7 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "s_shacharit_psookey_dezimra_shabbat4":
-                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                if ((OpeningMenu.special_day.equals("yom hazmaut")||OpeningMenu.special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
                     fillText(R.raw.s_shacharit_psookey_dezimra_shabbat4, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shacharit_psookey_dezimra_shabbat4_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shacharit_psookey_dezimra_shabbat4_"+".mp3"));
@@ -459,7 +459,7 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "s_shacharit_psookey_dezimra_shabbat5":
-                if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba")) {
+                if ((OpeningMenu.special_day.equals("yom hazmaut")||OpeningMenu.special_day.equals("yom yerushalem") || OpeningMenu.special_day.equals("hoshanaRaba"))) {
                     fillText(R.raw.s_shacharit_psookey_dezimra_shabbat5, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shacharit_psookey_dezimra_shabbat5_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shacharit_psookey_dezimra_shabbat5_"+".mp3"));

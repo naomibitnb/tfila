@@ -43,10 +43,7 @@ m_birkat_minim()
 m_amida_1()
 e_mincha_birkat_yerushalaim_ragil()
 e_mincha_birkat_yerushalaim_tisha_beav()
-
 m_amida_2()
-
-
 e_shachrit_tanit_chibor_aneno()
 e_amida_9()
 

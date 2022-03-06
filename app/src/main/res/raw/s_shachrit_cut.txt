@@ -30,9 +30,9 @@ s_shachrit_derabanan_kadish_ragil()
 </t0>
 
 s_shacharit_psookey_dezimra_1()
-<t0>
-בהו"ר אומרים כאן למנצח וכו' השמים מספרים וכו'
-</t0>
+s_shacharit_psookey_dezimra_shabbat()
+s_shacharit_psookey_dezimra_lamnatseach_binginot()
+
 
 s_shacharit_psookey_dezimra_2()
 
@@ -84,7 +84,6 @@ a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 
 s_amida_7()
-a_arvit_atachonantano_mochei_shabat_yomtov()
 s_amida_8()
 
 
@@ -104,7 +103,6 @@ s_amida_11()
 
 s_amida_12()
 
-a_mincha_tanit_chibor_aneno()
 s_amida_13()
 
 s_shachrit_rosh_hodesh_yale_veyavo()
@@ -164,7 +162,6 @@ s_amida_6()
 a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 s_amida_7()
-a_arvit_atachonantano_mochei_shabat_yomtov()
 s_amida_8()
 s_shachrit_tanit_chibor_aneno_shliachchibor()
 s_amida_9()
@@ -278,6 +275,8 @@ s_shachrit_hol_hamoed_sukkot_mosaf()
 s_shachrit_end_mizmorim()
 
 s_shachrit_shir_shel_yom_no_mosaf()
+
+a_shachrit_ledavid_ori()
 
 s_shacharit_end_3()
 

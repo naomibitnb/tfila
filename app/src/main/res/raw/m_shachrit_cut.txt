@@ -246,7 +246,6 @@ e_shachrit_kria_batora()
 e_yehi_chasdecha()
 e_ashrey()
 a_shachrit_lamenacheach_yancha()
-
 megilat_ester()
 e_shachrit_ba_lezion_no_tisha_beav()
 
@@ -258,12 +257,6 @@ e_shachrit_hachzarat_sefer_tora_no_mosaf()
 e_shachrit_tfila_ledavid()
 ?
 m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_sukkot_erev_rosh_hashana_erev_yom_kippur_5tzumot()
-
-
-<t0>
-מכאן להכניס תנאים לקוד עוד לא הכנסתי כי שבת!!!
-</t0>
-
 
 
 
@@ -285,6 +278,12 @@ m_shachrit_rosh_hodesh_mosaf()
 m_shachrit_hol_hamoed_pessach_mosaf()
 m_shachrit_hol_hamoed_sukkot_mosaf()
 e_shachrit_kadish_yehe_shlama()
+
+<t0>
+maybe before or after kadish, maybe add a kadish
+</t0>
+e_shachrit_mizmor_achrei_mosaf_hol_hamoed_pessach()
+
 
 e_end_5()
 ?

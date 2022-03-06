@@ -8,6 +8,8 @@ s_mincha_tanit_chibor_kria_batora()
 <t4>
 תפילת העמידה:?
 </t4>
+s_amida_1()
+
 s_amida_2()
 a_shachrit_ayt_zochreno()
 s_amida_3()
@@ -58,6 +60,7 @@ s_amida_18()
 <t4>
 חזרת השץ:?
 </t4>
+s_amida_1()
 s_amida_2()
 a_shachrit_ayt_zochreno()
 s_amida_3()

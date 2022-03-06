@@ -234,6 +234,8 @@ a_shachrit_derabanan_kadish_ragil()
 a_shachrit_ayt_yatom_kadish()
 a_shachrit_yatom_kadish_ragil()
 
+
+
 a_shachrit_barooch_sheamar_3()
 a_shachrit_hodu()
 a_shachrit_shabat_psokei_dezimra()
@@ -241,9 +243,9 @@ a_shachrit_shabat_psokei_dezimra()
 a_shachrit_mizmor_letoda()
 a_shachrit_yehi_cvod_4()
 a_ashrey()
-?
+
 a_haleluyah1()
-?
+
 a_haleluyah2()
 a_barooch_veyivarech_david()
 a_shirat_hayam()

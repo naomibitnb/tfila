@@ -120,7 +120,7 @@ public class MarocoArvit extends TfilaText {
                 if (!OpeningMenu.day_of_week.equals("saturday")) {
                     fillText(R.raw.m_arvit_mizmorim_no_mochash, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.m_arvit_mizmorim_no_mochash_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_mizmorim_no_mochash_"+".mp3"));
                     audio_index++;
                 }
                 break;
@@ -529,6 +529,12 @@ public class MarocoArvit extends TfilaText {
                 fillText(R.raw.e_amida_7, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.e_amida_7_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_amida_7_"+".mp3"));
+                audio_index++;
+                break;
+            case "e_mincha_birkat_yerushalaim_ragil":
+                fillText(R.raw.e_mincha_birkat_yerushalaim_ragil, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw.m_amida_1_);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_mincha_birkat_yerushalaim_ragil_"+".mp3"));
                 audio_index++;
                 break;
             case "m_amida_1":

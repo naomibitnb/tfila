@@ -28,7 +28,6 @@ e_shachrit_horef_birkat_hashanim()
 
 e_amida_7()
 
-
 e_shachrit_ayt_hashiva()
 e_shachrit_ragil_hashiva()
 m_birkat_minim()

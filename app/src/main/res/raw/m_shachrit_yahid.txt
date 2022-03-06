@@ -136,9 +136,7 @@ e_shachrit_tfila_ledavid()
 ~שיר של יום~
 m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_sukkot_erev_rosh_hashana_erev_yom_kippur_5tzumot()
 
-<t0>
-מכאן להכניס תנאים לקוד עוד לא הכנסתי כי שבת!!!
-</t0>
+
 ~מזמורים לימים מיוחדים~
 m_shachrit_mizmor_erev_rosh_hashana()
 m_shachrit_mizmor_erev_yom_kippur()
