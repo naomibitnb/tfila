@@ -61,8 +61,6 @@ a_shachrit_regular_ata_kadosh()
 
 a_shachrit_amida_14()
 
-a_arvit_atachonantano_mochei_shabat_yomtov()
-
 a_shachrit_amida_15()
 
 a_shachrit_amida_16()
@@ -78,7 +76,6 @@ a_shachrit_amida_18()
 
 a_shachrit_amida_19()
 
-a_mincha_tanit_chibor_aneno()
 a_shachrit_amida_20()
 
 a_shachrit_rosh_hodesh_yale_veyavo()
@@ -131,7 +128,7 @@ a_shachrit_hol_hamoed_pessach_mosaf_yahid()
 a_shachrit_hol_hamoed_succot_mosaf_yahid()
 a_shachrit_sukkot_hoshanot()
 
-~עלינו לשבת~
+~עלינו לשבח~
 a_shachrit_sound_30()
 ~שיר של יום~
 a_shachrit_shir_shel_yom()

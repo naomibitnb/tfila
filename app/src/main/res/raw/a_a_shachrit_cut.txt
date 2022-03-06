@@ -375,7 +375,6 @@ a_shachrit_ayt_ata_kadosh()
 a_shachrit_regular_ata_kadosh()
 
 a_shachrit_amida_14()
-a_arvit_atachonantano_mochei_shabat_yomtov()
 a_shachrit_amida_15()
 
 הֲשִׁיבֵנוּ אָבִינוּ לְתורָתֶךָ. וְקָרְבֵנוּ מַלְכֵּנוּ לַעֲבודָתֶךָ וְהַחֲזִירֵנוּ בִּתְשׁוּבָה

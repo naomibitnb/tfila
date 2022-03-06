@@ -110,10 +110,6 @@ public class AshkenazArvitSound extends TfilaText {
                 break;
             case "a_arvit_kriat_shma_1_minyan":
                 fillText(R.raw.a_arvit_kriat_shma_1_minyan, byteArrayOutputStream, ll);
-                this.audio_index++;
-                //audio_id_list.add(R.raw.a_arvit_kriat_shma_1_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_arvit_kriat_shma_1_"+".mp3"));
-
                 break;
             case "a_shachrit_hechi_kadish_no_ayt":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") &&

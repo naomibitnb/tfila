@@ -140,8 +140,7 @@ a_shachrit_amida_18()
 
 
 a_mincha_amida_18_1()
-<t0>need to add sound for sub 18s </t0>
-<t0>ittai up to here</t0>
+
 a_shachrit_birkat_yerushalaim_ragil()
 a_shachrit_birkat_yerushalaim_tisha_beav()
 
@@ -176,7 +175,7 @@ a_shachrit_ayt_besefer_haim()
 a_shachrit_ayt_avino_malkeno()
 a_shachrit_tanit_chibor_avino_malkeno()
 
-a_mincha_tahanoon()
+a_shachrit_tachanoon_no_sheni_hamishi_yahid()
 
 a_shachrit_titkabal_kadish_ragil()
 a_shachrit_ayt_titkabal_kadish()
