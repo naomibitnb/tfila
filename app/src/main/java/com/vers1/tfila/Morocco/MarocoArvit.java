@@ -42,7 +42,7 @@ public class MarocoArvit extends TfilaText {
         } else {
             this.fillText(R.raw.m_arvit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
-                //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                initNextPrevCallbacks();
                 findViewById(R.id.Play).setOnClickListener(v -> {
                     findViewById(R.id.Play).setVisibility(View.GONE);
                     findViewById(R.id.Pause).setVisibility(View.VISIBLE);

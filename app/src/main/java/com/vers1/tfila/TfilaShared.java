@@ -11,9 +11,11 @@ import android.os.Handler;
 import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.text.Html;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -22,6 +24,8 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.Observer;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -42,7 +46,9 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     public MediaPlayer player;
     View vw;
     protected ScrollView sv;
-    int current_audio_index = 0;
+//    int current_audio_index = 0;
+    private MutableLiveData<Integer> current_audio_index_live_data;
+
     protected static List<String> text_views_title_list = new ArrayList<>();
     protected static List<TextView> text_views_list = new ArrayList<>();
     protected static List<TextView> text_views_list_titles_views = new ArrayList<>();
@@ -112,19 +118,32 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         vw = v;
 //        wakeLock.acquire();
 
+        initPlayer();
+        player.start();
+        findViewById(R.id.Play).setVisibility(View.GONE);
+        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+
+
+        if(getCurrent_audio_index_live_data().getValue()==0){
+            IDitemSelected = 1;
+            sv.smoothScrollTo(0, (int) text_views_list.get(0).getY());
+        }
+    }
+
+    private void initPlayer(){
         if (player == null) {
-            AssetFileDescriptor afd = audio_id_list2.get(current_audio_index);
+            AssetFileDescriptor afd = audio_id_list2.get(getCurrent_audio_index_live_data().getValue());
             player = new MediaPlayer();
             try{
                 player.setDataSource(afd.getFileDescriptor(),afd.getStartOffset(),afd.getLength());
                 player.prepare();
-                player.setPlaybackParams(player.getPlaybackParams().setSpeed(sp.getFloat("speed", 1.0f)));
+                player.setPlaybackParams(player.getPlaybackParams().setSpeed(app.info.sp.getFloat("speed", 1.0f)));
 
                 player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
                     @Override
                     public void onCompletion(MediaPlayer mp) {
                         try {
-                            stopPlayer(v);
+                            stopPlayer(vw);
                         } catch (IOException e) {
                             e.printStackTrace();
                         }
@@ -133,11 +152,6 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
             }catch (Exception e){
                 e.printStackTrace();
             }
-        }
-        player.start();
-        if(current_audio_index==0){
-            IDitemSelected = 1;
-            sv.smoothScrollTo(0, (int) text_views_list.get(0).getY());
         }
     }
 
@@ -157,7 +171,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     }
 
     public void stop(View v) {
-        current_audio_index = 0;
+        getCurrent_audio_index_live_data().setValue(0);
         if (player != null) {
             if(player.isPlaying()){
                 pause(v);
@@ -173,9 +187,10 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         if (player != null) {
             player.release();
             player = null;
-            if (current_audio_index+1 < (audio_id_list2.size()-1))//to check
+
+            if (getCurrent_audio_index_live_data().getValue()!= null && getCurrent_audio_index_live_data().getValue()+1 < (audio_id_list2.size()-1))//to check
             {
-                current_audio_index++;
+                getCurrent_audio_index_live_data().setValue(getCurrent_audio_index_live_data().getValue()+1);;
                 while(text_views_list.get(IDitemSelected).getText().length()==0){
                     ++IDitemSelected;
                 }
@@ -184,13 +199,66 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
 
             } else {
-                current_audio_index = 0;
+                getCurrent_audio_index_live_data().setValue(0);
                 IDitemSelected= 0;
                 findViewById(R.id.Pause).setVisibility(View.GONE);
                 findViewById(R.id.Play).setVisibility(View.VISIBLE);
             }
         }
     }
+
+    private void next(View v){
+        Log.i("PRESSED", "NEXT");
+        if(player==null) initPlayer();
+        if(getCurrent_audio_index_live_data()== null ) return;
+        if (+1 < (audio_id_list2.size()-1)){
+            player.release();
+            player = null;
+            if(getCurrent_audio_index_live_data().getValue()==0){
+                IDitemSelected = 1;
+                sv.smoothScrollTo(0, (int) text_views_list.get(0).getY());
+            }
+            getCurrent_audio_index_live_data().setValue(getCurrent_audio_index_live_data().getValue()+1);
+                while(text_views_list.get(IDitemSelected).getText().length()==0){
+                    ++IDitemSelected;
+                }
+                sv.smoothScrollTo(0, (int) text_views_list.get(++IDitemSelected).getY());
+                play(v);
+
+
+        }
+    }
+
+    private void previous(View v){
+        Log.i("PRESSED", "prev");
+//        if(player==null) initPlayer();
+
+        if (getCurrent_audio_index_live_data().getValue()-1 >=0){
+            player.release();
+            player = null;
+                getCurrent_audio_index_live_data().setValue(getCurrent_audio_index_live_data().getValue()-1);
+                while(text_views_list.get(IDitemSelected).getText().length()==0){
+                    --IDitemSelected;
+                }
+                sv.smoothScrollTo(0, (int) text_views_list.get(--IDitemSelected).getY());
+                play(v);
+
+
+        }
+    }
+
+    protected void initNextPrevCallbacks(){
+        Button nextButton =findViewById(R.id.next);
+        Button prevButton = findViewById(R.id.previous);
+
+        nextButton.setEnabled(getCurrent_audio_index_live_data().getValue() + 1 != (audio_id_list2.size() - 2));
+        prevButton.setEnabled(getCurrent_audio_index_live_data().getValue() != 0);
+        nextButton.setOnClickListener(v -> next(vw));
+        prevButton.setOnClickListener(v -> previous(vw));
+        initLiveDataListener();
+    }
+
+
 
     @Override
     protected void onStop() {
@@ -658,7 +726,9 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     protected void setLayoutVisibilty(){
         if (ChooseMinyanYahid.sound) {
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
-            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+//            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
+            findViewById(R.id.next).setVisibility(View.VISIBLE);
+            findViewById(R.id.previous).setVisibility(View.VISIBLE);
             findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
         } else {
             findViewById(R.id.sound_lauout).setVisibility(View.GONE);
@@ -675,9 +745,26 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     }
 
 
+    protected MutableLiveData<Integer> getCurrent_audio_index_live_data() {
+        if (current_audio_index_live_data == null) {
+            current_audio_index_live_data = new MutableLiveData<Integer>();
+            current_audio_index_live_data.setValue(0);
+        }
+        return current_audio_index_live_data;
+    }
+
+    private void initLiveDataListener(){
+        final Observer<Integer> nameObserver = new Observer<Integer>() {
+            @Override
+            public void onChanged(@Nullable final Integer newValue) {
+                findViewById(R.id.next).setEnabled(newValue != (audio_id_list2.size() - 2));
+                findViewById(R.id.previous).setEnabled(newValue != 0);
+            }
+        };
+
+        // Observe the LiveData, passing in this activity as the LifecycleOwner and the observer.
+        getCurrent_audio_index_live_data().observe(this, nameObserver);
+    }
 }
-
-
-
 
 

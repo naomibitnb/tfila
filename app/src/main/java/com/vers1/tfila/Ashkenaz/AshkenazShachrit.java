@@ -42,7 +42,7 @@ public class AshkenazShachrit extends TfilaText {
         } else {
             this.fillText(R.raw.a_a_shachrit_sound_cut, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
-                //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                initNextPrevCallbacks();
                 try {
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
                 } catch (IOException e) {

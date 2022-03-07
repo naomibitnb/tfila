@@ -44,7 +44,7 @@ public class SfardMincha extends TfilaText {
             this.fillText(R.raw.s_mincha_yahid, byteArrayOutputStream, ll);
 
             if (ChooseMinyanYahid.sound) {
-                //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                initNextPrevCallbacks();
                 try {
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                 } catch (IOException e) {
@@ -58,6 +58,7 @@ public class SfardMincha extends TfilaText {
                         play(v);
                     }
                 });
+
             }
 
         }

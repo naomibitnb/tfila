@@ -45,7 +45,7 @@ public class EdotMizrachMincha extends TfilaText {
         } else {
             this.fillText(R.raw.e_mincha_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
-                //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                initNextPrevCallbacks();
                 try {
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                 } catch (IOException e) {

@@ -103,7 +103,7 @@ public abstract class TfilaText extends TfilaShared {
 //            }
             IDitemSelected = text_views_list.indexOf(text_views_list_titles_views.get(id));
             if(ChooseMinyanYahid.sound){
-                current_audio_index = audio_index_jump_list.get(id);
+                getCurrent_audio_index_live_data().setValue(audio_index_jump_list.get(id));
             }
         }
         return super.onOptionsItemSelected(item);

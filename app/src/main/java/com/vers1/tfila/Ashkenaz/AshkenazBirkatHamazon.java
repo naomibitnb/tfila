@@ -52,7 +52,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
 
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.a_birkat_hamazon, byteArrayOutputStream, ll);
-        //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+        initNextPrevCallbacks();
         try {
             audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
         } catch (IOException e) {

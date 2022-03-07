@@ -3,6 +3,15 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/ic_baseline_skip_next_24.xml" value="0.24895833333333334" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/ic_baseline_skip_previous_24.xml" value="0.24895833333333334" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/ic_hazan.xml" value="0.24895833333333334" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/ic_hazan_black.xml" value="0.24895833333333334" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/ic_icon.xml" value="0.24895833333333334" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/next.xml" value="0.24895833333333334" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/pause.xml" value="0.18072916666666666" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/play.xml" value="0.18072916666666666" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/stop.xml" value="0.24895833333333334" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/about.xml" value="0.1816123188405797" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_ashakenaz_shachrit_sound.xml" value="0.11865942028985507" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_ashkenaz_men_shalosh.xml" value="0.23143115942028986" />

@@ -43,7 +43,7 @@ public class EdotMizrachShachrit extends TfilaText {
         } else {
             this.fillText(R.raw.e_shacharit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
-                //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+                initNextPrevCallbacks();
                 findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
                     @RequiresApi(api = Build.VERSION_CODES.M)
                     public void onClick(View v) {

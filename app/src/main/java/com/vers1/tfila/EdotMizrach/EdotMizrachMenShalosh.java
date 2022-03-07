@@ -37,6 +37,7 @@ public class EdotMizrachMenShalosh extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        initNextPrevCallbacks();
         this.fillText(R.raw.e_men_shalosh, byteArrayOutputStream, ll);
         try {
             audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));

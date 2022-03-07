@@ -45,6 +45,7 @@ public class AshkenazMenShalosh extends TfilaText {
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.a_men_shalosh, byteArrayOutputStream, ll);
+        initNextPrevCallbacks();
         try {
             audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
         } catch (IOException e) {

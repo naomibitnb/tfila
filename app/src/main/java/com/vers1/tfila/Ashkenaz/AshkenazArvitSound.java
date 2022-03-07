@@ -43,7 +43,7 @@ public class AshkenazArvitSound extends TfilaText {
         }
         else{
             this.fillText(R.raw.a_arvit_sound_cut, byteArrayOutputStream, ll);
-            //audio_id_list.add(R.raw.a_shachrit_birkot_hashaher_);
+            initNextPrevCallbacks();
             try {
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                 } catch (IOException e) {
