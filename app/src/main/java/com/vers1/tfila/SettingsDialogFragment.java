@@ -5,11 +5,13 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -41,8 +43,14 @@ public class SettingsDialogFragment extends DialogFragment {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
         LayoutInflater inflater = requireActivity().getLayoutInflater();
         dialogView = inflater.inflate(R.layout.dialog_settings, null);
+        TextView title = new TextView(getContext());
+        title.setText(R.string.setting_only);
+        title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        title.setTextSize(22);
+        title.setTextColor(getResources().getColor(R.color.colorAccent));
         builder.setView(dialogView)
-                .setPositiveButton(R.string.accept, new DialogInterface.OnClickListener() {
+                .setCustomTitle(title)
+                .setPositiveButton(R.string.accept_and_save, new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         SharedPreferences.Editor editor = sp.edit();

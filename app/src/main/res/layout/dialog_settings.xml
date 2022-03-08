@@ -22,7 +22,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
 
-        app:layout_constraintGuide_percent="0.5" />
+        app:layout_constraintGuide_percent="0.6" />
 
     <TextView
         android:id="@+id/textView13"
@@ -44,6 +44,9 @@
         android:text="@string/plus"
         android:minHeight="0dp"
         android:minWidth="0dp"
+        android:textSize="30sp"
+        android:textColor="@color/colorAccent"
+        android:backgroundTint="@color/cardview_light_background"
         app:layout_constraintBottom_toBottomOf="@+id/textView12"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/textView12"
@@ -56,6 +59,9 @@
         android:text="@string/minus"
         android:minHeight="0dp"
         android:minWidth="0dp"
+        android:textSize="30sp"
+        android:textColor="@color/colorAccent"
+        android:backgroundTint="@color/cardview_light_background"
         app:layout_constraintBottom_toBottomOf="@+id/textView12"
         app:layout_constraintEnd_toStartOf="@+id/textView12"
         app:layout_constraintStart_toStartOf="parent"
@@ -68,6 +74,9 @@
         android:text="@string/plus"
         android:minHeight="0dp"
         android:minWidth="0dp"
+        android:textSize="30sp"
+        android:textColor="@color/colorAccent"
+        android:backgroundTint="@color/cardview_light_background"
         app:layout_constraintBottom_toBottomOf="@+id/textView13"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/textView13"
@@ -80,6 +89,9 @@
         android:text="@string/minus"
         android:minHeight="0dp"
         android:minWidth="0dp"
+        android:textSize="30sp"
+        android:textColor="@color/colorAccent"
+        android:backgroundTint="@color/cardview_light_background"
         app:layout_constraintBottom_toBottomOf="@+id/textView13"
         app:layout_constraintEnd_toStartOf="@+id/textView13"
         app:layout_constraintStart_toStartOf="parent"
