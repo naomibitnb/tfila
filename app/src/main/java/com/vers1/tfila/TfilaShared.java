@@ -15,6 +15,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
+import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -58,6 +59,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     protected static List<Integer> audio_id_list = new ArrayList<>();
     protected static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
     protected String hazan = "ittai";
+    protected LinearLayout rl;
 
     protected int IDitemSelected;
 
@@ -91,10 +93,10 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-//        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         showActionBar();
-//        getSupportActionBar().setDisplayShowHomeEnabled(true);
-//        getSupportActionBar().setIcon(R.drawable.ic_hazan_black);
+        setContentView(R.layout.general_tfila_layout);
+        rl = findViewById(R.id.tl);
+        setLayoutVisibilty();
         app = (tfilaApp) getApplication();
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
 //        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");

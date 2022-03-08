@@ -30,7 +30,7 @@ public class SplashScreen extends Activity {
         setContentView(R.layout.activity_splash_screen);
         app = (tfilaApp) getApplication();
 
-        new CountDownTimer(3000, 1000) {
+        new CountDownTimer(1000, 1000) {
 
             @Override
             public void onTick(long millisUntilFinished) {

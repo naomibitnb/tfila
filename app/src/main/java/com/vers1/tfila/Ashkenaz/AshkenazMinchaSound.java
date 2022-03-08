@@ -2,12 +2,16 @@
 package com.vers1.tfila.Ashkenaz;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.AttributeSet;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
 import com.vers1.tfila.ChooseMinyanYahid;
@@ -26,9 +30,6 @@ public class AshkenazMinchaSound extends TfilaText {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.general_tfila_layout);
-        LinearLayout rl = (LinearLayout) findViewById(R.id.tl);
-        setLayoutVisibilty();
 
         hazan = "ittai";
 
@@ -60,12 +61,21 @@ public class AshkenazMinchaSound extends TfilaText {
                     findViewById(R.id.Play).setVisibility(View.GONE);
                     findViewById(R.id.Pause).setVisibility(View.VISIBLE);
                     play(v);
+                    text_views_list.get(text_views_list.size()-1).addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                        @Override
+                        public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                            double scrollViewHeight = oldBottom - sv.getHeight();
+                            double getScrollY = sv.getScrollY();
+                            double scrollPosition = (getScrollY / scrollViewHeight);
 
+                            double newSVHeigth = bottom - sv.getHeight();
+
+                            sv.smoothScrollTo(0, (int) (scrollPosition*newSVHeigth));
+                        }
+                    });
                 }
             });
         }
-
-
     }
 
     public void cases_switch(String func, ByteArrayOutputStream byteArrayOutputStream,

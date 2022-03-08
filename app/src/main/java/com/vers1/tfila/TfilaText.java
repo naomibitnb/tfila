@@ -55,6 +55,18 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
         findViewById(R.id.settings).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                text_views_list.get(text_views_list.size()-1).addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+                    @Override
+                    public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
+                        double scrollViewHeight = oldBottom - sv.getHeight();
+                        double getScrollY = sv.getScrollY();
+                        double scrollPosition = (getScrollY / scrollViewHeight);
+
+                        double newSVHeigth = bottom - sv.getHeight();
+
+                        sv.smoothScrollTo(0,(int) (scrollPosition*newSVHeigth));
+                    }
+                });
                 DialogFragment newFragment = new SettingsDialogFragment();
                 newFragment.show(getSupportFragmentManager(), "SettingsDialog");
             }
@@ -183,9 +195,9 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
     }
     @Override
     public void onDialogPlusTextClick(DialogFragment dialog){
-        double scrollViewHeight = sv.getChildAt(0).getBottom() - sv.getHeight();
-        double getScrollY = sv.getScrollY();
-        double scrollPosition = (getScrollY / scrollViewHeight) * 100d;
+//        double scrollViewHeight = sv.getChildAt(0).getBottom() - sv.getHeight();
+//        double getScrollY = sv.getScrollY();
+//        double scrollPosition = (getScrollY / scrollViewHeight) * 100d;
 
         int textSize = ++((SettingsDialogFragment) dialog).currentTextSize;
         if(textSize > 100) --((SettingsDialogFragment) dialog).currentTextSize;
@@ -193,15 +205,15 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
             TextView tv = (TextView) ll.getChildAt(i);
             tv.setTextSize(textSize);
         }
-        double newSVHeigth = sv.getChildAt(0).getBottom() - sv.getHeight();
+//        double newSVHeigth = sv.getChildAt(0).getBottom() - sv.getHeight();
 
-        sv.smoothScrollTo(0, (int) ((int) scrollPosition*newSVHeigth));
+//        sv.smoothScrollTo(0, (int) ((int) scrollPosition*newSVHeigth));
     }
     @Override
     public void onDialogMinusTextClick(DialogFragment dialog){
-        double scrollViewHeight = sv.getChildAt(0).getBottom() - sv.getHeight();
-        double getScrollY = sv.getScrollY();
-        double scrollPosition = (getScrollY / scrollViewHeight) * 100d;
+//        double scrollViewHeight = sv.getChildAt(0).getBottom() - sv.getHeight();
+//        double getScrollY = sv.getScrollY();
+//        double scrollPosition = (getScrollY / scrollViewHeight) * 100d;
         int textSize = --((SettingsDialogFragment) dialog).currentTextSize;
         if(textSize <5) ++((SettingsDialogFragment) dialog).currentTextSize;
 
@@ -209,9 +221,9 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
             TextView tv = (TextView) ll.getChildAt(i);
             tv.setTextSize(textSize);
         }
-        double newSVHeigth = sv.getChildAt(0).getBottom() - sv.getHeight();
+//        double newSVHeigth = sv.getChildAt(0).getBottom() - sv.getHeight();
 
-        sv.smoothScrollTo(0, (int) ((int) scrollPosition*newSVHeigth));
+//        sv.smoothScrollTo(0, (int) ((int) scrollPosition*newSVHeigth));
 
     }
 

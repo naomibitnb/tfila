@@ -23,9 +23,7 @@ public class SfardMincha extends TfilaText {
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.general_tfila_layout);
-        LinearLayout rl = (LinearLayout) findViewById(R.id.tl);
-        setLayoutVisibilty();
+
 
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
