@@ -24,6 +24,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.core.text.HtmlCompat;
+import androidx.fragment.app.DialogFragment;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -34,9 +35,31 @@ import java.util.List;
 import static java.lang.Character.isDigit;
 
 
-public abstract class TfilaText extends TfilaShared {
+public abstract class TfilaText extends TfilaShared  implements SettingsDialogFragment.SettingsDialogListener{
 
     private Handler mHandler = new Handler();
+
+
+    @Override
+    protected void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        findViewById(R.id.MainMenubutton).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(TfilaText.this,
+                        OpeningMenu.class);
+                startActivity(intent);
+                finish();
+            }
+        });
+        findViewById(R.id.settings).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                DialogFragment newFragment = new SettingsDialogFragment();
+                newFragment.show(getSupportFragmentManager(), "SettingsDialog");
+            }
+        });
+    }
 
     @SuppressLint("RestrictedApi")
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -61,8 +84,9 @@ public abstract class TfilaText extends TfilaShared {
             MenuBuilder m = (MenuBuilder) menu;
             m.setOptionalIconsVisible(true);
         }
-        MenuInflater inflater = getMenuInflater();
-        inflater.inflate(R.menu.app_bar_menu, menu);
+//        MenuInflater inflater = getMenuInflater();
+//        inflater.inflate(R.layout.action_bar_tfila, menu);
+
         return true;
     }
 
@@ -137,6 +161,60 @@ public abstract class TfilaText extends TfilaShared {
                 return super.onContextItemSelected(item);
         }
     }
+
+
+    public void showSettingsDialog(){
+        DialogFragment dialog = new SettingsDialogFragment();
+        dialog.show(getSupportFragmentManager(), "SettingsDialog");
+    }
+
+    @Override
+    public void onDialogPlusAudioClick(DialogFragment dialog){
+        if(((SettingsDialogFragment) dialog).currentSoundSpeed <= 3.f)((SettingsDialogFragment) dialog).currentSoundSpeed += 0.1f;
+
+        player.setPlaybackParams(player.getPlaybackParams().setSpeed(((SettingsDialogFragment) dialog).currentSoundSpeed));
+
+    }
+    @Override
+    public void onDialogMinusAudioClick(DialogFragment dialog){
+        if(((SettingsDialogFragment) dialog).currentSoundSpeed >= 0.1f)((SettingsDialogFragment) dialog).currentSoundSpeed -= 0.1f;
+        player.setPlaybackParams(player.getPlaybackParams().setSpeed(((SettingsDialogFragment) dialog).currentSoundSpeed));
+
+    }
+    @Override
+    public void onDialogPlusTextClick(DialogFragment dialog){
+        double scrollViewHeight = sv.getChildAt(0).getBottom() - sv.getHeight();
+        double getScrollY = sv.getScrollY();
+        double scrollPosition = (getScrollY / scrollViewHeight) * 100d;
+
+        int textSize = ++((SettingsDialogFragment) dialog).currentTextSize;
+        if(textSize > 100) --((SettingsDialogFragment) dialog).currentTextSize;
+        for(int i=0; i<ll.getChildCount();++i){
+            TextView tv = (TextView) ll.getChildAt(i);
+            tv.setTextSize(textSize);
+        }
+        double newSVHeigth = sv.getChildAt(0).getBottom() - sv.getHeight();
+
+        sv.smoothScrollTo(0, (int) ((int) scrollPosition*newSVHeigth));
+    }
+    @Override
+    public void onDialogMinusTextClick(DialogFragment dialog){
+        double scrollViewHeight = sv.getChildAt(0).getBottom() - sv.getHeight();
+        double getScrollY = sv.getScrollY();
+        double scrollPosition = (getScrollY / scrollViewHeight) * 100d;
+        int textSize = --((SettingsDialogFragment) dialog).currentTextSize;
+        if(textSize <5) ++((SettingsDialogFragment) dialog).currentTextSize;
+
+        for(int i=0; i<ll.getChildCount();++i){
+            TextView tv = (TextView) ll.getChildAt(i);
+            tv.setTextSize(textSize);
+        }
+        double newSVHeigth = sv.getChildAt(0).getBottom() - sv.getHeight();
+
+        sv.smoothScrollTo(0, (int) ((int) scrollPosition*newSVHeigth));
+
+    }
+
 
 }
 

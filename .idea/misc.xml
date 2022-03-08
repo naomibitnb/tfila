@@ -3,6 +3,7 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/home_white.xml" value="0.23333333333333334" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/ic_baseline_skip_next_24.xml" value="0.24895833333333334" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/ic_baseline_skip_previous_24.xml" value="0.24895833333333334" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/ic_hazan.xml" value="0.24895833333333334" />
@@ -13,6 +14,7 @@
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/play.xml" value="0.18072916666666666" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/drawable/stop.xml" value="0.24895833333333334" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/about.xml" value="0.1816123188405797" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/action_bar_tfila.xml" value="0.22735507246376813" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_ashakenaz_shachrit_sound.xml" value="0.11865942028985507" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_ashkenaz_men_shalosh.xml" value="0.23143115942028986" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_change_language.xml" value="0.18659420289855072" />
@@ -39,6 +41,7 @@
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_shortcut_definition.xml" value="0.18659420289855072" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_splash_screen.xml" value="0.134375" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/activity_zmanim_screen.xml" value="0.2328125" />
+        <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/dialog_settings.xml" value="0.2857142857142857" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_choose_noosach.xml" value="0.19882246376811594" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_choose_tfila_type.xml" value="0.19882246376811594" />
         <entry key="..\:/Users/owner/Desktop/tfilati/tfila/app/src/main/res/layout/fragment_explanation.xml" value="0.2328125" />

@@ -12,6 +12,7 @@ import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.text.Html;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.WindowManager;
@@ -23,6 +24,7 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
@@ -38,7 +40,7 @@ import static java.lang.Character.isDigit;
 
 import org.w3c.dom.Text;
 
-public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
+public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
     int NO_COMMENT = -1;
     int INVISIBLE_COMMENT = 0;
@@ -46,6 +48,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     public MediaPlayer player;
     View vw;
     protected ScrollView sv;
+    protected LinearLayout ll;
 //    int current_audio_index = 0;
     private MutableLiveData<Integer> current_audio_index_live_data;
 
@@ -88,7 +91,10 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+//        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        showActionBar();
+//        getSupportActionBar().setDisplayShowHomeEnabled(true);
+//        getSupportActionBar().setIcon(R.drawable.ic_hazan_black);
         app = (tfilaApp) getApplication();
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
 //        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
@@ -102,9 +108,13 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
         if(OpeningMenu.wich_tfila.equals("ערבית") ||
                 (OpeningMenu.wich_tfila.equals("ברכות")&& !app.info.zmanim.is_before_shkia())){
             setTitle(nextDayTitle);
+            TextView tv = findViewById(R.id.date);
+            tv.setText(nextDayTitle);
         }
         else{
             setTitle(title);
+            TextView tv = findViewById(R.id.date);
+            tv.setText(title);
         }
         centerTitle();
 
@@ -764,6 +774,18 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar {
 
         // Observe the LiveData, passing in this activity as the LifecycleOwner and the observer.
         getCurrent_audio_index_live_data().observe(this, nameObserver);
+    }
+
+    private void showActionBar() {
+        LayoutInflater inflator = (LayoutInflater) this
+                .getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        View v = inflator.inflate(R.layout.action_bar_tfila, null);
+        ActionBar actionBar = getSupportActionBar();
+        actionBar.setDisplayHomeAsUpEnabled(false);
+        actionBar.setDisplayShowHomeEnabled (false);
+        actionBar.setDisplayShowCustomEnabled(true);
+        actionBar.setDisplayShowTitleEnabled(false);
+        actionBar.setCustomView(v);
     }
 }
 

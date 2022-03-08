@@ -72,5 +72,7 @@
     <string name="אני_רוצה_שהקיצור_דרך">אני רוצה שהקיצור דרך לתפילה יהיה:</string>
     <string name="release_date" translatable="false">ג\' אדר א\' תשפ\"ב</string>
     <string name="press_box_explanation">הקטעים המסומנים למטה נכללים בתפילה, להסרת קטע מהתפילה לחצו על הריבוע ליד הקטע.</string>
+    <string name="plus">+</string>
+    <string name="minus">-</string>
 
 </resources>

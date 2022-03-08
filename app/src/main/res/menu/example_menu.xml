@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-    <menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    >
+    <item android:id="@+id/your_item_id"
+        android:icon="@drawable/ic_baseline_skip_next_24"
 
+        android:title="tgtgt"
+        app:showAsAction="always" />
 
         <item
             android:id="@+id/option_1"
