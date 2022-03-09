@@ -41,6 +41,11 @@ public class MarocoArvit extends TfilaText {
             this.fillText(R.raw.m_arvit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
                 initNextPrevCallbacks();
+                try {
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 findViewById(R.id.Play).setOnClickListener(v -> {
                     findViewById(R.id.Play).setVisibility(View.GONE);
                     findViewById(R.id.Pause).setVisibility(View.VISIBLE);
@@ -105,6 +110,12 @@ public class MarocoArvit extends TfilaText {
 //                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_mochash_mizmorim_"+".mp3"));
 //                    audio_index++;
                 }
+                break;
+            case "e_arvit_mizmorim_2":
+                fillText(R.raw.e_arvit_mizmorim_2, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw.e_arvit_mizmorim_2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_arvit_mizmorim_2_" + ".mp3"));
+                audio_index++;
                 break;
             case "m_arvit_elul_ayt_hoshanaraba_ledavid_maskil":
                 if (OpeningMenu.hebrew_month.equals("elul") || (OpeningMenu.hebrew_month.equals("tishrei") &&  OpeningMenu.hebrew_date<=21)) {
@@ -190,17 +201,11 @@ public class MarocoArvit extends TfilaText {
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_kaich_morid_hatal_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_kaich_morid_hatal_"+".mp3"));
-                    audio_index++;
                 }
                 break;
             case "e_shachrit_horef_mashiv":
                 if (OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_horef_mashiv, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_horef_mashiv_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_shachrit_horef_mashiv_"+".mp3"));
-                    audio_index++;
                 }
                 break;
             case "a_shachrit_regular_ata_kadosh":

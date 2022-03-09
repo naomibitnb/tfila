@@ -42,6 +42,11 @@ public class MarocoMincha extends TfilaText {
             this.fillText(R.raw.m_mincha_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
                 initNextPrevCallbacks();
+                try {
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
                     @RequiresApi(api = Build.VERSION_CODES.M)
                     public void onClick(View v) {
@@ -77,17 +82,11 @@ public class MarocoMincha extends TfilaText {
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_kaich_morid_hatal_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_kaich_morid_hatal_" + ".mp3"));
-                    audio_index++;
                 }
                 break;
             case "e_shachrit_horef_mashiv":
                 if (OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_horef_mashiv, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_horef_mashiv_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_horef_mashiv_" + ".mp3"));
-                    audio_index++;
                 }
                 break;
             case "e_amida_3_kaitz":
@@ -326,6 +325,24 @@ public class MarocoMincha extends TfilaText {
             case "m_mincha_tahanoon":
                 if (OpeningMenu.mincha_no_tachanoon.equals("")) {
                     fillText(R.raw.m_mincha_tahanoon, byteArrayOutputStream, ll);
+                }
+                break;
+            case "m_mincha_tahanoon_1":
+                if(OpeningMenu.mincha_no_tachanoon.equals("")){
+                    //todo: missing sound
+                    fillText(R.raw.m_mincha_tahanoon_1, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw.blank_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                    audio_index++;
+                }
+                break;
+            case "m_mincha_tahanoon_2":
+                if(OpeningMenu.mincha_no_tachanoon.equals("")){
+                    //todo: missing sound
+                    fillText(R.raw.m_mincha_tahanoon_2, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw.blank_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                    audio_index++;
                 }
                 break;
 

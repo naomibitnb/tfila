@@ -1,6 +1,4 @@
-<t4>
-תחנון:?
-</t4>
+
 e_shachrit_tachanoon_1()
 e_shachrit_tachanoon_sheni_hamishi_first()
 e_shachrit_tachanoon_2()

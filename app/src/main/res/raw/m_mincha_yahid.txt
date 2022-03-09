@@ -58,7 +58,7 @@ e_shachrit_elokai_nechor_ragil()
 e_amida_14()
 ~אבינו מלכנו~
 m_shachrit_ayt_avino_malkeno()
-~מנחה~
+~תחנון~
 m_mincha_tahanoon()
 ~למנצח בנגינות~
 e_mincha_no_friday_lamenacheach_benginot()

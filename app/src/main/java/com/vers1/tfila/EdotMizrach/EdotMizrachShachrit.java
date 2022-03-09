@@ -88,9 +88,8 @@ public class EdotMizrachShachrit extends TfilaText {
                 break;
             case "e_hashkamat_haboker":
                 fillText(R.raw.e_hashkamat_haboker, byteArrayOutputStream, ll);
-//                //audio_id_list.add(R.raw.e_hashkamat_haboker_);
-//                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_hashkamat_haboker_" + ".mp3"));
-//                audio_index++;
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                audio_index++;
                 break;
             case "e_ashrey":
                 fillText(R.raw.e_ashrey, byteArrayOutputStream, ll);
@@ -142,6 +141,12 @@ public class EdotMizrachShachrit extends TfilaText {
                 fillText(R.raw.e_birkot_hashachar_5, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.e_birkot_hashachar_5_);
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_birkot_hashachar_5_" + ".mp3"));
+                audio_index++;
+                break;
+            case "koorbanot_intro":
+                fillText(R.raw.koorbanot_intro, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw.blank_);
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "koorbanot_intro_" + ".mp3"));
                 audio_index++;
                 break;
 

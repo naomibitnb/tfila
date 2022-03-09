@@ -242,18 +242,22 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     }
 
     private void previous(View v){
-        Log.i("PRESSED", "prev");
-//        if(player==null) initPlayer();
+        if(player==null) initPlayer();
+        if(getCurrent_audio_index_live_data()== null ) return;
 
         if (getCurrent_audio_index_live_data().getValue()-1 >=0){
             player.release();
             player = null;
-                getCurrent_audio_index_live_data().setValue(getCurrent_audio_index_live_data().getValue()-1);
-                while(text_views_list.get(IDitemSelected).getText().length()==0){
-                    --IDitemSelected;
-                }
+            getCurrent_audio_index_live_data().setValue(getCurrent_audio_index_live_data().getValue()-1);
+            while(text_views_list.get(--IDitemSelected).getText().length()==0)
+            if(text_views_list.get(IDitemSelected-1).getText().length() == 0){
                 sv.smoothScrollTo(0, (int) text_views_list.get(--IDitemSelected).getY());
-                play(v);
+            }
+            else{
+                sv.smoothScrollTo(0, (int) text_views_list.get(IDitemSelected).getY());
+
+            }
+            play(v);
 
 
         }

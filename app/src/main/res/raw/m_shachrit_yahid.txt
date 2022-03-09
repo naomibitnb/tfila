@@ -10,6 +10,7 @@ e_patach_eliyahoo()
 ~תפילת חנה, עקידה~
 e_birkot_hashachar_3()
 ~קרבנות~
+koorbanot_intro()
 e_birkot_hashachar_4()
 ~רבי ישמעאל~
 m_birkot_hashachar_3()

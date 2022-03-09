@@ -1145,7 +1145,12 @@ public class MarocoShachrit extends TfilaText {
                     fillText(R.raw.m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_sukkot_erev_rosh_hashana_erev_yom_kippur_5tzumot, byteArrayOutputStream, ll);
                 }
                 break;
-
+            case "e_end_2":
+                fillText(R.raw.e_end_2, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw.e_end_2_);
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_end_2_" + ".mp3"));
+                audio_index++;
+                break;
             case "m_shachrit_mizmor_erev_rosh_hashana":
                 if (OpeningMenu.special_day.equals("erev rosh hashana")){
                     fillText(R.raw.m_shachrit_mizmor_erev_rosh_hashana, byteArrayOutputStream, ll);
@@ -1375,7 +1380,13 @@ public class MarocoShachrit extends TfilaText {
             case "e_birkot_hashachar_3":
                 fillText(R.raw.e_birkot_hashachar_3, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.blank_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_birkot_hashachar_3_" + ".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_birkot_hashachar_3_m_version" + ".mp3"));
+                audio_index++;
+                break;
+            case "koorbanot_intro":
+                fillText(R.raw.koorbanot_intro, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw.blank_);
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "koorbanot_intro_" + ".mp3"));
                 audio_index++;
                 break;
             case "e_psookey_dezimra_1":

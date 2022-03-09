@@ -13,6 +13,7 @@ e_birkot_hashachar_2()
 ה' הושיעה המלך יעננו ביום קראנו::
 
 e_birkot_hashachar_3()
+koorbanot_intro()
 e_birkot_hashachar_4()
 e_birkot_hashachar_5()
 

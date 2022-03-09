@@ -10,6 +10,7 @@ e_birkot_hashachar_2()
 ~תפילת חנה ועקידה~
 e_birkot_hashachar_3()
 ~קורבנות~
+koorbanot_intro()
 e_birkot_hashachar_4()
 ~רבי ישמעאל אומר~
 e_birkot_hashachar_5()
