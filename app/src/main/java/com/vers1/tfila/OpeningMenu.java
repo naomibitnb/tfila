@@ -22,10 +22,13 @@ import com.vers1.tfila.EdotMizrach.EdotMizrachShachrit;
 import com.vers1.tfila.Morocco.MarocoArvit;
 import com.vers1.tfila.Morocco.MarocoMincha;
 import com.vers1.tfila.Morocco.MarocoShachrit;
+import com.vers1.tfila.SerializableClasses.DatesFromTable;
+import com.vers1.tfila.SerializableClasses.MinyanYahidSound;
 import com.vers1.tfila.Settings.SettingsMenu;
 import com.vers1.tfila.Sfard.SfardArvit;
 import com.vers1.tfila.Sfard.SfardMincha;
 import com.vers1.tfila.Sfard.SfardShachrit;
+import com.vers1.tfila.ChooseMinyanYahid;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
@@ -278,111 +281,28 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         shortcut.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                wich_tfila = currentTfila;
-                wich_nosach = noosach;
+                String className = ChooseMinyanYahid.getClassName(noosach, currentTfila);
+                Intent intent = null;
+                try {
+                    intent = new Intent(OpeningMenu.this,
+                            Class.forName(className));
+                } catch (ClassNotFoundException e) {
+                    e.printStackTrace();
+                }
 
-                Intent intent;
                 switch (tfilaType) {
                     case "יחיד":
-                        ChooseMinyanYahid.yahid = true;
-                        ChooseMinyanYahid.sound = false;
-                        ChooseMinyanYahid.minyan = false;
+                        intent.putExtra("minyanYahidSound", new MinyanYahidSound(false, true ,false));
                         break;
                     case "השמעה":
-                        ChooseMinyanYahid.yahid = true;
-                        ChooseMinyanYahid.sound = true;
-                        ChooseMinyanYahid.minyan = false;
+                        intent.putExtra("minyanYahidSound", new MinyanYahidSound(false, true ,true));
                         break;
+                    case "מניין":
+                        intent.putExtra("minyanYahidSound", new MinyanYahidSound(true, false ,false));
                 }
+                intent.putExtra("datesFromTable", datesFromTable);
+                startActivity(intent);
 
-                switch (currentTfila) {
-                    case "שחרית":
-                        switch (noosach) {
-                            case "אשכנז":
-                                intent = new Intent(OpeningMenu.this,
-                                        AshkenazShachrit.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                            case "ספרד":
-                                intent = new Intent(OpeningMenu.this,
-                                        SfardShachrit.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-
-                                startActivity(intent);
-                                break;
-                            case "עדות המזרח":
-                                intent = new Intent(OpeningMenu.this,
-                                        EdotMizrachShachrit.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                            case "מרוקו":
-                                intent = new Intent(OpeningMenu.this,
-                                        MarocoShachrit.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-
-                        }
-                        break;
-                    case "מנחה":
-                        switch (noosach) {
-                            case "אשכנז":
-                                intent = new Intent(OpeningMenu.this,
-                                        AshkenazMinchaSound.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                            case "ספרד":
-                                intent = new Intent(OpeningMenu.this,
-                                        SfardMincha.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                            case "עדות המזרח":
-                                intent = new Intent(OpeningMenu.this,
-                                        EdotMizrachMincha.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                            case "מרוקו":
-                                intent = new Intent(OpeningMenu.this,
-                                        MarocoMincha.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-
-                        }
-                        break;
-                    case "ערבית":
-                        switch (noosach) {
-                            case "אשכנז":
-                                intent = new Intent(OpeningMenu.this,
-                                        AshkenazArvitSound.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                            case "ספרד":
-                                intent = new Intent(OpeningMenu.this,
-                                        SfardArvit.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                            case "עדות המזרח":
-                                intent = new Intent(OpeningMenu.this,
-                                        EdotMizrachArvit.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                            case "מרוקו":
-                                intent = new Intent(OpeningMenu.this,
-                                        MarocoArvit.class);
-                                intent.putExtra("datesFromTable", datesFromTable);
-                                startActivity(intent);
-                                break;
-                        }
-                }
             }
         });
 

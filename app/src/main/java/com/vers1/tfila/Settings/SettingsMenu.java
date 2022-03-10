@@ -5,7 +5,7 @@ import android.os.Bundle;
 
 import com.vers1.tfila.ActivityAncester;
 import com.vers1.tfila.ChangeDates;
-import com.vers1.tfila.OpeningMenu;
+
 import com.vers1.tfila.Settings.PartialTfila.PartialTfilaChooseNoosach;
 import com.vers1.tfila.R;
 import com.vers1.tfila.ShortcutDefinition;

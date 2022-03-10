@@ -3,9 +3,10 @@ package com.vers1.tfila;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
+
+import com.vers1.tfila.SerializableClasses.DatesFromTable;
 
 public abstract class ChooseWhichTfila extends ActivityAncester{
     protected Intent intent;

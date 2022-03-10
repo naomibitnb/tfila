@@ -9,7 +9,6 @@ package com.vers1.tfila.EdotMizrach;
 
         import androidx.annotation.RequiresApi;
 
-        import com.vers1.tfila.OpeningMenu;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
 

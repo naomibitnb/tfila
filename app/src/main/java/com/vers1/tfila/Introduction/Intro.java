@@ -14,6 +14,7 @@ import android.os.PersistableBundle;
 
 import com.vers1.tfila.ActivityAncesterDiffActionBar;
 import com.vers1.tfila.NosachMenu;
+
 import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.R;
 import com.vers1.tfila.tfilaApp;

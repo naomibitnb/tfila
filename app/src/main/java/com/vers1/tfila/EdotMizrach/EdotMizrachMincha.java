@@ -11,7 +11,6 @@ package com.vers1.tfila.EdotMizrach;
         import androidx.annotation.RequiresApi;
 
         import com.vers1.tfila.ChooseMinyanYahid;
-        import com.vers1.tfila.OpeningMenu;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
 
@@ -374,7 +373,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_chanoka_al_hanisim":
-                if (OpeningMenu.special_day.equals("chanoka")) {
+                if (datesFromTable.special_day.equals("chanoka")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_chanoka_al_hanisim_);
@@ -384,7 +383,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_purim_al_hanisim":
-                if (OpeningMenu.special_day.equals("purim")) {
+                if (datesFromTable.special_day.equals("purim")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_purim_al_hanisim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_purim_al_hanisim_);
@@ -394,7 +393,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_ochtov":
-                if (OpeningMenu.aseret_yemei_tshova) {
+                if (datesFromTable.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ochtov, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_ochtov_);
@@ -404,7 +403,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_ayt_besefer_haim":
-                if (OpeningMenu.aseret_yemei_tshova) {
+                if (datesFromTable.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_ayt_besefer_haim_);
@@ -414,7 +413,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_elokai_nechor_ayt":
-                if (OpeningMenu.aseret_yemei_tshova) {
+                if (datesFromTable.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_elokai_nechor_ayt, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_elokai_nechor_ayt_);
@@ -424,7 +423,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_elokai_nechor_ragil":
-                if (!OpeningMenu.aseret_yemei_tshova) {
+                if (!datesFromTable.aseret_yemei_tshova) {
                     fillText(R.raw.e_shachrit_elokai_nechor_ragil, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_elokai_nechor_ragil_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_elokai_nechor_ragil_" + ".mp3"));
@@ -432,7 +431,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_tanit_chibor_aneno_shliachchibor"://in tisha beav also in arvit
-                if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
+                if (datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_tanit_chibor_aneno_shliachchibor,
                             byteArrayOutputStream, ll);
@@ -441,7 +440,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_ayt_avino_malkeno":
-                if (OpeningMenu.aseret_yemei_tshova) {
+                if (datesFromTable.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_ayt_avino_malkeno_);
@@ -451,7 +450,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_yehi_shaem_no_tahanoon":
-                if (!OpeningMenu.no_tachanoon.equals("")) {
+                if (!datesFromTable.no_tachanoon.equals("")) {
                     fillText(R.raw.e_shachrit_yehi_shaem_no_tahanoon, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_yehi_shaem_no_tahanoon_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_yehi_shaem_no_tahanoon_" + ".mp3"));
@@ -459,7 +458,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_tahanoon":
-                if (OpeningMenu.mincha_no_tachanoon.equals("")) {
+                if (datesFromTable.mincha_no_tachanoon.equals("")) {
                     fillText(R.raw.e_mincha_tahanoon, byteArrayOutputStream,
                             ll);
                     //audio_id_list.add(R.raw.e_mincha_tahanoon_);
@@ -468,7 +467,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_titkabal_kadish":
-                if(OpeningMenu.aseret_yemei_tshova){
+                if(datesFromTable.aseret_yemei_tshova){
                     fillText(R.raw.e_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
                 }
                 else{
@@ -476,8 +475,8 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_titkabal_kadish_no_tachanoon":
-                if (!OpeningMenu.no_tachanoon.equals("")) {
-                    if(OpeningMenu.aseret_yemei_tshova){
+                if (!datesFromTable.no_tachanoon.equals("")) {
+                    if(datesFromTable.aseret_yemei_tshova){
                         fillText(R.raw.e_shachrit_titkabal_kadish_ayt, byteArrayOutputStream, ll);
                     }
                     else{
@@ -486,7 +485,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_no_friday_lamenacheach_benginot":
-                if(!OpeningMenu.day_of_week.equals("friday")){
+                if(!datesFromTable.day_of_week.equals("friday")){
                     fillText(R.raw.e_mincha_no_friday_lamenacheach_benginot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_no_friday_lamenacheach_benginot_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_mincha_no_friday_lamenacheach_benginot_" + ".mp3"));
@@ -494,7 +493,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_friday_geot_lavesh":
-                if(OpeningMenu.day_of_week.equals("friday")){
+                if(datesFromTable.day_of_week.equals("friday")){
                     fillText(R.raw.e_mincha_friday_geot_lavesh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_friday_geot_lavesh_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_mincha_friday_geot_lavesh_" + ".mp3"));
@@ -502,7 +501,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_tanit_chibor_no_ester_tfila_leani":
-                if (OpeningMenu.special_day.equals("tisha b'av") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
+                if (datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_tanit_chibor_no_ester_tfila_leani, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_tanit_chibor_no_ester_tfila_leani_);
@@ -512,7 +511,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_mizmor_ayelet_tzum_ester":
-                if (OpeningMenu.special_day.equals("tanit ester")){
+                if (datesFromTable.special_day.equals("tanit ester")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_mizmor_ayelet_tzum_ester, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_mizmor_ayelet_tzum_ester_);
@@ -522,7 +521,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_kadish_yehe_shlama":
-                if(!OpeningMenu.aseret_yemei_tshova){
+                if(!datesFromTable.aseret_yemei_tshova){
                     fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
                 }
                 else{
@@ -530,8 +529,8 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_tanit_chibor_kria_batora":
-                if (OpeningMenu.special_day.equals("tisha b'av")||OpeningMenu.special_day.equals(
-                        "tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
+                if (datesFromTable.special_day.equals("tisha b'av")||datesFromTable.special_day.equals(
+                        "tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
                     fillText(R.raw.e_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -541,12 +540,12 @@ public class EdotMizrachMincha extends TfilaText {
                 fillText(R.raw.e_shachrit_hachzarat_sefer_tora, byteArrayOutputStream, ll);
                 break;
             case "e_mincha_which_kria_batora":
-                if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet")|| OpeningMenu.special_day.equals("17 tamuz")) {
+                if (datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {
                     fillText(R.raw.tanit_chibor_kria_batora, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
-                else if (OpeningMenu.special_day.equals("tisha b'av")){
+                else if (datesFromTable.special_day.equals("tisha b'av")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.mincha_tisha_beav_kria_batora_everyone, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
@@ -555,7 +554,7 @@ public class EdotMizrachMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_wich_haftara":
-                if (OpeningMenu.special_day.equals("tisha b'av")){
+                if (datesFromTable.special_day.equals("tisha b'av")){
                     fillText(R.raw.e_mincha_tisha_beav_haftara_kria_batora, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
                     //audio_index++;

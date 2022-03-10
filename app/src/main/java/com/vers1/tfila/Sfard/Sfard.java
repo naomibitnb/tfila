@@ -9,7 +9,7 @@ import android.os.Bundle;
 import com.vers1.tfila.ChooseMinyanYahid;
 import com.vers1.tfila.ChooseWhichTfila;
 import com.vers1.tfila.Morocco.Maroco;
-import com.vers1.tfila.OpeningMenu;
+
 import com.vers1.tfila.R;
 import com.vers1.tfila.tfilaApp;
 

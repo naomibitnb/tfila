@@ -15,6 +15,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 
 import com.vers1.tfila.ActivityAncester;
+
 import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.R;
 import com.vers1.tfila.tfilaApp;

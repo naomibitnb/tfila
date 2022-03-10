@@ -11,7 +11,6 @@ import android.widget.ScrollView;
 import androidx.annotation.RequiresApi;
 
 import com.vers1.tfila.ChooseMinyanYahid;
-import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.R;
 import com.vers1.tfila.TfilaText;
 
@@ -178,13 +177,13 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_rosh_hodesh_harachaman":
-                if (OpeningMenu.rosh_hodesh || OpeningMenu.hebrew_date == 29) {
-                    if (OpeningMenu.hebrew_date == 29) {
+                if (datesFromTable.rosh_hodesh || datesFromTable.hebrew_date == 29) {
+                    if (datesFromTable.hebrew_date == 29) {
                         if (app.info.zmanim.is_before_shkia()) {
                             return;
                         }
                     }
-                    if (OpeningMenu.hebrew_date == 1) {
+                    if (datesFromTable.hebrew_date == 1) {
                         if (!app.info.zmanim.is_before_shkia()) {
                             return;
                         }
@@ -198,7 +197,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_sukkot_harachaman":
-                if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_sukkot_harachaman, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
@@ -208,8 +207,8 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_magdil":
-                if (!(OpeningMenu.rosh_hodesh || OpeningMenu.special_day.equals("hol " +
-                        "hamoed pessach") || OpeningMenu.special_day.equals("hol hamoed sukkot"))) {
+                if (!(datesFromTable.rosh_hodesh || datesFromTable.special_day.equals("hol " +
+                        "hamoed pessach") || datesFromTable.special_day.equals("hol hamoed sukkot"))) {
                     fillText(R.raw.a_magdil, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_magdil_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_magdil_" + ".mp3"));
@@ -217,8 +216,8 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_yesh_mosaf_migdol"://the night before dont suits
-                if (OpeningMenu.rosh_hodesh || OpeningMenu.special_day.equals("hol " +
-                        "hamoed pessach") || OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.rosh_hodesh || datesFromTable.special_day.equals("hol " +
+                        "hamoed pessach") || datesFromTable.special_day.equals("hol hamoed sukkot")) {
                     fillText(R.raw.a_yesh_mosaf_migdol, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_yesh_mosaf_migdol_" + ".mp3"));

@@ -1,4 +1,4 @@
-package com.vers1.tfila;
+package com.vers1.tfila.SerializableClasses;
 
 import java.io.Serializable;
 import java.util.Date;

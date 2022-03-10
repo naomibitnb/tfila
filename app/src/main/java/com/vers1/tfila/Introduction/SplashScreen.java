@@ -9,6 +9,7 @@ import android.os.CountDownTimer;
 import android.view.Window;
 import android.view.WindowManager;
 
+
 import com.vers1.tfila.OpeningMenu;
 import com.vers1.tfila.R;
 import com.vers1.tfila.tfilaApp;

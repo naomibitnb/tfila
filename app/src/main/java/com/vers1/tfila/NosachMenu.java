@@ -10,6 +10,7 @@ import androidx.annotation.RequiresApi;
 import com.vers1.tfila.Ashkenaz.Ashkenaz;
 import com.vers1.tfila.EdotMizrach.EdotMizrach;
 import com.vers1.tfila.Morocco.Maroco;
+import com.vers1.tfila.SerializableClasses.DatesFromTable;
 import com.vers1.tfila.Sfard.Sfard;
 
 public class NosachMenu extends ActivityAncester {

@@ -13,9 +13,7 @@ import android.preference.PreferenceManager;
 import android.text.Html;
 import android.util.Log;
 import android.view.LayoutInflater;
-import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
@@ -26,7 +24,6 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 
@@ -39,7 +36,8 @@ import java.util.List;
 
 import static java.lang.Character.isDigit;
 
-import org.w3c.dom.Text;
+import com.vers1.tfila.SerializableClasses.DatesFromTable;
+import com.vers1.tfila.SerializableClasses.MinyanYahidSound;
 
 public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
@@ -65,6 +63,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     protected tfilaApp app;
 
     protected DatesFromTable datesFromTable;
+    protected MinyanYahidSound minyanYahidSound;
 
     PowerManager powerManager;
 //    PowerManager.WakeLock wakeLock;
@@ -88,6 +87,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         datesFromTable = (DatesFromTable) getIntent().getSerializableExtra("datesFromTable");
+        minyanYahidSound = (MinyanYahidSound) getIntent().getSerializableExtra("minyanYahidSound");
+
         title = datesFromTable.special_day_hebrew+" "+ (datesFromTable.rosh_hodesh?"ראש חודש":"")+" "+
                 ChangeDates.day_Of_month_to_hebrew(datesFromTable.hebrew_date)+" "+
                 ChangeDates.month_english_to_hebrew(datesFromTable.hebrew_month);

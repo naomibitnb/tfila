@@ -9,6 +9,7 @@ package com.vers1.tfila;
         import com.vers1.tfila.Ashkenaz.AshkenazMenShalosh;
         import com.vers1.tfila.EdotMizrach.EdotMizrachBirkatHamazon;
         import com.vers1.tfila.EdotMizrach.EdotMizrachMenShalosh;
+        import com.vers1.tfila.SerializableClasses.DatesFromTable;
 
 public class ChooseBrachot extends ActivityAncester {
 

@@ -15,7 +15,7 @@ import com.vers1.tfila.Ashkenaz.Ashkenaz;
 import com.vers1.tfila.EdotMizrach.EdotMizrach;
 import com.vers1.tfila.Morocco.Maroco;
 import com.vers1.tfila.NosachMenu;
-import com.vers1.tfila.OpeningMenu;
+
 import com.vers1.tfila.R;
 import com.vers1.tfila.Sfard.Sfard;
 

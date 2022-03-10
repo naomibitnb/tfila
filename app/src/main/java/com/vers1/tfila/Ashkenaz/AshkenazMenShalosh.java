@@ -10,7 +10,6 @@ package com.vers1.tfila.Ashkenaz;
 
         import androidx.annotation.RequiresApi;
 
-        import com.vers1.tfila.OpeningMenu;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
 
@@ -83,13 +82,13 @@ public class AshkenazMenShalosh extends TfilaText {
                 stopRed(byteArrayOutputStream);
                 break;
             case "a_men_shalosh_rosh_hodesh":
-                if (datesFromTable.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
-                    if(OpeningMenu.hebrew_date==29){
+                if (datesFromTable.rosh_hodesh|| datesFromTable.hebrew_date==29) {
+                    if(datesFromTable.hebrew_date==29){
                         if(app.info.zmanim.is_before_shkia()){
                             return;
                         }
                     }
-                    if(OpeningMenu.hebrew_date==1){
+                    if(datesFromTable.hebrew_date==1){
                         if(!app.info.zmanim.is_before_shkia()){
                             return;
                         }
@@ -103,7 +102,7 @@ public class AshkenazMenShalosh extends TfilaText {
                 }
                 break;
             case "a_men_shalosh_pessach":
-                if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
+                if (datesFromTable.special_day.equals("hol hamoed pessach")) {
 //                    //audio_id_list.add(R.raw.a_men_shalosh_pessach_);
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_pessach, byteArrayOutputStream, ll);
@@ -114,7 +113,7 @@ public class AshkenazMenShalosh extends TfilaText {
                 }
                 break;
             case "a_men_shalosh_sukkot":
-                if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_sukkot,
                             byteArrayOutputStream, ll);
