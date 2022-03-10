@@ -38,7 +38,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
         ll.setOrientation(1);
         sv.addView(ll);
         rl.addView(sv);
-        ChooseMinyanYahid.minyan = true; // to make strudels parts have heigth
+        minyanYahidSound.minyan = true; // to make strudels parts have heigth
 
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.e_birkat_hamazon, byteArrayOutputStream, ll);

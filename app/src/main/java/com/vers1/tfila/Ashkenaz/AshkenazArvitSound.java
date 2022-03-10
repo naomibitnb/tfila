@@ -109,13 +109,13 @@ public class AshkenazArvitSound extends TfilaText {
                 break;
             case "a_shachrit_hechi_kadish_no_ayt":
                 if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") &&
-                        datesFromTable.hebrew_date == 29))&&ChooseMinyanYahid.minyan) {
+                        datesFromTable.hebrew_date == 29))&&minyanYahidSound.minyan) {
                     fillText(R.raw.a_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
                 }
                 break;
             case "a_shachrit_ayt_hechi_kadish":
                 if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") &&
-                        datesFromTable.hebrew_date == 29)&&ChooseMinyanYahid.minyan) {
+                        datesFromTable.hebrew_date == 29)&&minyanYahidSound.minyan) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);

@@ -34,12 +34,12 @@ public class SfardArvit extends TfilaText {
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         setTextSettings(byteArrayOutputStream);
-        if (ChooseMinyanYahid.minyan) {
+        if (minyanYahidSound.minyan) {
             this.fillText(R.raw.s_arvit_cut, byteArrayOutputStream, ll);
 
         } else {
             this.fillText(R.raw.s_arvit_yahid, byteArrayOutputStream, ll);
-            if (ChooseMinyanYahid.sound) {
+            if (minyanYahidSound.sound) {
                 try {
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                 } catch (IOException e) {
@@ -433,7 +433,7 @@ public class SfardArvit extends TfilaText {
                 break;
             case "s_shachrit_hechi_kadish_no_ayt":
                 if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") &&
-                        datesFromTable.hebrew_date == 29))&&ChooseMinyanYahid.minyan) {
+                        datesFromTable.hebrew_date == 29))&&minyanYahidSound.minyan) {
                     fillText(R.raw.s_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
                     //audio_index++;
@@ -441,7 +441,7 @@ public class SfardArvit extends TfilaText {
                 break;
             case "s_shachrit_ayt_hechi_kadish":
                 if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") &&
-                        datesFromTable.hebrew_date == 29)&&ChooseMinyanYahid.minyan) {
+                        datesFromTable.hebrew_date == 29)&&minyanYahidSound.minyan) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);

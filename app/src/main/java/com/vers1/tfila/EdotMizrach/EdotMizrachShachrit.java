@@ -33,11 +33,11 @@ public class EdotMizrachShachrit extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        if (ChooseMinyanYahid.minyan) {
+        if (minyanYahidSound.minyan) {
             this.fillText(R.raw.e_shachrit_cut, byteArrayOutputStream, ll);
         } else {
             this.fillText(R.raw.e_shacharit_yahid, byteArrayOutputStream, ll);
-            if (ChooseMinyanYahid.sound) {
+            if (minyanYahidSound.sound) {
                 initNextPrevCallbacks();
                 findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
                     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -847,7 +847,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_halel_kadish":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
                 if (datesFromTable.special_day.equals("chanoka")) {
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 } else {
@@ -1503,7 +1503,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 ++IDitemSelected;
                 break;
         }
-        if ((begining_audio_index != audio_index)&&!ChooseMinyanYahid.minyan) {
+        if ((begining_audio_index != audio_index)&&!minyanYahidSound.minyan) {
             TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, EdotMizrachShachrit.this);
             byteArrayOutputStream.reset();
         }

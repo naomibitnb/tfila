@@ -10,21 +10,25 @@ package com.vers1.tfila;
         import com.vers1.tfila.EdotMizrach.EdotMizrachBirkatHamazon;
         import com.vers1.tfila.EdotMizrach.EdotMizrachMenShalosh;
         import com.vers1.tfila.SerializableClasses.DatesFromTable;
+        import com.vers1.tfila.SerializableClasses.MinyanYahidSound;
 
 public class ChooseBrachot extends ActivityAncester {
 
 
     DatesFromTable datesFromTable;
+    MinyanYahidSound minyanYahidSound;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_brachot);
         datesFromTable = (DatesFromTable) getIntent().getSerializableExtra("datesFromTable");
+
         centerTitle();
         setTitle(datesFromTable.wich_nosach+" "+datesFromTable.wich_tfila);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        ChooseMinyanYahid.sound = true;
+        MinyanYahidSound minyanYahidSound = new MinyanYahidSound(false, true, true);
+
 
         findViewById(R.id.ברכת_המזון).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -33,6 +37,8 @@ public class ChooseBrachot extends ActivityAncester {
                         Intent intent = new Intent(ChooseBrachot.this, AshkenazBirkatHamazon.class);
                         intent.putExtra("nosach", datesFromTable.wich_nosach);
                         intent.putExtra("datesFromTable", datesFromTable);
+                        intent.putExtra("minyanYahidSound", minyanYahidSound);
+
                         startActivity(intent);
                         break;
                     }
@@ -40,18 +46,23 @@ public class ChooseBrachot extends ActivityAncester {
                         Intent intent = new Intent(ChooseBrachot.this, AshkenazBirkatHamazon.class);
                         intent.putExtra("nosach", datesFromTable.wich_nosach);
                         intent.putExtra("datesFromTable", datesFromTable);
+                        intent.putExtra("minyanYahidSound", minyanYahidSound);
+
                         startActivity(intent);
                         break;
                     }
                     case "עדות המזרח": {
                         Intent intent = new Intent(ChooseBrachot.this, EdotMizrachBirkatHamazon.class);
                         intent.putExtra("datesFromTable", datesFromTable);
+                        intent.putExtra("minyanYahidSound", minyanYahidSound);
+
                         startActivity(intent);
                         break;
                     }
                     case "מרוקו": {
                         Intent intent = new Intent(ChooseBrachot.this, EdotMizrachBirkatHamazon.class);
                         intent.putExtra("datesFromTable", datesFromTable);
+                        intent.putExtra("minyanYahidSound", minyanYahidSound);
                         startActivity(intent);
                         break;
                     }
@@ -65,36 +76,39 @@ public class ChooseBrachot extends ActivityAncester {
                     case "אשכנז": {
                         Intent intent = new Intent(ChooseBrachot.this, AshkenazMenShalosh.class);
                         intent.putExtra("datesFromTable", datesFromTable);
+                        intent.putExtra("minyanYahidSound", minyanYahidSound);
                         startActivity(intent);
                         break;
                     }
                     case "ספרד": {
                         Intent intent = new Intent(ChooseBrachot.this, AshkenazMenShalosh.class);
                         intent.putExtra("datesFromTable", datesFromTable);
+                        intent.putExtra("minyanYahidSound", minyanYahidSound);
                         startActivity(intent);
                         break;
                     }
                     case "עדות המזרח": {
                         Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
                         intent.putExtra("datesFromTable", datesFromTable);
+                        intent.putExtra("minyanYahidSound", minyanYahidSound);
                         startActivity(intent);
                         break;
                     }
                     case "מרוקו": {
                         Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
                         intent.putExtra("datesFromTable", datesFromTable);
+                        intent.putExtra("minyanYahidSound", minyanYahidSound);
                         startActivity(intent);
                         break;
                     }
                 }
             }
         });
-        findViewById(R.id.בורא_נפשות).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                Intent intent = new Intent(ChooseBrachot.this, BoreNefashot.class);
-                intent.putExtra("datesFromTable", datesFromTable);
-                startActivity(intent);
-            }
+        findViewById(R.id.בורא_נפשות).setOnClickListener(v -> {
+            Intent intent = new Intent(ChooseBrachot.this, BoreNefashot.class);
+            intent.putExtra("datesFromTable", datesFromTable);
+            intent.putExtra("minyanYahidSound", minyanYahidSound);
+            startActivity(intent);
         });
     }
 }

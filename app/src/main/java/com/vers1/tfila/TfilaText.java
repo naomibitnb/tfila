@@ -86,7 +86,7 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
                 continue;
             }
             MenuItem item = menu.add(0, index, 0, text_views_title_list.get(index));
-            if (ChooseMinyanYahid.sound) {
+            if (minyanYahidSound.sound) {
                 item.setIcon(R.drawable.ic_hazan_black);
             }
             item.setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_NEVER);
@@ -108,7 +108,7 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
         int id = item.getItemId();
         IDitemSelected = id;
 
-        if(ChooseMinyanYahid.sound){
+        if(minyanYahidSound.sound){
             if(player!=null){
                 stop(vw);
             }
@@ -126,7 +126,7 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
             return true;
         }
         else {
-//            if(ChooseMinyanYahid.minyan){
+//            if(minyanYahidSound.minyan){
 //                if(id==text_views_list.size()-1){
 //                    sv.smoothScrollTo(0, (int) text_views_list.get(id).getY());
 //                }
@@ -138,7 +138,7 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
                 sv.scrollTo(0, (int) text_views_list_titles_views.get(id).getY());
 //            }
             IDitemSelected = text_views_list.indexOf(text_views_list_titles_views.get(id));
-            if(ChooseMinyanYahid.sound){
+            if(minyanYahidSound.sound){
                 getCurrent_audio_index_live_data().setValue(audio_index_jump_list.get(id));
             }
         }

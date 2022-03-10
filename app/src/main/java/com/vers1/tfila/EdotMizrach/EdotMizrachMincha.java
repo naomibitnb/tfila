@@ -32,12 +32,12 @@ public class EdotMizrachMincha extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        if (ChooseMinyanYahid.minyan) {
+        if (minyanYahidSound.minyan) {
             this.fillText(R.raw.e_mincha_cut, byteArrayOutputStream, ll);
 
         } else {
             this.fillText(R.raw.e_mincha_yahid, byteArrayOutputStream, ll);
-            if (ChooseMinyanYahid.sound) {
+            if (minyanYahidSound.sound) {
                 initNextPrevCallbacks();
                 try {
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
@@ -569,7 +569,7 @@ public class EdotMizrachMincha extends TfilaText {
                 ++IDitemSelected;
                 break;
         }
-        if ((begining_audio_index != audio_index)&&!ChooseMinyanYahid.minyan) {
+        if ((begining_audio_index != audio_index)&&!minyanYahidSound.minyan) {
             TextCreatingNoMenu(byteArrayOutputStream.toString(), func, ll, EdotMizrachMincha.this);
             byteArrayOutputStream.reset();
         }

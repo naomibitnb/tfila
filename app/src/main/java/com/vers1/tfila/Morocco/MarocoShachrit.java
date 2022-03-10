@@ -34,12 +34,12 @@ public class MarocoShachrit extends TfilaText {
         sv.addView(ll);
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        if (ChooseMinyanYahid.minyan) {
+        if (minyanYahidSound.minyan) {
             this.fillText(R.raw.m_shachrit_cut, byteArrayOutputStream, ll);
 
         } else {
             this.fillText(R.raw.m_shachrit_yahid, byteArrayOutputStream, ll);
-            if (ChooseMinyanYahid.sound) {
+            if (minyanYahidSound.sound) {
                 initNextPrevCallbacks();
                 findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
                     @RequiresApi(api = Build.VERSION_CODES.M)
@@ -591,17 +591,17 @@ public class MarocoShachrit extends TfilaText {
                 if (datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals(
                         "hol hamoed pessach")|| datesFromTable.special_day.equals("hol " +
                         "hamoed sukkot")){
-                    if(!ChooseMinyanYahid.minyan) break;
+                    if(!minyanYahidSound.minyan) break;
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 }
                 break;
             case "e_shachrit_hechi_kadish":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
 
                 break;
             case "e_shachrit_kadish_yehe_shlama":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
                 if(datesFromTable.aseret_yemei_tshova){
                     fillText(R.raw.e_shachrit_kadish_yehe_shlama_ayt, byteArrayOutputStream, ll);
                 }else{
@@ -609,7 +609,7 @@ public class MarocoShachrit extends TfilaText {
                 }
                 break;
             case "m_kadish_al_israel":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
 
                 if(datesFromTable.aseret_yemei_tshova){
                     fillText(R.raw.m_kadish_al_israel_ayt, byteArrayOutputStream, ll);
@@ -618,7 +618,7 @@ public class MarocoShachrit extends TfilaText {
                 }
                 break;
             case "m_shachrit_titkabal_kadish":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
                 if(!datesFromTable.aseret_yemei_tshova){
                     fillText(R.raw.m_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
                 }else{
@@ -626,7 +626,7 @@ public class MarocoShachrit extends TfilaText {
                 }
                 break;
             case "m_shachrit_titkabal_kadish_no_mosaf":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
                 if (!(datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals("hol " +
                         "hamoed pessach")|| datesFromTable.special_day.equals("hol hamoed sukkot"))) {
                     if(!datesFromTable.aseret_yemei_tshova){
@@ -637,7 +637,7 @@ public class MarocoShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_halel_kadish":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
                 if (datesFromTable.special_day.equals("chanoka")) {
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 }
@@ -651,7 +651,7 @@ public class MarocoShachrit extends TfilaText {
                 break;
 
             case "a_shachrit_ayt_derabanan_kadish":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
                 if (datesFromTable.aseret_yemei_tshova) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_derabanan_kadish, byteArrayOutputStream, ll);
@@ -659,7 +659,7 @@ public class MarocoShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_derabanan_kadish_ragil":
-                if(!ChooseMinyanYahid.minyan) break;
+                if(!minyanYahidSound.minyan) break;
                 if (!datesFromTable.aseret_yemei_tshova) {
                     fillText(R.raw.a_shachrit_derabanan_kadish_ragil, byteArrayOutputStream, ll);
 

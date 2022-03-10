@@ -14,7 +14,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
-import com.vers1.tfila.ChooseMinyanYahid;
 import com.vers1.tfila.R;
 import com.vers1.tfila.TfilaText;
 
@@ -42,7 +41,7 @@ public class AshkenazMinchaSound extends TfilaText {
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
 
-        if (ChooseMinyanYahid.minyan) {
+        if (minyanYahidSound.minyan) {
             this.fillText(R.raw.a_mincha_cut, byteArrayOutputStream, ll);
 
         } else {

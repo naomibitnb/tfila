@@ -353,7 +353,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 //                tv[0].setText(HtmlCompat.fromHtml(html, HtmlCompat.FROM_HTML_MODE_LEGACY));
             tv[0].setTextSize( sp.getInt("text_size", 30));
 //                tv[0].setTypeface(null, Typeface.BOLD);
-            if((addToMenu && !ChooseMinyanYahid.minyan)||noHeigth){
+            if((addToMenu && !minyanYahidSound.minyan)||noHeigth){
                 tv[0].setHeight(0);
             }
             if(noHeigth){
@@ -621,7 +621,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
             c = (char) i;
         }
         String symbol = b.toString();
-        if(!ChooseMinyanYahid.minyan){
+        if(!minyanYahidSound.minyan){
             writeTfila = app.info.sp.getBoolean(datesFromTable.wich_nosach+datesFromTable.wich_tfila+symbol, true);
         }
         b.reset();
@@ -750,7 +750,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     }
 
     protected void setLayoutVisibilty(){
-        if (ChooseMinyanYahid.sound) {
+        if (minyanYahidSound.sound) {
             findViewById(R.id.Play).setVisibility(View.VISIBLE);
 //            findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
             findViewById(R.id.next).setVisibility(View.VISIBLE);

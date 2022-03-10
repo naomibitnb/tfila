@@ -45,7 +45,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
         ll.setOrientation(1);
         sv.addView(ll);
         rl.addView(sv);
-        ChooseMinyanYahid.minyan = true; // to make strudels parts have heigth
+        minyanYahidSound.minyan = true; // to make strudels parts have heigth
 
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.a_birkat_hamazon, byteArrayOutputStream, ll);
