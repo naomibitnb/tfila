@@ -64,7 +64,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 byteArrayOutputStream.reset();
                 break;
             case "blue":
-                OpeningMenu.startBlue(byteArrayOutputStream);
+                startBlue(byteArrayOutputStream);
                 break;
             case "red":
                 startRed(byteArrayOutputStream);
@@ -73,7 +73,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 stopRed(byteArrayOutputStream);
                 break;
             case "a_shachrit_tfilin_tishabeav_msg":
-                if (OpeningMenu.special_day.equals("tishaBeav")) {
+                if (datesFromTable.special_day.equals("tishaBeav")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_tfilin_tishabeav_msg, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);

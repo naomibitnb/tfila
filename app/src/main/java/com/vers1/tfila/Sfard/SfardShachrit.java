@@ -65,7 +65,7 @@ public class SfardShachrit extends TfilaText {
                 ++IDitemSelected;
                 break;
             case "blue":
-                OpeningMenu.startBlue(byteArrayOutputStream);
+                startBlue(byteArrayOutputStream);
                 break;
             case "red":
                 startRed(byteArrayOutputStream);

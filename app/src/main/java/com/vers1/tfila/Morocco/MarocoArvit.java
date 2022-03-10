@@ -72,7 +72,7 @@ public class MarocoArvit extends TfilaText {
                 byteArrayOutputStream.reset();
                 break;
             case "blue":
-                OpeningMenu.startBlue(byteArrayOutputStream);
+                startBlue(byteArrayOutputStream);
                 break;
             case "red":
                 startRed(byteArrayOutputStream);
@@ -81,7 +81,7 @@ public class MarocoArvit extends TfilaText {
                 stopRed(byteArrayOutputStream);
                 break;
             case "a_shachrit_rosh_hodesh_barchi_nafshi":
-                if (OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30) {
+                if (datesFromTable.hebrew_date==29||datesFromTable.hebrew_date==30) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.m_arvit_brachi_nafshi_);
@@ -91,11 +91,11 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_arvit_no_yom_meuhad_ori_vishi":
-                if (!((OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30)||
-                        (OpeningMenu.hebrew_month.equals("elul") || (OpeningMenu.hebrew_month.equals("tishrei") &&  OpeningMenu.hebrew_date<=21))
-                        ||(OpeningMenu.special_day.equals("purim"))||(OpeningMenu.special_day.equals("hol hamoed pessach"))
-                        ||(OpeningMenu.special_day.equals("hol hamoed sukkot"))
-                        ||(OpeningMenu.next_day_special_day.equals("chanoka")))) {
+                if (!((datesFromTable.hebrew_date==29||datesFromTable.hebrew_date==30)||
+                        (datesFromTable.hebrew_month.equals("elul") || (datesFromTable.hebrew_month.equals("tishrei") &&  datesFromTable.hebrew_date<=21))
+                        ||(datesFromTable.special_day.equals("purim"))||(datesFromTable.special_day.equals("hol hamoed pessach"))
+                        ||(datesFromTable.special_day.equals("hol hamoed sukkot"))
+                        ||(datesFromTable.next_day_special_day.equals("chanoka")))) {
                     fillText(R.raw.m_arvit_no_rosh_hodesh_ori_vishi, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.m_arvit_no_rosh_hodesh_ori_vishi_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_no_rosh_hodesh_ori_vishi_"+".mp3"));
@@ -103,7 +103,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_arvit_mochash_mizmorim":
-                if (OpeningMenu.day_of_week.equals("saturday")) {
+                if (datesFromTable.day_of_week.equals("saturday")) {
                     fillText(R.raw.m_arvit_mochash_mizmorim, byteArrayOutputStream, ll);
                     // todo: check if said before hsbbat goes out
 //                    //audio_id_list.add(R.raw.m_arvit_mochash_mizmorim_);
@@ -118,7 +118,7 @@ public class MarocoArvit extends TfilaText {
                 audio_index++;
                 break;
             case "m_arvit_elul_ayt_hoshanaraba_ledavid_maskil":
-                if (OpeningMenu.hebrew_month.equals("elul") || (OpeningMenu.hebrew_month.equals("tishrei") &&  OpeningMenu.hebrew_date<=21)) {
+                if (datesFromTable.hebrew_month.equals("elul") || (datesFromTable.hebrew_month.equals("tishrei") &&  datesFromTable.hebrew_date<=21)) {
                     fillText(R.raw.m_arvit_elul_ayt_hoshanaraba_ledavid_maskil, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.m_arvit_elul_ayt_hoshanaraba_ledavid_maskil_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_elul_ayt_hoshanaraba_ledavid_maskil_"+".mp3"));
@@ -126,7 +126,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_arvit_mizmorim_no_mochash":
-                if (!OpeningMenu.day_of_week.equals("saturday")) {
+                if (!datesFromTable.day_of_week.equals("saturday")) {
                     fillText(R.raw.m_arvit_mizmorim_no_mochash, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.m_arvit_mizmorim_no_mochash_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_arvit_mizmorim_no_mochash_"+".mp3"));
@@ -134,7 +134,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_arvit_purim_ayelet":
-                if (OpeningMenu.special_day.equals("purim")){
+                if (datesFromTable.special_day.equals("purim")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_mizmor_ayelet_tzum_ester, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_mizmor_ayelet_tzum_ester_);
@@ -144,7 +144,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_arvit_pessach_hodo":
-                if (OpeningMenu.special_day.equals("hol hamoed pessach")){
+                if (datesFromTable.special_day.equals("hol hamoed pessach")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_hol_hamoed_pessach_mizmor_hodo, byteArrayOutputStream, ll);
                     //todo: waiting for ziv to send
@@ -155,7 +155,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_arvit_sukkot_korach_maskil":
-                if (OpeningMenu.special_day.equals("hol hamoed sukkot")){
+                if (datesFromTable.special_day.equals("hol hamoed sukkot")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_arvit_sukkot_korach_maskil, byteArrayOutputStream, ll);
                     // todo: missing. same as m_shachrit_hol_hamoed_sukkot_mizmor_korach
@@ -166,7 +166,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_arvit_chanuka_mizmor_hanukat":
-                if (OpeningMenu.next_day_special_day.equals("chanoka")) {
+                if (datesFromTable.next_day_special_day.equals("chanoka")) {
                     startRed(byteArrayOutputStream);
                     // todo: might cause error, need to validate
                     cases_switch("m_shachrit_chanokat_habait_chanukka", byteArrayOutputStream, ll);
@@ -175,7 +175,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_shachrit_chanokat_habait_chanukka":
-                if (OpeningMenu.next_day_special_day.equals("chanoka")) {
+                if (datesFromTable.next_day_special_day.equals("chanoka")) {
                     fillText(R.raw.m_shachrit_chanokat_habait_chanukka, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.m_shachrit_chanokat_habait_chanukka_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "m_shachrit_chanokat_habait_chanukka_" + ".mp3"));
@@ -192,24 +192,24 @@ public class MarocoArvit extends TfilaText {
                 fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 break;
             case "m_kadish_al_israel":
-                if(OpeningMenu.aseret_yemei_tshova){
+                if(datesFromTable.aseret_yemei_tshova){
                     fillText(R.raw.m_kadish_al_israel_ayt, byteArrayOutputStream, ll);
                 }else{
                     fillText(R.raw.m_kadish_al_israel, byteArrayOutputStream, ll);
                 }
                 break;
             case "e_shachrit_kaich_morid_hatal":
-                if (!OpeningMenu.mashiv_haroach) {
+                if (!datesFromTable.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
                 }
                 break;
             case "e_shachrit_horef_mashiv":
-                if (OpeningMenu.mashiv_haroach) {
+                if (datesFromTable.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_horef_mashiv, byteArrayOutputStream, ll);
                 }
                 break;
             case "a_shachrit_regular_ata_kadosh":
-                if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
+                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_regular_ata_kadosh_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_regular_ata_kadosh_"+".mp3"));
@@ -217,7 +217,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_ata_kadosh":
-                if ((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ata_kadosh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_ata_kadosh_);

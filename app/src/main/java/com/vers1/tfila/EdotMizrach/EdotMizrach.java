@@ -29,7 +29,7 @@ public class EdotMizrach extends ChooseWhichTfila {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setTitle("עדות המזרח");
-        OpeningMenu.wich_nosach = "עדות המזרח";
+        datesFromTable.wich_nosach = "עדות המזרח";
     }
 
 

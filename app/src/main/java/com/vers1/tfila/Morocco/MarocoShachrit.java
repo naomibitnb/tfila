@@ -73,7 +73,7 @@ public class MarocoShachrit extends TfilaText {
                 byteArrayOutputStream.reset();
                 break;
             case "blue":
-                OpeningMenu.startBlue(byteArrayOutputStream);
+                startBlue(byteArrayOutputStream);
                 break;
             case "red":
                 startRed(byteArrayOutputStream);

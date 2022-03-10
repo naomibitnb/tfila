@@ -25,6 +25,6 @@ public class Ashkenaz extends ChooseWhichTfila {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setTitle("אשכנז");
-        OpeningMenu.wich_nosach = "אשכנז";
+        datesFromTable.wich_nosach = "אשכנז";
     }
 }

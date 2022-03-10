@@ -20,6 +20,6 @@ public class Sfard extends ChooseWhichTfila {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setTitle("ספרד");
-        OpeningMenu.wich_nosach = "ספרד";
+        datesFromTable.wich_nosach = "ספרד";
     }
 }

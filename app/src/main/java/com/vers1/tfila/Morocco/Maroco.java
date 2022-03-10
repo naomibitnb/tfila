@@ -24,6 +24,6 @@ public class Maroco extends ChooseWhichTfila {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setTitle("מרוקו");
-        OpeningMenu.wich_nosach = "מרוקו";
+        datesFromTable.wich_nosach = "מרוקו";
     }
 }

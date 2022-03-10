@@ -13,70 +13,85 @@ package com.vers1.tfila;
 public class ChooseBrachot extends ActivityAncester {
 
 
+    DatesFromTable datesFromTable;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_choose_brachot);
-        centerTitle();setTitle(OpeningMenu.wich_nosach+" "+OpeningMenu.wich_tfila);
+        datesFromTable = (DatesFromTable) getIntent().getSerializableExtra("datesFromTable");
+        centerTitle();
+        setTitle(datesFromTable.wich_nosach+" "+datesFromTable.wich_tfila);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         ChooseMinyanYahid.sound = true;
 
         findViewById(R.id.ברכת_המזון).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-//                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-                if (OpeningMenu.wich_nosach.equals("אשכנז"))
-                {
-                    Intent intent = new Intent(ChooseBrachot.this, AshkenazBirkatHamazon.class);
-                    intent.putExtra("nosach",OpeningMenu.wich_nosach);
-                    startActivity(intent);
-                }
-                else if (OpeningMenu.wich_nosach.equals("ספרד"))
-                {
+                switch (datesFromTable.wich_nosach) {
+                    case "אשכנז": {
                         Intent intent = new Intent(ChooseBrachot.this, AshkenazBirkatHamazon.class);
-                        intent.putExtra("nosach",OpeningMenu.wich_nosach);
+                        intent.putExtra("nosach", datesFromTable.wich_nosach);
+                        intent.putExtra("datesFromTable", datesFromTable);
                         startActivity(intent);
-                }
-                else if (OpeningMenu.wich_nosach.equals("עדות המזרח"))
-                {
-                    Intent intent = new Intent(ChooseBrachot.this, EdotMizrachBirkatHamazon.class);
-                    startActivity(intent);
-                }
-                else if (OpeningMenu.wich_nosach.equals("מרוקו"))
-                {
-                    Intent intent = new Intent(ChooseBrachot.this, EdotMizrachBirkatHamazon.class);
-                    startActivity(intent);
+                        break;
+                    }
+                    case "ספרד": {
+                        Intent intent = new Intent(ChooseBrachot.this, AshkenazBirkatHamazon.class);
+                        intent.putExtra("nosach", datesFromTable.wich_nosach);
+                        intent.putExtra("datesFromTable", datesFromTable);
+                        startActivity(intent);
+                        break;
+                    }
+                    case "עדות המזרח": {
+                        Intent intent = new Intent(ChooseBrachot.this, EdotMizrachBirkatHamazon.class);
+                        intent.putExtra("datesFromTable", datesFromTable);
+                        startActivity(intent);
+                        break;
+                    }
+                    case "מרוקו": {
+                        Intent intent = new Intent(ChooseBrachot.this, EdotMizrachBirkatHamazon.class);
+                        intent.putExtra("datesFromTable", datesFromTable);
+                        startActivity(intent);
+                        break;
+                    }
                 }
             }
         });
         findViewById(R.id.מעין_שלוש).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
-                if (OpeningMenu.wich_nosach.equals("אשכנז"))
-                {
-                    Intent intent = new Intent(ChooseBrachot.this, AshkenazMenShalosh.class);
-                    startActivity(intent);
-                }
-                else if (OpeningMenu.wich_nosach.equals("ספרד"))
-                {
-                    Intent intent = new Intent(ChooseBrachot.this, AshkenazMenShalosh.class);
-                    startActivity(intent);
-                }
-                else if (OpeningMenu.wich_nosach.equals("עדות המזרח"))
-                {
-                    Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
-                    startActivity(intent);
-                }
-                else if (OpeningMenu.wich_nosach.equals("מרוקו"))
-                {
-                    Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
-                    startActivity(intent);
+                switch (datesFromTable.wich_nosach) {
+                    case "אשכנז": {
+                        Intent intent = new Intent(ChooseBrachot.this, AshkenazMenShalosh.class);
+                        intent.putExtra("datesFromTable", datesFromTable);
+                        startActivity(intent);
+                        break;
+                    }
+                    case "ספרד": {
+                        Intent intent = new Intent(ChooseBrachot.this, AshkenazMenShalosh.class);
+                        intent.putExtra("datesFromTable", datesFromTable);
+                        startActivity(intent);
+                        break;
+                    }
+                    case "עדות המזרח": {
+                        Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
+                        intent.putExtra("datesFromTable", datesFromTable);
+                        startActivity(intent);
+                        break;
+                    }
+                    case "מרוקו": {
+                        Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
+                        intent.putExtra("datesFromTable", datesFromTable);
+                        startActivity(intent);
+                        break;
+                    }
                 }
             }
         });
         findViewById(R.id.בורא_נפשות).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 Intent intent = new Intent(ChooseBrachot.this, BoreNefashot.class);
+                intent.putExtra("datesFromTable", datesFromTable);
                 startActivity(intent);
             }
         });

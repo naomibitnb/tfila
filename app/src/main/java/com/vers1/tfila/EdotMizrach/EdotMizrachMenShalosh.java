@@ -79,13 +79,13 @@ public class EdotMizrachMenShalosh extends TfilaText {
                 stopRed(byteArrayOutputStream);
                 break;
             case "e_men_shalosh_rosh_hodesh":
-                if (OpeningMenu.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
-                    if(OpeningMenu.hebrew_date==29){
+                if (datesFromTable.rosh_hodesh|| datesFromTable.hebrew_date==29) {
+                    if(datesFromTable.hebrew_date==29){
                         if(app.info.zmanim.is_before_shkia()){
                             return;
                         }
                     }
-                    if(OpeningMenu.hebrew_date==1){
+                    if(datesFromTable.hebrew_date==1){
                         if(!app.info.zmanim.is_before_shkia()){
                             return;
                         }
@@ -98,7 +98,7 @@ public class EdotMizrachMenShalosh extends TfilaText {
                 }
                 break;
             case "e_men_shalosh_pessach":
-                if (OpeningMenu.special_day.equals("hol hamoed pessach")) {
+                if (datesFromTable.special_day.equals("hol hamoed pessach")) {
 //                    //audio_id_list.add(R.raw.e_men_shalosh_pessach_);
                     audio_index++;
                     startRed(byteArrayOutputStream);
@@ -108,7 +108,7 @@ public class EdotMizrachMenShalosh extends TfilaText {
                 }
                 break;
             case "e_men_shalosh_sukkot":
-                if (OpeningMenu.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
                     startRed(byteArrayOutputStream);
 //                    //audio_id_list.add(R.raw.e_men_shalosh_sukkot_);
                     audio_index++;

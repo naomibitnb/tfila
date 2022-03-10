@@ -89,7 +89,7 @@ public class EdotMizrachArvit extends TfilaText {
                 byteArrayOutputStream.reset();
                 break;
             case "blue":
-                OpeningMenu.startBlue(byteArrayOutputStream);
+                startBlue(byteArrayOutputStream);
                 break;
             case "red":
                 startRed(byteArrayOutputStream);
@@ -98,7 +98,7 @@ public class EdotMizrachArvit extends TfilaText {
                 stopRed(byteArrayOutputStream);
                 break;
             case "a_shachrit_rosh_hodesh_barchi_nafshi":
-                if (OpeningMenu.hebrew_date==29||OpeningMenu.hebrew_date==30) {
+                if (datesFromTable.hebrew_date==29||datesFromTable.hebrew_date==30) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_rosh_hodesh_barchi_nafshi_);
@@ -123,7 +123,7 @@ public class EdotMizrachArvit extends TfilaText {
                 audio_index++;
                 break;
             case "e_arvit_mochash_mizmorim":
-                if (OpeningMenu.day_of_week.equals("saturday")) {
+                if (datesFromTable.day_of_week.equals("saturday")) {
                     fillText(R.raw.e_arvit_mochash_mizmorim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_arvit_mochash_mizmorim);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_arvit_mochash_mizmorim_" + ".mp3"));

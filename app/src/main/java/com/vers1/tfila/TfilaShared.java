@@ -64,6 +64,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     boolean writeTfila = true;
     protected tfilaApp app;
 
+    protected DatesFromTable datesFromTable;
+
     PowerManager powerManager;
 //    PowerManager.WakeLock wakeLock;
 
@@ -71,16 +73,11 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     List<String> notJumpNames = Arrays.asList("חצי קדיש", "קדיש תתקבל", "קדיש", "תיבת טקסט חדשה");
 
 
-    protected String title =
-            OpeningMenu.special_day_hebrew+" "+ (OpeningMenu.rosh_hodesh?"ראש חודש":"")+" "+
-                    ChangeDates.day_Of_month_to_hebrew(OpeningMenu.hebrew_date)+" "+
-                    ChangeDates.month_english_to_hebrew(OpeningMenu.hebrew_month);
+    protected String title;
+
 //                    ChangeDates.day_Of_week_to_hebrew(ChangeDates.dayOfWeek);
 
-    protected String nextDayTitle = "ליל "+OpeningMenu.next_day_special_day_hebrew+" "+ (OpeningMenu.hebrew_date == 30 || OpeningMenu.hebrew_date == 1?"ראש חודש":"")+" "+
-            ChangeDates.day_Of_month_to_hebrew(Integer.parseInt(OpeningMenu.next_day_day))+" "+
-            ChangeDates.month_english_to_hebrew(OpeningMenu.next_day_month);
-//            ChangeDates.day_Of_week_to_hebrew(ChangeDates.next_day_Of_week(ChangeDates.dayOfWeek));
+    protected String nextDayTitle;
 
     protected int audio_index = 0;
 
@@ -90,11 +87,20 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        datesFromTable = (DatesFromTable) getIntent().getSerializableExtra("datesFromTable");
+        title = datesFromTable.special_day_hebrew+" "+ (datesFromTable.rosh_hodesh?"ראש חודש":"")+" "+
+                ChangeDates.day_Of_month_to_hebrew(datesFromTable.hebrew_date)+" "+
+                ChangeDates.month_english_to_hebrew(datesFromTable.hebrew_month);
+        nextDayTitle = "ליל "+datesFromTable.next_day_special_day_hebrew+" "+ (datesFromTable.hebrew_date == 30 || datesFromTable.hebrew_date == 1?"ראש חודש":"")+" "+
+                ChangeDates.day_Of_month_to_hebrew(Integer.parseInt(datesFromTable.next_day_day))+" "+
+                ChangeDates.month_english_to_hebrew(datesFromTable.next_day_month);
+//            ChangeDates.day_Of_week_to_hebrew(ChangeDates.next_day_Of_week(ChangeDates.dayOfWeek));
         showActionBar();
         setContentView(R.layout.general_tfila_layout);
         rl = findViewById(R.id.tl);
         setLayoutVisibilty();
         app = (tfilaApp) getApplication();
+
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
 //        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -104,8 +110,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         audio_id_list.clear();
         audio_id_list2.clear();
         audio_index_jump_list.clear();
-        if(OpeningMenu.wich_tfila.equals("ערבית") ||
-                (OpeningMenu.wich_tfila.equals("ברכות")&& !app.info.zmanim.is_before_shkia())){
+        if(datesFromTable.wich_tfila.equals("ערבית") ||
+                (datesFromTable.wich_tfila.equals("ברכות")&& !app.info.zmanim.is_before_shkia())){
             setTitle(nextDayTitle);
             TextView tv = findViewById(R.id.date);
             tv.setText(nextDayTitle);
@@ -321,8 +327,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
     public void startRed(ByteArrayOutputStream byteArrayOutputStream) {
         startSpanAttribute(byteArrayOutputStream,"color","red");
-
     }
+
 
     public void stopRed(ByteArrayOutputStream byteArrayOutputStream) {
         endChunkFeature(byteArrayOutputStream);
@@ -615,7 +621,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         }
         String symbol = b.toString();
         if(!ChooseMinyanYahid.minyan){
-            writeTfila = app.info.sp.getBoolean(OpeningMenu.wich_nosach+OpeningMenu.wich_tfila+symbol, true);
+            writeTfila = app.info.sp.getBoolean(datesFromTable.wich_nosach+datesFromTable.wich_tfila+symbol, true);
         }
         b.reset();
         setTextSettings(byteArrayOutputStream);

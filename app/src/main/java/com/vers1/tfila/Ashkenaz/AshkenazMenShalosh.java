@@ -83,7 +83,7 @@ public class AshkenazMenShalosh extends TfilaText {
                 stopRed(byteArrayOutputStream);
                 break;
             case "a_men_shalosh_rosh_hodesh":
-                if (OpeningMenu.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
+                if (datesFromTable.rosh_hodesh|| OpeningMenu.hebrew_date==29) {
                     if(OpeningMenu.hebrew_date==29){
                         if(app.info.zmanim.is_before_shkia()){
                             return;

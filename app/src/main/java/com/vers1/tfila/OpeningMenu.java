@@ -40,7 +40,6 @@ import java.util.Date;
 import java.util.Locale;
 
 public class OpeningMenu extends ActivityAncesterDiffActionBar {
-    public static boolean initialized = false;
     public static String wich_tfila = "";
     public static String wich_nosach = "";
     public static String date_str;
@@ -70,6 +69,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static Boolean rosh_hodesh;
     public static String mincha_no_tachanoon;
     public static String wich_purim = "purim_non_yerushalaim";
+
+    DatesFromTable datesFromTable;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -234,16 +235,19 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             Toast.makeText(getApplicationContext(), MessageReminder(),
                     Toast.LENGTH_LONG).show();
             Intent intent = new Intent(OpeningMenu.this, NosachMenu.class);
+            intent.putExtra("datesFromTable", datesFromTable);
             startActivity(intent);
         });
         findViewById(R.id.button3).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(OpeningMenu.this, SettingsMenu.class);
+            intent.putExtra("datesFromTable", datesFromTable);
             startActivity(intent);
         });
         findViewById(R.id.button4).setOnClickListener(v -> {
 //                Toast.makeText(getApplicationContext(), "לעילוי נשמת מזל בת אסתר", Toast.LENGTH_SHORT).show();
             Intent intent = new Intent(OpeningMenu.this, About.class);
+            intent.putExtra("datesFromTable", datesFromTable);
             startActivity(intent);
         });
         Button shortcut = findViewById(R.id.button5);
@@ -297,21 +301,26 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                             case "אשכנז":
                                 intent = new Intent(OpeningMenu.this,
                                         AshkenazShachrit.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                             case "ספרד":
                                 intent = new Intent(OpeningMenu.this,
                                         SfardShachrit.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
+
                                 startActivity(intent);
                                 break;
                             case "עדות המזרח":
                                 intent = new Intent(OpeningMenu.this,
                                         EdotMizrachShachrit.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                             case "מרוקו":
                                 intent = new Intent(OpeningMenu.this,
                                         MarocoShachrit.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
 
@@ -322,21 +331,25 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                             case "אשכנז":
                                 intent = new Intent(OpeningMenu.this,
                                         AshkenazMinchaSound.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                             case "ספרד":
                                 intent = new Intent(OpeningMenu.this,
                                         SfardMincha.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                             case "עדות המזרח":
                                 intent = new Intent(OpeningMenu.this,
                                         EdotMizrachMincha.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                             case "מרוקו":
                                 intent = new Intent(OpeningMenu.this,
                                         MarocoMincha.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
 
@@ -347,28 +360,36 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                             case "אשכנז":
                                 intent = new Intent(OpeningMenu.this,
                                         AshkenazArvitSound.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                             case "ספרד":
                                 intent = new Intent(OpeningMenu.this,
                                         SfardArvit.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                             case "עדות המזרח":
                                 intent = new Intent(OpeningMenu.this,
                                         EdotMizrachArvit.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                             case "מרוקו":
                                 intent = new Intent(OpeningMenu.this,
                                         MarocoArvit.class);
+                                intent.putExtra("datesFromTable", datesFromTable);
                                 startActivity(intent);
                                 break;
                         }
                 }
             }
         });
-        initialized = true;
+
+        datesFromTable = new DatesFromTable(
+                wich_tfila, wich_nosach, date_str, day_of_week, hebrew_month, hebrew_date, sfirat_haomer, sfirat_haomer_a, sfirat_haomer_s, sfirat_haomer_e, special_day, special_day_hebrew, next_day_special_day, next_day_special_day_hebrew, next_day_month, next_day_day, no_tachanoon, kriat_hatora, aseret_yemei_tshova, yom_tov, shmini_acheret, seven_cheshvan, yom_rishon_shel_pessach, tal_matar, arvit_tal_matar, mashiv_haroach, rosh_hodesh, mincha_no_tachanoon, wich_purim
+        );
+
     }
 
     public String MessageReminder() {
@@ -567,30 +588,6 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         return !((date.before(this.shmini_acheret)) && (date.after(this.yom_rishon_shel_pessach) || date.equals(this.yom_rishon_shel_pessach)));
     }
 
-    public static void startBlue(ByteArrayOutputStream byteArrayOutputStream) {
-        byteArrayOutputStream.write('<');
-        byteArrayOutputStream.write('p');
-        byteArrayOutputStream.write(' ');
-        byteArrayOutputStream.write('s');
-        byteArrayOutputStream.write('t');
-        byteArrayOutputStream.write('y');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('=');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('c');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('o');
-        byteArrayOutputStream.write('r');
-        byteArrayOutputStream.write(':');
-        byteArrayOutputStream.write('b');
-        byteArrayOutputStream.write('l');
-        byteArrayOutputStream.write('u');
-        byteArrayOutputStream.write('e');
-        byteArrayOutputStream.write('"');
-        byteArrayOutputStream.write('>');
-    }
 
     public static String sfirat_haomer_string(Integer sfirat_haomer) {
         int asarot = (sfirat_haomer / 10) * 10;
