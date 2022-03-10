@@ -40,6 +40,7 @@ import java.util.Date;
 import java.util.Locale;
 
 public class OpeningMenu extends ActivityAncesterDiffActionBar {
+    public static boolean initialized = false;
     public static String wich_tfila = "";
     public static String wich_nosach = "";
     public static String date_str;
@@ -367,6 +368,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 }
             }
         });
+        initialized = true;
     }
 
     public String MessageReminder() {

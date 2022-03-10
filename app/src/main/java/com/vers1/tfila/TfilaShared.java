@@ -43,14 +43,11 @@ import org.w3c.dom.Text;
 
 public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
-    int NO_COMMENT = -1;
-    int INVISIBLE_COMMENT = 0;
-    int VISIBLE_COMMENT = 1;
+
     public MediaPlayer player;
     View vw;
     protected ScrollView sv;
     protected LinearLayout ll;
-//    int current_audio_index = 0;
     private MutableLiveData<Integer> current_audio_index_live_data;
 
     protected static List<String> text_views_title_list = new ArrayList<>();
@@ -276,9 +273,15 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
 
 
+//    @Override
+//    protected void onStop() {
+//        super.onStop();
+//        pause(vw);
+//    }
+
     @Override
-    protected void onStop() {
-        super.onStop();
+    protected void onPause() {
+        super.onPause();
         pause(vw);
     }
 
