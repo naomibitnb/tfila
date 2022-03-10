@@ -247,17 +247,11 @@ public class EdotMizrachMincha extends TfilaText {
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_kaich_morid_hatal_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_kaich_morid_hatal_" + ".mp3"));
-                    audio_index++;
                 }
                 break;
             case "e_shachrit_horef_mashiv":
                 if (OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_horef_mashiv, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_horef_mashiv_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_horef_mashiv_" + ".mp3"));
-                    audio_index++;
                 }
                 break;
             case "a_shachrit_regular_ata_kadosh":

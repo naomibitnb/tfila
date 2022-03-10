@@ -49,6 +49,11 @@ public class EdotMizrachArvit extends TfilaText {
             this.fillText(R.raw.e_arvit_yahid, byteArrayOutputStream, ll);
             if (ChooseMinyanYahid.sound) {
                 initNextPrevCallbacks();
+                try {
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 findViewById(R.id.Play).setOnClickListener(v -> {
                     findViewById(R.id.Play).setVisibility(View.GONE);
                     findViewById(R.id.Pause).setVisibility(View.VISIBLE);
@@ -104,8 +109,6 @@ public class EdotMizrachArvit extends TfilaText {
                 break;
             case "e_arvit_mizmorim":
                 fillText(R.raw.e_arvit_mizmorim, byteArrayOutputStream, ll);
-//              //audio_id_list.add(R.raw.e_arvit_mizmorim_);
-//              audio_index++;
                 break;
             case "e_arvit_mizmorim_1":
                 fillText(R.raw.e_arvit_mizmorim_1, byteArrayOutputStream, ll);
@@ -160,7 +163,7 @@ public class EdotMizrachArvit extends TfilaText {
             case "e_amida_5":
                 fillText(R.raw.e_amida_5, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.e_amida_5_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_arvit_mochash_mizmorim_" + ".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_amida_5_" + ".mp3"));
                 audio_index++;
                 break;
             case "e_amida_5_1":
@@ -271,7 +274,7 @@ public class EdotMizrachArvit extends TfilaText {
             case "e_arvit_4":
                 fillText(R.raw.e_arvit_4, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.e_amida_4_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_amida_4_" + ".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_arvit_4_" + ".mp3"));
                 audio_index++;
                 break;
             case "e_arvit_5":
@@ -315,24 +318,18 @@ public class EdotMizrachArvit extends TfilaText {
             case "e_shachrit_kaich_morid_hatal":
                 if (!OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_kaich_morid_hatal, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_kaich_morid_hatal_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_kaich_morid_hatal_" + ".mp3"));
-                    audio_index++;
                 }
                 break;
             case "e_shachrit_horef_mashiv":
                 if (OpeningMenu.mashiv_haroach) {
                     fillText(R.raw.e_shachrit_horef_mashiv, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_horef_mashiv_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_horef_mashiv_" + ".mp3"));
-                    audio_index++;
                 }
                 break;
             case "a_shachrit_regular_ata_kadosh":
                 if (!((OpeningMenu.aseret_yemei_tshova&&OpeningMenu.hebrew_date!=10)||(OpeningMenu.hebrew_month.equals("elul") && OpeningMenu.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_regular_ata_kadosh_g_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_regular_ata_kadosh_g_" + ".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_regular_ata_kadosh_" + ".mp3"));
                     audio_index++;
                 }
                 break;
@@ -529,7 +526,6 @@ public class EdotMizrachArvit extends TfilaText {
                     audio_index++;
                 }
                 break;
-
             case "arvit_ptichat_aron_leil_yom_hazmaut":
                 if (OpeningMenu.next_day_special_day.equals("yom hazmaut")||OpeningMenu.next_day_special_day.equals("yom yerushalem")) {
                     fillText(R.raw.arvit_ptichat_aron_leil_yom_hazmaut, byteArrayOutputStream, ll);

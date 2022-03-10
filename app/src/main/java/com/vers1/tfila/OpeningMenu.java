@@ -252,7 +252,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         switch (currentTfila){
             case "שחרית":
                 zmanim.setText("סוף זמן תפילת שחרית-"+ app.info.zmanim.sof_tfila_hour +":"+app.info.zmanim.getSof_tfila_minuteString()+"\n"+
-                        ",סוף זמן קריאת שמע-"  + app.info.zmanim.sof_shma_hour +":"+app.info.zmanim.getSof_shma_minuteString());
+                        "סוף זמן קריאת שמע-"  + app.info.zmanim.sof_shma_hour +":"+app.info.zmanim.getSof_shma_minuteString());
                 break;
             case "מנחה":
                 zmanim.setText( "ניתן להתחיל להתפלל מנחה בשעה-" + app.info.zmanim.getMinha_gdola_hourString()+":"+app.info.zmanim.getMinha_gdola_minuteString()+"\n"+

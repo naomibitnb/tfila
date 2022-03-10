@@ -183,14 +183,15 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
     @Override
     public void onDialogPlusAudioClick(DialogFragment dialog){
         if(((SettingsDialogFragment) dialog).currentSoundSpeed <= 3.f)((SettingsDialogFragment) dialog).currentSoundSpeed += 0.1f;
-
-        player.setPlaybackParams(player.getPlaybackParams().setSpeed(((SettingsDialogFragment) dialog).currentSoundSpeed));
+        if(player==null) app.info.sp.edit().putFloat("speed", ((SettingsDialogFragment) dialog).currentSoundSpeed);
+        else player.setPlaybackParams(player.getPlaybackParams().setSpeed(((SettingsDialogFragment) dialog).currentSoundSpeed));
 
     }
     @Override
     public void onDialogMinusAudioClick(DialogFragment dialog){
         if(((SettingsDialogFragment) dialog).currentSoundSpeed >= 0.1f)((SettingsDialogFragment) dialog).currentSoundSpeed -= 0.1f;
-        player.setPlaybackParams(player.getPlaybackParams().setSpeed(((SettingsDialogFragment) dialog).currentSoundSpeed));
+        if(player==null) app.info.sp.edit().putFloat("speed", ((SettingsDialogFragment) dialog).currentSoundSpeed);
+        else player.setPlaybackParams(player.getPlaybackParams().setSpeed(((SettingsDialogFragment) dialog).currentSoundSpeed));
 
     }
     @Override
