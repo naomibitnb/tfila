@@ -8,9 +8,6 @@ import com.vers1.tfila.SerializableClasses.DatesFromTable;
 import com.vers1.tfila.SerializableClasses.MinyanYahidSound;
 
 public class ChooseMinyanYahid extends ActivityAncester {
-    public static boolean minyan = false;
-    public static boolean yahid = false;
-    public static boolean sound = false;
     private Intent intent;
 
     @Override

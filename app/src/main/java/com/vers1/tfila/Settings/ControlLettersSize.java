@@ -17,7 +17,7 @@ public class ControlLettersSize extends ActivityAncester {
 //    static SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(OpeningMenu);
 //    static int size = sp.getInt("font_size", 30);
 
-    static int size = 30;
+    int size = 30;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

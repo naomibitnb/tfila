@@ -23,8 +23,8 @@ import com.vers1.tfila.tfilaApp;
 import java.util.Objects;
 
 public class ControlSound extends ActivityAncester {
-    static float speed = 0f;
-    static boolean with_sound;
+    float speed = 0f;
+    boolean with_sound;
 
 
     @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
