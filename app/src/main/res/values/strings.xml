@@ -12,7 +12,7 @@
     <string name="brachot" translatable="false">ברכות</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hashmaa">תפילת יחיד עם השמעה של התפילה</string>
-    <string name="אודות">אודות</string>
+    <string name="about_word">אודות</string>
     <string name="shortcut">לחץ להגדיר תפילה כקיצור דרך</string>
     <string name="settings">הגדרות וזמני היום</string>
     <string name="set_date">לבחירת תאריך שונה מהיום</string>

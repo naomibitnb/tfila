@@ -24,7 +24,7 @@ public class About extends ActivityAncester {
         setContentView(R.layout.about);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         centerTitle();
-        setTitle("אודות");
+        setTitle(getString(R.string.about_word));
         TextView feedback = (TextView) findViewById(R.id.email_link);
         feedback.setText(Html.fromHtml("<a href=\"mailto:kol.tefila@gmail.com\">kol.tefila@gmail.com</a>"));
         feedback.setMovementMethod(LinkMovementMethod.getInstance());
