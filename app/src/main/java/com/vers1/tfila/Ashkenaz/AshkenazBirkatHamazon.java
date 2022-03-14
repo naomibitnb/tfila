@@ -21,7 +21,6 @@ import java.util.ArrayList;
 
 public class AshkenazBirkatHamazon extends TfilaText {
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

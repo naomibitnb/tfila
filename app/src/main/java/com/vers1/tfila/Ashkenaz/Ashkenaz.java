@@ -20,7 +20,6 @@ import com.vers1.tfila.tfilaApp;
 
 public class Ashkenaz extends ChooseWhichTfila {
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -38,7 +38,6 @@ public class CustomChooseTfilot extends ActivityAncester {
 
 
 
-    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -86,7 +85,6 @@ public class CustomChooseTfilot extends ActivityAncester {
         textView.setText(text);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
     public void addCheckboxes(){
         int id = R.id.textView2;
         for (final String header:headers) {

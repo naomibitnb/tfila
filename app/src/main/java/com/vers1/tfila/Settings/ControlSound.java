@@ -27,7 +27,6 @@ public class ControlSound extends ActivityAncester {
     boolean with_sound;
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

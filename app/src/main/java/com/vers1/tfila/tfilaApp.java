@@ -37,7 +37,6 @@ public class tfilaApp extends Application {
         info = new UserInfoStore(this);
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
     public void setLocale(Activity activity) {
         Locale locale = new Locale(info.sp.getString("lng", "IL"));
         Locale.setDefault(locale);

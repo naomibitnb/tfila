@@ -24,7 +24,6 @@ package com.vers1.tfila.EdotMizrach;
         import com.vers1.tfila.tfilaApp;
 
 public class EdotMizrach extends ChooseWhichTfila {
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -13,7 +13,6 @@ public abstract class ChooseWhichTfila extends ActivityAncester{
     protected tfilaApp app;
     protected DatesFromTable datesFromTable;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

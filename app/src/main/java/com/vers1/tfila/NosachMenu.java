@@ -18,7 +18,6 @@ public class NosachMenu extends ActivityAncester {
     DatesFromTable datesFromTable;
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -189,6 +189,7 @@ public class Zmanim {
         else return Integer.toString(tzet_hakohavim_minute);
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public String getCurrentTfila(){
         int currentHour = LocalTime.now(TimeZone.getDefault().toZoneId()).getHour();
         int currentMinute = LocalTime.now(TimeZone.getDefault().toZoneId()).getMinute();

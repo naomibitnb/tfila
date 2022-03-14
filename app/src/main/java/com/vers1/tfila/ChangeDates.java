@@ -39,7 +39,6 @@ public class ChangeDates extends ActivityAncester {
 //    static String dayOfWeekHebrew = month_english_to_hebrew()
 
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -50,7 +49,6 @@ public class ChangeDates extends ActivityAncester {
         CalendarView simpleCalendarView = (CalendarView) findViewById(R.id.simpleCalendarView); // get the reference of CalendarView
         simpleCalendarView.setMaxDate((long) (simpleCalendarView.getMaxDate()*1.2));
         simpleCalendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
-            @RequiresApi(api = Build.VERSION_CODES.O)
             public void onSelectedDayChange(CalendarView view, final int year, int month,
                                             final int dayOfMonth) {
                 Button ishor=(Button)findViewById(R.id.ishor);

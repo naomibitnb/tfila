@@ -127,7 +127,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.M)
+
     public void play(final View v){
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
@@ -198,7 +198,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         }
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.M)
+
     private void stopPlayer(View v) throws IOException {
         if (player != null) {
             player.release();

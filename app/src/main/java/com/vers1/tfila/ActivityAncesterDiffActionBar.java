@@ -14,7 +14,6 @@ import java.util.ArrayList;
 
 public abstract class ActivityAncesterDiffActionBar extends AppCompatActivity {
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     protected void centerTitle() {
         ArrayList<View> textViews = new ArrayList<>();
 

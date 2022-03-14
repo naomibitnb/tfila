@@ -6,7 +6,7 @@ android {
 
     defaultConfig {
         applicationId 'com.vers1.tfila'
-        minSdkVersion 26
+        minSdkVersion 23
         targetSdkVersion 30
         versionCode 15
         versionName "2.1"

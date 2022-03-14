@@ -17,7 +17,6 @@ package com.vers1.tfila.Morocco;
 
 public class MarocoArvit extends TfilaText {
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

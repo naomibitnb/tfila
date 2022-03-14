@@ -19,7 +19,6 @@ import java.util.List;
 
 public class ShortcutDefinition extends ActivityAncester {
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

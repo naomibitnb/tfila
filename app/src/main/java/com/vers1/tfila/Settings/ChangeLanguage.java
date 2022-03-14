@@ -14,7 +14,6 @@ import com.vers1.tfila.tfilaApp;
 public class ChangeLanguage extends ActivityAncester {
     tfilaApp app;
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -25,8 +24,7 @@ public class ChangeLanguage extends ActivityAncester {
         app = (tfilaApp) getApplication();
 
         findViewById(R.id.engButton).setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
-            public void onClick(View v) {
+                    public void onClick(View v) {
 
                 app.info.sp.edit().putString("lng", "en").apply();
                 app.setLocale(ChangeLanguage.this);
@@ -35,8 +33,7 @@ public class ChangeLanguage extends ActivityAncester {
             }
         });
         findViewById(R.id.hebButton).setOnClickListener(new View.OnClickListener() {
-            @RequiresApi(api = Build.VERSION_CODES.JELLY_BEAN_MR1)
-            public void onClick(View v) {
+                    public void onClick(View v) {
 
                 app.info.sp.edit().putString("lng", "IL").apply();
                 app.setLocale(ChangeLanguage.this);

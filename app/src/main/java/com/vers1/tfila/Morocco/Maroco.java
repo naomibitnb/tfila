@@ -19,7 +19,6 @@ package com.vers1.tfila.Morocco;
 
 public class Maroco extends ChooseWhichTfila {
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

@@ -44,7 +44,7 @@ public class EdotMizrachMincha extends TfilaText {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-                    @RequiresApi(api = Build.VERSION_CODES.M)
+
                     public void onClick(View v) {
                         findViewById(R.id.Play).setVisibility(View.GONE);
                         findViewById(R.id.Pause).setVisibility(View.VISIBLE);

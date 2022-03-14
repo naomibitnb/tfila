@@ -24,7 +24,6 @@ import java.util.ArrayList;
 
 public class AshkenazMinchaSound extends TfilaText {
 
-    @RequiresApi(api = Build.VERSION_CODES.LOLLIPOP)
     @SuppressLint("WrongConstant")
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -54,7 +53,7 @@ public class AshkenazMinchaSound extends TfilaText {
             }
 
             findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-                @RequiresApi(api = Build.VERSION_CODES.M)
+
                 public void onClick(View v) {
                     findViewById(R.id.Play).setVisibility(View.GONE);
                     findViewById(R.id.Pause).setVisibility(View.VISIBLE);
