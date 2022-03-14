@@ -24,11 +24,6 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        findViewById(R.id.sound_lauout).setVisibility(View.GONE);
-        findViewById(R.id.Play).setVisibility(View.VISIBLE);
-        findViewById(R.id.ExplainSound).setVisibility(View.VISIBLE);
-        findViewById(R.id.sound_lauout).setVisibility(View.VISIBLE);
-
         hazan = "ziv";
 
         sv = new ScrollView(this);

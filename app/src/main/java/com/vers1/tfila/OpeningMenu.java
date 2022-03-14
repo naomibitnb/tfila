@@ -259,16 +259,16 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         TextView zmanim = findViewById(R.id.zmanim_string);
         switch (currentTfila){
             case "שחרית":
-                zmanim.setText("סוף זמן תפילת שחרית-"+ app.info.zmanim.sof_tfila_hour +":"+app.info.zmanim.getSof_tfila_minuteString()+"\n"+
-                        "סוף זמן קריאת שמע-"  + app.info.zmanim.sof_shma_hour +":"+app.info.zmanim.getSof_shma_minuteString());
+                zmanim.setText(getString(R.string.sof_shacharit)+ app.info.zmanim.sof_tfila_hour +":"+app.info.zmanim.getSof_tfila_minuteString()+"\n"+
+                        getString(R.string.sof_shema)  + app.info.zmanim.sof_shma_hour +":"+app.info.zmanim.getSof_shma_minuteString());
                 break;
             case "מנחה":
-                zmanim.setText( "ניתן להתחיל להתפלל מנחה בשעה-" + app.info.zmanim.getMinha_gdola_hourString()+":"+app.info.zmanim.getMinha_gdola_minuteString()+"\n"+
-                        " עד לשקיעה בשעה-" +app.info.zmanim.sunset_hour +":"+ app.info.zmanim.getSunset_minuteString() +"\n"+
-                        "ובדיעבד 13 וחצי דקות אחר כך");
+                zmanim.setText( getString(R.string.start_mincha) + app.info.zmanim.getMinha_gdola_hourString()+":"+app.info.zmanim.getMinha_gdola_minuteString()+"\n"+
+                        getString(R.string.till_shkia) +app.info.zmanim.sunset_hour +":"+ app.info.zmanim.getSunset_minuteString() +"\n"+
+                        getString(R.string.thirteen_minutes));
                 break;
             case "ערבית":
-                zmanim.setText("צאת הכוכבים בשעה-"  +app.info.zmanim.tzet_hakohavim_hour +":"+ app.info.zmanim.getTzet_hakohavim_minuteString());
+                zmanim.setText(getString(R.string.stars_out)  +app.info.zmanim.tzet_hakohavim_hour +":"+ app.info.zmanim.getTzet_hakohavim_minuteString());
                 break;
         }
 
@@ -314,16 +314,16 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
     public String MessageReminder() {
         if (sfirat_haomer > 0) {
-            return "לא לשכוח לספור ספירת העומר";
+            return getString(R.string.dont_forget_omer);
         }
         if (hebrew_month.equals("nissan")) {
-            return "לא לשכוח לברך ברכת האילנות החודש";
+            return getString(R.string.dont_forget_ilanot);
         }
         if (special_day.equals("erev yom kippur")) {
-            return "לא לשכוח לעשות כפרות";
+            return getString(R.string.dont_forget_caparot);
         }
         if (hebrew_month.equals("adar") && hebrew_date == 14) {
-            return "תזכורת מחצית השקל";
+            return getString(R.string.dont_forget_machatsit_hashekel);
         }
         return "לעילוי נשמת מזל בת אסתר";
     }

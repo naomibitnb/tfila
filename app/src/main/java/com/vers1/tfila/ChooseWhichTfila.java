@@ -52,8 +52,9 @@ public abstract class ChooseWhichTfila extends ActivityAncester{
         });
         findViewById(R.id.ברכות).setOnClickListener(v -> {
             datesFromTable.wich_tfila = "ברכות";
+            intent = new Intent(this, ChooseBrachot.class);
             intent.putExtra("datesFromTable", datesFromTable);
-            startActivity(new Intent(this, ChooseBrachot.class));
+            startActivity(intent);
         });
     }
 }
