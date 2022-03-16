@@ -557,12 +557,207 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "wich_sfirat_haomer":
-                byte[] temp = datesFromTable.sfirat_haomer_a.getBytes();
-                for (byte b : temp) {
-                    byteArrayOutputStream.write(b);
-                }
-                break;
+                switch (datesFromTable.sfirat_haomer){
+                    case 1:
+                        fillText(R.raw.ea1, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea1_"+".mp3"));
+                        break;
+                    case 2:
+                        fillText(R.raw.ea2, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea2_"+".mp3"));
+                        break;
+                    case 3:
+                        fillText(R.raw.ea3, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea3_"+".mp3"));
+                        break;
+                    case 4:
+                        fillText(R.raw.ea4, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea4_"+".mp3"));
+                        break;
+                    case 5:
+                        fillText(R.raw.ea5, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea5_"+".mp3"));
+                        break;
+                    case 6:
+                        fillText(R.raw.ea6, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea6_"+".mp3"));
+                        break;
+                    case 7:
+                        fillText(R.raw.ea7, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea7_"+".mp3"));
+                        break;
+                    case 8:
+                        fillText(R.raw.ea8, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea8_"+".mp3"));
+                        break;
+                    case 9:
+                        fillText(R.raw.ea9, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea9_"+".mp3"));
+                        break;
+                    case 10:
+                        fillText(R.raw.ea10, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea10_"+".mp3"));
+                        break;
+                    case 11:
+                        fillText(R.raw.ea11, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea11_"+".mp3"));
+                        break;
+                    case 12:
+                        fillText(R.raw.ea12, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea12_"+".mp3"));
+                        break;
+                    case 13:
+                        fillText(R.raw.ea13, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea13_"+".mp3"));
+                        break;
+                    case 14:
+                        fillText(R.raw.ea14, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea14_"+".mp3"));
+                        break;
+                    case 15:
+                        fillText(R.raw.ea15, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea15_"+".mp3"));
+                        break;
+                    case 16:
+                        fillText(R.raw.ea16, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea16_"+".mp3"));
+                        break;
+                    case 17:
+                        fillText(R.raw.ea17, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea17_"+".mp3"));
+                        break;
+                    case 18:
+                        fillText(R.raw.ea18, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea18_"+".mp3"));
+                        break;
+                    case 19:
+                        fillText(R.raw.ea19, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea19_"+".mp3"));
+                        break;
+                    case 20:
+                        fillText(R.raw.ea20, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea20_"+".mp3"));
+                        break;
+                    case 21:
+                        fillText(R.raw.ea21, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea21_"+".mp3"));
+                        break;
+                    case 22:
+                        fillText(R.raw.ea22, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea22_"+".mp3"));
+                        break;
+                    case 23:
+                        fillText(R.raw.ea23, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea23_"+".mp3"));
+                        break;
+                    case 24:
+                        fillText(R.raw.ea24, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea24_"+".mp3"));
+                        break;
+                    case 25:
+                        fillText(R.raw.ea25, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea25_"+".mp3"));
+                        break;
+                    case 26:
+                        fillText(R.raw.ea26, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea26_"+".mp3"));
+                        break;
+                    case 27:
+                        fillText(R.raw.ea27, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea27_"+".mp3"));
+                        break;
+                    case 28:
+                        fillText(R.raw.ea28, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea28_"+".mp3"));
+                        break;
+                    case 29:
+                        fillText(R.raw.ea29, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea29_"+".mp3"));
+                        break;
+                    case 30:
+                        fillText(R.raw.ea30, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea30_"+".mp3"));
+                        break;
+                    case 31:
+                        fillText(R.raw.ea31, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea31_"+".mp3"));
+                        break;
+                    case 32:
+                        fillText(R.raw.ea32, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea32_"+".mp3"));
+                        break;
+                    case 33:
+                        fillText(R.raw.ea33, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea33_"+".mp3"));
+                        break;
+                    case 34:
+                        fillText(R.raw.ea34, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea34_"+".mp3"));
+                        break;
+                    case 35:
+                        fillText(R.raw.ea35, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea35_"+".mp3"));
+                        break;
+                    case 36:
+                        fillText(R.raw.ea36, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea36_"+".mp3"));
+                        break;
+                    case 37:
+                        fillText(R.raw.ea37, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea37_"+".mp3"));
+                        break;
+                    case 38:
+                        fillText(R.raw.ea38, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea38_"+".mp3"));
+                        break;
+                    case 39:
+                        fillText(R.raw.ea39, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea39_"+".mp3"));
+                        break;
+                    case 40:
+                        fillText(R.raw.ea40, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea40_"+".mp3"));
+                        break;
+                    case 41:
+                        fillText(R.raw.ea41, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea41_"+".mp3"));
+                        break;
+                    case 42:
+                        fillText(R.raw.ea42, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea42_"+".mp3"));
+                        break;
+                    case 43:
+                        fillText(R.raw.ea43, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea43_"+".mp3"));
+                        break;
+                    case 44:
+                        fillText(R.raw.ea44, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea44_"+".mp3"));
+                        break;
+                    case 45:
+                        fillText(R.raw.ea45, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea45_"+".mp3"));
+                        break;
+                    case 46:
+                        fillText(R.raw.ea46, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea46_"+".mp3"));
+                        break;
+                    case 47:
+                        fillText(R.raw.ea47, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea47_"+".mp3"));
+                        break;
+                    case 48:
+                        fillText(R.raw.ea48, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea48_"+".mp3"));
+                        break;
+                    case 49:
+                        fillText(R.raw.ea49, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"ea49_"+".mp3"));
+                        break;
 
+                }
+                audio_index++;
+                break;
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;
                 audio_index_jump_list.add(audio_index);
