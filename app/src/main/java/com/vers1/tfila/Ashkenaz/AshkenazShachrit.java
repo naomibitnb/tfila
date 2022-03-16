@@ -61,7 +61,7 @@ public class AshkenazShachrit extends TfilaText {
 
                                 double newSVHeigth = bottom - sv.getHeight();
 
-                                sv.smoothScrollTo(0, (int) ((int) scrollPosition*newSVHeigth));
+                                sv.smoothScrollTo(0, (int) (scrollPosition*newSVHeigth));
                             }
                         });
                     }
