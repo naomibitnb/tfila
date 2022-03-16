@@ -13,6 +13,7 @@ package com.vers1.tfila.EdotMizrach;
         import com.vers1.tfila.ChooseMinyanYahid;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
+        import com.vers1.tfila.enums.HebrewMonths;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
@@ -325,7 +326,7 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "a_shachrit_regular_ata_kadosh":
-                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29))) {
+                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_regular_ata_kadosh_g_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_regular_ata_kadosh_" + ".mp3"));
@@ -333,7 +334,7 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_ata_kadosh":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ata_kadosh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_ata_kadosh_);
@@ -367,7 +368,7 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "e_shachrit_ayt_hashiva":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_ayt_hashiva_);
@@ -377,7 +378,7 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "e_shachrit_ragil_hashiva":
-                if ((!(datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29))) {
+                if ((!(datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.e_shachrit_ragil_hashiva, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_ragil_hashiva_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_ragil_hashiva_" + ".mp3"));
@@ -437,7 +438,7 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_ochtov":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ochtov, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_ochtov_);
@@ -447,7 +448,7 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "e_shachrit_ayt_besefer_haim":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_ayt_besefer_haim_);
@@ -457,7 +458,7 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "e_shachrit_elokai_nechor_ayt":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_elokai_nechor_ayt, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_elokai_nechor_ayt_);
@@ -467,7 +468,7 @@ public class EdotMizrachArvit extends TfilaText {
                 }
                 break;
             case "e_shachrit_elokai_nechor_ragil":
-                if ((!(datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29))) {
+                if ((!(datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.e_shachrit_elokai_nechor_ragil, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_elokai_nechor_ragil_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_elokai_nechor_ragil_" + ".mp3"));

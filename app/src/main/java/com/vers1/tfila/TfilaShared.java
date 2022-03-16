@@ -20,6 +20,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import com.vers1.tfila.enums.HebrewMonths;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -91,10 +92,10 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
         title = datesFromTable.special_day_hebrew+" "+ (datesFromTable.rosh_hodesh?"ראש חודש":"")+" "+
                 ChangeDates.day_Of_month_to_hebrew(datesFromTable.hebrew_date)+" "+
-                ChangeDates.month_english_to_hebrew(datesFromTable.hebrew_month);
+                ChangeDates.month_english_to_hebrew(datesFromTable.hebrew_month_enum);
         nextDayTitle = "ליל "+datesFromTable.next_day_special_day_hebrew+" "+ (datesFromTable.hebrew_date == 30 || datesFromTable.hebrew_date == 1?"ראש חודש":"")+" "+
                 ChangeDates.day_Of_month_to_hebrew(Integer.parseInt(datesFromTable.next_day_day))+" "+
-                ChangeDates.month_english_to_hebrew(datesFromTable.next_day_month);
+                ChangeDates.month_english_to_hebrew(datesFromTable.next_day_month_enum);
 //            ChangeDates.day_Of_week_to_hebrew(ChangeDates.next_day_Of_week(ChangeDates.dayOfWeek));
         showActionBar();
         setContentView(R.layout.general_tfila_layout);

@@ -9,6 +9,7 @@ package com.vers1.tfila.Ashkenaz;
 
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
+        import com.vers1.tfila.enums.HebrewMonths;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
@@ -104,13 +105,15 @@ public class AshkenazArvitSound extends TfilaText {
                 fillText(R.raw.a_arvit_kriat_shma_1_minyan, byteArrayOutputStream, ll);
                 break;
             case "a_shachrit_hechi_kadish_no_ayt":
-                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") &&
+                if (!minyanYahidSound.minyan) return;
+                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) &&
                         datesFromTable.hebrew_date == 29))&&minyanYahidSound.minyan) {
                     fillText(R.raw.a_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
                 }
                 break;
             case "a_shachrit_ayt_hechi_kadish":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") &&
+                if (!minyanYahidSound.minyan) return;
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) &&
                         datesFromTable.hebrew_date == 29)&&minyanYahidSound.minyan) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
@@ -232,7 +235,7 @@ public class AshkenazArvitSound extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_amida_25_"+".mp3"));
                 break;
             case "a_shachrit_ayt_zochreno":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_zochreno, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_zochreno_);
@@ -252,7 +255,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_mi_camocha":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_mi_camocha, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_mi_camocha_);
@@ -262,7 +265,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_regular_ata_kadosh":
-                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29))) {
+                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_regular_ata_kadosh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_regular_ata_kadosh_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_regular_ata_kadosh_"+".mp3"));
@@ -270,7 +273,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_ata_kadosh":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ata_kadosh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_ata_kadosh_);
@@ -296,7 +299,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_hashiva":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_hashiva_);
@@ -306,7 +309,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_ragil_hashiva":
-                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29))) {
+                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_ragil_hashiva, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ragil_hashiva_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_ragil_hashiva_"+".mp3"));
@@ -365,7 +368,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_ochtov":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_ochtov, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_ochtov_);
@@ -375,7 +378,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_besefer_haim":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_besefer_haim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_besefer_haim_);
@@ -385,7 +388,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_elokai_nechor_ayt":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_elokai_nechor_ayt, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_elokai_nechor_ayt_);
@@ -405,6 +408,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_elokai_nechor_ragil":
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) return;
                     fillText(R.raw.a_shachrit_elokai_nechor_ragil, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_elokai_nechor_ragil_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_elokai_nechor_ragil_"+".mp3"));
@@ -427,8 +431,8 @@ public class AshkenazArvitSound extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_sound_30_"+".mp3"));
                 break;
             case "a_shachrit_ledavid_ori":
-                if (datesFromTable.hebrew_month.equals("elul")||(datesFromTable.hebrew_month.equals("av") && datesFromTable.hebrew_date == 29) || (datesFromTable.hebrew_month.equals(
-                        "tishrei") &&  datesFromTable.hebrew_date<=20)) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.AV) && datesFromTable.hebrew_date == 29) || (datesFromTable.hebrew_month_enum.equals(
+                        HebrewMonths.TISHREY) &&  datesFromTable.hebrew_date<=20)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ledavid_ori, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ledavid_ori_);
@@ -476,7 +480,8 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_titkabal_kadish_ragil":
-                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29))) {
+                if (!minyanYahidSound.minyan) return;
+                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
                 }
                 break;
@@ -486,7 +491,8 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_titkabal_kadish":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if (!minyanYahidSound.minyan) return;
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
@@ -498,14 +504,16 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_ayt_yatom_kadish":
-                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29)) {
+                if (!minyanYahidSound.minyan) return;
+                if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_yatom_kadish_ragil":
-                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month.equals("elul") && datesFromTable.hebrew_date == 29))) {
+                if (!minyanYahidSound.minyan) return;
+                if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.a_shachrit_yatom_kadish_ragil, byteArrayOutputStream, ll);
                 }
                 break;

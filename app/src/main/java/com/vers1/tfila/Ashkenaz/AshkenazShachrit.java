@@ -11,6 +11,7 @@ import androidx.annotation.RequiresApi;
 
 import com.vers1.tfila.R;
 import com.vers1.tfila.TfilaText;
+import com.vers1.tfila.enums.HebrewMonths;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -1234,7 +1235,7 @@ public class AshkenazShachrit extends TfilaText {
                 break;
 
             case "s_shachrit_mosaf_korbanot_hol_hamoed_1":
-                if (datesFromTable.hebrew_month.equals("tishrei") && datesFromTable.hebrew_date == 16) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) && datesFromTable.hebrew_date == 16) {
                     fillText(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_1, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_1_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "s_shachrit_mosaf_korbanot_hol_hamoed_1_" + ".mp3"));
@@ -1243,7 +1244,7 @@ public class AshkenazShachrit extends TfilaText {
                 }
                 break;
             case "s_shachrit_mosaf_korbanot_hol_hamoed_2":
-                if (datesFromTable.hebrew_month.equals("tishrei") && datesFromTable.hebrew_date == 17) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) && datesFromTable.hebrew_date == 17) {
                     fillText(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_2, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_2_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "s_shachrit_mosaf_korbanot_hol_hamoed_2_" + ".mp3"));
@@ -1252,7 +1253,7 @@ public class AshkenazShachrit extends TfilaText {
                 }
                 break;
             case "s_shachrit_mosaf_korbanot_hol_hamoed_3":
-                if (datesFromTable.hebrew_month.equals("tishrei") && datesFromTable.hebrew_date == 18) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) && datesFromTable.hebrew_date == 18) {
                     fillText(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_3, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_3_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "s_shachrit_mosaf_korbanot_hol_hamoed_3_" + ".mp3"));
@@ -1261,7 +1262,7 @@ public class AshkenazShachrit extends TfilaText {
                 }
                 break;
             case "s_shachrit_mosaf_korbanot_hol_hamoed_4":
-                if (datesFromTable.hebrew_month.equals("tishrei") && datesFromTable.hebrew_date == 19) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) && datesFromTable.hebrew_date == 19) {
                     fillText(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_4, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_4_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "s_shachrit_mosaf_korbanot_hol_hamoed_4_" + ".mp3"));
@@ -1270,7 +1271,7 @@ public class AshkenazShachrit extends TfilaText {
                 }
                 break;
             case "s_shachrit_mosaf_korbanot_hol_hamoed_5":
-                if (datesFromTable.hebrew_month.equals("tishrei") && datesFromTable.hebrew_date == 20) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) && datesFromTable.hebrew_date == 20) {
                     fillText(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_5, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shachrit_mosaf_korbanot_hol_hamoed_5_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "s_shachrit_mosaf_korbanot_hol_hamoed_5_" + ".mp3"));
@@ -1450,7 +1451,7 @@ public class AshkenazShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_ledavid_ori":
-                if (datesFromTable.hebrew_month.equals("elul") || (datesFromTable.hebrew_month.equals("tishrei") && datesFromTable.hebrew_date <= 21)) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) || (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) && datesFromTable.hebrew_date <= 21)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ledavid_ori, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_ledavid_ori_);

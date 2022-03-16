@@ -29,6 +29,7 @@ import com.vers1.tfila.Sfard.SfardArvit;
 import com.vers1.tfila.Sfard.SfardMincha;
 import com.vers1.tfila.Sfard.SfardShachrit;
 import com.vers1.tfila.ChooseMinyanYahid;
+import com.vers1.tfila.enums.HebrewMonths;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
@@ -48,6 +49,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static String date_str;
     public static String day_of_week;
     public static String hebrew_month;
+    public static HebrewMonths hebrew_month_enum;
     public static Integer hebrew_date;
     public static Integer sfirat_haomer;
     public static String sfirat_haomer_a;
@@ -57,7 +59,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static String special_day_hebrew;
     public static String next_day_special_day = "";
     public static String next_day_special_day_hebrew = "";
-    public static String next_day_month = "";
+//    public static String next_day_month = "";
+    public static HebrewMonths next_day_month_enum;
     public static String next_day_day = "";
     public static String no_tachanoon;
     public static String kriat_hatora;
@@ -65,7 +68,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static Boolean yom_tov = false;
     public static Date shmini_acheret;
     public static Date seven_cheshvan;
-    public static Date yom_rishon_shel_pessach;
+//    public static Date yom_rishon_shel_pessach;
     public static Boolean tal_matar;
     public static Boolean arvit_tal_matar;
     public static Boolean mashiv_haroach;
@@ -127,30 +130,34 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 if (((line = reader.readLine()) == null) || (line_index == diff + 5)) {
                     break;
                 }
-                if (line_index == 2) {
-                    String[] tokens = line.split(",");
-                    this.shmini_acheret = sdf.parse(tokens[0]);
-                }
-                if (line_index == 3) {
-                    String[] tokens = line.split(",");
-                    this.seven_cheshvan = sdf.parse(tokens[0]);
+//                if (line_index == 2) {
+//                    String[] tokens = line.split(",");
+//                    this.shmini_acheret = sdf.parse(tokens[0]);
+//                }
+//                if (line_index == 3) {
+//                    String[] tokens = line.split(",");
+//                    this.seven_cheshvan = sdf.parse(tokens[0]);
+//
+//                }
+//                if (line_index == 4) {
+//                    String[] tokens = line.split(",");
+////                    this.yom_rishon_shel_pessach = sdf.parse(tokens[0]);
+////                    this.tal_matar = tal_matar(sdf.parse(this.date_str));
+////                    this.arvit_tal_matar = arvit_tal_matar(sdf.parse(this.date_str));
+////                    this.mashiv_haroach = mashiv_haroach(sdf.parse(this.date_str));
+//                    this.mashiv_haroach = check_mashiv_harooah();
+//                    this.arvit_tal_matar = check_arvit_tal_umatar();
+//                    this.tal_matar = check_tal_matar();
 
-                }
-                if (line_index == 4) {
-                    String[] tokens = line.split(",");
-                    this.yom_rishon_shel_pessach = sdf.parse(tokens[0]);
-                    this.tal_matar = tal_matar(sdf.parse(this.date_str));
-                    this.arvit_tal_matar = arvit_tal_matar(sdf.parse(this.date_str));
-                    this.mashiv_haroach = mashiv_haroach(sdf.parse(this.date_str));
-
-                }
-            } catch (IOException | ParseException e) {
+//                }
+            } catch (IOException e) {
                 e.printStackTrace();
             }
         }
         String[] tokens = line.split(",");
         day_of_week = tokens[5].toLowerCase();
         hebrew_month = tokens[1];
+        hebrew_month_enum = ChangeDates.monthStringToEnum(hebrew_month);
         hebrew_date = Integer.parseInt(tokens[2]);
         kriat_hatora = tokens.length <= 6 ? "" : tokens[6];
         aseret_yemei_tshova = this.hebrew_month.equals("tishrei") && this.hebrew_date
@@ -196,7 +203,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 //                 if (mincha_no_tachanoon.equals(""))
                 if (true) {
                     String[] next_day_tokens = line.split(",");
-                    next_day_month = next_day_tokens[1];
+                    next_day_month_enum = ChangeDates.monthStringToEnum(next_day_tokens[1]);
+
                     next_day_day = next_day_tokens[2];
                     this.next_day_special_day = next_day_tokens[3].equals("") ?
                             this.speical_day(next_day_tokens[1],
@@ -282,6 +290,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             @Override
             public void onClick(View view) {
                 String className = ChooseMinyanYahid.getClassName(noosach, currentTfila);
+                datesFromTable.wich_tfila = wich_tfila;
                 Intent intent = null;
                 try {
                     intent = new Intent(OpeningMenu.this,
@@ -305,9 +314,12 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
             }
         });
+        this.mashiv_haroach = check_mashiv_harooah();
+        this.arvit_tal_matar = check_arvit_tal_umatar();
+        this.tal_matar = check_tal_matar();
 
         datesFromTable = new DatesFromTable(
-                wich_tfila, wich_nosach, date_str, day_of_week, hebrew_month, hebrew_date, sfirat_haomer, sfirat_haomer_a, sfirat_haomer_s, sfirat_haomer_e, special_day, special_day_hebrew, next_day_special_day, next_day_special_day_hebrew, next_day_month, next_day_day, no_tachanoon, kriat_hatora, aseret_yemei_tshova, yom_tov, shmini_acheret, seven_cheshvan, yom_rishon_shel_pessach, tal_matar, arvit_tal_matar, mashiv_haroach, rosh_hodesh, mincha_no_tachanoon, wich_purim
+                wich_tfila, wich_nosach, date_str, day_of_week, hebrew_month_enum, hebrew_date, sfirat_haomer, sfirat_haomer_a, sfirat_haomer_s, sfirat_haomer_e, special_day, special_day_hebrew, next_day_special_day, next_day_special_day_hebrew, next_day_month_enum, next_day_day, no_tachanoon, kriat_hatora, aseret_yemei_tshova, yom_tov, shmini_acheret, seven_cheshvan, tal_matar, arvit_tal_matar, mashiv_haroach, rosh_hodesh, mincha_no_tachanoon, wich_purim
         );
 
     }
@@ -316,13 +328,13 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         if (sfirat_haomer > 0) {
             return getString(R.string.dont_forget_omer);
         }
-        if (hebrew_month.equals("nissan")) {
+        if (hebrew_month_enum.equals(HebrewMonths.NISSAN)) {
             return getString(R.string.dont_forget_ilanot);
         }
         if (special_day.equals("erev yom kippur")) {
             return getString(R.string.dont_forget_caparot);
         }
-        if (hebrew_month.equals("adar") && hebrew_date == 14) {
+        if ((hebrew_month_enum.equals(HebrewMonths.ADAR)||(hebrew_month_enum.equals(HebrewMonths.ADAR_B)) && hebrew_date == 14)) {
             return getString(R.string.dont_forget_machatsit_hashekel);
         }
         return "לעילוי נשמת מזל בת אסתר";
@@ -330,7 +342,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
     public String no_tahanoon(String hebrew_month, Integer hebrew_date, String special_day)//check
     // yehuda did
-    // pessach2 adar katan .and what happens when purin is reskejual with tahanoon in origin day
+    // pessach2 adar katan .and what happens when purin is reschedule with tahanoon in origin day
     // check what with taniot chibor make sure mincha befure kippur and rosh are no tahanoon
     {
         if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet") || OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
@@ -486,26 +498,65 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
      * @return number of sfirat haomer 0 if not sfirat haomer
      */
     public Integer check_sfirat_haomer(Integer hebrew_date) {
-        if (hebrew_month.equals("nissan") && hebrew_date >= 15) {
+        if (hebrew_month_enum.equals(HebrewMonths.NISSAN) && hebrew_date >= 15) {
             return hebrew_date - 14;
-        } else if (hebrew_month.equals("iyar")) {
+        } else if (hebrew_month_enum.equals(HebrewMonths.IYAR)) {
             return hebrew_date + 15;
-        } else if (hebrew_month.equals("sivan") && hebrew_date < 6) {
+        } else if (hebrew_month_enum.equals(HebrewMonths.SIVAN) && hebrew_date < 6) {
             return hebrew_date + 44;
         }
         return 0;
     }
 
-    public boolean tal_matar(Date date) {
-        return !((date.before(this.seven_cheshvan)) && (date.after(this.yom_rishon_shel_pessach)));
+//    public boolean tal_matar(Date date) {
+//        return !((date.before(this.seven_cheshvan)) && (date.after(this.yom_rishon_shel_pessach)));
+//    }
+
+//    public boolean arvit_tal_matar(Date date) {
+//        return !(date.before(new Date(this.seven_cheshvan.getTime() - (1000 * 60 * 60 * 24))) && (date.after(this.yom_rishon_shel_pessach)) || (date.equals(this.yom_rishon_shel_pessach)));
+//    }
+//
+//    public boolean mashiv_haroach(Date date) {
+//        return !((date.before(this.shmini_acheret)) && (date.after(this.yom_rishon_shel_pessach) || date.equals(this.yom_rishon_shel_pessach)));
+//    }
+
+    public static boolean check_arvit_tal_umatar(){
+        if(hebrew_month_enum.equals(HebrewMonths.HESHVAN) && hebrew_date==6){
+            return true;
+        }
+        else if (hebrew_month_enum.equals(HebrewMonths.NISSAN) && hebrew_date==15) return false;
+        else return check_tal_matar();
     }
 
-    public boolean arvit_tal_matar(Date date) {
-        return !(date.before(new Date(this.seven_cheshvan.getTime() - (1000 * 60 * 60 * 24))) && (date.after(this.yom_rishon_shel_pessach)) || (date.equals(this.yom_rishon_shel_pessach)));
+    public static boolean check_tal_matar(){
+        switch(hebrew_month_enum){
+            case IYAR:
+            case SIVAN:
+            case TAMOOZ:
+            case AV:
+            case ELUL:
+            case TISHREY: return false;
+            case NISSAN:
+                return hebrew_date <= 15;
+            case HESHVAN:
+                return hebrew_date >= 7;
+            default: return true;
+        }
     }
 
-    public boolean mashiv_haroach(Date date) {
-        return !((date.before(this.shmini_acheret)) && (date.after(this.yom_rishon_shel_pessach) || date.equals(this.yom_rishon_shel_pessach)));
+    public static boolean check_mashiv_harooah(){
+        switch(hebrew_month_enum){
+            case IYAR:
+            case SIVAN:
+            case TAMOOZ:
+            case AV:
+            case ELUL: return false;
+            case NISSAN:
+                return hebrew_date <= 15;
+            case TISHREY:
+                return hebrew_date >= 22;
+            default: return true;
+        }
     }
 
 

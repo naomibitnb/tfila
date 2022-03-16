@@ -48,6 +48,18 @@ public class ChooseMinyanYahid extends ActivityAncester {
     }
 
     public static String getClassName(String noosach, String tfila){
+        switch (tfila){
+            case "שחרית":
+                OpeningMenu.wich_tfila = "שחרית";
+                break;
+            case "מנחה":
+                OpeningMenu.wich_tfila = "מנחה";
+                break;
+            case "ערבית":
+                OpeningMenu.wich_tfila = "ערבית";
+                break;
+        }
+
         switch(noosach){
             case "אשכנז":
                 switch (tfila) {

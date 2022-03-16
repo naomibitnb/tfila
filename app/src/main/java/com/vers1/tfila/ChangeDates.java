@@ -17,6 +17,8 @@ import android.os.Bundle;
 import android.widget.CalendarView;
 import android.widget.Toast;
 
+import com.vers1.tfila.enums.HebrewMonths;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -98,7 +100,7 @@ public class ChangeDates extends ActivityAncester {
 //                day_of_week=
 //                        new SimpleDateFormat("EEEE", Locale.ENGLISH).format(calendar.getTime()).toLowerCase();
                 String hebrew_month_chosen = tokens[1];
-                final String hebrew_month_chosen_hebrew = month_english_to_hebrew(hebrew_month_chosen);
+                final String hebrew_month_chosen_hebrew = month_english_to_hebrew(monthStringToEnum(hebrew_month_chosen));
                 int hebrew_date_chosen = Integer.parseInt(tokens[2]);
                 final String the_num_hebrew = day_Of_month_to_hebrew(hebrew_date_chosen);
                 TextView textView = (TextView) findViewById(R.id.your_choise_is);
@@ -146,35 +148,35 @@ public class ChangeDates extends ActivityAncester {
         }
     }
 
-    static public String month_english_to_hebrew(String month) {
+    static public String month_english_to_hebrew(HebrewMonths month) {
         switch (month) {
-        case "elul":
+            case ELUL:
             return " אלול ";
-        case "tishrei":
+            case TISHREY:
             return " תישרי ";
-        case "heshvan":
+            case HESHVAN:
             return " חשון ";
-        case "kislev":
+            case KISLEV:
             return " כסלו ";
-        case "tevet":
+            case TEVET:
             return " טבת ";
-        case "shvat":
+            case SHVAT:
             return " שבט ";
-        case "adar":
+            case ADAR:
             return " אדר ";
-        case "nissan":
+            case NISSAN:
             return " ניסן ";
-        case "iyar":
+            case IYAR:
             return " אייר ";
-        case "sivan":
+            case SIVAN:
             return " סיון ";
-        case "tamuz":
+            case TAMOOZ:
             return " תמוז ";
-        case "av":
+            case AV:
             return " אב ";
-        case "adar b":
+            case ADAR_B:
             return " אדר ב ";
-        case "adar a":
+            case ADAR_A:
             return " אדר א ";
         default:
             return "";
@@ -239,6 +241,26 @@ public class ChangeDates extends ActivityAncester {
                 return "adar b";
             default:
                 return "";
+        }
+    }
+
+    static public HebrewMonths monthStringToEnum(String month) {
+        switch (month) {
+            case "elul": return HebrewMonths.ELUL;
+            case "tishrei": return HebrewMonths.TISHREY;
+            case "heshvan": return HebrewMonths.HESHVAN;
+            case "kislev": return HebrewMonths.KISLEV;
+            case "tevet": return HebrewMonths.TEVET;
+            case "shvat": return HebrewMonths.SHVAT;
+            case "adar": return HebrewMonths.ADAR;
+            case "nissan": return HebrewMonths.NISSAN;
+            case "iyar": return HebrewMonths.IYAR;
+            case "sivan": return HebrewMonths.SIVAN;
+            case "tamuz": return HebrewMonths.TAMOOZ;
+            case "av": return HebrewMonths.AV;
+            case "adar b": return HebrewMonths.ADAR_B;
+            case "adar a": return HebrewMonths.ADAR_A;
+            default: return HebrewMonths.BLANK;
         }
     }
 

@@ -12,6 +12,7 @@ package com.vers1.tfila.EdotMizrach;
         import com.vers1.tfila.ChooseMinyanYahid;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
+        import com.vers1.tfila.enums.HebrewMonths;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
@@ -1309,7 +1310,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_sukkot_hoshanot":
-                if (datesFromTable.hebrew_month.equals("tishrei") && datesFromTable.hebrew_date > 14 && datesFromTable.hebrew_date < 22) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) && datesFromTable.hebrew_date > 14 && datesFromTable.hebrew_date < 22) {
                     fillText(R.raw.e_shachrit_opening_hoshanot, byteArrayOutputStream, ll);
                     if (datesFromTable.hebrew_date == 21) {
                         fillText(R.raw.e_shachrit_hoshana_raba_hoshanot, byteArrayOutputStream, ll);
@@ -1445,7 +1446,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_korach_lemaharat_yom_kippur":
-                if (datesFromTable.hebrew_month.equals("tishrei") && datesFromTable.hebrew_date == 11) {
+                if (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) && datesFromTable.hebrew_date == 11) {
                     fillText(R.raw.e_shachrit_korach_lemaharat_yom_kippur, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_korach_lemaharat_yom_kippur_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_korach_lemaharat_yom_kippur_" + ".mp3"));
