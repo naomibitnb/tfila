@@ -390,6 +390,11 @@ public class MarocoArvit extends TfilaText {
 
                 }
                 break;
+            case "megilat_ester_just_megila":
+                if (datesFromTable.next_day_special_day.equals("purim")||datesFromTable.next_day_special_day.equals("megilat ester")) {
+                    fillText(R.raw.megilat_ester_just_megila, byteArrayOutputStream, ll);
+                }
+                break;
             case "arvit_ani_mamin_leil_yom_hazmaut":
                 if (datesFromTable.next_day_special_day.equals("yom hazmaut")||datesFromTable.next_day_special_day.equals("yom yerushalem")) {
                     fillText(R.raw.arvit_ani_mamin_leil_yom_hazmaut, byteArrayOutputStream, ll);

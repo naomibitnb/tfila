@@ -973,6 +973,11 @@ public class MarocoShachrit extends TfilaText {
                     fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
                 }
                 break;
+            case "megilat_ester_just_megila":
+                if (datesFromTable.next_day_special_day.equals("purim")||datesFromTable.next_day_special_day.equals("megilat ester")) {
+                    fillText(R.raw.megilat_ester_just_megila, byteArrayOutputStream, ll);
+                }
+                break;
             case "e_mizmorim_achrei_megila":
                 fillText(R.raw.e_mizmorim_achrei_megila, byteArrayOutputStream, ll);
                 break;

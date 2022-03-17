@@ -503,6 +503,11 @@ public class AshkenazArvitSound extends TfilaText {
                     fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
                 }
                 break;
+            case "megilat_ester_just_megila":
+                if (datesFromTable.next_day_special_day.equals("purim")||datesFromTable.next_day_special_day.equals("megilat ester")) {
+                    fillText(R.raw.megilat_ester_just_megila, byteArrayOutputStream, ll);
+                }
+                break;
             case "a_shachrit_ayt_yatom_kadish":
                 if (!minyanYahidSound.minyan) return;
                 if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
