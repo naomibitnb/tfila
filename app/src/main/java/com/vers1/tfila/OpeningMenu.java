@@ -180,7 +180,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         special_day_hebrew = get_hebrew_special_day(special_day);
         no_tachanoon = this.no_tahanoon(hebrew_month, hebrew_date, special_day);
         if (special_day.equals("purim_non_yerushalaim")) {
-            if (OpeningMenu.wich_purim.equals("purim_non_yerushalaim")) {
+            if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
                 special_day = "purim";
             } else {
                 special_day = "";
@@ -190,7 +190,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             }
         }
         if (special_day.equals("purim_yerushalaim")) {
-            if (OpeningMenu.wich_purim.equals("purim_yerushalaim")) {
+            if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_yerushalaim")) {
                 special_day = "purim";
             } else {
                 special_day = "";
@@ -211,7 +211,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                                     Integer.parseInt(next_day_tokens[2])) :
                             next_day_tokens[3];
                     if (next_day_special_day.equals("purim_non_yerushalaim")) {
-                        if (OpeningMenu.wich_purim.equals("purim_non_yerushalaim")) {
+                        if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
                             next_day_special_day = "purim";
                         } else {
                             next_day_special_day = "";
@@ -221,7 +221,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                         }
                     }
                     if (next_day_special_day.equals("purim_yerushalaim")) {
-                        if (OpeningMenu.wich_purim.equals("purim_yerushalaim")) {
+                        if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_yerushalaim")) {
                             next_day_special_day = "purim";
                         } else {
                             next_day_special_day = "";
