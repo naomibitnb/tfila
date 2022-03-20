@@ -26,13 +26,6 @@ public class AshkenazBirkatHamazon extends TfilaText {
         super.onCreate(savedInstanceState);
 
         hazan = "ittai";
-
-        text_views_title_list = new ArrayList<>();
-        text_views_list_titles_views = new ArrayList<>();
-        text_views_list = new ArrayList<>();
-        audio_id_list = new ArrayList<>();
-        audio_id_list2 = new ArrayList<>();
-        audio_index_jump_list = new ArrayList<>();
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         ll = new LinearLayout(this);
@@ -247,13 +240,13 @@ public class AshkenazBirkatHamazon extends TfilaText {
             case "a_birkat_yerushalayim":
                 fillText(R.raw.a_birkat_yerushalayim, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.a_birkat_hamazon_4_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_birkat_hamazon_4_" + ".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_birkat_yerushalayim_" + ".mp3"));
                 audio_index++;
                 break;
             case "a_birkat_hamazon_4":
                 fillText(R.raw.a_birkat_hamazon_4, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.blank_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_birkat_hamazon_4_" + ".mp3"));
                 audio_index++;
                 break;
             case "a_birkat_hamazon_5":

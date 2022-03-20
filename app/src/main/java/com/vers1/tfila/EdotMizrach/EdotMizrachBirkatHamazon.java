@@ -37,6 +37,12 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
 
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.e_birkat_hamazon, byteArrayOutputStream, ll);
+        initNextPrevCallbacks();
+        try {
+            audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         findViewById(R.id.Play).setOnClickListener(v -> {
             findViewById(R.id.Play).setVisibility(View.GONE);
             findViewById(R.id.Pause).setVisibility(View.VISIBLE);
