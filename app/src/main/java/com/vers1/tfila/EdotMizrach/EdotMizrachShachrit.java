@@ -39,6 +39,11 @@ public class EdotMizrachShachrit extends TfilaText {
             this.fillText(R.raw.e_shacharit_yahid, byteArrayOutputStream, ll);
             if (minyanYahidSound.sound) {
                 initNextPrevCallbacks();
+                try {
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
                 findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
 
                     public void onClick(View v) {
