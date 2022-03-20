@@ -1011,6 +1011,16 @@ public class MarocoShachrit extends TfilaText {
                     fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
                 }
                 break;
+            case "brachot_before_megilat_esther":
+                if (datesFromTable.special_day.equals("purim")||datesFromTable.special_day.equals("megilat ester")) {
+                    fillText(R.raw.brachot_before_megilat_esther, byteArrayOutputStream, ll);
+                }
+                break;
+            case "brachot_after_megilat_esther":
+                if (datesFromTable.special_day.equals("purim")||datesFromTable.special_day.equals("megilat ester")) {
+                    fillText(R.raw.brachot_after_megilat_esther, byteArrayOutputStream, ll);
+                }
+                break;
             case "megilat_ester_just_megila":
                 if (datesFromTable.next_day_special_day.equals("purim")||datesFromTable.next_day_special_day.equals("megilat ester")) {
                     fillText(R.raw.megilat_ester_just_megila, byteArrayOutputStream, ll);
@@ -1419,9 +1429,7 @@ public class MarocoShachrit extends TfilaText {
                 break;
             case "m_birkot_hashachar_3":
                 fillText(R.raw.m_birkot_hashachar_3, byteArrayOutputStream, ll);
-                // todo: missing
-//                //audio_id_list.add(R.raw.m_birkot_hashachar_3_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_birkot_hashachar_5_" + ".mp3"));
                 audio_index++;
                 break;
             case "e_birkot_hashachar_4":

@@ -1,4 +1,6 @@
+brachot_before_megilat_esther()
 megilat_ester_just_megila()
+brachot_after_megilat_esther()
 a_s_mizmorim_achrei_megila()
 e_mizmorim_achrei_megila()
 
