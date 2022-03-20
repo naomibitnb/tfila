@@ -258,6 +258,8 @@ s_shachrit_titkabal_kadish_ragil_achrei_amida()
 s_shachrit_ayt_hechi_kadish()
 
 s_shachrit_shir_shel_yom_mosaf()
+s_shachrit_after_shir_shel_yom1()
+
 s_shachrit_kria_batora()
 megilat_ester()
 a_ashrey()
@@ -275,6 +277,7 @@ s_shachrit_hol_hamoed_sukkot_mosaf()
 s_shachrit_end_mizmorim()
 
 s_shachrit_shir_shel_yom_no_mosaf()
+s_shachrit_after_shir_shel_yom2()
 
 a_shachrit_ledavid_ori()
 

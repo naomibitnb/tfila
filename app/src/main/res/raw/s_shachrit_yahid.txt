@@ -146,7 +146,7 @@ s_shachrit_tachanoon_end_everyday()
 
 
 s_shachrit_shir_shel_yom_mosaf()
-
+s_shachrit_after_shir_shel_yom1()
 megilat_ester()
 ~אשרי~
 a_ashrey()
@@ -158,10 +158,14 @@ s_shacharit_end_2()
 s_shachrit_rosh_hodesh_mosaf_yahid()
 s_shachrit_hh_pessach_mosaf_yahid()
 s_shachrit_hh_succot_mosaf_yahid()
+~תפילה לדוד~
+e_shachrit_tfila_ledavid()
 ~בית יעקב, שיר המעלות לדוד~
 s_shachrit_end_mizmorim()
 ~שיר של יום~
 s_shachrit_shir_shel_yom_no_mosaf()
+s_shachrit_after_shir_shel_yom2()
+
 ~לדוד ה' אורי וישעי~
 a_shachrit_ledavid_ori()
 ~פטום הקטורת~

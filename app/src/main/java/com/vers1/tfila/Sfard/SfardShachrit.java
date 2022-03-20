@@ -1530,6 +1530,22 @@ public class SfardShachrit extends TfilaText {
                     //audio_index++;
                 }
                 break;
+
+            case "s_shachrit_after_shir_shel_yom1":
+                if (!(datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals("hol " +
+                        "hamoed pessach")|| datesFromTable.special_day.equals("hol hamoed sukkot"))) {
+                    break;
+                }
+                fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
+                break;
+            case "s_shachrit_after_shir_shel_yom2":
+                if (datesFromTable.special_day.equals("tisha b'av")||datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals("hol " +
+                        "hamoed pessach")|| datesFromTable.special_day.equals("hol hamoed sukkot")||datesFromTable.special_day.equals("hoshanaRaba")) {
+                    break;
+                }
+                fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
+                break;
+
             case "s_shachrit_shir_shel_yom_mosaf":
                 if (!(datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals("hol " +
                         "hamoed pessach")|| datesFromTable.special_day.equals("hol hamoed sukkot"))) {
@@ -1541,8 +1557,6 @@ public class SfardShachrit extends TfilaText {
                             //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_sunday_);
                             audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_sunday_"+".mp3"));
                             audio_index++;
-                            fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-
 
                             break;
                         case "monday":
@@ -1550,47 +1564,30 @@ public class SfardShachrit extends TfilaText {
                             //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_monday_);
                             audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_monday_"+".mp3"));
                             audio_index++;
-                            fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-
-                            ////audio_id_list.add(R.raw._);
-                            //audio_index++;
                             break;
                         case "tuesday":
                             fillText(R.raw.a_shachrit_shir_shelyom_tuesday, byteArrayOutputStream, ll);
                             //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_tuesday_);
                             audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_tuesday_"+".mp3"));
                             audio_index++;
-                            fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-
-                            ////audio_id_list.add(R.raw._);
-                            //audio_index++;
                             break;
                         case "wednesday":
                             fillText(R.raw.a_shachrit_shir_shelyom_wednesday, byteArrayOutputStream, ll);
                             //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_wednesday_);
                             audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_wednesday_"+".mp3"));
                             audio_index++;
-                            fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-                            ////audio_id_list.add(R.raw._);
-                            //audio_index++;
                             break;
                         case "thursday":
                             fillText(R.raw.a_shachrit_shir_shelyom_thursday, byteArrayOutputStream, ll);
                             //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_thursday_);
                             audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_thursday_"+".mp3"));
                             audio_index++;
-                            fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-                            ////audio_id_list.add(R.raw._);
-                            //audio_index++;
                             break;
                         case "friday":
                             fillText(R.raw.a_shachrit_shir_shelyom_friday, byteArrayOutputStream, ll);
                             //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_friday_);
                             audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_friday_"+".mp3"));
                             audio_index++;
-                            fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-                            ////audio_id_list.add(R.raw._);
-                            //audio_index++;
                             break;
                     }
                 if (datesFromTable.rosh_hodesh) {
@@ -1602,69 +1599,48 @@ public class SfardShachrit extends TfilaText {
                     stopRed(byteArrayOutputStream);
                 }
                 break;
+
             case "s_shachrit_shir_shel_yom_no_mosaf":
                 if (datesFromTable.special_day.equals("tisha b'av")||datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals("hol " +
                         "hamoed pessach")|| datesFromTable.special_day.equals("hol hamoed sukkot")||datesFromTable.special_day.equals("hoshanaRaba")) {
                     break;
                 }
-                fillText(R.raw.shir_shel_yom_heading, byteArrayOutputStream, ll);
-
                 switch (datesFromTable.day_of_week) {
                     case "sunday":
                         fillText(R.raw.a_shachrit_shir_shelyom_sunday, byteArrayOutputStream, ll);
                         //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_sunday_);
                         audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_sunday_"+".mp3"));
                         audio_index++;
-                        fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-
-
                         break;
                     case "monday":
                         fillText(R.raw.a_shachrit_shir_shelyom_monday, byteArrayOutputStream, ll);
                         //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_monday_);
                         audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_monday_"+".mp3"));
                         audio_index++;
-                        fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-
-                        ////audio_id_list.add(R.raw._);
-                        //audio_index++;
                         break;
                     case "tuesday":
                         fillText(R.raw.a_shachrit_shir_shelyom_tuesday, byteArrayOutputStream, ll);
                         //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_tuesday_);
                         audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_tuesday_"+".mp3"));
                         audio_index++;
-                        fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-
-                        ////audio_id_list.add(R.raw._);
-                        //audio_index++;
                         break;
                     case "wednesday":
                         fillText(R.raw.a_shachrit_shir_shelyom_wednesday, byteArrayOutputStream, ll);
                         //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_wednesday_);
                         audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_wednesday_"+".mp3"));
                         audio_index++;
-                        fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-                        ////audio_id_list.add(R.raw._);
-                        //audio_index++;
                         break;
                     case "thursday":
                         fillText(R.raw.a_shachrit_shir_shelyom_thursday, byteArrayOutputStream, ll);
                         //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_thursday_);
                         audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_thursday_"+".mp3"));
                         audio_index++;
-                        fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-                        ////audio_id_list.add(R.raw._);
-                        //audio_index++;
                         break;
                     case "friday":
                         fillText(R.raw.a_shachrit_shir_shelyom_friday, byteArrayOutputStream, ll);
                         //audio_id_list.add(R.raw.a_shachrit_shir_shelyom_friday_);
                         audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_shir_shelyom_friday_"+".mp3"));
                         audio_index++;
-                        fillText(R.raw.s_shachrit_after_shir_shel_yom, byteArrayOutputStream, ll);
-                        ////audio_id_list.add(R.raw._);
-                        //audio_index++;
                         break;
                 }
 
@@ -1677,6 +1653,14 @@ public class SfardShachrit extends TfilaText {
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_ledavid_ori_"+".mp3"));
                     audio_index++;
                     stopRed(byteArrayOutputStream);
+                }
+                break;
+            case "e_shachrit_tfila_ledavid":
+                if (datesFromTable.no_tachanoon.equals("")) {
+                    fillText(R.raw.e_shachrit_tfila_ledavid, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw.e_shachrit_tfila_ledavid_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_tfila_ledavid_" + ".mp3"));
+                    audio_index++;
                 }
                 break;
             case "s_shachrit_end_mizmorim"://to check
