@@ -1,6 +1,7 @@
 package com.vers1.tfila;
 
 import android.os.Build;
+import android.util.Log;
 
 import androidx.annotation.RequiresApi;
 
@@ -109,7 +110,7 @@ public class Zmanim {
     private void setTzetHakohavim() {
         if (sunset_minute >= 42) {
             this.tzet_hakohavim_hour = this.sunset_hour + 1;
-            this.tzet_hakohavim_minute = this.sunset_minute + 18 % 60;
+            this.tzet_hakohavim_minute = (this.sunset_minute + 18) % 60;
         } else {
             this.tzet_hakohavim_hour = this.sunset_hour;
             this.tzet_hakohavim_minute = this.sunset_minute + 18;
