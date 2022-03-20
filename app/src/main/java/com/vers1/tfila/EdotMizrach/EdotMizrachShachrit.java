@@ -708,12 +708,20 @@ public class EdotMizrachShachrit extends TfilaText {
                     audio_index++;
                 }
                 break;
-            case "e_shachrit_tachanoon_sheni_hamishi_second":
+            case "e_shachrit_tachanoon_sheni_hamishi_second_1":
                 if ((datesFromTable.day_of_week.equals("monday") || datesFromTable.day_of_week.equals(
                         "thursday")) && datesFromTable.no_tachanoon.equals("") && (!(datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("17 tamuz") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")))) {
-                    fillText(R.raw.e_shachrit_tachanoon_sheni_hamishi_second, byteArrayOutputStream, ll);
+                    fillText(R.raw.e_shachrit_tachanoon_sheni_hamishi_second_1, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_tachanoon_sheni_hamishi_second_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_tachanoon_sheni_hamishi_second_" + ".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_tachanoon_sheni_hamishi_second_1_" + ".mp3"));
+                    audio_index++;
+                }
+                break;case "e_shachrit_tachanoon_sheni_hamishi_second_2":
+                if ((datesFromTable.day_of_week.equals("monday") || datesFromTable.day_of_week.equals(
+                        "thursday")) && datesFromTable.no_tachanoon.equals("") && (!(datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("17 tamuz") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")))) {
+                    fillText(R.raw.e_shachrit_tachanoon_sheni_hamishi_second_2, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw.e_shachrit_tachanoon_sheni_hamishi_second_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_tachanoon_sheni_hamishi_second_2_" + ".mp3"));
                     audio_index++;
                 }
                 break;
