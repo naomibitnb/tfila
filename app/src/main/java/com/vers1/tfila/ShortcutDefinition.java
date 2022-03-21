@@ -25,6 +25,7 @@ public class ShortcutDefinition extends ActivityAncester {
         setContentView(R.layout.activity_shortcut_definition);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        centerTitle();
         setTitle(R.string.noosach);
 
         tfilaApp app = (tfilaApp) getApplicationContext();

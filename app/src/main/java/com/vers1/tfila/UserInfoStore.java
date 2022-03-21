@@ -14,6 +14,7 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
+import java.util.TimeZone;
 
 public class UserInfoStore {
     public int textSize;
@@ -44,7 +45,7 @@ public class UserInfoStore {
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void CalcSunriseSunset(){
         Date date = new Date();
-        final ZoneId ALERT_TZ = ZoneId.of("Asia/Jerusalem");
+        final ZoneId ALERT_TZ = TimeZone.getDefault().toZoneId();
 
 
         SunTimes times = SunTimes.compute()

@@ -34,10 +34,12 @@
         <activity
             android:name=".ZmanimScreen"
             android:exported="true"
-            android:label="@string/daily_times" />
+
+            android:screenOrientation="portrait" />
         <activity
             android:name=".Settings.ChangeLanguage"
-            android:exported="true" />
+            android:exported="true"
+            android:screenOrientation="portrait"  />
         <activity
             android:name=".ShortcutDefinition"
             android:exported="true"
