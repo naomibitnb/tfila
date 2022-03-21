@@ -1200,7 +1200,11 @@ public class AshkenazShachrit extends TfilaText {
                 if (datesFromTable.day_of_week.equals("monday") || datesFromTable.day_of_week.equals(
                         "thursday") || datesFromTable.rosh_hodesh || datesFromTable.special_day.equals(
                         "hol hamoed pessach") || datesFromTable.special_day.equals("hol " +
-                        "hamoed sukkot") || datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet") || datesFromTable.special_day.equals("17 tamuz")) {
+                        "hamoed sukkot") || datesFromTable.special_day.equals("tisha b'av") ||
+                        datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") ||
+                        datesFromTable.special_day.equals("asara betevet") || datesFromTable.special_day.equals("17 tamuz")
+                        ||datesFromTable.special_day.equals("chanoka"))
+                {
                     fillText(R.raw.a_shachrit_kria_batora, byteArrayOutputStream, ll);
                 }
                 break;
