@@ -488,7 +488,6 @@ a_ashrey()
 
 ?
 a_shachrit_lamenacheach_yancha()
-@ובא לציון@
 a_shachrit_sound_27()
 ?
 <t0>
@@ -515,7 +514,6 @@ a_shachrit_ayt_yatom_kadish()
 a_shachrit_yatom_kadish_ragil()
 a_shachrit_ledavid_ori()
 
-@אין כאלוהינו@
 a_shachrit_sound_31()
 
 a_shachrit_ayt_derabanan_kadish()
