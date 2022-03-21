@@ -7,8 +7,16 @@ a_birkat_talit_tfilin()
 a_shachrit_birkot_hashahar_1_2()
 ~ברכות השחר~
 a_shachrit_birkot_hashahar_2()
+~עקידה~
+s_akeda()
 ~קבלת עול מלכות שמים~
 a_shachrit_birkot_hashahar_3_1()
+~קרבנות~
+s_shacharit_koorbanot_1()
+~איזהו מקומן~
+s_shacharit_koorbanot_2()
+
+
 ~רבי ישמעאל אומר, מזמור שיר חנוכת הבית לדוד~
 a_shachrit_birkot_hashahar_3_2()
 ~ברוך שאמר~

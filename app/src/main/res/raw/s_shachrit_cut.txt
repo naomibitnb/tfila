@@ -124,7 +124,7 @@ a_shachrit_elokai_nechor_ragil()
 s_amida_18()
 @חזרת השץ@
 <t4>
-חזרת השץ:
+חזרת השץ::
 </t4>
 s_amida_2()
 a_shachrit_ayt_zochreno()
@@ -133,7 +133,7 @@ s_amida_3()
 
 s_shachrit_kaich_morid_hatal()
 s_shachrit_horef_mashiv()
-??
+?
 <t4>
 קדושה:?
 </t4>
@@ -183,7 +183,7 @@ s_shachrit_rosh_hodesh_yale_veyavo()
 s_shachrit_hol_hamoed_pesach_yale_veyavo()
 s_shachrit_hol_hamoed_sukkot_yale_veyavo()
 s_amida_14()
-?
+
 <t4>
 מודים דרבנן:?
 </t4>
@@ -240,8 +240,7 @@ a_shachrit_ayt_ochtov()
 בָּרְכֵנוּ אָבִינוּ כֻּלָּנוּ כְּאֶחָד (יַחַד) בְּאור פָּנֶיךָ. כִּי בְאור פָּנֶיךָ נָתַתָּ לָּנוּ ה' אֱלהֵינוּ תּורַת חַיִּים וְאַהֲבַת חֶסֶד. וּצְדָקָה וּבְרָכָה וְרַחֲמִים וְחַיִּים וְשָׁלום. וְטוב יִהְיֶה בְּעֵינֶיךָ לְבָרְכֵנוּ וּלְבָרֵךְ אֶת כָּל עַמְּךָ יִשרָאֵל בְּכָל עֵת וּבְכָל שָׁעָה בִּשְׁלומֶךָ. בְּרב עז וְשָׁלום::
 a_shachrit_ayt_besefer_haim()
 בָּרוּךְ אַתָּה ה', הַמְבָרֵךְ אֶת עַמּו יִשרָאֵל בַּשָּׁלום::
-יִהְיוּ לְרָצון אִמְרֵי פִי וְהֶגְיון לִבִּי לְפָנֶיךָ. ה' צוּרִי וְגואֲלִי::
-
+יִהְיוּ לְרָצון אִמְרֵי פִי וְהֶגְיון לִבִּי לְפָנֶיךָ. ה' צוּרִי וְגואֲלִי:?
 s_shachrit_hol_hamoed_sukkot_netilat_lolav()
 s_shachrit_halel_half()
 s_shachrit_halel_shalem()
@@ -273,7 +272,7 @@ s_shachrit_hachzarat_sefer_tora()
 s_shachrit_rosh_hodesh_mosaf()
 s_shachrit_hol_hamoed_pessach_mosaf()
 s_shachrit_hol_hamoed_sukkot_mosaf()
-
+e_shachrit_tfila_ledavid()
 s_shachrit_end_mizmorim()
 
 s_shachrit_shir_shel_yom_no_mosaf()
