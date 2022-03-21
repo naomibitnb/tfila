@@ -24,7 +24,6 @@ public class MarocoMincha extends TfilaText {
 
         hazan = "ziv";
 
-
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         ll = new LinearLayout(this);
@@ -330,7 +329,7 @@ public class MarocoMincha extends TfilaText {
                     //todo: missing sound
                     fillText(R.raw.m_mincha_tahanoon_1, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.blank_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "m_mincha_tahanoon_1_" + ".mp3"));
                     audio_index++;
                 }
                 break;
@@ -339,7 +338,7 @@ public class MarocoMincha extends TfilaText {
                     //todo: missing sound
                     fillText(R.raw.m_mincha_tahanoon_2, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.blank_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "m_mincha_tahanoon_2_" + ".mp3"));
                     audio_index++;
                 }
                 break;

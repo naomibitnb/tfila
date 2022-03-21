@@ -1429,7 +1429,7 @@ public class MarocoShachrit extends TfilaText {
                 break;
             case "m_birkot_hashachar_3":
                 fillText(R.raw.m_birkot_hashachar_3, byteArrayOutputStream, ll);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_birkot_hashachar_5_" + ".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "m_birkot_hashachar_3_" + ".mp3"));
                 audio_index++;
                 break;
             case "e_birkot_hashachar_4":

@@ -23,7 +23,9 @@ s_arvit_2()
 s_arvit_3()
 
 s_shacharit_birkot_shma_yahid_2()
-?
+<t1>
+הש"ץ חוזר ואומר.</t1> ה' אֱלהֵיכֶם אֱמֶת::
+
 s_arvit_4()
 ?
 s_shachrit_hechi_kadish_no_ayt()
