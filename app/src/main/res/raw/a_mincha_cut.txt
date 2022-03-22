@@ -2,7 +2,7 @@ a_ashrey()
 ?
 a_shachrit_hechi_kadish_no_ayt()
 a_shachrit_ayt_hechi_kadish()
-a_mincha_tanit_chibor_kria_batora()
+a_mincha_which_kria_batora()
 @עמידה@
 a_mincha_amida_1()
 

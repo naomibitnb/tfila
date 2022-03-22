@@ -258,6 +258,13 @@ public class AshkenazMinchaSound extends TfilaText {
                 audio_index++;
                 sound = true;
                 break;
+            case "a_shachrit_tanit_chibor_aneno_shliachchibor":
+                if (datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet") || datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.a_shachrit_tanit_chibor_aneno_shliachchibor, byteArrayOutputStream, ll);
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
             case "a_shachrit_amida_24":
                 fillText(R.raw.a_shachrit_amida_24, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.a_shachrit_amida_24_);
@@ -535,10 +542,9 @@ public class AshkenazMinchaSound extends TfilaText {
                 break;
 
             case "a_mincha_tanit_chibor_kria_batora":
-                if (datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals(
+                if (datesFromTable.special_day.equals(
                         "tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet") || datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
-                    fillText(R.raw.a_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
-
+                    fillText(R.raw.tanit_chibor_kria_batora, byteArrayOutputStream, ll);
                 }
                 break;
             case "e_shachrit_hachzarat_sefer_tora":
@@ -549,14 +555,9 @@ public class AshkenazMinchaSound extends TfilaText {
                 break;
             case "a_mincha_which_kria_batora":
                 if (datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet") || datesFromTable.special_day.equals("17 tamuz")) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
-
-                    stopRed(byteArrayOutputStream);
                 } else if (datesFromTable.special_day.equals("tisha b'av")) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.mincha_tisha_beav_kria_batora_everyone, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_mincha_wich_haftara":
