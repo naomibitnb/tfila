@@ -242,8 +242,9 @@ a_shachrit_ayt_besefer_haim()
 בָּרוּךְ אַתָּה ה', הַמְבָרֵךְ אֶת עַמּו יִשרָאֵל בַּשָּׁלום::
 יִהְיוּ לְרָצון אִמְרֵי פִי וְהֶגְיון לִבִּי לְפָנֶיךָ. ה' צוּרִי וְגואֲלִי:?
 s_shachrit_hol_hamoed_sukkot_netilat_lolav()
-s_shachrit_halel_half()
-s_shachrit_halel_shalem()
+a_shachrit_halel_half_part1()
+a_shachrit_halel_shalem_part1()
+s_shachrit_halel_half_part2()
 a_shachrit_sukkot_hoshanot()
 
 s_shachrit_tachanoon_nefilat_apaim()

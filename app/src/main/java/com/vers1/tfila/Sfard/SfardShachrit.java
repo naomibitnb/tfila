@@ -897,7 +897,10 @@ public class SfardShachrit extends TfilaText {
                 if (datesFromTable.day_of_week.equals("monday")|| datesFromTable.day_of_week.equals(
                         "thursday")|| datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals(
                         "hol hamoed pessach")|| datesFromTable.special_day.equals("hol " +
-                        "hamoed sukkot")|| datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("purim") ||datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {
+                        "hamoed sukkot")|| datesFromTable.special_day.equals("tisha b'av") ||
+                        datesFromTable.special_day.equals("purim") || datesFromTable.special_day.equals("tanit ester") ||
+                        datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")||
+                        datesFromTable.special_day.equals("17 tamuz") ||datesFromTable.special_day.equals("chanoka")) {
                     fillText(R.raw.s_shachrit_kria_batora, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
                     //audio_index++;
