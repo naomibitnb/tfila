@@ -16,7 +16,7 @@ tools:context="com.vers1.tfila.Settings.ControlLettersSize">
 
     <Button
         android:id="@+id/button0"
-        style="@android:style/Widget.Button.Small"
+        style="@style/FontTheme"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/background"
@@ -24,7 +24,7 @@ tools:context="com.vers1.tfila.Settings.ControlLettersSize">
         android:text="@string/small"/>
     <Button
         android:id="@+id/button1"
-        style="@android:style/Widget.Button.Small"
+        style="@style/FontTheme"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/background"
@@ -33,7 +33,7 @@ tools:context="com.vers1.tfila.Settings.ControlLettersSize">
 
     <Button
         android:id="@+id/button2"
-        style="@android:style/Widget.Button.Toggle"
+        style="@style/FontTheme"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/background"
@@ -42,7 +42,7 @@ tools:context="com.vers1.tfila.Settings.ControlLettersSize">
 
     <Button
         android:id="@+id/button3"
-        style="@android:style/Widget.Button.Small"
+        style="@style/FontTheme"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/background"

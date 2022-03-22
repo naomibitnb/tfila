@@ -21,14 +21,14 @@
             android:id="@+id/מניין"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@android:style/Widget.Button.Small"
+            style="@style/FontTheme"
             android:background="@color/background"
             android:textColor="@color/textColor"
             android:text="@string/minyan" />
 
         <Button
             android:id="@+id/יחיד"
-            style="@android:style/Widget.Button.Toggle"
+            style="@style/FontTheme"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/background"
@@ -36,7 +36,7 @@
             android:text="@string/yahid" />
         <Button
             android:id="@+id/השמעה"
-            style="@android:style/Widget.Button.Toggle"
+            style="@style/FontTheme"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/background"

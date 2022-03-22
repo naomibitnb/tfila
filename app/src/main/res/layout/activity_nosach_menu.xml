@@ -22,7 +22,7 @@
             tools:layout_editor_absoluteY="0dp">
             <Button
                 android:id="@+id/מרוקו"
-                style="@android:style/Widget.Button.Small"
+                style="@style/FontTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/background"
@@ -32,7 +32,7 @@
 
             <Button
                 android:id="@+id/עדות_המזרח"
-                style="@android:style/Widget.Button.Small"
+                style="@style/FontTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/background"
@@ -41,7 +41,7 @@
                 />
             <Button
                 android:id="@+id/ספרד"
-                style="@android:style/Widget.Button.Small"
+                style="@style/FontTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/background"
@@ -50,7 +50,7 @@
 
             <Button
                 android:id="@+id/אשכנז"
-                style="@android:style/Widget.Button.Small"
+                style="@style/FontTheme"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/background"

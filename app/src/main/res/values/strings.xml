@@ -14,7 +14,7 @@
     <string name="hashmaa">תפילת יחיד עם השמעה של התפילה</string>
     <string name="about_word">אודות</string>
     <string name="shortcut">לחץ להגדיר תפילה כקיצור דרך</string>
-    <string name="settings">הגדרות וזמני היום</string>
+    <string name="settings">הגדרות \n וזמני היום</string>
     <string name="set_date">לבחירת תאריך שונה מהיום</string>
     <string name="sidur">סידור תפילה</string>
     <string name="partial_tfila">בחירת אילו קטעי תפילה יופיעו</string>

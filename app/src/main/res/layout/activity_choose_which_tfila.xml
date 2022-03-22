@@ -16,7 +16,7 @@
         tools:layout_editor_absoluteY="0dp">
         <Button
             android:id="@+id/שחרית"
-            style="@android:style/Widget.Button.Small"
+            style="@style/FontTheme"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/background"
@@ -25,7 +25,7 @@
 
         <Button
             android:id="@+id/מנחה"
-            style="@android:style/Widget.Button.Small"
+            style="@style/FontTheme"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/background"
@@ -33,7 +33,7 @@
             android:text="@string/mincha" />
         <Button
             android:id="@+id/ערבית"
-            style="@android:style/Widget.Button.Small"
+            style="@style/FontTheme"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/background"
@@ -41,7 +41,7 @@
             android:text="@string/arvit" />
         <Button
             android:id="@+id/ברכות"
-            style="@android:style/Widget.Button.Small"
+            style="@style/FontTheme"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/background"

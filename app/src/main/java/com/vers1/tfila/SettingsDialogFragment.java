@@ -46,7 +46,7 @@ public class SettingsDialogFragment extends DialogFragment {
         TextView title = new TextView(getContext());
         title.setText(R.string.setting_only);
         title.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        title.setTextSize(22);
+        title.setTextSize(28);
         title.setTextColor(getResources().getColor(R.color.colorAccent));
         builder.setView(dialogView)
                 .setCustomTitle(title)
