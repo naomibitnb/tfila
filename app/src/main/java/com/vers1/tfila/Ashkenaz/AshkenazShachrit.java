@@ -433,8 +433,8 @@ public class AshkenazShachrit extends TfilaText {
                 if (datesFromTable.rosh_hodesh) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.shachrit_rosh_hodesh_krobanot, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "shachrit_rosh_hodesh_krobanot_" + ".mp3"));
+                    audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;

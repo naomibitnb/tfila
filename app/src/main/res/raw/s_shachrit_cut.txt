@@ -5,6 +5,7 @@ s_shacharit_birkot_hashachar_2()
 s_akeda()
 s_malchoot_shamaim()
 s_shacharit_koorbanot_1()
+shachrit_rosh_hodesh_krobanot()
 s_shacharit_koorbanot_2()
 s_shacharit_birkot_hashachar_4()
 ?

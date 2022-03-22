@@ -13,6 +13,7 @@ s_akeda()
 a_shachrit_birkot_hashahar_3_1()
 ~קרבנות~
 s_shacharit_koorbanot_1()
+shachrit_rosh_hodesh_krobanot()
 ~איזהו מקומן~
 s_shacharit_koorbanot_2()
 
