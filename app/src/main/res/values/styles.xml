@@ -14,4 +14,12 @@
 
     </style>
 
+    <style name="BigFont" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:textSize">30sp</item>
+    </style>
+
+    <style name="MedFont" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:textSize">26sp</item>
+    </style>
+
 </resources>

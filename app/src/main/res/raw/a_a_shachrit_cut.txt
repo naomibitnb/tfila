@@ -486,10 +486,9 @@ a_shachrit_kria_batora()
 megilat_ester()
 a_ashrey()
 
-?
 a_shachrit_lamenacheach_yancha()
 a_shachrit_sound_27()
-?
+
 <t0>
 ביום רגיל למה יש סיומת של ה' אדונ מה אדיר שמך...כי מעולם המה
 </t0>

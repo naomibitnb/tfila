@@ -160,7 +160,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         hebrew_month_enum = ChangeDates.monthStringToEnum(hebrew_month);
         hebrew_date = Integer.parseInt(tokens[2]);
         kriat_hatora = tokens.length <= 6 ? "" : tokens[6];
-        aseret_yemei_tshova = this.hebrew_month.equals("tishrei") && this.hebrew_date
+        aseret_yemei_tshova = this.hebrew_month_enum.equals(HebrewMonths.TISHREY) && this.hebrew_date
                 <= 10 && this.hebrew_date >= 1;
         rosh_hodesh =
                 hebrew_date == 30 || hebrew_date == 1;
@@ -176,9 +176,9 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         sfirat_haomer_a = temp + " בעמר";
 
 
-        special_day = tokens[3].equals("") ? this.speical_day(hebrew_month, hebrew_date) : tokens[3];
+        special_day = tokens[3].equals("") ? this.speical_day(hebrew_month_enum, hebrew_date) : tokens[3];
         special_day_hebrew = get_hebrew_special_day(special_day);
-        no_tachanoon = this.no_tahanoon(hebrew_month, hebrew_date, special_day);
+        no_tachanoon = this.no_tahanoon(hebrew_month_enum, hebrew_date, special_day);
         if (special_day.equals("purim_non_yerushalaim")) {
             if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
                 special_day = "purim";
@@ -199,44 +199,46 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         try {
             if (((line = reader.readLine()) != null)) {//check what with 31 december get new excel
                 // maybe add the 1/1 of next year also to the end of previous year for connivance
-                this.mincha_no_tachanoon = this.no_tachanoon;
-//                 if (mincha_no_tachanoon.equals(""))
-                if (true) {
                     String[] next_day_tokens = line.split(",");
-                    next_day_month_enum = ChangeDates.monthStringToEnum(next_day_tokens[1]);
+                next_day_month_enum = ChangeDates.monthStringToEnum(next_day_tokens[1]);
 
-                    next_day_day = next_day_tokens[2];
-                    this.next_day_special_day = next_day_tokens[3].equals("") ?
-                            this.speical_day(next_day_tokens[1],
-                                    Integer.parseInt(next_day_tokens[2])) :
-                            next_day_tokens[3];
-                    if (next_day_special_day.equals("purim_non_yerushalaim")) {
-                        if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
-                            next_day_special_day = "purim";
-                        } else {
-                            next_day_special_day = "";
-                            if (day_of_week.equals("thursday")) {
-                                next_day_special_day = "megilat ester";
-                            }
+                next_day_day = next_day_tokens[2];
+                this.next_day_special_day = next_day_tokens[3].equals("") ?
+                        this.speical_day(next_day_month_enum,
+                                Integer.parseInt(next_day_tokens[2])) :
+                        next_day_tokens[3];
+                if (next_day_special_day.equals("purim_non_yerushalaim")) {
+                    if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
+                        next_day_special_day = "purim";
+                    } else {
+                        next_day_special_day = "";
+                        if (day_of_week.equals("thursday")) {
+                            next_day_special_day = "megilat ester";
                         }
                     }
-                    if (next_day_special_day.equals("purim_yerushalaim")) {
-                        if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_yerushalaim")) {
-                            next_day_special_day = "purim";
-                        } else {
-                            next_day_special_day = "";
-                        }
+                }
+                if (next_day_special_day.equals("purim_yerushalaim")) {
+                    if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_yerushalaim")) {
+                        next_day_special_day = "purim";
+                    } else {
+                        next_day_special_day = "";
                     }
-                    String next_day_no_tachanoon = next_day_tokens[4].equals("") ?
-                            this.no_tahanoon(next_day_tokens[1],
-                                    Integer.parseInt(next_day_tokens[2]), next_day_special_day) : next_day_tokens[4];
+                }
+                String next_day_no_tachanoon = next_day_tokens[4].equals("") ?
+                        this.no_tahanoon(next_day_month_enum,
+                                Integer.parseInt(next_day_tokens[2]), next_day_special_day) : next_day_tokens[4];
+                this.mincha_no_tachanoon = this.no_tachanoon;
+                if (mincha_no_tachanoon.equals("")) {
                     this.mincha_no_tachanoon = next_day_no_tachanoon;
                     if (next_day_special_day.equals("erev rosh hashana") || next_day_special_day.equals("erev " +
                             "yom kippur") || next_day_special_day.equals("pessach sheni")) {
                         this.mincha_no_tachanoon = "";
                     }
-
                 }
+
+
+
+
                 next_day_special_day_hebrew = get_hebrew_special_day(next_day_special_day);
             }
         } catch (IOException e) {
@@ -340,7 +342,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         return "לעילוי נשמת מזל בת אסתר";
     }
 
-    public String no_tahanoon(String hebrew_month, Integer hebrew_date, String special_day)//check
+    public String no_tahanoon(HebrewMonths hebrew_month, Integer hebrew_date, String special_day)//check
     // yehuda did
     // pessach2 adar katan .and what happens when purin is reschedule with tahanoon in origin day
     // check what with taniot chibor make sure mincha befure kippur and rosh are no tahanoon
@@ -358,95 +360,100 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         if (rosh_hodesh) {
             return "yes";
         }
-        if (hebrew_month.equals("nissan")) {
+        if (hebrew_month.equals(HebrewMonths.NISSAN)) {
             return "yes";
         }
-        if (hebrew_month.equals("thisrei") && 11 <= hebrew_date) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && 11 <= hebrew_date) {
             return "yes";
         }
-        if (hebrew_month.equals("sivan") && hebrew_date <= 12 && 1 <= hebrew_date) {
+        if (hebrew_month.equals(HebrewMonths.SIVAN) && hebrew_date <= 12 && 1 <= hebrew_date) {
             return "yes";
         }
         return "";
     }
 
-    public String speical_day(String hebrew_month, Integer hebrew_date) {
-        if (hebrew_month.equals("nissan") && hebrew_date == 14) {
+    public String speical_day(HebrewMonths hebrew_month, Integer hebrew_date) {
+        if (hebrew_month.equals(HebrewMonths.NISSAN) && hebrew_date == 14) {
             return "erev pessach";
         }
-        if (hebrew_month.equals("nissan") && hebrew_date == 15) {
+        if (hebrew_month.equals(HebrewMonths.NISSAN) && hebrew_date == 15) {
             yom_tov = true;
             return "leil haseder";
         }
-        if (hebrew_month.equals("iyar") && hebrew_date == 14) {
+        if (hebrew_month.equals(HebrewMonths.IYAR) && hebrew_date == 14) {
             return "pessach sheni";
         }
-        if (hebrew_month.equals("nissan") && hebrew_date <= 20 && 16 <= hebrew_date) {
+        if (hebrew_month.equals(HebrewMonths.NISSAN) && hebrew_date <= 20 && 16 <= hebrew_date) {
             return "hol hamoed pessach";
         }
-        if (hebrew_month.equals("nissan") && hebrew_date == 21) {
+        if (hebrew_month.equals(HebrewMonths.NISSAN) && hebrew_date == 21) {
             yom_tov = true;
             return "shvi shelpessach";
         }
-        if (hebrew_month.equals("sivan") && hebrew_date == 5) {
+        if (hebrew_month.equals(HebrewMonths.SIVAN) && hebrew_date == 5) {
             return "erev shavoot";
         }
-        if (hebrew_month.equals("sivan") && hebrew_date == 6) {
+        if (hebrew_month.equals(HebrewMonths.SIVAN) && hebrew_date == 6) {
             yom_tov = true;
             return "shavoot";
         }
-        if (hebrew_month.equals("sivan") && hebrew_date == 7) {
+        if (hebrew_month.equals(HebrewMonths.SIVAN) && hebrew_date == 7) {
             yom_tov = true;
             return "isrochag shavoot";
         }
-        if (hebrew_month.equals("nissan") && hebrew_date == 7) {
+        if (hebrew_month.equals(HebrewMonths.NISSAN) && hebrew_date == 7) {
             return "isrochag pessach";
         }
-        if (hebrew_month.equals("av") && hebrew_date == 15) {
+        if (hebrew_month.equals(HebrewMonths.AV) && hebrew_date == 15) {
             return "to beav";
         }
-        if (hebrew_month.equals("elul") && hebrew_date == 29) {
+        if (hebrew_month.equals(HebrewMonths.ELUL) && hebrew_date == 29) {
             return "erev rosh hashana";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date <= 2 && 1 <= hebrew_date) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date <= 2 && 1 <= hebrew_date) {
             yom_tov = true;
             return "rosh hashana";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date == 9) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date == 9) {
             return "erev yom kippur";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date == 10) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date == 10) {
             yom_tov = true;
             return "yom kippur";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date == 14) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date == 14) {
             return "erev sukkot";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date == 15) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date == 15) {
             yom_tov = true;
             return "sukkot chag rishon";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date <= 20 && 16 <= hebrew_date) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date <= 20 && 16 <= hebrew_date) {
             return "hol hamoed sukkot";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date == 21) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date == 21) {
             return "hoshanaRaba";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date == 22) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date == 22) {
             yom_tov = true;
             return "simhat tora";
         }
-        if (hebrew_month.equals("tishrei") && hebrew_date == 23) {
+        if (hebrew_month.equals(HebrewMonths.TISHREY) && hebrew_date == 23) {
             return "isrohag sukkot";
         }
-        if (hebrew_month.equals("shvat") && hebrew_date == 15) {
+        if (hebrew_month.equals(HebrewMonths.SHVAT) && hebrew_date == 15) {
             return "to beshvat";
+        }
+        if ((hebrew_month.equals(HebrewMonths.ADAR_A)) && (hebrew_date == 14|| hebrew_date==15)) {
+            return "purim katan";
         }
         return "";
     }
 
     public String get_hebrew_special_day(String special_day) {
         switch (special_day) {
+            case "purim katan":
+                return "פורים קטן";
             case "erev pessach":
                 return "ערב פסח";
             case "leil haseder":
@@ -501,9 +508,9 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         if (hebrew_month_enum.equals(HebrewMonths.NISSAN) && hebrew_date >= 15) {
             return hebrew_date - 14;
         } else if (hebrew_month_enum.equals(HebrewMonths.IYAR)) {
-            return hebrew_date + 15;
-        } else if (hebrew_month_enum.equals(HebrewMonths.SIVAN) && hebrew_date < 6) {
-            return hebrew_date + 44;
+            return hebrew_date + 16;
+        } else if (hebrew_month_enum.equals(HebrewMonths.SIVAN) && hebrew_date < 5) {
+            return hebrew_date + 45;
         }
         return 0;
     }

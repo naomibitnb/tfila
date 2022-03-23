@@ -9,9 +9,7 @@ a_mincha_amida_1()
 a_shachrit_amida_7()
 a_shachrit_amida_8()
 a_shachrit_kaich_morid_hatal()
-<t4>
-קדושה::
-</t4>
+
 a_shachrit_yomtov_hoshanaraba_kdosha_mosaf()
 a_shachrit_hol_hamoed_kdosha_mosaf()
 a_hh_pesach_moosaf_part1()

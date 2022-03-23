@@ -18,9 +18,13 @@
 
     <TextView
         android:id="@+id/font_size_text"
-        android:layout_width="wrap_content"
+        android:layout_width="0dp"
+        app:layout_constraintWidth_percent="0.6"
+        android:textAlignment="center"
         android:layout_height="wrap_content"
         android:text="@string/choose_font_size"
+        style="@style/BigFont"
+
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"

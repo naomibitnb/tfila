@@ -506,16 +506,22 @@ public class AshkenazArvitSound extends TfilaText {
             case "brachot_before_megilat_esther":
                 if (datesFromTable.next_day_special_day.equals("purim")||datesFromTable.next_day_special_day.equals("megilat ester")) {
                     fillText(R.raw.brachot_before_megilat_esther, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "brachot_after_megilat_esther":
                 if (datesFromTable.next_day_special_day.equals("purim")||datesFromTable.next_day_special_day.equals("megilat ester")) {
                     fillText(R.raw.brachot_after_megilat_esther, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "megilat_ester_just_megila":
                 if (datesFromTable.next_day_special_day.equals("purim")||datesFromTable.next_day_special_day.equals("megilat ester")) {
                     fillText(R.raw.megilat_ester_just_megila, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "a_shachrit_ayt_yatom_kadish":

@@ -10,9 +10,10 @@
         android:id="@+id/textView4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="84dp"
+        android:layout_marginTop="54dp"
         android:text="@string/push_button_location"
         app:layout_constraintEnd_toEndOf="parent"
+        style="@style/MedFont"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:paddingRight="50dp"
@@ -27,6 +28,8 @@
         android:layout_marginTop="24dp"
         android:text="@string/location_reason"
         app:layout_constraintEnd_toEndOf="parent"
+        style="@style/MedFont"
+
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView4"
@@ -45,6 +48,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView5"
         android:paddingRight="50dp"
+        style="@style/MedFont"
         android:paddingLeft="50dp"
         android:textAlignment="center"
         android:gravity="center_horizontal"/>
@@ -52,6 +56,7 @@
     <TextView
         android:id="@+id/textView7"
         android:layout_width="wrap_content"
+        style="@style/MedFont"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:text="@string/location_disclaimer"
@@ -67,8 +72,10 @@
         android:id="@+id/button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="144dp"
         android:text="@string/LocationButton"
+        style="@style/BigFont"
+
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/textView7" />

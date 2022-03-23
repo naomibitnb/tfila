@@ -500,7 +500,7 @@ public class AshkenazMinchaSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_tanit_chibor_avino_malkeno":
-                if (datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("asara betevet") || datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
+                if ((datesFromTable.special_day.equals("tanit ester")&&datesFromTable.mincha_no_tachanoon.equals("")) || datesFromTable.special_day.equals("asara betevet") || datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_tanit_chibor_avino_malkeno, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_tanit_chibor_avino_malkeno_);

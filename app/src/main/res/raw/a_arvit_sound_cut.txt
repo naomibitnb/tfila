@@ -67,6 +67,8 @@ a_arvit_mochash_vihi_noam()
 
 ~ספירת העומר~
 a_sfirat_haomer()
+~מגילת אסתר~
+megilat_ester()
 ~עלינו~
 a_shachrit_sound_30()
 ~לדוד ה' אורי וישעי~
