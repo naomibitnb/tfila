@@ -435,57 +435,37 @@ public class SfardArvit extends TfilaText {
                 if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) &&
                         datesFromTable.hebrew_date == 29))&&minyanYahidSound.minyan) {
                     fillText(R.raw.s_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_hechi_kadish":
                 if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) &&
                         datesFromTable.hebrew_date == 29)&&minyanYahidSound.minyan) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_ayt_titkabal_kadish":
                 if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_titkabal_kadish_ragil":
                 if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.s_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_yatom_kadish_ragil":
                 if (!((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29))) {
                     fillText(R.raw.s_shachrit_yatom_kadish_ragil, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_yatom_kadish":
                 if ((datesFromTable.aseret_yemei_tshova&&datesFromTable.hebrew_date!=10)||(datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) && datesFromTable.hebrew_date == 29)) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "megilat_ester":
                 if (datesFromTable.next_day_special_day.equals("purim")||datesFromTable.next_day_special_day.equals("megilat ester")) {
                     fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "brachot_before_megilat_esther":

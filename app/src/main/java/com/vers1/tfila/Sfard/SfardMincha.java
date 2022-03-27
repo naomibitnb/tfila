@@ -213,17 +213,11 @@ public class SfardMincha extends TfilaText {
             case "s_shachrit_hechi_kadish_no_ayt":
                 if (!(datesFromTable.aseret_yemei_tshova)) {
                     fillText(R.raw.s_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_hechi_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_ayt_zochreno":
@@ -456,32 +450,22 @@ public class SfardMincha extends TfilaText {
                 break;
             case "s_shachrit_ayt_titkabal_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_titkabal_kadish_ragil":
                 if (!datesFromTable.aseret_yemei_tshova) {
                     fillText(R.raw.s_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_yatom_kadish_ragil":
                 if (!(datesFromTable.aseret_yemei_tshova) && minyanYahidSound.minyan) {
                     fillText(R.raw.s_shachrit_yatom_kadish_ragil, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_yatom_kadish":
                 if (datesFromTable.aseret_yemei_tshova && minyanYahidSound.minyan) {
                     fillText(R.raw.s_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ledavid_ori":

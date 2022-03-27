@@ -611,9 +611,7 @@ public class AshkenazMinchaSound extends TfilaText {
                 break;
             case "a_shachrit_ayt_hechi_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_titkabal_kadish_ragil_achrei_amida":
@@ -630,9 +628,7 @@ public class AshkenazMinchaSound extends TfilaText {
                 break;
             case "a_shachrit_ayt_titkabal_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_titkabal_kadish_ragil":
@@ -647,9 +643,7 @@ public class AshkenazMinchaSound extends TfilaText {
                 break;
             case "a_shachrit_ayt_yatom_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             default:

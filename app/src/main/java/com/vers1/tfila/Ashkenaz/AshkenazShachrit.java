@@ -440,9 +440,7 @@ public class AshkenazShachrit extends TfilaText {
                 break;
             case "a_shachrit_ayt_hechi_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_yatom_kadish_ragil":
@@ -452,17 +450,13 @@ public class AshkenazShachrit extends TfilaText {
                 break;
             case "a_shachrit_ayt_yatom_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_titkabal_kadish_ragil_achrei_amida":
                 if (datesFromTable.rosh_hodesh || datesFromTable.special_day.equals("hol " +
                         "hamoed pessach") || datesFromTable.special_day.equals("hol hamoed sukkot")) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_hechi_kadish_ragil_achrei_amida":
@@ -473,9 +467,7 @@ public class AshkenazShachrit extends TfilaText {
                 break;
             case "a_shachrit_ayt_titkabal_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_titkabal_kadish_ragil":
@@ -485,9 +477,7 @@ public class AshkenazShachrit extends TfilaText {
                 break;
             case "a_shachrit_ayt_derabanan_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_derabanan_kadish, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_derabanan_kadish_ragil":

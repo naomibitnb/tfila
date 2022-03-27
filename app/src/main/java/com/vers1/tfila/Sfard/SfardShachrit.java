@@ -784,47 +784,31 @@ public class SfardShachrit extends TfilaText {
                 if(!minyanYahidSound.minyan) break;
                 if (!(datesFromTable.aseret_yemei_tshova)) {
                     fillText(R.raw.s_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_hechi_kadish":
                 if(!minyanYahidSound.minyan) break;
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_hechi_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_yatom_kadish_ragil":
                 if(!minyanYahidSound.minyan) break;
                 if (!(datesFromTable.aseret_yemei_tshova)) {
                     fillText(R.raw.s_shachrit_yatom_kadish_ragil, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_yatom_kadish":
                 if(!minyanYahidSound.minyan) break;
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_yatom_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_titkabal_kadish_ragil_achrei_amida":
                 if(!minyanYahidSound.minyan) break;
                 if (datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals("hol " +
                         "hamoed pessach")|| datesFromTable.special_day.equals("hol hamoed sukkot")) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_hechi_kadish_ragil_achrei_amida":
@@ -832,44 +816,30 @@ public class SfardShachrit extends TfilaText {
                 if (!(datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals("hol " +
                         "hamoed pessach")|| datesFromTable.special_day.equals("hol hamoed sukkot")|| datesFromTable.aseret_yemei_tshova)) {
                     fillText(R.raw.s_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_titkabal_kadish":
                 if(!minyanYahidSound.minyan) break;
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_titkabal_kadish_ragil":
                 if(!minyanYahidSound.minyan) break;
                 if (!datesFromTable.aseret_yemei_tshova) {
                     fillText(R.raw.s_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_ayt_derabanan_kadish":
                 if(!minyanYahidSound.minyan) break;
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_derabanan_kadish, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_derabanan_kadish_ragil":
                 if(!minyanYahidSound.minyan) break;
                 if (!datesFromTable.aseret_yemei_tshova) {
                     fillText(R.raw.s_shachrit_derabanan_kadish_ragil, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "s_shachrit_no_mosaf_kadish_titkabal":
@@ -879,15 +849,9 @@ public class SfardShachrit extends TfilaText {
                     if (!datesFromTable.aseret_yemei_tshova)
                     {
                         fillText(R.raw.s_shachrit_titkabal_kadish_ragil, byteArrayOutputStream, ll);
-                        ////audio_id_list.add(R.raw._);
-                        //audio_index++;
                     }
                     else {
-                        startRed(byteArrayOutputStream);
                         fillText(R.raw.s_shachrit_ayt_titkabal_kadish, byteArrayOutputStream, ll);
-                        ////audio_id_list.add(R.raw._);
-                        //audio_index++;
-                        stopRed(byteArrayOutputStream);
                     }
 
                 }
