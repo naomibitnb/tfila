@@ -288,12 +288,10 @@ public class SfardMincha extends TfilaText {
                 break;
             case "s_shachrit_ayt_hashiva":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shachrit_ayt_hashiva_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shachrit_ayt_hashiva_"+".mp3"));
                     audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_ragil_hashiva":
@@ -482,34 +480,25 @@ public class SfardMincha extends TfilaText {
                 if (datesFromTable.special_day.equals("tisha b'av")||datesFromTable.special_day.equals(
                         "tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
                     fillText(R.raw.s_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 break;
             case "a_mincha_which_kria_batora":
                 if (datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {
-                    fillText(R.raw.a_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    fillText(R.raw.tanit_chibor_kria_batora, byteArrayOutputStream, ll);
                 }
                 else if (datesFromTable.special_day.equals("tisha b'av")){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.mincha_tisha_beav_kria_batora_everyone, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_mincha_wich_haftara":
                 if (datesFromTable.special_day.equals("tisha b'av")){
                     fillText(R.raw.a_mincha_tisha_beav_haftara_kria_batora, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
                 }
                 else if (datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {
                     fillText(R.raw.tanit_chibor_haftara, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
+
                 }
                 break;
             default:

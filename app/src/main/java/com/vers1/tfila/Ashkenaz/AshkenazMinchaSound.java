@@ -349,13 +349,11 @@ public class AshkenazMinchaSound extends TfilaText {
                 break;
             case "a_shachrit_ayt_hashiva":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     //audio_id_list.add(R.raw.a_shachrit_ayt_hashiva_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_ayt_hashiva_" + ".mp3"));
                     fillText(R.raw.a_shachrit_ayt_hashiva, byteArrayOutputStream, ll);
                     audio_index++;
                     
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_ragil_hashiva":

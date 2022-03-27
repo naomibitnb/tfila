@@ -18,6 +18,7 @@ import android.widget.CalendarView;
 import android.widget.Toast;
 
 import com.vers1.tfila.enums.HebrewMonths;
+import com.vers1.tfila.enums.SpecialDays;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -283,6 +284,13 @@ public class ChangeDates extends ActivityAncester {
                 return  "sunday";
             default:
                 return "";
+        }
+    }
+
+    static public SpecialDays SpecialDayStringToEnum(String specialDay){
+        switch (specialDay){
+            case "hanoka":
+                return
         }
     }
 }

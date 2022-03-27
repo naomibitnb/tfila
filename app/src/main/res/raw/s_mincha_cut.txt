@@ -5,9 +5,6 @@ s_shachrit_hechi_kadish_no_ayt()
 s_shachrit_ayt_hechi_kadish()
 s_mincha_tanit_chibor_kria_batora()
 @עמידה@
-<t4>
-תפילת העמידה:?
-</t4>
 s_amida_1()
 
 s_amida_2()
