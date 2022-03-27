@@ -287,10 +287,88 @@ public class ChangeDates extends ActivityAncester {
         }
     }
 
-    static public SpecialDays SpecialDayStringToEnum(String specialDay){
+    static public SpecialDays SpecialDayStringToEnum(String specialDay) throws Exception {
         switch (specialDay){
-            case "hanoka":
-                return
+            case "erev rosh hashana":
+                return SpecialDays.EREV_ROSH_HASHANA;
+            case "rosh hashana":
+                return SpecialDays.ROSH_HASHANA;
+            case "tzom gedalya":
+                return SpecialDays.TZOM_GEDALYA;
+            case "erev yom kippur":
+            case "erevYomKipor":
+                return SpecialDays.EREV_YOM_KIPPUR;
+            case "yom kippur":
+                return SpecialDays.YOM_KIPPUR;
+            case "erev sukkot":
+                return SpecialDays.EREV_SUKKOT;
+            case "sukkot chag rishon":
+                return SpecialDays.SUKKOT_CHAG_RISHON;
+            case "hol hamoed sukkot":
+                return SpecialDays.HOL_HAMOED_SUCCOT;
+            case "hoshanaRaba":
+                return SpecialDays.HOSHANA_RABA;
+            case "simhat tora":
+                return SpecialDays.SIMCHAT_TORA;
+            case "isrohag sukkot":
+                return SpecialDays.ISROO_CHAG_SUKKOT;
+            case "chanoka":
+                return SpecialDays.CHANUKA;
+            case "asara betevet":
+                return SpecialDays.ASARA_BETEVET;
+            case "to beshvat":
+                return SpecialDays.TU_BESHVAT;
+            case "tanit ester":
+                return SpecialDays.TAANIT_ESTHER;
+            case "purim katan":
+                return SpecialDays.PURIM_KATAN;
+            case "purim_non_yerushalaim":
+                return SpecialDays.PURIM_NON_YERUSHALAYIM;
+            case "purim_yerushalaim":
+                return SpecialDays.PURIM_YERUSHALAYIM;
+            case "purim":
+                return SpecialDays.PURIM;
+            case "erev pessach":
+            case "erevPessach":
+                return SpecialDays.EREV_PESSACH;
+            case "leil haseder":
+                return SpecialDays.LEIL_HASEDER;
+            case "hol hamoed pessach":
+                return SpecialDays.HOL_HAMOED_PESSACH;
+            case "shvi shelpessach":
+                return SpecialDays.SHVII_SHEL_PESSACH;
+            case "isrochag pessach":
+                return SpecialDays.ISROO_CHAG_PESSACH;
+            case "pessach sheni":
+                return SpecialDays.PESSACH_SHENI;
+            case "yom hazicaeron":
+                return SpecialDays.YOM_HAZIKARON;
+            case "yom hazmaut":
+                return SpecialDays.YOM_HAATZMAUT;
+            case "yom yerushalem":
+                return SpecialDays.YOM_YERUSHALAYIM;
+            case "yom hashoa":
+                return SpecialDays.YOM_HASHOA;
+
+
+            case "erev shavoo":
+                return SpecialDays.EREV_SHAVUOT;
+            case "shavoot":
+                return SpecialDays.SHAVUOT;
+            case "isrochag shavoot":
+                return SpecialDays.ISROO_CHAG_SHAVUOT;
+
+            case "17 tamuz":
+                return SpecialDays.SHEVA_ASAR_BETAMOOZ;
+            case "tisha b'av":
+                return SpecialDays.TISHA_BAV;
+
+            case "to beav":
+                return SpecialDays.TU_BEAV;
+
+                default:
+                    throw new Exception("SPECIAL DAY NOT IN ENUM");
+
         }
     }
 }

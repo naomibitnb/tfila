@@ -155,7 +155,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_birkat_yerushalaim_tisha_beav":
-                if (datesFromTable.special_day.equals("tisha b'av")) {
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_birkat_yerushalaim_tisha_beav, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_birkat_yerushalaim_tisha_beav_);
@@ -165,7 +165,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_birkat_yerushalaim_ragil":
-                if (!datesFromTable.special_day.equals("tisha b'av")) {
+                if (!datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
                     fillText(R.raw.e_mincha_birkat_yerushalaim_ragil, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_birkat_yerushalaim_ragil_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_mincha_birkat_yerushalaim_ragil_" + ".mp3"));
@@ -173,7 +173,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_tanit_chibor_aneno":
-                if (datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV) || datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER) || datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || datesFromTable.special_day.equals(ASARA_BETEVET)|| datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_tanit_chibor_aneno, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_tanit_chibor_aneno_);
@@ -193,7 +193,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_shachrit_hol_hamoed_pesach_yale_veyavo":
-                if (datesFromTable.special_day.equals("hol hamoed pessach")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_hol_hamoed_pesach_yale_veyavo,
                             byteArrayOutputStream, ll);
@@ -204,7 +204,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_shachrit_hol_hamoed_sukkot_yale_veyavo":
-                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);
@@ -215,7 +215,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_hol_hamoed_pessach_vayeromemoho":
-                if (datesFromTable.special_day.equals("hol hamoed pessach")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
                     fillText(R.raw.m_mincha_hol_hamoed_pessach_vayeromemoho,
                             byteArrayOutputStream, ll);
                     //todo:add
@@ -225,7 +225,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_hol_hamoed_sukkot_shafteni":
-                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_mincha_hol_hamoed_sukkot_shafteni,
                             byteArrayOutputStream, ll);
@@ -236,7 +236,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_shachrit_chanoka_al_hanisim":
-                if (datesFromTable.special_day.equals("chanoka")) {
+                if (datesFromTable.special_day.equals(SpecialDays.CHANUKA)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.m_shachrit_chanoka_al_hanisim_);
@@ -246,7 +246,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_purim_al_hanisim":
-                if (datesFromTable.special_day.equals("purim")) {
+                if (datesFromTable.special_day.equals(SpecialDays.PURIM)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_purim_al_hanisim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_purim_al_hanisim_);
@@ -294,7 +294,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_shachrit_tanit_chibor_aneno_shliachchibor"://in tisha beav also in arvit
-                if (datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV) || datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER) || datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || datesFromTable.special_day.equals(ASARA_BETEVET)|| datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {//all tanit chibor check
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_tanit_chibor_aneno_shliachchibor,
                             byteArrayOutputStream, ll);
@@ -344,7 +344,7 @@ public class MarocoMincha extends TfilaText {
                 break;
 
             case "m_mincha_tzum_gedalya_ad_matai":
-                if(datesFromTable.special_day.equals("tzom gedalya")){
+                if(datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA)){
                     //todo: missing text and sound
                     fillText(R.raw.m_mincha_tzum_gedalya_ad_matai, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.blank_);
@@ -353,7 +353,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_asara_betevet_yegonai":
-                if(datesFromTable.special_day.equals("asara betevet")){
+                if(datesFromTable.special_day.equals(ASARA_BETEVET)){
                     fillText(R.raw.m_mincha_asara_betevet_yegonai, byteArrayOutputStream, ll);
                     //todo: missing text and sound
                     //audio_id_list.add(R.raw.blank_);
@@ -362,7 +362,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_tzum_ester_oyev_gavar":
-                if(datesFromTable.special_day.equals("tanit ester")){
+                if(datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER)){
                     fillText(R.raw.m_mincha_tzum_ester_oyev_gavar, byteArrayOutputStream, ll);
                     //todo: missing text and sound
                     //audio_id_list.add(R.raw.blank_);
@@ -371,7 +371,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_17_tamuz_shtoofa_hatoofa":
-                if(datesFromTable.special_day.equals("17 tamuz")){
+                if(datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)){
                     fillText(R.raw.m_mincha_17_tamuz_shtoofa_hatoofa, byteArrayOutputStream, ll);
                     //todo: missing text and sound
                     //audio_id_list.add(R.raw.blank_);
@@ -409,7 +409,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_no_friday_lamenacheach_benginot":
-                if((!(datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")))&&!datesFromTable.day_of_week.equals("friday")){
+                if((!(datesFromTable.special_day.equals(SpecialDays.TISHA_BAV) || datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER) || datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || datesFromTable.special_day.equals(ASARA_BETEVET)|| datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)))&&!datesFromTable.day_of_week.equals("friday")){
                     fillText(R.raw.e_mincha_no_friday_lamenacheach_benginot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_no_friday_lamenacheach_benginot_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_mincha_no_friday_lamenacheach_benginot_" + ".mp3"));
@@ -417,7 +417,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_friday_geot_lavesh":
-                if((!(datesFromTable.special_day.equals("tisha b'av") || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")))&&datesFromTable.day_of_week.equals("friday")){
+                if((!(datesFromTable.special_day.equals(SpecialDays.TISHA_BAV) || datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER) || datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || datesFromTable.special_day.equals(ASARA_BETEVET)|| datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)))&&datesFromTable.day_of_week.equals("friday")){
                     fillText(R.raw.e_mincha_friday_geot_lavesh, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_friday_geot_lavesh_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_mincha_friday_geot_lavesh_" + ".mp3"));
@@ -425,7 +425,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_shoov_meharon_apecha_sheni_hamishi_tzumot":
-                if (datesFromTable.special_day.equals("tisha b'av")  || datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("17 tamuz")|| datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")||datesFromTable.day_of_week.equals("monday")||datesFromTable.day_of_week.equals("thursday")) {
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)  || datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER) || datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)|| datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || datesFromTable.special_day.equals(ASARA_BETEVET)||datesFromTable.day_of_week.equals("monday")||datesFromTable.day_of_week.equals("thursday")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.m_mincha_shoov_meharon_apecha_sheni_hamishi_tzumot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.blank_);
@@ -435,7 +435,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_tanit_chibor_no_ester_tfila_leani":
-                if (datesFromTable.special_day.equals("tisha b'av")  || datesFromTable.special_day.equals("tzom gedalya") || (datesFromTable.special_day.equals("asara betevet")&&(!datesFromTable.day_of_week.equals("friday")))|| datesFromTable.special_day.equals("17 tamuz")) {
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)  || datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || (datesFromTable.special_day.equals(ASARA_BETEVET)&&(!datesFromTable.day_of_week.equals("friday")))|| datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_tanit_chibor_no_ester_tfila_leani, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_tanit_chibor_no_ester_tfila_leani_);
@@ -445,7 +445,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "e_mincha_mizmor_ayelet_tzum_ester":
-                if (datesFromTable.special_day.equals("tanit ester")||datesFromTable.special_day.equals("purim")){
+                if (datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER)||datesFromTable.special_day.equals(SpecialDays.PURIM)){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_mincha_mizmor_ayelet_tzum_ester, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_mincha_mizmor_ayelet_tzum_ester_);
@@ -462,20 +462,20 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_tanit_chibor_kria_batora":
-                if (datesFromTable.special_day.equals("tisha b'av")||datesFromTable.special_day.equals(
-                        "tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {//all tanit chibor check
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)||datesFromTable.special_day.equals(
+                        SpecialDays.TAANIT_ESTHER) || datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || datesFromTable.special_day.equals(ASARA_BETEVET)|| datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {//all tanit chibor check
                     fillText(R.raw.m_mincha_tanit_chibor_kria_batora, byteArrayOutputStream, ll);
                 }
                 break;
             case "m_mincha_erech_apaim":
                 if (!(datesFromTable.special_day.equals(
-                        "tanit ester") || (datesFromTable.day_of_week.equals("friday") && datesFromTable.special_day.equals("asara betevet")))) {
+                        SpecialDays.TAANIT_ESTHER) || (datesFromTable.day_of_week.equals("friday") && datesFromTable.special_day.equals(ASARA_BETEVET)))) {
                     fillText(R.raw.e_shachrit_erech_apaim, byteArrayOutputStream, ll);
                 }
                 break;
             case "m_mincha_yancha":
                 if (!(datesFromTable.special_day.equals(
-                        "tanit ester") || (datesFromTable.day_of_week.equals("friday") && datesFromTable.special_day.equals("asara betevet")))) {
+                        SpecialDays.TAANIT_ESTHER) || (datesFromTable.day_of_week.equals("friday") && datesFromTable.special_day.equals(ASARA_BETEVET)))) {
                     fillText(R.raw.a_shachrit_lamenacheach_yancha, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_lamenacheach_yancha_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_lamenacheach_yancha_" + ".mp3"));
@@ -483,7 +483,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_asara_betevet_friday_shir_hamalot":
-                if (datesFromTable.day_of_week.equals("friday") && datesFromTable.special_day.equals("asara betevet")) {
+                if (datesFromTable.day_of_week.equals("friday") && datesFromTable.special_day.equals(ASARA_BETEVET)) {
                     fillText(R.raw.shir_hamalot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.shir_hamalot_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "shir_hamalot_" + ".mp3"));
@@ -491,7 +491,7 @@ public class MarocoMincha extends TfilaText {
                 }
                 break;
             case "m_mincha_tanit_ester_lole_hashem":
-                if (datesFromTable.special_day.equals("tanit ester")) {
+                if (datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER)) {
                     fillText(R.raw.m_mincha_tanit_ester_lole_hashem, byteArrayOutputStream, ll);
                     // todo: add
                     //audio_id_list.add(R.raw.blank_);
@@ -503,17 +503,17 @@ public class MarocoMincha extends TfilaText {
                 fillText(R.raw.e_shachrit_hachzarat_sefer_tora, byteArrayOutputStream, ll);
                 break;
             case "e_mincha_which_kria_batora":
-                if (datesFromTable.special_day.equals("tanit ester") || datesFromTable.special_day.equals("tzom gedalya") || datesFromTable.special_day.equals("asara betevet")|| datesFromTable.special_day.equals("17 tamuz")) {
+                if (datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER) || datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || datesFromTable.special_day.equals(ASARA_BETEVET)|| datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {
                     fillText(R.raw.tanit_chibor_kria_batora, byteArrayOutputStream, ll);
                 }
-                else if (datesFromTable.special_day.equals("tisha b'av")){
+                else if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)){
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.mincha_tisha_beav_kria_batora_everyone, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_mincha_wich_haftara":
-                if (datesFromTable.special_day.equals("tisha b'av")||datesFromTable.special_day.equals("tzom gedalya")){
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)||datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA)){
                     fillText(R.raw.e_mincha_tisha_beav_haftara_kria_batora, byteArrayOutputStream, ll);
                 }
                 break;

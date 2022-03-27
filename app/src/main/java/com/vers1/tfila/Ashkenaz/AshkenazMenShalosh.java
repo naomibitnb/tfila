@@ -98,7 +98,7 @@ public class AshkenazMenShalosh extends TfilaText {
                 }
                 break;
             case "a_men_shalosh_pessach":
-                if (datesFromTable.special_day.equals("hol hamoed pessach")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
 //                    //audio_id_list.add(R.raw.a_men_shalosh_pessach_);
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_pessach, byteArrayOutputStream, ll);
@@ -109,7 +109,7 @@ public class AshkenazMenShalosh extends TfilaText {
                 }
                 break;
             case "a_men_shalosh_sukkot":
-                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_men_shalosh_sukkot,
                             byteArrayOutputStream, ll);

@@ -72,11 +72,11 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 stopRed(byteArrayOutputStream);
                 break;
             case "a_shachrit_chanoka_al_hanisim":
-                if (datesFromTable.special_day.equals("chanoka") || datesFromTable.next_day_special_day.equals("chanoka")) {
-                    if (!datesFromTable.next_day_special_day.equals("chanoka")) {
+                if (datesFromTable.special_day.equals(SpecialDays.CHANUKA) || datesFromTable.next_day_special_day.equals(SpecialDays.CHANUKA)) {
+                    if (!datesFromTable.next_day_special_day.equals(SpecialDays.CHANUKA)) {
                         fillText(R.raw.message_special_day_until_dark, byteArrayOutputStream, ll);
                     }
-                    if (datesFromTable.next_day_special_day.equals("chanoka") && (!datesFromTable.special_day.equals("chanoka"))) {
+                    if (datesFromTable.next_day_special_day.equals(SpecialDays.CHANUKA) && (!datesFromTable.special_day.equals(SpecialDays.CHANUKA))) {
                         fillText(R.raw.special_day_from_dark, byteArrayOutputStream, ll);
                     }
                     startRed(byteArrayOutputStream);
@@ -88,11 +88,11 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_shachrit_purim_al_hanisim":
-                if (datesFromTable.special_day.equals("purim") || datesFromTable.next_day_special_day.equals("purim")) {
-                    if (!datesFromTable.next_day_special_day.equals("purim")) {
+                if (datesFromTable.special_day.equals(SpecialDays.PURIM) || datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)) {
+                    if (!datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)) {
                         fillText(R.raw.message_special_day_until_dark, byteArrayOutputStream, ll);
                     }
-                    if (datesFromTable.next_day_special_day.equals("purim") && (!datesFromTable.special_day.equals("purim"))) {
+                    if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM) && (!datesFromTable.special_day.equals(SpecialDays.PURIM))) {
                         fillText(R.raw.special_day_from_dark, byteArrayOutputStream, ll);
                     }
                     startRed(byteArrayOutputStream);
@@ -124,7 +124,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_shachrit_hol_hamoed_pesach_yale_veyavo":
-                if (datesFromTable.special_day.equals("hol hamoed pessach")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_hol_hamoed_pesach_yale_veyavo, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
@@ -134,7 +134,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_shachrit_hol_hamoed_sukkot_yale_veyavo":
-                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);
@@ -185,7 +185,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_sukkot_harachaman":
-                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_sukkot_harachaman, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
@@ -195,8 +195,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_magdil":
-                if (!(datesFromTable.rosh_hodesh || datesFromTable.special_day.equals("hol " +
-                        "hamoed pessach") || datesFromTable.special_day.equals("hol hamoed sukkot"))) {
+                if (!(datesFromTable.rosh_hodesh || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT))) {
                     fillText(R.raw.a_magdil, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_magdil_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_magdil_" + ".mp3"));
@@ -204,8 +203,7 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 }
                 break;
             case "a_yesh_mosaf_migdol"://the night before dont suits
-                if (datesFromTable.rosh_hodesh || datesFromTable.special_day.equals("hol " +
-                        "hamoed pessach") || datesFromTable.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.rosh_hodesh || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     fillText(R.raw.a_yesh_mosaf_migdol, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_yesh_mosaf_migdol_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_yesh_mosaf_migdol_" + ".mp3"));

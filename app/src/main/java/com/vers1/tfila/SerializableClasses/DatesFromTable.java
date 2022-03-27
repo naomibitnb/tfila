@@ -1,6 +1,7 @@
 package com.vers1.tfila.SerializableClasses;
 
 import com.vers1.tfila.enums.HebrewMonths;
+import com.vers1.tfila.enums.SpecialDays;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -17,9 +18,9 @@ public class DatesFromTable implements Serializable {
     public String sfirat_haomer_a;
     public String sfirat_haomer_s;
     public String sfirat_haomer_e;
-    public String special_day;
+    public SpecialDays special_day;
     public String special_day_hebrew;
-    public String next_day_special_day = "";
+    public SpecialDays next_day_special_day = SpecialDays.NONE;
     public String next_day_special_day_hebrew = "";
     public HebrewMonths next_day_month_enum;
     public String next_day_day = "";
@@ -48,9 +49,9 @@ public class DatesFromTable implements Serializable {
             String sfirat_haomer_a,
             String sfirat_haomer_s,
             String sfirat_haomer_e,
-            String special_day,
+            SpecialDays special_day,
             String special_day_hebrew,
-            String next_day_special_day,
+            SpecialDays next_day_special_day,
             String next_day_special_day_hebrew,
             HebrewMonths next_day_month_enum,
             String next_day_day,

@@ -30,6 +30,7 @@ import com.vers1.tfila.Sfard.SfardMincha;
 import com.vers1.tfila.Sfard.SfardShachrit;
 import com.vers1.tfila.ChooseMinyanYahid;
 import com.vers1.tfila.enums.HebrewMonths;
+import com.vers1.tfila.enums.SpecialDays;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
@@ -55,9 +56,9 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static String sfirat_haomer_a;
     public static String sfirat_haomer_s;
     public static String sfirat_haomer_e;
-    public static String special_day;
+    public static SpecialDays special_day;
     public static String special_day_hebrew;
-    public static String next_day_special_day = "";
+    public static SpecialDays next_day_special_day = SpecialDays.NONE;
     public static String next_day_special_day_hebrew = "";
 //    public static String next_day_month = "";
     public static HebrewMonths next_day_month_enum;
@@ -176,24 +177,30 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         sfirat_haomer_a = temp + " בעמר";
 
 
-        special_day = tokens[3].equals("") ? this.speical_day(hebrew_month_enum, hebrew_date) : tokens[3];
+        String special_day_string = tokens[3].equals("") ? this.speical_day(hebrew_month_enum, hebrew_date) : tokens[3];
+        try {
+            special_day = ChangeDates.SpecialDayStringToEnum(special_day_string);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
         special_day_hebrew = get_hebrew_special_day(special_day);
         no_tachanoon = this.no_tahanoon(hebrew_month_enum, hebrew_date, special_day);
-        if (special_day.equals("purim_non_yerushalaim")) {
+        if (special_day.equals(SpecialDays.PURIM_NON_YERUSHALAYIM)) {
             if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
-                special_day = "purim";
+                special_day = SpecialDays.PURIM;
             } else {
-                special_day = "";
+                special_day = SpecialDays.NONE;
                 if (day_of_week.equals("friday")) {
-                    special_day = "megilat ester";
+                    special_day = SpecialDays.MEGILAT_ESTER;
                 }
             }
         }
-        if (special_day.equals("purim_yerushalaim")) {
+        if (special_day.equals(SpecialDays.PURIM_YERUSHALAYIM)) {
             if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_yerushalaim")) {
-                special_day = "purim";
+                special_day = SpecialDays.PURIM;
             } else {
-                special_day = "";
+                special_day = SpecialDays.NONE;
             }
         }
         try {
@@ -203,25 +210,26 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 next_day_month_enum = ChangeDates.monthStringToEnum(next_day_tokens[1]);
 
                 next_day_day = next_day_tokens[2];
-                this.next_day_special_day = next_day_tokens[3].equals("") ?
+                String next_day_special_day_string = next_day_tokens[3].equals("") ?
                         this.speical_day(next_day_month_enum,
                                 Integer.parseInt(next_day_tokens[2])) :
                         next_day_tokens[3];
-                if (next_day_special_day.equals("purim_non_yerushalaim")) {
+                next_day_special_day = ChangeDates.SpecialDayStringToEnum(next_day_special_day_string);
+                if (next_day_special_day.equals(SpecialDays.PURIM_NON_YERUSHALAYIM)) {
                     if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
-                        next_day_special_day = "purim";
+                        next_day_special_day = SpecialDays.PURIM;
                     } else {
-                        next_day_special_day = "";
+                        next_day_special_day = SpecialDays.NONE;
                         if (day_of_week.equals("thursday")) {
-                            next_day_special_day = "megilat ester";
+                            next_day_special_day = SpecialDays.MEGILAT_ESTER;
                         }
                     }
                 }
-                if (next_day_special_day.equals("purim_yerushalaim")) {
+                if (next_day_special_day.equals(SpecialDays.PURIM_YERUSHALAYIM)) {
                     if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_yerushalaim")) {
-                        next_day_special_day = "purim";
+                        next_day_special_day = SpecialDays.PURIM;
                     } else {
-                        next_day_special_day = "";
+                        next_day_special_day = SpecialDays.NONE;
                     }
                 }
                 String next_day_no_tachanoon = next_day_tokens[4].equals("") ?
@@ -230,8 +238,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 this.mincha_no_tachanoon = this.no_tachanoon;
                 if (mincha_no_tachanoon.equals("")) {
                     this.mincha_no_tachanoon = next_day_no_tachanoon;
-                    if (next_day_special_day.equals("erev rosh hashana") || next_day_special_day.equals("erev " +
-                            "yom kippur") || next_day_special_day.equals("pessach sheni")) {
+                    if (next_day_special_day.equals(SpecialDays.EREV_ROSH_HASHANA) || next_day_special_day.equals("erev " +
+                            SpecialDays.YOM_KIPPUR) || next_day_special_day.equals(SpecialDays.PESSACH_SHENI)) {
                         this.mincha_no_tachanoon = "";
                     }
                 }
@@ -242,6 +250,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 next_day_special_day_hebrew = get_hebrew_special_day(next_day_special_day);
             }
         } catch (IOException e) {
+            e.printStackTrace();
+        } catch (Exception e) {
             e.printStackTrace();
         }
         findViewById(R.id.button1).setOnClickListener(v -> {
@@ -321,7 +331,16 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         this.tal_matar = check_tal_matar();
 
         datesFromTable = new DatesFromTable(
-                wich_tfila, wich_nosach, date_str, day_of_week, hebrew_month_enum, hebrew_date, sfirat_haomer, sfirat_haomer_a, sfirat_haomer_s, sfirat_haomer_e, special_day, special_day_hebrew, next_day_special_day, next_day_special_day_hebrew, next_day_month_enum, next_day_day, no_tachanoon, kriat_hatora, aseret_yemei_tshova, yom_tov, shmini_acheret, seven_cheshvan, tal_matar, arvit_tal_matar, mashiv_haroach, rosh_hodesh, mincha_no_tachanoon, wich_purim
+                wich_tfila,
+                wich_nosach,
+                date_str,
+                day_of_week,
+                hebrew_month_enum,
+                hebrew_date,
+                sfirat_haomer,
+                sfirat_haomer_a,
+                sfirat_haomer_s,
+                sfirat_haomer_e, special_day, special_day_hebrew, next_day_special_day, next_day_special_day_hebrew, next_day_month_enum, next_day_day, no_tachanoon, kriat_hatora, aseret_yemei_tshova, yom_tov, shmini_acheret, seven_cheshvan, tal_matar, arvit_tal_matar, mashiv_haroach, rosh_hodesh, mincha_no_tachanoon, wich_purim
         );
 
     }
@@ -333,7 +352,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         if (hebrew_month_enum.equals(HebrewMonths.NISSAN)) {
             return getString(R.string.dont_forget_ilanot);
         }
-        if (special_day.equals("erev yom kippur")) {
+        if (special_day.equals(SpecialDays.EREV_YOM_KIPPUR)) {
             return getString(R.string.dont_forget_caparot);
         }
         if ((hebrew_month_enum.equals(HebrewMonths.ADAR)||(hebrew_month_enum.equals(HebrewMonths.ADAR_B)) && hebrew_date == 14)) {
@@ -342,16 +361,16 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         return "לעילוי נשמת מזל בת אסתר";
     }
 
-    public String no_tahanoon(HebrewMonths hebrew_month, Integer hebrew_date, String special_day)//check
+    public String no_tahanoon(HebrewMonths hebrew_month, Integer hebrew_date, SpecialDays special_day)//check
     // yehuda did
     // pessach2 adar katan .and what happens when purin is reschedule with tahanoon in origin day
     // check what with taniot chibor make sure mincha befure kippur and rosh are no tahanoon
     {
-        if (OpeningMenu.special_day.equals("tanit ester") || OpeningMenu.special_day.equals("tzom gedalya") || OpeningMenu.special_day.equals("asara betevet") || OpeningMenu.special_day.equals("17 tamuz")) {//all tanit chibor check
+        if (OpeningMenu.special_day.equals(SpecialDays.TAANIT_ESTHER) || OpeningMenu.special_day.equals(SpecialDays.TZOM_GEDALYA) || OpeningMenu.special_day.equals(SpecialDays.ASARA_BETEVET) || OpeningMenu.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {//all tanit chibor check
             return "";//this is the place to put all the speical days that there is a need to say
             // tahanoon
         }
-        if (!(special_day.equals(""))) {//check if there is a special day we do say tahanoon
+        if (!(special_day.equals(SpecialDays.NONE))) {//check if there is a special day we do say tahanoon
             return "yes";
         }
         if (day_of_week.equals("saturday")) {
@@ -450,51 +469,68 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         return "";
     }
 
-    public String get_hebrew_special_day(String special_day) {
+    public String get_hebrew_special_day(SpecialDays special_day) {
         switch (special_day) {
-            case "purim katan":
+            case PURIM_KATAN:
                 return "פורים קטן";
-            case "erev pessach":
+            case EREV_PESSACH:
                 return "ערב פסח";
-            case "leil haseder":
+            case LEIL_HASEDER:
                 return "ליל הסדר";
-            case "pessach sheni":
+            case PESSACH_SHENI:
                 return "פסח שני";
-            case "hol hamoed pessach":
+            case HOL_HAMOED_PESSACH:
                 return "חול המועד פסח";
-            case "shvi shelpessach":
+            case SHVII_SHEL_PESSACH:
                 return "שביעי של פסח";
-            case "erev shavoo":
+            case EREV_SHAVUOT:
                 return "ערב שבועות";
-            case "shavoot":
+            case SHAVUOT:
                 return "שבועות";
-            case "isrochag shavoot":
-                return "אסרו חג שבועות";
-            case "erev yom kippur":
+            case EREV_YOM_KIPPUR:
                 return "ערב יום כיפור";
-            case "yom kippur":
+            case YOM_KIPPUR:
                 return "יום כיפור";
-            case "erev sukkot":
+            case EREV_SUKKOT:
                 return "ערב סוכות";
-            case "sukkot chag rishon":
+            case SUKKOT_CHAG_RISHON:
                 return "יום טוב של סוכות";
-            case "erev rosh hashana":
+            case EREV_ROSH_HASHANA:
                 return "ערב ראש השנה";
-            case "rosh hashana":
+            case ROSH_HASHANA:
                 return "ראש השנה";
-            case "to beav":
+            case TU_BEAV:
                 return ""; // only used for title of tfila. it's the same as the date so no need for it
-            case "hol hamoed sukkot":
+            case HOL_HAMOED_SUCCOT:
                 return "חול המועד סוכות";
-            case "hoshanaRaba":
+            case HOSHANA_RABA:
                 return "הושענה רבה";
-            case "simhat tora":
+            case SIMCHAT_TORA:
                 return "שמחת תורה";
-            case "isrohag sukkot":
-                return "אסרו חג סוכות";
-            case "to beshvat":
+            case TU_BESHVAT:
                 return ""; // only used for title of tfila. it's the same as the date so no need for it
-
+            case TZOM_GEDALYA:
+                return "צום גדליה";
+            case ISROO_CHAG_PESSACH:
+            case ISROO_CHAG_SHAVUOT:
+            case ISROO_CHAG_SUKKOT:
+                return "אסרו חג";
+            case LAG_BAOMER:
+                return "לג בעומר";
+            case TAANIT_ESTHER:
+                return "תענית אסתר";
+            case YOM_HAATZMAUT:
+                return "יום העצמאות";
+            case YOM_HASHOA:
+                return "יום השואה";
+            case YOM_HAZIKARON:
+                return "יום הזכרון";
+            case YOM_YERUSHALAYIM:
+                return "יום ירושלים";
+            case CHANUKA:
+                return "חנוכה";
+            case NONE:
+                return "";
         }
         return "";
     }

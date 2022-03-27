@@ -92,7 +92,7 @@ public class EdotMizrachMenShalosh extends TfilaText {
                 }
                 break;
             case "e_men_shalosh_pessach":
-                if (datesFromTable.special_day.equals("hol hamoed pessach")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
 //                    //audio_id_list.add(R.raw.e_men_shalosh_pessach_);
                     audio_index++;
                     startRed(byteArrayOutputStream);
@@ -102,7 +102,7 @@ public class EdotMizrachMenShalosh extends TfilaText {
                 }
                 break;
             case "e_men_shalosh_sukkot":
-                if (datesFromTable.special_day.equals("hol hamoed sukkot")) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     startRed(byteArrayOutputStream);
 //                    //audio_id_list.add(R.raw.e_men_shalosh_sukkot_);
                     audio_index++;
