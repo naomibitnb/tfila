@@ -11,6 +11,7 @@ package com.vers1.tfila.Ashkenaz;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
         import com.vers1.tfila.enums.HebrewMonths;
+        import com.vers1.tfila.enums.SpecialDays;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
@@ -44,13 +45,10 @@ public class AshkenazArvitSound extends TfilaText {
                 } catch (IOException e) {
                 e.printStackTrace();
             }
-            findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-
-                public void onClick(View v) {
-                    findViewById(R.id.Play).setVisibility(View.GONE);
-                    findViewById(R.id.Pause).setVisibility(View.VISIBLE);
-                    play(v);
-                }
+            findViewById(R.id.Play).setOnClickListener(v -> {
+                findViewById(R.id.Play).setVisibility(View.GONE);
+                findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                play(v);
             });
         }
 
@@ -357,7 +355,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_chanoka_al_hanisim":
-                if ((datesFromTable.special_day.equals(SpecialDays.CHANUKA)&& (!datesFromTable.next_day_special_day.equals("")))||(datesFromTable.next_day_special_day.equals(SpecialDays.CHANUKA))) {
+                if ((datesFromTable.special_day.equals(SpecialDays.CHANUKA)&& (!datesFromTable.next_day_special_day.equals(SpecialDays.NONE)))||(datesFromTable.next_day_special_day.equals(SpecialDays.CHANUKA))) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_chanoka_al_hanisim_);
@@ -522,26 +520,26 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "megilat_ester":
-                if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals("megilat ester")) {
+                if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals(SpecialDays.MEGILAT_ESTER)) {
                     fillText(R.raw.megilat_ester, byteArrayOutputStream, ll);
                 }
                 break;
             case "brachot_before_megilat_esther":
-                if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals("megilat ester")) {
+                if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals(SpecialDays.MEGILAT_ESTER)) {
                     fillText(R.raw.brachot_before_megilat_esther, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                     audio_index++;
                 }
                 break;
             case "brachot_after_megilat_esther":
-                if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals("megilat ester")) {
+                if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals(SpecialDays.MEGILAT_ESTER)) {
                     fillText(R.raw.brachot_after_megilat_esther, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                     audio_index++;
                 }
                 break;
             case "megilat_ester_just_megila":
-                if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals("megilat ester")) {
+                if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals(SpecialDays.MEGILAT_ESTER)) {
                     fillText(R.raw.megilat_ester_just_megila, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
                     audio_index++;

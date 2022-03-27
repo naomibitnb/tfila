@@ -5,6 +5,7 @@ public enum SpecialDays {
     PURIM,
     PURIM_YERUSHALAYIM,
     PURIM_NON_YERUSHALAYIM,
+    MEGILAT_ESTER,
     PURIM_KATAN,
     HOL_HAMOED_PESSACH,
     HOL_HAMOED_SUCCOT,
@@ -37,7 +38,6 @@ public enum SpecialDays {
     SUKKOT_CHAG_RISHON,
     HOSHANA_RABA,
     SIMCHAT_TORA,
-    MEGILAT_ESTER,
     SHABBAT,
     NONE
 

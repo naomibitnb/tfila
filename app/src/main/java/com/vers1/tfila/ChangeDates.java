@@ -351,7 +351,7 @@ public class ChangeDates extends ActivityAncester {
                 return SpecialDays.YOM_HASHOA;
 
 
-            case "erev shavoo":
+            case "erev shavoot":
                 return SpecialDays.EREV_SHAVUOT;
             case "shavoot":
                 return SpecialDays.SHAVUOT;
