@@ -11,6 +11,7 @@ package com.vers1.tfila.EdotMizrach;
 
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
+        import com.vers1.tfila.enums.SpecialDays;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
@@ -36,13 +37,10 @@ public class EdotMizrachMenShalosh extends TfilaText {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-
-            public void onClick(View v) {
-                findViewById(R.id.Play).setVisibility(View.GONE);
-                findViewById(R.id.Pause).setVisibility(View.VISIBLE);
-                play(v);
-            }
+        findViewById(R.id.Play).setOnClickListener(v -> {
+            findViewById(R.id.Play).setVisibility(View.GONE);
+            findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+            play(v);
         });
     }
     @RequiresApi(api = Build.VERSION_CODES.O)

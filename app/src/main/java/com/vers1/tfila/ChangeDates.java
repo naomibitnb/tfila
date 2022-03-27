@@ -3,6 +3,7 @@ package com.vers1.tfila;
 import androidx.annotation.RequiresApi;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
@@ -289,6 +290,8 @@ public class ChangeDates extends ActivityAncester {
 
     static public SpecialDays SpecialDayStringToEnum(String specialDay) throws Exception {
         switch (specialDay){
+            case "":
+                return SpecialDays.NONE;
             case "erev rosh hashana":
                 return SpecialDays.EREV_ROSH_HASHANA;
             case "rosh hashana":
@@ -367,6 +370,7 @@ public class ChangeDates extends ActivityAncester {
                 return SpecialDays.TU_BEAV;
 
                 default:
+                    Log.e("error",specialDay );
                     throw new Exception("SPECIAL DAY NOT IN ENUM");
 
         }

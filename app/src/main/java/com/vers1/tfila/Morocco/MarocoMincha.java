@@ -1,16 +1,13 @@
 package com.vers1.tfila.Morocco;
 
         import android.annotation.SuppressLint;
-        import android.os.Build;
         import android.os.Bundle;
         import android.view.View;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
-        import androidx.annotation.RequiresApi;
-
-        import com.vers1.tfila.ChooseMinyanYahid;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
+        import com.vers1.tfila.enums.SpecialDays;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
@@ -44,13 +41,10 @@ public class MarocoMincha extends TfilaText {
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
-                findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
-
-                    public void onClick(View v) {
-                        findViewById(R.id.Play).setVisibility(View.GONE);
-                        findViewById(R.id.Pause).setVisibility(View.VISIBLE);
-                        play(v);
-                    }
+                findViewById(R.id.Play).setOnClickListener(v -> {
+                    findViewById(R.id.Play).setVisibility(View.GONE);
+                    findViewById(R.id.Pause).setVisibility(View.VISIBLE);
+                    play(v);
                 });
             }
         }

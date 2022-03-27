@@ -9,10 +9,9 @@ import android.widget.ScrollView;
 
 import androidx.annotation.RequiresApi;
 
-import com.vers1.tfila.Ashkenaz.AshkenazBirkatHamazon;
-import com.vers1.tfila.ChooseMinyanYahid;
 import com.vers1.tfila.R;
 import com.vers1.tfila.TfilaText;
+import com.vers1.tfila.enums.SpecialDays;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

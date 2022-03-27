@@ -1,16 +1,14 @@
 package com.vers1.tfila.Morocco;
         import android.annotation.SuppressLint;
-        import android.os.Build;
         import android.os.Bundle;
         import android.view.View;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
-        import androidx.annotation.RequiresApi;
 
-        import com.vers1.tfila.ChooseMinyanYahid;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
         import com.vers1.tfila.enums.HebrewMonths;
+        import com.vers1.tfila.enums.SpecialDays;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;
@@ -90,7 +88,6 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "m_arvit_no_yom_meuhad_ori_vishi":
-                ;
                 if (!((datesFromTable.hebrew_date==29||datesFromTable.hebrew_date==30)||
                         (datesFromTable.hebrew_month_enum.equals(HebrewMonths.ELUL) || (datesFromTable.hebrew_month_enum.equals(HebrewMonths.TISHREY) &&  datesFromTable.hebrew_date<=21))
                         ||(datesFromTable.special_day.equals(SpecialDays.PURIM))||(datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH))

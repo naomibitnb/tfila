@@ -1,15 +1,11 @@
 package com.vers1.tfila.Sfard;
 
         import android.annotation.SuppressLint;
-        import android.os.Build;
         import android.os.Bundle;
         import android.view.View;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
 
-        import androidx.annotation.RequiresApi;
-
-        import com.vers1.tfila.ChooseMinyanYahid;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
         import com.vers1.tfila.enums.HebrewMonths;
