@@ -11,6 +11,7 @@ package com.vers1.tfila.Sfard;
         import android.widget.ScrollView;
 
         import com.vers1.tfila.ChooseMinyanYahid;
+        import com.vers1.tfila.OpeningMenu;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
         import com.vers1.tfila.enums.HebrewMonths;
@@ -423,13 +424,11 @@ public class SfardArvit extends TfilaText {
                 }
                 break;
             case "s_arvit_mochash_vihi_noam":
-                if (datesFromTable.day_of_week.equals("saturday")) {
-                    startRed(byteArrayOutputStream);
+                if (datesFromTable.day_of_week.equals("saturday") && OpeningMenu.CheckVayehiNoam(datesFromTable)) {
                     fillText(R.raw.s_arvit_mochash_vihi_noam, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_arvit_mochash_vihi_noam_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_arvit_mochash_vihi_noam_"+".mp3"));
                     audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_hechi_kadish_no_ayt":

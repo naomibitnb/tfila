@@ -483,7 +483,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             case "rosh hashana":
                 return "ראש השנה";
             case "to beav":
-                return "טו באב";
+                return ""; // only used for title of tfila. it's the same as the date so no need for it
             case "hol hamoed sukkot":
                 return "חול המועד סוכות";
             case "hoshanaRaba":
@@ -493,7 +493,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             case "isrohag sukkot":
                 return "אסרו חג סוכות";
             case "to beshvat":
-                return "טו בשבט";
+                return ""; // only used for title of tfila. it's the same as the date so no need for it
 
         }
         return "";
@@ -664,6 +664,24 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
     public Context getContext() {
         return this;
+    }
+
+    public static boolean CheckVayehiNoam(DatesFromTable datesFromTable){
+        switch (datesFromTable.hebrew_month_enum){
+            case TISHREY:
+                return (hebrew_date<3 || hebrew_date> 21);
+            case NISSAN:
+                return (hebrew_date<=8 || hebrew_date>= 21);
+            case IYAR:
+                return hebrew_date< 29;
+            case SIVAN:
+                return hebrew_date>6;
+            case AV:
+                return hebrew_date<=2 || hebrew_date>10;
+            case ELUL:
+                return  hebrew_date < 24;
+            default:return true;
+        }
     }
 
 

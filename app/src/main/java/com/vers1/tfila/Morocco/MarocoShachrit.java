@@ -86,7 +86,7 @@ public class MarocoShachrit extends TfilaText {
                 stopRed(byteArrayOutputStream);
                 break;
             case "a_shachrit_tfilin_tishabeav_msg":
-                if (datesFromTable.special_day.equals("tishaBeav")) {
+                if (datesFromTable.special_day.equals("tisha b'av")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_tfilin_tishabeav_msg, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
@@ -100,7 +100,7 @@ public class MarocoShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_tisha_beav_aheasa_licolchorki":
-                if (datesFromTable.special_day.equals("tishaBeav")) {
+                if (datesFromTable.special_day.equals("tisha b'av")) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_tisha_beav_aheasa_licolchorki, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);

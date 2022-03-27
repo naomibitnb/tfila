@@ -24,11 +24,11 @@ a_shachrit_birkot_hashahar_3_2()
 a_shachrit_barooch_sheamar_3()
 ~הודו~
 a_shachrit_hodu()
+~מזמור לתודה~
+a_shachrit_mizmor_letoda()
 ~פסוקי דזימרא מורחב להשוענה רבה וחגי אייר~
 a_shachrit_shabat_psokei_dezimra()
-
-~מזמור לתודה, ויהי כבוד~
-a_shachrit_mizmor_letoda()
+~יהי כבוד~
 a_shachrit_yehi_cvod_4()
 ~אשרי~
 a_ashrey()

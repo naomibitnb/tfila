@@ -63,7 +63,9 @@ a_shachrit_elokai_nechor_ragil()
 a_shachrit_amida_25()
 ~ויהי נעם~
 a_arvit_mochash_vihi_noam()
-
+~הלל ליום העצמאות~
+a_shachrit_halel_shalem_part1()
+a_shachrit_halel_half_part2()
 
 ~ספירת העומר~
 a_sfirat_haomer()
@@ -73,4 +75,6 @@ megilat_ester()
 a_shachrit_sound_30()
 ~לדוד ה' אורי וישעי~
 a_shachrit_ledavid_ori()
+~אני מאמין ליל יום העצמאות~
+arvit_ani_mamin_leil_yom_hazmaut()
 @סיום התפילה@
