@@ -646,8 +646,17 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_halel_half_part1":
-                if (datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals(
-                        SpecialDays.HOL_HAMOED_PESSACH)|| datesFromTable.special_day.equals(SpecialDays.SHVII_SHEL_PESSACH)) {
+                if ((datesFromTable.rosh_hodesh|| datesFromTable.special_day.equals(
+                        SpecialDays.HOL_HAMOED_PESSACH)|| datesFromTable.special_day.equals(SpecialDays.SHVII_SHEL_PESSACH))
+                && !((datesFromTable.special_day.equals(
+                        SpecialDays.YOM_HAATZMAUT)|| datesFromTable.special_day.equals(SpecialDays.YOM_YERUSHALAYIM)||
+                        datesFromTable.special_day.equals(SpecialDays.LEIL_HASEDER)||
+                        datesFromTable.special_day.equals(SpecialDays.SHAVUOT)||
+                        datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)||
+                        datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA)||
+                        datesFromTable.special_day.equals(SpecialDays.SIMCHAT_TORA)||
+                        datesFromTable.special_day.equals(SpecialDays.CHANUKA)))
+                ) {
                     fillText(R.raw.a_shachrit_halel_half_part1, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_halel_half_part1_"+".mp3"));
                     audio_index++;
@@ -656,8 +665,12 @@ public class SfardShachrit extends TfilaText {
             case "a_shachrit_halel_shalem_part1":
                 if (datesFromTable.special_day.equals(
                         SpecialDays.YOM_HAATZMAUT)|| datesFromTable.special_day.equals(SpecialDays.YOM_YERUSHALAYIM)||
-                        datesFromTable.special_day.equals(SpecialDays.LEIL_HASEDER)|| datesFromTable.special_day.equals(SpecialDays.SHAVUOT)||
-                        datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)|| datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA)|| datesFromTable.special_day.equals(SpecialDays.SIMCHAT_TORA)|| datesFromTable.special_day.equals(SpecialDays.CHANUKA)) {
+                        datesFromTable.special_day.equals(SpecialDays.LEIL_HASEDER)||
+                        datesFromTable.special_day.equals(SpecialDays.SHAVUOT)||
+                        datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)||
+                        datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA)||
+                        datesFromTable.special_day.equals(SpecialDays.SIMCHAT_TORA)||
+                        datesFromTable.special_day.equals(SpecialDays.CHANUKA)) {
                     fillText(R.raw.a_shachrit_halel_shalem_part1, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_halel_shalem_part1_"+".mp3"));
                     audio_index++;
@@ -1237,6 +1250,11 @@ public class SfardShachrit extends TfilaText {
                     fillText(R.raw.s_shachrit_rosh_hodesh_mosaf_yahid, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
                     //audio_index++;
+                }
+                break;
+            case "take_of_tfilin":
+                if (datesFromTable.rosh_hodesh) {
+                    fillText(R.raw.take_of_tfilin, byteArrayOutputStream, ll);
                 }
                 break;
             case "s_shachrit_rosh_hodesh_mosaf_yahid_part1":

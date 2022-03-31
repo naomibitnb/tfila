@@ -1,4 +1,5 @@
 @מוסף@
+take_of_tfilin()
 a_mincha_amida_1()
 a_shachrit_amida_7()
 a_shachrit_amida_8()

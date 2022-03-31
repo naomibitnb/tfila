@@ -1219,6 +1219,11 @@ public class AshkenazShachrit extends TfilaText {
                     
                 }
                 break;
+            case "take_of_tfilin":
+                if (datesFromTable.rosh_hodesh) {
+                    fillText(R.raw.take_of_tfilin, byteArrayOutputStream, ll);
+                }
+                break;
             case "a_shachrit_hol_hamoed_succot_mosaf_yahid":
                 if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT) || datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA)) {
                     fillText(R.raw.a_shachrit_hol_hamoed_succot_mosaf_yahid, byteArrayOutputStream, ll);

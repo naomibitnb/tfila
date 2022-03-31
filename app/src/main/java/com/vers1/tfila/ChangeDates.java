@@ -1,23 +1,15 @@
 package com.vers1.tfila;
 
-import androidx.annotation.RequiresApi;
-import androidx.appcompat.app.AppCompatActivity;
 
 import android.util.Log;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.widget.CalendarView;
-import android.widget.Toast;
-
 import com.vers1.tfila.enums.HebrewMonths;
 import com.vers1.tfila.enums.SpecialDays;
 
@@ -31,7 +23,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
 
 public class ChangeDates extends ActivityAncester {
     @SuppressLint("SimpleDateFormat")
@@ -52,72 +43,64 @@ public class ChangeDates extends ActivityAncester {
 
         CalendarView simpleCalendarView = (CalendarView) findViewById(R.id.simpleCalendarView); // get the reference of CalendarView
         simpleCalendarView.setMaxDate((long) (simpleCalendarView.getMaxDate()*1.2));
-        simpleCalendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
-            public void onSelectedDayChange(CalendarView view, final int year, int month,
-                                            final int dayOfMonth) {
-                Button ishor=(Button)findViewById(R.id.ishor);
-                ishor.setVisibility(View.VISIBLE); //To set visible
-                Date firstDate = null;
-                try {
-                    firstDate =
-                            new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH).parse("01/01/" + "2021");
-                } catch (ParseException e) {
-                    e.printStackTrace();
-                }
-                Date secondDate = null;
-                try {
-                    secondDate =
-                            new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH).parse(dayOfMonth +
-                                    "/" + ++month + "/" + year);
-                } catch (ParseException e) {
-                    e.printStackTrace();
-                }
-                Calendar c = Calendar.getInstance();
-                assert secondDate != null;
-                c.setTime(secondDate);
-                Calendar f = Calendar.getInstance();
-                f.setTime(firstDate);
-                String[] strDays = new String[] { "sunday", "monday", "tuesday","wednesday",
-                        "thursday","friday", "saturday" };
-                ChangeDates.dayOfWeek = strDays[c.get(c.DAY_OF_WEEK)-1];
-
-                assert firstDate != null;
-                final int diff = daysBetween(f,c);
-                InputStream is = getResources().openRawResource(R.raw.dates_added);
-                BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
-                String line = "";
-                int line_index = 0;
-                while (true) {
-                    try {
-                        line_index++;
-                        if (((line = reader.readLine()) == null) || (line_index == diff + 5))
-                            break;
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-                assert line != null;
-                String[] tokens = line.split(",");
-                Calendar calendar = Calendar.getInstance();
-//                day_of_week=
-//                        new SimpleDateFormat("EEEE", Locale.ENGLISH).format(calendar.getTime()).toLowerCase();
-                String hebrew_month_chosen = tokens[1];
-                final String hebrew_month_chosen_hebrew = month_english_to_hebrew(monthStringToEnum(hebrew_month_chosen));
-                int hebrew_date_chosen = Integer.parseInt(tokens[2]);
-                final String the_num_hebrew = day_Of_month_to_hebrew(hebrew_date_chosen);
-                TextView textView = (TextView) findViewById(R.id.your_choise_is);
-//                textView.setText("בחרת ב"+the_num_hebrew+hebrew_month_chosen_hebrew+"לחץ לאישור"); //set text for text view
-                textView.setText(getString(R.string.you_chose)+the_num_hebrew+hebrew_month_chosen_hebrew+getString(R.string.press_to_accept));
-                final int finalMonth = month;
-                findViewById(R.id.ishor).setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) {
-                        chosen_date = dayOfMonth + "/" + finalMonth + "/" + year;
-                        chosen_date_hebrew = hebrew_month_chosen_hebrew +" "+ the_num_hebrew;
-                        Intent intent = new Intent(ChangeDates.this, OpeningMenu.class);
-                        startActivity(intent);
-                    }
-                });
+        simpleCalendarView.setOnDateChangeListener((view, year, month, dayOfMonth) -> {
+            Button ishor=(Button)findViewById(R.id.ishor);
+            ishor.setVisibility(View.VISIBLE); //To set visible
+            Date firstDate = null;
+            try {
+                firstDate =
+                        new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH).parse("01/01/" + "2021");
+            } catch (ParseException e) {
+                e.printStackTrace();
             }
+            Date secondDate = null;
+            try {
+                secondDate =
+                        new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH).parse(dayOfMonth +
+                                "/" + ++month + "/" + year);
+            } catch (ParseException e) {
+                e.printStackTrace();
+            }
+            Calendar c = Calendar.getInstance();
+            assert secondDate != null;
+            c.setTime(secondDate);
+            Calendar f = Calendar.getInstance();
+            assert firstDate != null;
+            f.setTime(firstDate);
+            String[] strDays = new String[] { "sunday", "monday", "tuesday","wednesday",
+                    "thursday","friday", "saturday" };
+            ChangeDates.dayOfWeek = strDays[c.get(Calendar.DAY_OF_WEEK)-1];
+
+            final int diff = daysBetween(f,c);
+            InputStream is = getResources().openRawResource(R.raw.dates_added);
+            BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
+            String line;
+            int line_index = 0;
+            while (true) {
+                try {
+                    line_index++;
+                    if (((line = reader.readLine()) == null) || (line_index == diff + 5))
+                        break;
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+            assert line != null;
+            String[] tokens = line.split(",");
+            String hebrew_month_chosen = tokens[1];
+            final String hebrew_month_chosen_hebrew = month_english_to_hebrew(monthStringToEnum(hebrew_month_chosen));
+            int hebrew_date_chosen = Integer.parseInt(tokens[2]);
+            final String the_num_hebrew = day_Of_month_to_hebrew(hebrew_date_chosen);
+            TextView textView = (TextView) findViewById(R.id.your_choise_is);
+//                textView.setText("בחרת ב"+the_num_hebrew+hebrew_month_chosen_hebrew+"לחץ לאישור"); //set text for text view
+            textView.setText(getString(R.string.you_chose)+the_num_hebrew+hebrew_month_chosen_hebrew+getString(R.string.press_to_accept));
+            final int finalMonth = month;
+            findViewById(R.id.ishor).setOnClickListener(v -> {
+                chosen_date = dayOfMonth + "/" + finalMonth + "/" + year;
+                chosen_date_hebrew = hebrew_month_chosen_hebrew +" "+ the_num_hebrew;
+                Intent intent = new Intent(ChangeDates.this, OpeningMenu.class);
+                startActivity(intent);
+            });
         });
     }
     static public String day_Of_month_to_hebrew(int day) {
@@ -207,10 +190,6 @@ public class ChangeDates extends ActivityAncester {
         }
     }
 
-    public void refreshDate(){
-
-    }
-
     static public String nextMonth(String month) {
         switch (month) {
             case "elul":
@@ -267,7 +246,6 @@ public class ChangeDates extends ActivityAncester {
     }
 
     static public String next_day_Of_week(String day) {
-        String yom = "יום ";
         switch(day){
             case "sunday":
                 return  "moday";
