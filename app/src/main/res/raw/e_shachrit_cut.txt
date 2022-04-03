@@ -1,6 +1,8 @@
 @התחלת התפילה@
 e_hashkamat_haboker()
 e_birkot_hashachar_1()
+e_patach_eliyahoo()
+
 e_kadish_al_israel()
 ?
 e_birkot_hashachar_2()
@@ -27,6 +29,8 @@ e_psookey_dezimra_2()
 e_ashrey()
 e_psookey_dezimra_3()
 e_psookey_dezimra_4()
+e_shirat_hayam()
+
 e_yishtabach()
 
 
@@ -54,7 +58,7 @@ e_shacharit_birkot_shma_2()
 e_amida_1()
 e_shachrit_ayt_zochreno()
 e_amida_2()
-
+?
 e_shachrit_horef_mashiv()
 e_shachrit_kaich_morid_hatal()
 
@@ -108,7 +112,7 @@ e_amida_14()
 e_amida_1()
 e_shachrit_ayt_zochreno()
 e_amida_2()
-
+?
 e_amida_3_kaitz()
 e_amida_3_horef()
 e_shachrit_ayt_mi_camocha()

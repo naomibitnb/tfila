@@ -366,7 +366,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     // pessach2 adar katan .and what happens when purin is reschedule with tahanoon in origin day
     // check what with taniot chibor make sure mincha befure kippur and rosh are no tahanoon
     {
-        if (OpeningMenu.special_day.equals(SpecialDays.TAANIT_ESTHER) || OpeningMenu.special_day.equals(SpecialDays.TZOM_GEDALYA) || OpeningMenu.special_day.equals(SpecialDays.ASARA_BETEVET) || OpeningMenu.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {//all tanit chibor check
+        if (special_day.equals(SpecialDays.TAANIT_ESTHER) || special_day.equals(SpecialDays.TZOM_GEDALYA) || special_day.equals(SpecialDays.ASARA_BETEVET) || special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {//all tanit chibor check
             return "";//this is the place to put all the speical days that there is a need to say
             // tahanoon
         }

@@ -217,16 +217,22 @@ public class EdotMizrachShachrit extends TfilaText {
                 audio_index++;
                 break;
             case "e_amida_3_horef":
-                fillText(R.raw.e_amida_3_horef, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw.e_amida_3_horef_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_amida_3_horef_" + ".mp3"));
-                audio_index++;
+                if (datesFromTable.mashiv_haroach) {
+
+                    fillText(R.raw.e_amida_3_horef, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw.e_amida_3_horef_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_amida_3_horef_" + ".mp3"));
+                    audio_index++;
+                }
                 break;
             case "e_amida_3_kaitz":
-                fillText(R.raw.e_amida_3_kaitz, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw.e_amida_3_kaitz_);
-                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_amida_3_kaitz_" + ".mp3"));
-                audio_index++;
+                if (!datesFromTable.mashiv_haroach) {
+
+                    fillText(R.raw.e_amida_3_kaitz, byteArrayOutputStream, ll);
+                    //audio_id_list.add(R.raw.e_amida_3_kaitz_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_amida_3_kaitz_" + ".mp3"));
+                    audio_index++;
+                }
                 break;
             case "e_amida_4":
                 fillText(R.raw.e_amida_4, byteArrayOutputStream, ll);
