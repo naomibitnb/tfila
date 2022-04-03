@@ -242,7 +242,6 @@ public class AshkenazBirkatHamazon extends TfilaText {
                 break;
             case "a_birkat_hamazon_4":
                 fillText(R.raw.a_birkat_hamazon_4, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw.blank_);
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_birkat_hamazon_4_" + ".mp3"));
                 audio_index++;
                 break;

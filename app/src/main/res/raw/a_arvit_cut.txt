@@ -63,7 +63,6 @@ a_shachrit_halel_shalem_part1()
 a_shachrit_halel_half_part2()
 a_arvit_mochash_vihi_noam()
 
-a_arvit_halel_leil_yom_hazmaut()
 ?
 a_shachrit_titkabal_kadish_ragil()
 a_shachrit_ayt_titkabal_kadish()

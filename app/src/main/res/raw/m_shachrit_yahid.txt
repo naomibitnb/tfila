@@ -49,10 +49,10 @@ e_yishtabach()
 a_shachrit_shir_hamalot_mimamakim()
 
 ~ברכות שמע~
-e_shacharit_birkot_shma_1()
+m_shacharit_birkot_shma_1()
 ~קריאת שמע~
 e_shma()
-~אמת ויציה~
+~אמת ויציב~
 e_shacharit_birkot_shma_2()
 ~עמידה~
 @עמידה@
@@ -120,7 +120,7 @@ m_shachrit_ayt_avino_malkeno()
 m_shachrit_tachanoon()
 ~אשרי~
 e_yehi_chasdecha()
-e_ashrey()
+e_ashrey_no_heading()
 ~למנצח מזמור לדוד~
 a_shachrit_lamenacheach_yancha()
 ~מגלית אסתר~

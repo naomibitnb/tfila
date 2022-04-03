@@ -6,8 +6,10 @@ m_arvit_chanuka_mizmor_hanukat()
 m_arvit_purim_ayelet()
 m_arvit_pessach_hodo()
 m_arvit_sukkot_korach_maskil()
-m_arvit_mizmorim_no_mochash()
 m_arvit_mochash_mizmorim()
+e_arvit_mizmorim_2()
+
+m_arvit_mizmorim_no_mochash()
 arvit_mizmorim_leil_yom_hazmaut()
 
 m_arvit_leshem()

@@ -109,7 +109,7 @@ e_shachrit_yehi_shaem_no_tahanoon()
 e_shachrit_tachanoon()
 ~אשרי~
 e_yehi_chasdecha()
-e_ashrey()
+e_ashrey_no_heading()
 ~למנצח מזמור לדוד~
 a_shachrit_lamenacheach_yancha()
 

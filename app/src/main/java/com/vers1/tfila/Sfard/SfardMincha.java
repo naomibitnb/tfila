@@ -405,7 +405,7 @@ public class SfardMincha extends TfilaText {
                 }
                 break;
             case "s_shachrit_tachanoon_nefilat_apaim":
-                if (datesFromTable.no_tachanoon.equals("")) {
+                if (datesFromTable.mincha_no_tachanoon.equals("")) {
                     fillText(R.raw.s_shachrit_tachanoon_nefilat_apaim, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shachrit_tachanoon_nefilat_apaim_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shachrit_tachanoon_nefilat_apaim_"+".mp3"));
@@ -433,11 +433,25 @@ public class SfardMincha extends TfilaText {
                 }
                 break;
             case "s_shachrit_tachanoon_end_everyday":
-                if (datesFromTable.no_tachanoon.equals("")) {
+                if (datesFromTable.mincha_no_tachanoon.equals("")) {
                     fillText(R.raw.s_shachrit_tachanoon_end_everyday, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_shachrit_tachanoon_end_everyday_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shachrit_tachanoon_end_everyday_"+".mp3"));
                     audio_index++;
+                }
+                break;
+            case "a_mincha_tanit_chibor_birkat_cohanim":
+                if (datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER) || datesFromTable.special_day.equals(SpecialDays.TZOM_GEDALYA) || datesFromTable.special_day.equals(SpecialDays.ASARA_BETEVET) || datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {//all tanit chibor check no tushabeav
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.a_mincha_tanit_chibor_birkat_cohanim, byteArrayOutputStream, ll);
+                    stopRed(byteArrayOutputStream);
+                }
+                break;
+            case "a_mincha_tishabeav_birkat_cohanim":
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.a_mincha_tishabeav_birkat_cohanim, byteArrayOutputStream, ll);
+                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "s_shachrit_ayt_titkabal_kadish":

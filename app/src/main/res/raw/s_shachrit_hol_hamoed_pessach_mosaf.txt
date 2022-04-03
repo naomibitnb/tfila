@@ -1,13 +1,11 @@
 
 s_shachrit_hechi_kadish_no_ayt()
-@חצי קדיש@
 s_shachrit_hh_pessach_mosaf_yahid()
 s_shachrit_hh_pessach_mosaf_hazara()
 
 
 s_shachrit_titkabal_kadish_ragil()
 
-@מוסף@
 
 
 

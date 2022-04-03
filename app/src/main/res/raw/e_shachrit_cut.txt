@@ -219,7 +219,7 @@ e_shachrit_tachanoon()
 e_shachrit_hechi_kadish()
 e_shachrit_kria_batora()
 e_yehi_chasdecha()
-e_ashrey()
+e_ashrey_no_heading()
 a_shachrit_lamenacheach_yancha()
 
 

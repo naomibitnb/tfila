@@ -1508,6 +1508,12 @@ public class MarocoShachrit extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_ashrey_" + ".mp3"));
                 audio_index++;
                 break;
+            case "e_ashrey_no_heading":
+                fillText(R.raw.e_ashrey_no_heading, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw.e_ashrey_);
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_ashrey_" + ".mp3"));
+                audio_index++;
+                break;
             case "e_psookey_dezimra_3":
                 fillText(R.raw.e_psookey_dezimra_3, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.e_psookey_dezimra_3_);
@@ -1526,10 +1532,10 @@ public class MarocoShachrit extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_yishtabach_" + ".mp3"));
                 audio_index++;
                 break;
-            case "e_shacharit_birkot_shma_1":
-                fillText(R.raw.e_shacharit_birkot_shma_1, byteArrayOutputStream, ll);
-                //audio_id_list.add(R.raw.e_shacharit_birkot_shma_1_);
+            case "m_shacharit_birkot_shma_1":
+                fillText(R.raw.m_shacharit_birkot_shma_1, byteArrayOutputStream, ll);
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shacharit_birkot_shma_1_" + ".mp3"));
+                // need to change audio to m file once i have the recording.
                 audio_index++;
                 break;
             case "e_shma":

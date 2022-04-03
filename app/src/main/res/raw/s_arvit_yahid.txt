@@ -64,9 +64,10 @@ a_shachrit_elokai_nechor_ragil()
 s_amida_18()
 ~ויהי נעם~
 s_arvit_mochash_vihi_noam()
-~הלל(יום העצמאות)~
-s_arvit_halel_leil_yom_hazmaut()
-
+~הלל(ליל יום העצמאות)~
+a_shachrit_halel_shalem_part1()
+s_shachrit_halel_half_part2()
+~מגילת אסתר~
 megilat_ester()
 ~שיר למעלות~
 s_arvit_5()

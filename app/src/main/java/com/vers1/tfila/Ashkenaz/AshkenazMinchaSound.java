@@ -571,11 +571,7 @@ public class AshkenazMinchaSound extends TfilaText {
                     stopRed(byteArrayOutputStream);
                 }
                 break;
-//            case "a_mincha_tahanoon":
-//                if (datesFromTable.mincha_no_tachanoon.equals("")) {
-//                    fillText(R.raw.a_mincha_tahanoon, byteArrayOutputStream, ll);
-//                }
-//                break;
+
             case "a_shachrit_hechi_kadish_no_ayt":
                 if (!(datesFromTable.aseret_yemei_tshova)) {
                     fillText(R.raw.a_shachrit_hechi_kadish_no_ayt, byteArrayOutputStream, ll);

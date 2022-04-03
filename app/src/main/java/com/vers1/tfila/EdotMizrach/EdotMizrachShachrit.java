@@ -94,7 +94,12 @@ public class EdotMizrachShachrit extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_ashrey_" + ".mp3"));
                 audio_index++;
                 break;
-
+            case "e_ashrey_no_heading":
+                fillText(R.raw.e_ashrey_no_heading, byteArrayOutputStream, ll);
+                //audio_id_list.add(R.raw.e_ashrey_);
+                audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_ashrey_" + ".mp3"));
+                audio_index++;
+                break;
             case "e_aromimcha":
                 fillText(R.raw.e_aromimcha, byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.e_aromimcha_);

@@ -184,7 +184,7 @@ public class SfardArvit extends TfilaText {
             case "s_arvit_1":
                 fillText(R.raw.s_arvit_1, byteArrayOutputStream, ll);
 //                //audio_id_list.add(R.raw.s_amida_18_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_arvit_1"+".mp3"));
                 audio_index++;
                 break;
             case "s_arvit_2":
@@ -467,31 +467,51 @@ public class SfardArvit extends TfilaText {
             case "brachot_before_megilat_esther":
                 if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals(SpecialDays.MEGILAT_ESTER)) {
                     fillText(R.raw.brachot_before_megilat_esther, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "brachot_after_megilat_esther":
                 if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals(SpecialDays.MEGILAT_ESTER)) {
                     fillText(R.raw.brachot_after_megilat_esther, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "megilat_ester_just_megila":
                 if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM)||datesFromTable.next_day_special_day.equals(SpecialDays.MEGILAT_ESTER)) {
                     fillText(R.raw.megilat_ester_just_megila, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                    audio_index++;
                 }
                 break;
             case "arvit_ani_mamin_leil_yom_hazmaut":
                 if (datesFromTable.next_day_special_day.equals(SpecialDays.YOM_HAATZMAUT)||datesFromTable.next_day_special_day.equals(SpecialDays.YOM_YERUSHALAYIM)) {
                     fillText(R.raw.arvit_ani_mamin_leil_yom_hazmaut, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"arvit_ani_mamin_leil_yom_hazmaut_"+".mp3"));
+                    audio_index++;
                 }
                 break;
 
             case "arvit_mizmorim_leil_yom_hazmaut":
                 if (datesFromTable.next_day_special_day.equals(SpecialDays.YOM_HAATZMAUT)||datesFromTable.next_day_special_day.equals(SpecialDays.YOM_YERUSHALAYIM)) {
                     fillText(R.raw.arvit_mizmorim_leil_yom_hazmaut, byteArrayOutputStream, ll);
-                    ////audio_id_list.add(R.raw._);
-                    //audio_index++;
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"arvit_mizmorim_leil_yom_hazmaut_"+".mp3"));
+                    audio_index++;
+                }
+                break;
+            case "a_shachrit_halel_shalem_part1":
+                if (datesFromTable.next_day_special_day.equals(SpecialDays.YOM_HAATZMAUT)) {
+                    fillText(R.raw.a_shachrit_halel_shalem_part1, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_halel_shalem_part1_"+".mp3"));
+                    audio_index++;
+                }
+                break;
+            case "s_shachrit_halel_half_part2":
+                if (datesFromTable.next_day_special_day.equals(SpecialDays.YOM_HAATZMAUT)){
+                    fillText(R.raw.s_shachrit_halel_half_part2, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_shachrit_halel_half_part2_"+".mp3"));
+                    audio_index++;
                 }
                 break;
 
@@ -508,9 +528,13 @@ public class SfardArvit extends TfilaText {
                 break;
             case "arvit_veata_kadosh_purim_achrei_kriat_megila":
                 fillText(R.raw.arvit_veata_kadosh_purim_achrei_kriat_megila, byteArrayOutputStream, ll);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"arvit_veata_kadosh_purim_achrei_kriat_megila_"+".mp3"));
+                audio_index++;
                 break;
             case "a_s_mizmorim_achrei_megila":
                 fillText(R.raw.a_s_mizmorim_achrei_megila, byteArrayOutputStream, ll);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"blank_"+".mp3"));
+                audio_index++;
                 break;
             case "s_sfirat_haomer":
                 if (datesFromTable.sfirat_haomer>0)

@@ -59,7 +59,7 @@ e_shachrit_hechi_kadish()
  </t1>
  בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
 
-e_shacharit_birkot_shma_1()
+m_shacharit_birkot_shma_1()
 
 e_shma()
 <t1>
@@ -210,8 +210,22 @@ a_shachrit_ayt_ochtov()
 <t4>
 נשיאת כפיים:?
 </t4>
+
 <t1>
-ומקרא הש"ץ -
+אם עלו כהנים לדוכן קוראים להם -
+ </t1>
+ כּהֲנִים:?
+ <t1>
+והכהנים מברכים:?
+</t1>
+בָּרוּךְ אַתָּה יְהוָה אֱלהֵינוּ מֶלֶךְ הָעולָם אֲשֶׁר קִדְּשָׁנוּ בִּקְדֻשָּׁתו שֶׁל אַהֲרן, וְצִוָּנוּ לְבָרֵךְ אֶת עַמּו יִשרָאֵל בְּאַהֲבָה::
+<t1>
+והצבור עונים:?
+</t1>
+אָמֵן::
+
+<t1>
+ומקרא הש"ץ ועונים הכהנים-
 </t1>
 יְבָרֶכְךָ ה' וְיִשְׁמְרֶךָ:?
 יָאֵר ה' פָּנָיו אֵלֶיךָ וִיחֻנֶּךָּ:?
@@ -244,7 +258,7 @@ m_shachrit_tachanoon()
 e_shachrit_hechi_kadish()
 e_shachrit_kria_batora()
 e_yehi_chasdecha()
-e_ashrey()
+e_ashrey_no_heading()
 a_shachrit_lamenacheach_yancha()
 megilat_ester()
 e_shachrit_ba_lezion_no_tisha_beav()
@@ -259,6 +273,8 @@ e_shachrit_tfila_ledavid()
 m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isrohag_sukkot_erev_rosh_hashana_erev_yom_kippur_5tzumot()
 <t1>
 בבית האבל אומרים::
+</t1>
+
 לַמְנַצֵּחַ לִבְנֵי קרַח מִזְמור:
 שִׁמְעוּ זאת כָּל הָעַמִּים. הַאֲזִינוּ כָּל ישְׁבֵי חָלֶד:
 גַּם בְּנֵי אָדָם גַּם בְּנֵי אִישׁ. יַחַד עָשִׁיר וְאֶבְיון:
@@ -283,7 +299,6 @@ m_shachrit_shirshelyom_not_rosh_hodesh_chanuka_purim_shoshanpurim_hol_hamoed_isr
 אָדָם בִּיקָר וְלא יָבִין. נִמְשַׁל כַּבְּהֵמות נִדְמוּ:
 וּתְשׁוּעַת צַדִּיקִים מֵה'. מָעוּזָם בְּעֵת צָרָה:
 וַיַּעַזְרֵם ה' וַיְפַלְּטֵם יְפַלְּטֵם מֵרְשָׁעִים וְיושִׁיעֵם כִּי חָסוּ בו::
-</t1>
 
 
 
@@ -327,7 +342,6 @@ m_kadish_al_israel()
  בָּרוּךְ ה' הַמְברָךְ לְעולָם וָעֶד::
 
 e_aleynoo()
-e_end_6()
 
 
 a_shachrit_ledavid_ori()
@@ -335,5 +349,7 @@ a_shachrit_ledavid_ori()
 
 e_shachrit_kadish_yehe_shlama()
 ?
+e_end_6()
+
 e_end_8()
 @סיום התפילה@

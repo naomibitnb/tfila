@@ -330,20 +330,18 @@ public class ChangeDates extends ActivityAncester {
                 return SpecialDays.YOM_YERUSHALAYIM;
             case "yom hashoa":
                 return SpecialDays.YOM_HASHOA;
-
-
+            case "lag baomer":
+                return SpecialDays.LAG_BAOMER;
             case "erev shavoot":
                 return SpecialDays.EREV_SHAVUOT;
-            case "shavoot":
+            case "shavuot":
                 return SpecialDays.SHAVUOT;
             case "isrochag shavoot":
                 return SpecialDays.ISROO_CHAG_SHAVUOT;
-
             case "17 tamuz":
                 return SpecialDays.SHEVA_ASAR_BETAMOOZ;
             case "tisha b'av":
                 return SpecialDays.TISHA_BAV;
-
             case "to beav":
                 return SpecialDays.TU_BEAV;
 

@@ -1,6 +1,7 @@
 
-
+<t4>
 חזרת השץ של מוסף לחול המועד פסח::
+</t4>
 a_mincha_amida_1()
 a_shachrit_amida_7()
 a_shachrit_amida_8()
