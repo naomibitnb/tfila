@@ -17,6 +17,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 
+import java.util.Objects;
+
 public class SettingsDialogFragment extends DialogFragment {
 
     View dialogView;
@@ -38,6 +40,7 @@ public class SettingsDialogFragment extends DialogFragment {
     @Override
     public Dialog onCreateDialog(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
         sp = ((tfilaApp)getActivity().getApplication()).info.sp;
+
         currentSoundSpeed = sp.getFloat("speed", 1.0f);
         currentTextSize = sp.getInt("text_size", 30);
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
@@ -70,6 +73,7 @@ public class SettingsDialogFragment extends DialogFragment {
     @org.jetbrains.annotations.Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable @org.jetbrains.annotations.Nullable ViewGroup container, @Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
+        ((tfilaApp) Objects.requireNonNull(getActivity()).getApplication()).setLocale(getActivity());
         return dialogView;
     }
 

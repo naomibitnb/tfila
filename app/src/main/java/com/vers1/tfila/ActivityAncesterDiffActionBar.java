@@ -1,7 +1,12 @@
 package com.vers1.tfila;
 
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Build;
 import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toolbar;
@@ -11,6 +16,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatTextView;
 
 import java.util.ArrayList;
+import java.util.Locale;
+import java.util.Objects;
 
 public abstract class ActivityAncesterDiffActionBar extends AppCompatActivity {
 
@@ -44,6 +51,17 @@ public abstract class ActivityAncesterDiffActionBar extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (this instanceof ChangeDates) return;
+        setLocale(this);
+    }
+
+    public void setLocale(Activity activity) {
+        Locale locale = new Locale(Objects.requireNonNull(((tfilaApp) getApplication()).info.sp.getString("lng", "IL")));
+        Locale.setDefault(locale);
+        Resources resources = activity.getResources();
+        Configuration config = resources.getConfiguration();
+        config.setLocale(locale);
+        resources.updateConfiguration(config, resources.getDisplayMetrics());
     }
 
 }

@@ -12,9 +12,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/האם_השמעה"
-            style="@style/BigFont"
+            style="@style/MedFont"
             android:textAlignment="center"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginTop="30dp"
+
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.497"
             app:layout_constraintStart_toStartOf="parent"
@@ -31,28 +32,26 @@
 
         <Button
             android:id="@+id/no_btn"
+            style="@style/BigFont"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/no"
-            style="@style/BigFont"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginTop="30dp"
+
             app:layout_constraintEnd_toEndOf="@+id/guideline"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/guideline"
-            app:layout_constraintVertical_bias="0.398" />
+            app:layout_constraintTop_toBottomOf="@+id/choose_tfila_type_txt" />
 
         <Button
             android:id="@+id/yes_btn"
+            style="@style/BigFont"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/yes"
-            style="@style/BigFont"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/guideline"
-            app:layout_constraintTop_toBottomOf="@+id/guideline"
 
-            app:layout_constraintVertical_bias="0.398"/>
+            app:layout_constraintTop_toTopOf="@+id/no_btn" />
 
 
 

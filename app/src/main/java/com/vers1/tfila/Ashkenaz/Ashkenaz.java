@@ -23,6 +23,7 @@ public class Ashkenaz extends ChooseWhichTfila {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         setTitle("אשכנז");
         datesFromTable.wich_nosach = "אשכנז";
     }

@@ -43,68 +43,6 @@
                 app:layout_constraintTop_toBottomOf="@id/textView2">
 
 
-                <!--                        <CheckBox-->
-                <!--                        androi
-                d:id="@+id/checkBox"-->
-                <!--                        android:layout_width="wrap_content"-->
-                <!--                        android:layout_height="wrap_content"-->
-                <!--                        android:layoutDirection="rtl"-->
-                <!--                            android:checked="true"-->
-
-                <!--                        android:text="ברכות השחר"-->
-                <!--                            android:layout_marginTop="20dp"-->
-                <!--                        app:layout_constraintEnd_toEndOf="parent"-->
-                <!--                        app:layout_constraintTop_toBottomOf="@+id/textView2" />-->
-
-
-                <!--                    <CheckBox-->
-                <!--                        android:id="@+id/checkBox2"-->
-                <!--                        android:layout_width="wrap_content"-->
-                <!--                        android:layout_height="wrap_content"-->
-                <!--                        android:layoutDirection="rtl"-->
-                <!--                        android:layout_marginTop="10dp"-->
-                <!--                        android:text="קורבנות"-->
-                <!--                        app:layout_constraintEnd_toEndOf="parent"-->
-                <!--                        app:layout_constraintTop_toBottomOf="@+id/checkBox" />-->
-
-                <!--        <CheckBox-->
-                <!--            android:id="@+id/checkBox3"-->
-                <!--            android:layout_width="wrap_content"-->
-                <!--            android:layout_height="wrap_content"-->
-                <!--            android:layout_marginTop="10dp"-->
-
-                <!--            android:layoutDirection="rtl"-->
-                <!--            android:checked="true"-->
-
-                <!--            android:text="ברוך שאמר"-->
-                <!--            app:layout_constraintEnd_toEndOf="parent"-->
-                <!--            app:layout_constraintTop_toBottomOf="@+id/checkBox2" />-->
-
-                <!--        <CheckBox-->
-                <!--            android:id="@+id/checkBox4"-->
-                <!--            android:layout_width="wrap_content"-->
-                <!--            android:layout_height="wrap_content"-->
-                <!--            android:layout_marginTop="10dp"-->
-                <!--            android:text="הודו,מזמור לתודה, יהי כבוד"-->
-                <!--            android:layoutDirection="rtl"-->
-                <!--            android:checked="true"-->
-
-                <!--            app:layout_constraintEnd_toEndOf="parent"-->
-                <!--            app:layout_constraintTop_toBottomOf="@+id/checkBox3" />-->
-
-                <!--            <CheckBox-->
-                <!--                android:id="@+id/checkBox5"-->
-                <!--                android:layout_width="wrap_content"-->
-                <!--                android:layout_height="wrap_content"-->
-                <!--                android:layout_marginTop="10dp"-->
-                <!--                android:text="אשרי"-->
-                <!--                android:layoutDirection="rtl"-->
-                <!--                android:checked="true"-->
-
-                <!--                app:layout_constraintEnd_toEndOf="parent"-->
-                <!--                app:layout_constraintTop_toBottomOf="@+id/checkBox4" />-->
-
-
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView

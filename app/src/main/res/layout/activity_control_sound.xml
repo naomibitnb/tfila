@@ -7,6 +7,11 @@
     android:layout_height="match_parent"
     tools:context="com.vers1.tfila.Settings.ControlSound">
 
+    <ScrollView
+        android:layout_height="match_parent"
+        android:layout_width="match_parent"
+        >
+    </ScrollView>
 
     <TextView
         android:id="@+id/choose_sound_speed_txt"
@@ -70,7 +75,7 @@
         app:layout_constraintTop_toBottomOf="@+id/button3"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="50dp"/>
+        android:layout_marginTop="40dp"/>
 
     <View
         android:id="@+id/center"
@@ -86,7 +91,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/txt2"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="20dp"
         android:layout_marginLeft="60dp"
         app:layout_constraintLeft_toLeftOf="@+id/center"/>
 
@@ -95,7 +100,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/txt2"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="20dp"
         android:layout_marginRight="60dp"
         app:layout_constraintRight_toRightOf="@+id/center"/>
 
@@ -104,16 +109,23 @@
         android:layout_height="wrap_content"
         app:layout_constraintTop_toBottomOf="@+id/check_with_sound"
         android:text="@string/tfila_with_sound"
+        android:textAlignment="center"
+
+        android:maxWidth="150dp"
+
         app:layout_constraintLeft_toLeftOf="@+id/check_with_sound"
         app:layout_constraintRight_toRightOf="@+id/check_with_sound"/>
 
     <TextView
+        android:id="@+id/textView14"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@+id/check_without_sound"
         android:text="@string/tfila_without_sound"
+        android:textAlignment="center"
+        android:maxWidth="150dp"
         app:layout_constraintLeft_toLeftOf="@+id/check_without_sound"
-        app:layout_constraintRight_toRightOf="@+id/check_without_sound"/>
+        app:layout_constraintRight_toRightOf="@+id/check_without_sound"
+        app:layout_constraintTop_toBottomOf="@+id/check_without_sound" />
 
     <Button
         android:id="@+id/accept"
@@ -123,7 +135,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/button3" />
+        app:layout_constraintTop_toBottomOf="@+id/textView14" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

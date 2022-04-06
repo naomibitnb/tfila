@@ -184,7 +184,7 @@ public class SfardArvit extends TfilaText {
             case "s_arvit_1":
                 fillText(R.raw.s_arvit_1, byteArrayOutputStream, ll);
 //                //audio_id_list.add(R.raw.s_amida_18_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_arvit_1"+".mp3"));
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_arvit_1_"+".mp3"));
                 audio_index++;
                 break;
             case "s_arvit_2":

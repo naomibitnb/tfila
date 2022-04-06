@@ -9,62 +9,61 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-    <Button
-        android:id="@+id/engButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="226dp"
-        android:text="@string/english"
-        style="@style/BigFont"
+        <Button
+            android:id="@+id/engButton"
+            style="@style/MedFont"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/english"
+            android:layout_marginTop="24dp"
 
-        app:layout_constraintEnd_toStartOf="@+id/guideline"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/hebButton" />
 
-    <Button
-        android:id="@+id/hebButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="226dp"
-        android:text="@string/hebrew"
-        style="@style/BigFont"
+        <Button
+            android:id="@+id/hebButton"
+            style="@style/MedFont"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/hebrew"
+            android:layout_marginTop="24dp"
 
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/guideline"
-        app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/eng_btn_exp" />
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_begin="199dp" />
+<!--    <androidx.constraintlayout.widget.Guideline-->
+<!--        android:id="@+id/guideline"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:orientation="vertical"-->
+<!--        app:layout_constraintGuide_begin="199dp" />-->
 
         <TextView
             android:id="@+id/heb_btn_exp"
+            style="@style/MedFont"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="בחר שפה"
-            style="@style/BigFont"
-
-            app:layout_constraintBottom_toTopOf="@+id/hebButton"
+            android:layout_marginTop="24dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@+id/guideline"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/eng_btn_exp"
-            android:layout_width="0dp"
-            app:layout_constraintWidth_percent="0.5"
+            style="@style/MedFont"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Choose Language"
             android:textAlignment="center"
-            style="@style/BigFont"
+            android:layout_marginTop="24dp"
 
-            app:layout_constraintBottom_toTopOf="@+id/engButton"
-            app:layout_constraintEnd_toStartOf="@+id/guideline"
+
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toBottomOf="@+id/heb_btn_exp" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 

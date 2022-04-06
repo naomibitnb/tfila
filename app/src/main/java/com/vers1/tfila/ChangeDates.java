@@ -39,7 +39,8 @@ public class ChangeDates extends ActivityAncester {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main4);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-        centerTitle();setTitle(getString(R.string.choose_date));
+        centerTitle();
+        setTitle(getString(R.string.choose_date));
 
         CalendarView simpleCalendarView = (CalendarView) findViewById(R.id.simpleCalendarView); // get the reference of CalendarView
         simpleCalendarView.setMaxDate((long) (simpleCalendarView.getMaxDate()*1.2));

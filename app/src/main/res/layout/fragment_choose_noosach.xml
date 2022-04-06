@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".Introduction.ChooseNoosach">
+<androidx.constraintlayout.widget.ConstraintLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    tools:context=".Introduction.ChooseNoosach">
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/mid_guideline"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.2" />
+<!--    <androidx.constraintlayout.widget.Guideline-->
+<!--        android:id="@+id/mid_guideline"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="0dp"-->
+<!--        android:orientation="horizontal"-->
+<!--        app:layout_constraintGuide_percent="0.2" />-->
 
 
 
@@ -23,11 +27,11 @@
         app:layout_constraintWidth_percent="0.6"
         android:textAlignment="center"
         android:text="@string/בחר_נוסח"
+        android:layout_marginTop="20dp"
         style="@style/BigFont"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintBottom_toBottomOf="@id/mid_guideline"/>
+        app:layout_constraintRight_toRightOf="parent"/>
 
 
     <Button
@@ -37,8 +41,9 @@
         android:layout_height="wrap_content"
         android:background="@color/background"
         android:text="מרוקו"
+        android:layout_marginTop="30dp"
         android:textColor="@color/textColor"
-        app:layout_constraintTop_toBottomOf="@id/mid_guideline"/>
+        app:layout_constraintTop_toBottomOf="@id/font_size_text"/>
 
     <Button
         android:id="@+id/עדות_המזרח"
@@ -71,3 +76,4 @@
         app:layout_constraintTop_toBottomOf="@id/ספרד"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

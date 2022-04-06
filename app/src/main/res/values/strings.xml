@@ -89,5 +89,8 @@
     <string name="hatsot">חצות היום -</string>
     <string name="sunset">שקיעה -</string>
     <string name="tset_hakochavim">צאת הכוכבים -</string>
+    <string name="just_font_size">גודל כתב</string>
+    <string name="just_sound_speed">מהירות השמעה</string>
+    <string name="אודות">אודות</string>
 
 </resources>

@@ -2,7 +2,11 @@ package com.vers1.tfila.Introduction;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -11,6 +15,8 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.vers1.tfila.R;
 import com.vers1.tfila.tfilaApp;
+
+import java.util.Objects;
 
 public abstract class BaseFrag extends Fragment {
     protected tfilaApp app;
@@ -29,6 +35,14 @@ public abstract class BaseFrag extends Fragment {
         svm = new ViewModelProvider(getActivity()).get(SharedIntroViewModel.class);
         navHostFragment =(NavHostFragment) requireActivity().getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
         navController = navHostFragment.getNavController();
+    }
+
+    @Nullable
+    @org.jetbrains.annotations.Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable @org.jetbrains.annotations.Nullable ViewGroup container, @Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
+        ((Intro) Objects.requireNonNull(getActivity())).setLocale(getActivity());
+        return super.onCreateView(inflater, container, savedInstanceState);
     }
 
     abstract void next();

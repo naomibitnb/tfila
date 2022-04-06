@@ -127,8 +127,8 @@ m_birkat_minim()
 
 m_amida_1()
 
-e_shachrit_birkat_yerushalaim_ragil()
-e_shachrit_birkat_yerushalaim_tisha_beav()
+e_mincha_birkat_yerushalaim_ragil()
+e_mincha_birkat_yerushalaim_tisha_beav()
 
 m_amida_2()
 

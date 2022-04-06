@@ -5,83 +5,91 @@ xmlns:tools="http://schemas.android.com/tools"
 android:layout_width="match_parent"
 android:layout_height="match_parent"
 tools:context=".Settings.SettingsMenu">
+    <ScrollView
+        android:layout_height="match_parent"
+        android:layout_width="match_parent"
+        >
 
-<LinearLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/background"
-    android:textColor="@color/textColor"
-    android:orientation="vertical"
-    tools:layout_editor_absoluteX="0dp"
-    tools:layout_editor_absoluteY="0dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/background"
+            android:textColor="@color/textColor"
+            android:orientation="vertical"
+            tools:layout_editor_absoluteX="0dp"
+            tools:layout_editor_absoluteY="0dp">
 
-    <Button
-        android:id="@+id/button1"
-        style="@style/FontTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:textColor="@color/textColor"
-        android:text="@string/sound_settings"/>
+            <Button
+                android:id="@+id/button1"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/sound_settings"/>
 
-    <Button
-        android:id="@+id/button2"
-        style="@style/FontTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:textColor="@color/textColor"
-        android:text="@string/font_size"/>
-    <Button
-        android:id="@+id/button3"
-        style="@style/FontTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:textColor="@color/textColor"
-        android:text="@string/which_purim"/>
-    <Button
-        android:id="@+id/button4"
-        style="@style/FontTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:textColor="@color/textColor"
-        android:text="@string/partial_tfila"/>
-    <Button
-        android:id="@+id/button5"
-        style="@style/FontTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:textColor="@color/textColor"
-        android:text="@string/set_date"/>
-    <Button
-        android:id="@+id/button6"
-        style="@style/FontTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:textColor="@color/textColor"
-        android:text="@string/בחר_נוסח"/>
-    <Button
-        android:id="@+id/language"
-        style="@style/FontTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:textColor="@color/textColor"
-        android:text="@string/choose_language"/>
-    <Button
-        android:id="@+id/times"
-        style="@style/FontTheme"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/background"
-        android:textColor="@color/textColor"
-        android:text="@string/זמני_היום" />
+            <Button
+                android:id="@+id/button2"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/font_size"/>
+            <Button
+                android:id="@+id/button3"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/which_purim"/>
+            <Button
+                android:id="@+id/button4"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/partial_tfila"/>
+            <Button
+                android:id="@+id/button5"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/set_date"/>
+            <Button
+                android:id="@+id/button6"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/בחר_נוסח"/>
+            <Button
+                android:id="@+id/language"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/choose_language"/>
+            <Button
+                android:id="@+id/times"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/זמני_היום" />
 
 
-</LinearLayout>
+        </LinearLayout>
+
+
+    </ScrollView>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,6 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-android:orientation="vertical"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
 xmlns:tools="http://schemas.android.com/tools"
 android:layout_width="fill_parent"
 android:layout_height="fill_parent"
@@ -7,28 +8,24 @@ android:layout_height="fill_parent"
     android:textColor="@color/textColor"
     >
 
-<ScrollView
-    android:id="@+id/sr"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent">
-    <LinearLayout
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
-        android:orientation="vertical"
-        android:id="@+id/layoutLinear"
-        >
-        <CalendarView
-            android:id="@+id/simpleCalendarView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minDate="01/01/2021"/>
+    <CalendarView
+        android:id="@+id/simpleCalendarView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minDate="01/01/2021"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"/>
 
         <TextView
             android:id="@+id/your_choise_is"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:text=""
-            android:textSize="24sp" />
+            android:textSize="24sp"
+            app:layout_constraintTop_toBottomOf="@id/simpleCalendarView"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"/>
 
         <Button
             android:id="@+id/ishor"
@@ -36,8 +33,9 @@ android:layout_height="fill_parent"
             android:layout_height="wrap_content"
             android:text="@string/accept"
             android:background="@color/colorPrimary"
-            android:visibility="invisible" />
+            android:visibility="invisible"
+            app:layout_constraintTop_toBottomOf="@id/your_choise_is"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"/>
 
-    </LinearLayout>
-</ScrollView>
-</LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

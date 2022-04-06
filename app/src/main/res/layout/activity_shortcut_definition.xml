@@ -17,40 +17,20 @@
         android:layout_marginTop="50dp"
         tools:layout_editor_absoluteY="36dp" />
 
-<!--    <TextView-->
-<!--        android:id="@+id/tfila"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="תפילה"-->
-<!--        android:layout_marginTop="20dp"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/edot_mizrach" />-->
-
-<!--    <TextView-->
-<!--        android:id="@+id/tfila_type"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="@string/tfila_type"-->
-<!--        android:layout_marginTop="20dp"-->
-
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/mincha" />-->
-
     <Button
         android:id="@+id/ashkenaz"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="אשכנז"
         android:layout_marginTop="40dp"
-        android:layout_marginRight="5dp"
         android:background="#C5C5C5"
+        android:text="אשכנז"
 
-        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/divider"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/noosach" />
 
     <Button
+
         android:id="@+id/sfard"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -58,8 +38,8 @@
         android:text="ספרד"
         android:background="#C5C5C5"
 
-        app:layout_constraintEnd_toStartOf="@+id/ashkenaz"
-        app:layout_constraintStart_toEndOf="@+id/divider"
+        app:layout_constraintEnd_toStartOf="@+id/divider"
+        app:layout_constraintStart_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/noosach" />
 
     <Button
@@ -69,12 +49,12 @@
         android:layout_marginTop="40dp"
         android:text="עדות המזרח"
         android:background="#C5C5C5"
-
-        app:layout_constraintEnd_toStartOf="@+id/divider"
-        app:layout_constraintStart_toEndOf="@+id/moroco"
-        app:layout_constraintTop_toBottomOf="@+id/noosach" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/divider"
+        app:layout_constraintTop_toBottomOf="@+id/sfard" />
 
     <Button
+
         android:id="@+id/moroco"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -83,79 +63,9 @@
         android:background="#C5C5C5"
 
         android:layout_marginLeft="5dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/noosach" />
-
-<!--    <Button-->
-<!--        android:id="@+id/shacharit"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="שחרית"-->
-<!--        android:layout_marginTop="20dp"-->
-<!--        android:layout_marginRight="20dp"-->
-<!--        android:background="#C5C5C5"-->
-
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/tfila" />-->
-
-<!--    <Button-->
-<!--        android:id="@+id/mincha"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="מנחה"-->
-<!--        android:layout_marginTop="20dp"-->
-<!--        android:background="#C5C5C5"-->
-
-<!--        app:layout_constraintEnd_toStartOf="@+id/shacharit"-->
-<!--        app:layout_constraintStart_toEndOf="@+id/arvit"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/tfila" />-->
-
-<!--    <Button-->
-<!--        android:id="@+id/arvit"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="ערבית"-->
-<!--        android:background="#C5C5C5"-->
-
-<!--        android:layout_marginTop="20dp"-->
-<!--        android:layout_marginLeft="20dp"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/tfila" />-->
-
-<!--    <Button-->
-<!--        android:id="@+id/minyan"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="@string/minyan"-->
-<!--        android:background="#C5C5C5"-->
-
-<!--        android:layout_marginTop="20dp"-->
-<!--        android:layout_marginRight="20dp"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/tfila_type" />-->
-
-<!--    <Button-->
-<!--        android:id="@+id/yahid"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="@string/yahid"-->
-<!--        android:layout_marginTop="20dp"-->
-<!--        android:background="#C5C5C5"-->
-
-<!--        app:layout_constraintEnd_toStartOf="@+id/minyan"-->
-<!--        app:layout_constraintStart_toEndOf="@+id/sound"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/tfila_type" />-->
-
-<!--    <Button-->
-<!--        android:id="@+id/sound"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginLeft="20dp"-->
-<!--        android:layout_marginTop="20dp"-->
-<!--        android:background="#C5C5C5"-->
-<!--        android:text="@string/השמעה"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/tfila_type" />-->
+        app:layout_constraintStart_toStartOf="@id/divider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/sfard" />
 
     <View
         android:id="@+id/divider"
@@ -177,6 +87,6 @@
 
         app:layout_constraintEnd_toEndOf="@+id/divider"
         app:layout_constraintStart_toStartOf="@+id/divider"
-        app:layout_constraintTop_toBottomOf="@+id/sfard" />
+        app:layout_constraintTop_toBottomOf="@+id/moroco" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

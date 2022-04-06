@@ -10,8 +10,8 @@
     <string name="which_purim">WHICH PURIM DO YOU CELEBRATE</string>
     <string name="font_size">CHOOSE FONT SIZE</string>
     <string name="sound_speed">CHOOSE SOUND SPEED</string>
-    <string name="press_box_explanation">A Tfila With A Checked Box Will Appear.\\n To Check/Uncheck A Box - Press It.</string>
-    <string name="tfila_will_include">Your Tfila Will Now Include The Following:\\n</string>
+    <string name="press_box_explanation">A Tfila With A Checked Box Will Appear.\n To Check/Uncheck A Box - Press It.</string>
+    <string name="tfila_will_include">Your Tfila Will Now Include The Following:\n</string>
     <string name="save_and_back_to_menu">To Save And Return To main Menu Press This Button</string>
     <string name="fast">FAST</string>
     <string name="normal">NORMAL</string>
@@ -75,4 +75,6 @@
     <string name="tset_hakochavim">Tset Hakochavim-</string>
     <string name="hashmaa">TFILAT YAHID WITH SOUND</string>
     <string name="about_word">ABOUT</string>
+    <string name="just_font_size">FONT SIZE</string>
+    <string name="just_sound_speed">SOUND SPEED</string>
 </resources>
