@@ -235,7 +235,17 @@ public class SfardArvit extends TfilaText {
                 }
                 break;
             case "s_arvit_atachonantano_mochei_shabat_yomtov":
-                if (datesFromTable.day_of_week.equals("saturday")) {
+                if (datesFromTable.day_of_week.equals("saturday")||
+                        datesFromTable.special_day.equals(SpecialDays.SUKKOT_CHAG_RISHON)||
+                        datesFromTable.special_day.equals(SpecialDays.SIMCHAT_TORA)||
+                        datesFromTable.special_day.equals(SpecialDays.SHAVUOT)||
+                        datesFromTable.special_day.equals(SpecialDays.LEIL_HASEDER)||
+                        datesFromTable.special_day.equals(SpecialDays.SHVII_SHEL_PESSACH)||
+                        datesFromTable.special_day.equals(SpecialDays.YOM_KIPPUR)||
+                        datesFromTable.special_day.equals(SpecialDays.ROSH_HASHANA)||
+                        datesFromTable.yom_tov
+
+                ) {
                     fillText(R.raw.s_arvit_atachonantano_mochei_shabat_yomtov, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.s_arvit_atachonantano_mochei_shabat_yomtov_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"s_arvit_atachonantano_mochei_shabat_yomtov_"+".mp3"));
@@ -339,7 +349,8 @@ public class SfardArvit extends TfilaText {
                 }
                 break;
             case "s_shachrit_hol_hamoed_pesach_yale_veyavo":
-                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) || datesFromTable.special_day.equals(SpecialDays.LEIL_HASEDER)) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) ||
+                        datesFromTable.special_day.equals(SpecialDays.LEIL_HASEDER)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_hol_hamoed_pesach_yale_veyavo,
                             byteArrayOutputStream, ll);
@@ -351,7 +362,7 @@ public class SfardArvit extends TfilaText {
                 }
                 break;
             case "s_shachrit_hol_hamoed_sukkot_yale_veyavo":
-                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)||datesFromTable.special_day.equals(SpecialDays.YOM_KIPPUR)) {
+                if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT) || datesFromTable.special_day.equals(SpecialDays.SUKKOT_CHAG_RISHON)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.s_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);

@@ -238,8 +238,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 this.mincha_no_tachanoon = this.no_tachanoon;
                 if (mincha_no_tachanoon.equals("")) {
                     this.mincha_no_tachanoon = next_day_no_tachanoon;
-                    if (next_day_special_day.equals(SpecialDays.EREV_ROSH_HASHANA) || next_day_special_day.equals("erev " +
-                            SpecialDays.YOM_KIPPUR) || next_day_special_day.equals(SpecialDays.PESSACH_SHENI)) {
+                    if (next_day_special_day.equals(SpecialDays.EREV_ROSH_HASHANA) || next_day_special_day.equals(SpecialDays.EREV_YOM_KIPPUR) || next_day_special_day.equals(SpecialDays.PESSACH_SHENI)) {
                         this.mincha_no_tachanoon = "";
                     }
                 }
@@ -420,7 +419,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             yom_tov = true;
             return "isrochag shavoot";
         }
-        if (hebrew_month.equals(HebrewMonths.NISSAN) && hebrew_date == 7) {
+        if (hebrew_month.equals(HebrewMonths.NISSAN) && hebrew_date == 22) {
             return "isrochag pessach";
         }
         if (hebrew_month.equals(HebrewMonths.AV) && hebrew_date == 15) {

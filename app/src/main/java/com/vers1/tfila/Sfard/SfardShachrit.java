@@ -765,15 +765,23 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_lamenacheach_yancha"://to check
-                if (!(datesFromTable.rosh_hodesh || datesFromTable.special_day.equals(SpecialDays.TU_BESHVAT)|| datesFromTable.special_day.equals(SpecialDays.CHANUKA)||
-                        datesFromTable.special_day.equals(SpecialDays.TISHA_BAV) || datesFromTable.special_day.equals(SpecialDays.PURIM)||
-                        datesFromTable.special_day.equals(SpecialDays.PURIM_KATAN)|| datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)||
+                if  (!(datesFromTable.rosh_hodesh ||
+                        datesFromTable.special_day.equals(SpecialDays.CHANUKA) ||
+                        datesFromTable.special_day.equals(SpecialDays.TISHA_BAV) ||
+                        ((datesFromTable.hebrew_month_enum.equals(HebrewMonths.ADAR)||datesFromTable.hebrew_month_enum.equals(HebrewMonths.ADAR_A)||
+                                datesFromTable.hebrew_month_enum.equals(HebrewMonths.ADAR_B))&&(datesFromTable.hebrew_date==14 || datesFromTable.hebrew_date==15)) ||
+                        datesFromTable.special_day.equals(SpecialDays.PURIM) ||
+                        datesFromTable.special_day.equals(SpecialDays.PURIM_KATAN) ||
+                        datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) ||
                         datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)
-                        || datesFromTable.special_day.equals(SpecialDays.YOM_YERUSHALAYIM)|| datesFromTable.special_day.equals(SpecialDays.YOM_HAATZMAUT)||
-                        datesFromTable.special_day.equals(SpecialDays.YOM_KIPPUR) || datesFromTable.special_day.equals(SpecialDays.EREV_YOM_KIPPUR)||
-                        datesFromTable.special_day.equals(SpecialDays.EREV_ROSH_HASHANA)|| datesFromTable.special_day.equals(SpecialDays.ISROO_CHAG_SUKKOT)||
-                        datesFromTable.special_day.equals(SpecialDays.ISROO_CHAG_PESSACH)|| datesFromTable.special_day.equals(SpecialDays.EREV_PESSACH)
-                        || datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA))) {
+                        || datesFromTable.special_day.equals(SpecialDays.YOM_YERUSHALAYIM) ||
+                        datesFromTable.special_day.equals(SpecialDays.YOM_HAATZMAUT) ||
+                        datesFromTable.special_day.equals(SpecialDays.YOM_KIPPUR) ||
+                        datesFromTable.special_day.equals(SpecialDays.EREV_YOM_KIPPUR) ||
+                        datesFromTable.special_day.equals(SpecialDays.EREV_ROSH_HASHANA) ||
+                        datesFromTable.special_day.equals(SpecialDays.ISROO_CHAG_SUKKOT) ||
+                        datesFromTable.special_day.equals(SpecialDays.ISROO_CHAG_PESSACH) ||
+                        datesFromTable.special_day.equals(SpecialDays.EREV_PESSACH)))  {
                     fillText(R.raw.a_shachrit_lamenacheach_yancha, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.a_shachrit_lamenacheach_yancha_);
                     audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_shachrit_lamenacheach_yancha_"+".mp3"));
@@ -1423,14 +1431,14 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_sukkot_hoshanot_leman_amitecha":
-                if ((datesFromTable.special_day.equals(SpecialDays.YOM_KIPPUR) && (datesFromTable.day_of_week.equals("monday")|| datesFromTable.day_of_week.equals("tuesday")|| datesFromTable.day_of_week.equals("thursday")))||(datesFromTable.hebrew_date==16&& datesFromTable.day_of_week.equals("sunday"))) {
+                if ((datesFromTable.special_day.equals(SpecialDays.SUKKOT_CHAG_RISHON) && (datesFromTable.day_of_week.equals("monday")|| datesFromTable.day_of_week.equals("tuesday")|| datesFromTable.day_of_week.equals("thursday")))||(datesFromTable.hebrew_date==16&& datesFromTable.day_of_week.equals("sunday"))) {
                     fillText(R.raw.a_shachrit_sukkot_hoshanot_leman_amitecha, byteArrayOutputStream, ll);
                     ////audio_id_list.add(R.raw._);
                     //audio_index++;
                 }
                 break;
             case "a_shachrit_sukkot_hoshanot_om_nechora":
-                if ((datesFromTable.special_day.equals(SpecialDays.YOM_KIPPUR) && datesFromTable.day_of_week.equals("saturday"))
+                if ((datesFromTable.special_day.equals(SpecialDays.SUKKOT_CHAG_RISHON) && datesFromTable.day_of_week.equals("saturday"))
                         ||(datesFromTable.hebrew_date==17&& datesFromTable.day_of_week.equals(
                         "saturday"))||(datesFromTable.hebrew_date==19&& datesFromTable.day_of_week.equals("saturday"))||(datesFromTable.hebrew_date==20&& datesFromTable.day_of_week.equals("saturday"))) {
                     fillText(R.raw.a_shachrit_sukkot_hoshanot_om_nechora, byteArrayOutputStream, ll);
@@ -1643,7 +1651,7 @@ public class SfardShachrit extends TfilaText {
                             datesFromTable.special_day.equals(SpecialDays.PURIM_KATAN)|| datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)||
                             datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)
                             || datesFromTable.special_day.equals(SpecialDays.YOM_YERUSHALAYIM)|| datesFromTable.special_day.equals(SpecialDays.YOM_HAATZMAUT)||
-                            datesFromTable.special_day.equals(SpecialDays.YOM_KIPPUR) || datesFromTable.special_day.equals(SpecialDays.EREV_YOM_KIPPUR)||
+                            datesFromTable.special_day.equals(SpecialDays.SUKKOT_CHAG_RISHON) || datesFromTable.special_day.equals(SpecialDays.EREV_YOM_KIPPUR)||
                             datesFromTable.special_day.equals(SpecialDays.EREV_ROSH_HASHANA)|| datesFromTable.special_day.equals(SpecialDays.ISROO_CHAG_SUKKOT)||
                             datesFromTable.special_day.equals(SpecialDays.ISROO_CHAG_PESSACH)|| datesFromTable.special_day.equals(SpecialDays.EREV_PESSACH) || datesFromTable.special_day.equals(    SpecialDays.MEGILAT_ESTER)|| datesFromTable.special_day.equals(SpecialDays.ISROO_CHAG_SHAVUOT))) {
                         fillText(R.raw.s_shachrit_only_2_mizmorim, byteArrayOutputStream, ll);

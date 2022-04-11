@@ -694,7 +694,9 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_yehi_shaem_no_tahanoon":
-                if (!(datesFromTable.no_tachanoon.equals("")||datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)||datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA))) {
+                if (!(datesFromTable.no_tachanoon.equals("")||
+                        datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)||
+                        datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA))) {
                     fillText(R.raw.e_shachrit_yehi_shaem_no_tahanoon, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_shachrit_yehi_shaem_no_tahanoon_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_yehi_shaem_no_tahanoon_" + ".mp3"));
