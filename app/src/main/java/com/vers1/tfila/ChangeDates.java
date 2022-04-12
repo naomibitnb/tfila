@@ -1,6 +1,7 @@
 package com.vers1.tfila;
 
 
+import android.app.Activity;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -34,7 +35,11 @@ public class ChangeDates extends ActivityAncester {
 //    static String dayOfWeekHebrew = month_english_to_hebrew()
 
 
-    @Override
+    public void setLocale(Activity activity) {
+        return;
+    }
+
+        @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main4);

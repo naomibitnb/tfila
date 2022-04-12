@@ -749,7 +749,7 @@ public class AshkenazShachrit extends TfilaText {
                 break;
             case "a_shachrit_shabat_nishmat_ishtabach":
                 if (datesFromTable.special_day.equals(SpecialDays.SHABBAT)
-//                        ||datesFromTable.special_day.equals(SpecialDays.YOM_HAATZMAUT) || ~~~~~~~ todo: check if said on these days
+//                        ||datesFromTable.special_day.equals(SpecialDays.YOM_HAATZMAUT) || ~~~~~~~ todo: check if said on these days. if so add oposite for ishtabach ragil
 //                        datesFromTable.special_day.equals(SpecialDays.YOM_YERUSHALAYIM)
                 ) {
                     fillText(R.raw.a_shachrit_shabat_nishmat_ishtabach, byteArrayOutputStream, ll);
@@ -761,7 +761,6 @@ public class AshkenazShachrit extends TfilaText {
                 fillText(R.raw.a_shachrit_ishtabach_ragil, byteArrayOutputStream, ll);
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_ishtabach_ragil_" + ".mp3"));
                 audio_index++;
-                
                 break;
             case "a_shachrit_shir_hamalot_mimamakim":
                 if (datesFromTable.aseret_yemei_tshova ||
