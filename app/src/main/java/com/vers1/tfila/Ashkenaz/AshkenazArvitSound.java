@@ -472,8 +472,7 @@ public class AshkenazArvitSound extends TfilaText {
                 }
                 break;
             case "a_shachrit_halel_shalem_part1":
-                if (datesFromTable.next_day_special_day.equals(
-                        SpecialDays.YOM_HAATZMAUT) ) {
+                if (datesFromTable.next_day_special_day.equals(SpecialDays.YOM_HAATZMAUT) ) {
                     fillText(R.raw.a_shachrit_halel_shalem_part1, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_halel_shalem_part1_" + ".mp3"));
                     this.audio_index++;

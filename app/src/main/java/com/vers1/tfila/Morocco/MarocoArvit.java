@@ -5,6 +5,7 @@ package com.vers1.tfila.Morocco;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
 
+        import com.vers1.tfila.OpeningMenu;
         import com.vers1.tfila.R;
         import com.vers1.tfila.TfilaText;
         import com.vers1.tfila.enums.HebrewMonths;
@@ -369,7 +370,7 @@ public class MarocoArvit extends TfilaText {
                 }
                 break;
             case "e_arvit_mochash_tosafot"://i should also check it is not in 6 days before yomtov
-                if (datesFromTable.day_of_week.equals("saturday")) {
+                if (datesFromTable.day_of_week.equals("saturday")&& OpeningMenu.CheckVayehiNoam(datesFromTable)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_arvit_mochash_tosafot, byteArrayOutputStream, ll);
                     //audio_id_list.add(R.raw.e_arvit_mochash_tosafot_);
@@ -762,6 +763,15 @@ public class MarocoArvit extends TfilaText {
                 //audio_id_list.add(R.raw.m_amida_2_);
                 audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"m_amida_2_"+".mp3"));
                 audio_index++;
+                break;
+            case "e_shachrit_tanit_chibor_aneno":
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.e_shachrit_tanit_chibor_aneno, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_tanit_chibor_aneno_" + ".mp3"));
+                    audio_index++;
+                    stopRed(byteArrayOutputStream);
+                }
                 break;
             case "e_amida_9":
                 fillText(R.raw.e_amida_9, byteArrayOutputStream, ll);
