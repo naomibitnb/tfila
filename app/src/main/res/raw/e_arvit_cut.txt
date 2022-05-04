@@ -2,6 +2,7 @@
 <t4>
 תפילת ערבית:?
 </t4>
+e_shachrit_mizmor_ayelet_purim_tzum_ester()
 a_shachrit_rosh_hodesh_barchi_nafshi()
 e_arvit_mizmorim()
 arvit_mizmorim_leil_yom_hazmaut()
@@ -85,10 +86,6 @@ e_shachrit_elokai_nechor_ragil()
 
 e_amida_14()
 
-@יהי שם@
-<t4>
-יהי שם:?
-</t4>
 e_arvit_yehi_shaem()
 
 e_arvit_mochash_tosafot()

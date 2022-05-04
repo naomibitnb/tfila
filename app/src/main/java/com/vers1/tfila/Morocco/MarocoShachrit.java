@@ -599,7 +599,16 @@ public class MarocoShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_erech_apaim":
-                if (datesFromTable.no_tachanoon.equals("")) {
+                if ((datesFromTable.day_of_week.equals("monday") ||
+                        datesFromTable.day_of_week.equals("thursday"))&&
+                        (!datesFromTable.rosh_hodesh
+                                &&!datesFromTable.special_day.equals(SpecialDays.EREV_PESSACH)
+                                &&!datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)
+                                &&!datesFromTable.special_day.equals(SpecialDays.CHANUKA)
+                                &&!datesFromTable.special_day.equals(SpecialDays.PURIM)
+                                &&!datesFromTable.special_day.equals(SpecialDays.PURIM_KATAN)
+                                &&!datesFromTable.special_day.equals(SpecialDays.EREV_YOM_KIPPUR))
+                ) {
                     fillText(R.raw.e_shachrit_erech_apaim, byteArrayOutputStream, ll);
 //                    //audio_id_list.add(R.raw.e_shachrit_erech_apaim_);
 //                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_erech_apaim_" + ".mp3"));
@@ -713,6 +722,9 @@ public class MarocoShachrit extends TfilaText {
 
                 }
                 break;
+            case "em_cohanim":
+                fillText(R.raw.e_moosaf_pesach_part2, byteArrayOutputStream, ll);
+                break;
             case "e_shachrit_kria_batora":
                 if (datesFromTable.special_day.equals(SpecialDays.CHANUKA) || datesFromTable.day_of_week.equals(
                         "monday") || datesFromTable.day_of_week.equals(
@@ -727,6 +739,11 @@ public class MarocoShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_which_kria_batora":
+                if (!datesFromTable.special_day.equals(SpecialDays.CHANUKA) &&
+                        (datesFromTable.hebrew_date == 30 || datesFromTable.hebrew_date == 1)) {
+                    fillText(R.raw.kria_batora_rosh_hodesh, byteArrayOutputStream, ll);
+                    break;
+                }
                 switch (datesFromTable.special_day) {
                     case CHANUKA:
                         if (datesFromTable.kriat_hatora.equals("ner1")) {

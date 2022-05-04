@@ -143,6 +143,8 @@ e_shachrit_mizmor_leasaf_yz_tamuz()
 e_shachrit_rosh_hodesh_mosaf_yahid()
 e_shachrit_hol_hamoed_pessach_mosaf_yahid()
 e_shachrit_hol_hamoed_sukkot_mosaf_yahid()
+~ברכי נפשי (ראש חודש)~
+a_shachrit_rosh_hodesh_barchi_nafshi()
 ~קוה אל ה', פטום הקטורת~
 e_end_5()
 ~עלינו~

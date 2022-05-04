@@ -88,6 +88,9 @@ public class MarocoMincha extends TfilaText {
                     audio_index++;
                 }
                 break;
+            case "em_cohanim":
+                fillText(R.raw.e_moosaf_pesach_part2, byteArrayOutputStream, ll);
+                break;
             case "e_amida_3_horef":
                 if (datesFromTable.mashiv_haroach) {
                     fillText(R.raw.e_amida_3_horef, byteArrayOutputStream, ll);

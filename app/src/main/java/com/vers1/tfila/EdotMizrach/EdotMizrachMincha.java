@@ -181,6 +181,9 @@ public class EdotMizrachMincha extends TfilaText {
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_ashrey_" + ".mp3"));
                 audio_index++;
                 break;
+            case "em_cohanim":
+                fillText(R.raw.e_moosaf_pesach_part2, byteArrayOutputStream, ll);
+                break;
             case "e_aleynoo":
                 fillText(R.raw.e_aleynoo, byteArrayOutputStream, ll);
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_aleynoo_" + ".mp3"));

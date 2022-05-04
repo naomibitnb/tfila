@@ -837,7 +837,8 @@ public class SfardShachrit extends TfilaText {
                 }
                 break;
             case "a_shachrit_which_kria_batora":
-                if (datesFromTable.hebrew_date == 30 || datesFromTable.hebrew_date == 1) {
+                if (!datesFromTable.special_day.equals(SpecialDays.CHANUKA) &&
+                        (datesFromTable.hebrew_date == 30 || datesFromTable.hebrew_date == 1)) {
                     fillText(R.raw.kria_batora_rosh_hodesh, byteArrayOutputStream, ll);
                     break;
                 }
