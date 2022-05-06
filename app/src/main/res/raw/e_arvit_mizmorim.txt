@@ -1,4 +1,4 @@
-e_arvit_mizmorim_1()
+m_arvit_no_yom_meuhad_ori_vishi()
 
 e_arvit_mochash_mizmorim()
 

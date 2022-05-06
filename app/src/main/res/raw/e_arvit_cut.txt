@@ -2,8 +2,15 @@
 <t4>
 תפילת ערבית:?
 </t4>
-e_shachrit_mizmor_ayelet_purim_tzum_ester()
+
 a_shachrit_rosh_hodesh_barchi_nafshi()
+m_arvit_elul_ayt_hoshanaraba_ledavid_maskil()
+m_arvit_chanuka_mizmor_hanukat()
+e_shachrit_mizmor_ayelet_purim_tzum_ester()
+m_arvit_pessach_hodo()
+m_arvit_sukkot_korach_maskil()
+
+
 e_arvit_mizmorim()
 arvit_mizmorim_leil_yom_hazmaut()
 

@@ -548,16 +548,19 @@ public class EdotMizrachShachrit extends TfilaText {
                  }
                 break;
             case "e_shachrit_halel_shalem":
-                if (datesFromTable.special_day.equals(SpecialDays.YOM_HAATZMAUT) ||
-                        datesFromTable.special_day.equals(SpecialDays.YOM_YERUSHALAYIM) ||
-                        datesFromTable.special_day.equals(SpecialDays.LEIL_HASEDER) ||
+                if (datesFromTable.special_day.equals(SpecialDays.LEIL_HASEDER) ||
                         datesFromTable.special_day.equals(SpecialDays.SHAVUOT) ||
                         datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT) ||
                         datesFromTable.special_day.equals(SpecialDays.SIMCHAT_TORA) ||
                         datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA) ||
                         datesFromTable.special_day.equals(SpecialDays.CHANUKA)) {
                     fillText(R.raw.e_shachrit_halel_shalem, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.e_shachrit_halel_shalem_);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_halel_shalem_" + ".mp3"));
+                    audio_index++;
+                }
+                if(datesFromTable.special_day.equals(SpecialDays.YOM_HAATZMAUT) ||
+                        datesFromTable.special_day.equals(SpecialDays.YOM_YERUSHALAYIM)){
+                    fillText(R.raw.e_halel_shalem_yom_haatzmaut, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_halel_shalem_" + ".mp3"));
                     audio_index++;
                 }
@@ -1255,7 +1258,7 @@ public class EdotMizrachShachrit extends TfilaText {
             case "e_shachrit_mizmor_achrei_mosaf_hol_hamoed_pessach":
                 if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
                     fillText(R.raw.e_shachrit_mizmor_achrei_mosaf_hol_hamoed_pessach, byteArrayOutputStream, ll);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_moosaf_part4_" + ".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
                     audio_index++;
                 }
                 break;
