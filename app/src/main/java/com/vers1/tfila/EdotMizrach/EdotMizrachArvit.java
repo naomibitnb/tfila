@@ -507,10 +507,17 @@ public class EdotMizrachArvit extends TfilaText {
                     audio_index++;
                 break;
             case "e_arvit_mochash_tosafot":
-                if (datesFromTable.day_of_week.equals("saturday")&& OpeningMenu.CheckVayehiNoam(datesFromTable)) {
-                    fillText(R.raw.e_arvit_mochash_tosafot, byteArrayOutputStream, ll);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_arvit_mochash_tosafot_" + ".mp3"));
-                    audio_index++;
+                if (datesFromTable.day_of_week.equals("saturday")){
+                    if(OpeningMenu.CheckVayehiNoam(datesFromTable)){
+                        fillText(R.raw.e_arvit_mochash_tosafot, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_mochash_tosafot_"+".mp3"));
+                        audio_index++;
+                    }
+                    else{
+                        fillText(R.raw.e_arvit_mochash_tosafot_from_veata_kadosh_, byteArrayOutputStream, ll);
+                        audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_mochash_tosafot_from_veata_kadosh_"+".mp3"));
+                        audio_index++;
+                    }
                 }
                 break;
             case "e_shachrit_titkabal_kadish":
@@ -577,11 +584,9 @@ public class EdotMizrachArvit extends TfilaText {
                 fillText(R.raw.e_shachrit_titkabal_kadish_no_titkabal, byteArrayOutputStream, ll);
                 break;
             case "arvit_veata_kadosh_purim_achrei_kriat_megila":
-                fillText(R.raw.arvit_veata_kadosh_purim_achrei_kriat_megila, byteArrayOutputStream, ll);
-                break;
-            case "e_siyomet_vaeata_kadosh":
-                fillText(R.raw.e_siyomet_vaeata_kadosh, byteArrayOutputStream, ll);
-                break;
+                fillText(R.raw.e_arvit_mochash_tosafot_from_veata_kadosh_, byteArrayOutputStream, ll);
+                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"e_arvit_mochash_tosafot_from_veata_kadosh_"+".mp3"));
+                audio_index++;                break;
             case "e_mizmorim_achrei_megila":
                 fillText(R.raw.e_mizmorim_achrei_megila, byteArrayOutputStream, ll);
                 break;
@@ -595,7 +600,7 @@ public class EdotMizrachArvit extends TfilaText {
                 if (datesFromTable.sfirat_haomer>0)
                 {
                     fillText(R.raw.e_omer_1, byteArrayOutputStream, ll);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_omer_1_" + ".mp3"));
                     audio_index++;
                 }
                 break;
@@ -603,7 +608,7 @@ public class EdotMizrachArvit extends TfilaText {
                 if (datesFromTable.sfirat_haomer>0)
                 {
                     fillText(R.raw.e_omer_2, byteArrayOutputStream, ll);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_omer_2_" + ".mp3"));
                     audio_index++;
                 }
                 break;

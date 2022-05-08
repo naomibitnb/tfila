@@ -92,17 +92,14 @@ e_shachrit_chanoka_al_hanisim()
 e_shachrit_purim_al_hanisim()
 e_amida_11()
 
-
 a_shachrit_ayt_ochtov()
 e_amida_12()
-
 
 e_shachrit_ayt_besefer_haim()
 e_amida_13()
 
 e_shachrit_elokai_nechor_ayt()
 e_shachrit_elokai_nechor_ragil()
-
 e_amida_14()
 
 @חזרת השץ@

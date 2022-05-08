@@ -7,7 +7,6 @@ e_mizmorim_achrei_megila()
 
 
 arvit_veata_kadosh_purim_achrei_kriat_megila()
-e_siyomet_vaeata_kadosh()
 s_arvit_purim_titkabal_kadish_no_titkabal()
 a_arvit_purim_titkabal_kadish_no_titkabal()
 e_arvit_purim_titkabal_kadish_no_titkabal()

@@ -539,7 +539,8 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_shachrit_halel_half":
-                if ((datesFromTable.rosh_hodesh && !datesFromTable.special_day.equals(SpecialDays.CHANUKA)) || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) ||
+                if ((datesFromTable.rosh_hodesh && !datesFromTable.special_day.equals(SpecialDays.CHANUKA)) ||
+                        datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) ||
                         datesFromTable.special_day.equals(SpecialDays.SHVII_SHEL_PESSACH))
                  {
                     fillText(R.raw.e_shachrit_halel_half, byteArrayOutputStream, ll);
@@ -1365,7 +1366,8 @@ public class EdotMizrachShachrit extends TfilaText {
             case "e_shachrit_shir_shelyom_shebo_halevim":
                 if (!(datesFromTable.special_day.equals(SpecialDays.CHANUKA) ||
                         datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) ||
-                        datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT) ||
+                        datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)||
+                datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA)||
                         datesFromTable.rosh_hodesh)) {
                     fillText(R.raw.e_shachrit_shir_shelyom_shebo_halevim, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_shir_shelyom_shebo_halevim_" + ".mp3"));

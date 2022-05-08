@@ -2,9 +2,11 @@ m_mincha_tahanoon_1()
 
 m_mincha_shoov_meharon_apecha_sheni_hamishi_tzumot()
 
+<t0>
 m_mincha_tzum_gedalya_ad_matai()
 m_mincha_asara_betevet_yegonai()
 m_mincha_tzum_ester_oyev_gavar()
 m_mincha_17_tamuz_shtoofa_hatoofa()
+</t0>
 
 m_mincha_tahanoon_2()
