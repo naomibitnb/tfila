@@ -818,6 +818,10 @@ public class EdotMizrachShachrit extends TfilaText {
                     fillText(R.raw.e_shachrit_kria_batora, byteArrayOutputStream, ll);
                 }
                 break;
+            case "before_gomel":
+                fillText(R.raw.e_before_gomel, byteArrayOutputStream, ll);
+                break;
+
             case "e_shachrit_wich_maftir":
                 if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
                     fillText(R.raw.shachrit_pessach_kria_batora_maftir, byteArrayOutputStream, ll);

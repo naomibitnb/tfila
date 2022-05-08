@@ -125,7 +125,6 @@ public class MarocoShachrit extends TfilaText {
                 if (datesFromTable.aseret_yemei_tshova || datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA)) {
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_shir_hamalot_mimamakim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.a_shachrit_shir_hamalot_mimamakim_);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_shir_hamalot_mimamakim_" + ".mp3"));
                     audio_index++;
                     stopRed(byteArrayOutputStream);
@@ -135,17 +134,14 @@ public class MarocoShachrit extends TfilaText {
             case "e_shachrit_ayt_hoshana_raba_ho_haelokim":
                 if (datesFromTable.aseret_yemei_tshova || datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA)) {
                     fillText(R.raw.e_shachrit_ayt_hoshana_raba_ho_haelokim, byteArrayOutputStream, ll);
-                    //todo: add
-//                    //audio_id_list.add(R.raw.e_shachrit_ayt_hoshana_raba_ho_haelokim_);
-//                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_ayt_hoshana_raba_ho_haelokim_" + ".mp3"));
-//                    audio_index++;
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_ayt_hoshana_raba_ho_haelokim_" + ".mp3"));
+                    audio_index++;
                 }
                 break;
             case "m_shachrit_hoshana_raba_hol_hamoed_sukkot_hashamaim_mesaprim":
                 if (datesFromTable.special_day.equals(SpecialDays.HOSHANA_RABA) || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     fillText(R.raw.m_shachrit_hoshana_raba_hol_hamoed_sukkot_hashamaim_mesaprim, byteArrayOutputStream, ll);
-                    //audio_id_list.add(R.raw.a_shachrit_shir_hamalot_mimamakim_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_shir_hamalot_mimamakim_" + ".mp3"));
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "m_shachrit_hoshana_raba_hol_hamoed_sukkot_hashamaim_mesaprim_" + ".mp3"));
                     audio_index++;
                 }
                 break;
@@ -658,6 +654,9 @@ public class MarocoShachrit extends TfilaText {
                         datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {
                     fillText(R.raw.e_shachrit_kria_batora, byteArrayOutputStream, ll);
                 }
+                break;
+            case "before_gomel":
+                fillText(R.raw.m_before_gomel, byteArrayOutputStream, ll);
                 break;
             case "e_shachrit_wich_maftir":
                 if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
