@@ -2,6 +2,7 @@
 <t4>
 תפילת מנחה:?
 </t4>
+em_talit_tfilin_tisha_bav_mincha()
 e_patach_eliyahoo()
 e_kadish_al_israel()
 e_mincha_korbanot()

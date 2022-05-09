@@ -144,6 +144,10 @@ public class Zmanim {
         else return Integer.toString(alot_hashachar_minute);
     }
 
+    public int getAlot_hashachar_hour() {
+        return alot_hashachar_hour;
+    }
+
     public String getSunrise_minuteString() {
         if(sunrise_minute<10){
             return "0"+ sunrise_minute;

@@ -270,5 +270,6 @@ e_end_8()
 
 megilat_eycha()
 em_kinot()
+em_kadish_hagadol()
 
 @סיום התפילה@

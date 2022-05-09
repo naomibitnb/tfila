@@ -1461,6 +1461,11 @@ public class EdotMizrachShachrit extends TfilaText {
                     audio_index++;
                 }
                 break;
+            case "em_kadish_hagadol":
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
+                    fillText(R.raw.em_kadish_hagadol, byteArrayOutputStream, ll);
+                }
+                break;
             default:
                 if(func.matches("[A-Za-z0-9_]+")) return;
                 audio_index_jump_list.add(audio_index);

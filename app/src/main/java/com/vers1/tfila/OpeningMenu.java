@@ -40,9 +40,11 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalTime;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
+import java.util.TimeZone;
 
 public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static String wich_tfila = "";
@@ -93,6 +95,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         centerTitle();
         setTitle(getResources().getString(R.string.app_name));
         this.date_str = ChangeDates.chosen_date;
+        update_date_after_midnight_before_sunrise(app);
+
 //        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH);
         Date firstDate = null;
@@ -385,6 +389,9 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             return "yes";
         }
         if (hebrew_month.equals(HebrewMonths.SIVAN) && hebrew_date <= 12 && 1 <= hebrew_date) {
+            return "yes";
+        }
+        if (hebrew_month.equals(HebrewMonths.IYAR) && hebrew_date == 5) {
             return "yes";
         }
         return "";
@@ -716,6 +723,19 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             case ELUL:
                 return  hebrew_date < 24;
             default:return true;
+        }
+    }
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public void update_date_after_midnight_before_sunrise(tfilaApp app){
+        if(app.info.zmanim.getAlot_hashachar_hour()>(LocalTime.now(TimeZone.getDefault().toZoneId()).getHour()){
+            Date dt = new Date();
+            Calendar c = Calendar.getInstance();
+            c.setTime(dt);
+            c.add(Calendar.DATE, -1);
+            dt = c.getTime();
+
+            this.date_str = new SimpleDateFormat("dd/MM/yy").format(dt);
         }
     }
 

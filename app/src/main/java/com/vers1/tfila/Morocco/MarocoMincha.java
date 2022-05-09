@@ -436,9 +436,7 @@ public class MarocoMincha extends TfilaText {
                     fillText(R.raw.tanit_chibor_kria_batora, byteArrayOutputStream, ll);
                 }
                 else if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)){
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.mincha_tisha_beav_kria_batora_everyone, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_mincha_wich_haftara":
@@ -572,6 +570,14 @@ public class MarocoMincha extends TfilaText {
                 fillText(R.raw.e_aleynoo, byteArrayOutputStream, ll);
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_aleynoo_" + ".mp3"));
                 audio_index++;
+                break;
+            case "em_talit_tfilin_tisha_bav_mincha":
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
+                    startRed(byteArrayOutputStream);
+                    fillText(R.raw.em_talit_tfilin_tisha_bav_mincha, byteArrayOutputStream, ll);
+                    stopRed(byteArrayOutputStream);
+
+                }
                 break;
 
             default:
