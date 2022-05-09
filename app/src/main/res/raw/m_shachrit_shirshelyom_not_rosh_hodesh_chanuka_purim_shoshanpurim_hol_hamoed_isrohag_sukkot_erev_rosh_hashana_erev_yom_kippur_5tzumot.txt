@@ -1,6 +1,8 @@
+e_shachrit_tfila_ledavid()
 e_end_2()
 
 m_shachrit_shir_shel_yom_opening()
 e_shachrit_shir_shel_yom()
 
-e_end_4()
+mizmor_bet_avel()
+

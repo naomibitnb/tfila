@@ -168,4 +168,7 @@ e_end_6()
 a_shachrit_ledavid_ori()
 ~יג' עיקרים~
 e_end_8()
+~מגילת איכה (תשעה באב)~
+megilat_eycha()
+em_kinot()
 @סיום התפילה@

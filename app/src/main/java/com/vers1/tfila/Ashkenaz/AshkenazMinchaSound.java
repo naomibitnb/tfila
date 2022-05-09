@@ -407,20 +407,16 @@ public class AshkenazMinchaSound extends TfilaText {
                 if ((datesFromTable.special_day.equals(SpecialDays.TAANIT_ESTHER)&&datesFromTable.mincha_no_tachanoon.equals(""))
                         || datesFromTable.special_day.equals(SpecialDays.ASARA_BETEVET) ||
                         datesFromTable.special_day.equals(SpecialDays.SHEVA_ASAR_BETAMOOZ)) {//all tanit chibor check (no gedalya because ayt)
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_tanit_chibor_avino_malkeno, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_tanit_chibor_avino_malkeno_" + ".mp3"));
                     audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_ayt_avino_malkeno":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.a_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_ayt_avino_malkeno_" + ".mp3"));
                     audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "a_shachrit_tachanoon_no_sheni_hamishi_yahid":

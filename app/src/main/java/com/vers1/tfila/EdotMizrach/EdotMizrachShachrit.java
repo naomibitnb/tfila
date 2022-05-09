@@ -105,7 +105,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 audio_index++;
                 break;
             case "e_birkot_hashachar_1":
-                fillText(R.raw.e_birkot_hashachar_1, byteArrayOutputStream, ll);
+                fillText(R.raw.e_birkot_hashachar_1, byteArrayOutputStream, ll); // todo: should have different text and recording on tisha bav- without kol tzarki
                 audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_birkot_hashachar_1_" + ".mp3"));
                 audio_index++;
                 break;
@@ -573,11 +573,9 @@ public class EdotMizrachShachrit extends TfilaText {
                 break;
             case "e_shachrit_ayt_avino_malkeno":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_ayt_avino_malkeno_" + ".mp3"));
                     audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_yehi_shaem_no_tahanoon":
@@ -728,12 +726,7 @@ public class EdotMizrachShachrit extends TfilaText {
                     fillText(R.raw.e_shachrit_hechi_kadish, byteArrayOutputStream, ll);
                 break;
             case "e_shachrit_kadish_yehe_shlama":
-                if(!datesFromTable.aseret_yemei_tshova){
                     fillText(R.raw.e_shachrit_kadish_yehe_shlama, byteArrayOutputStream, ll);
-                }
-                else{
-                    fillText(R.raw.e_shachrit_kadish_yehe_shlama_ayt, byteArrayOutputStream, ll);
-                }
                 break;
             case "e_shachrit_achrei_amida_hechi_kadish":
                 if (!(datesFromTable.rosh_hodesh || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) ||
@@ -750,12 +743,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 }
                 break;
             case "e_kadish_al_israel":
-                if(!datesFromTable.aseret_yemei_tshova){
                     fillText(R.raw.e_kadish_al_israel, byteArrayOutputStream, ll);
-                }
-                else{
-                    fillText(R.raw.e_kadish_al_israel_ayt, byteArrayOutputStream, ll);
-                }
                 break;
             case "e_shachrit_titkabal_kadish":
                 if(datesFromTable.aseret_yemei_tshova){
@@ -764,6 +752,9 @@ public class EdotMizrachShachrit extends TfilaText {
                 else{
                     fillText(R.raw.e_shachrit_titkabal_kadish, byteArrayOutputStream, ll);
                 }
+                break;
+            case "mizmor_bet_avel":
+                fillText(R.raw.mizmor_bet_avel, byteArrayOutputStream, ll);
                 break;
             case "e_shachrit_titkabal_kadish_no_mosaf":
                 if (!(datesFromTable.rosh_hodesh ||
@@ -793,9 +784,7 @@ public class EdotMizrachShachrit extends TfilaText {
                 break;
             case "a_shachrit_ayt_derabanan_kadish":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
-                    fillText(R.raw.a_shachrit_ayt_derabanan_kadish, byteArrayOutputStream, ll);
-                    stopRed(byteArrayOutputStream);
+                    fillText(R.raw.a_shachrit_derabanan_kadish_ragil, byteArrayOutputStream, ll); // realised that em don't change derabanan in 10 days of tshoova
                 }
                 break;
             case "a_shachrit_derabanan_kadish_ragil":
@@ -1456,6 +1445,20 @@ public class EdotMizrachShachrit extends TfilaText {
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "a_shachrit_rosh_hodesh_barchi_nafshi_" + ".mp3"));
                     audio_index++;
                     stopRed(byteArrayOutputStream);
+                }
+                break;
+            case "megilat_eycha":
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
+                    fillText(R.raw.megilat_eycha, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                    audio_index++;
+                }
+                break;
+            case "em_kinot":
+                if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
+                    fillText(R.raw.em_kinot, byteArrayOutputStream, ll);
+                    audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
+                    audio_index++;
                 }
                 break;
             default:

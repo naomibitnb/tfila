@@ -404,11 +404,9 @@ public class EdotMizrachMincha extends TfilaText {
                 break;
             case "e_shachrit_ayt_avino_malkeno":
                 if (datesFromTable.aseret_yemei_tshova) {
-                    startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_ayt_avino_malkeno, byteArrayOutputStream, ll);
                     audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "e_shachrit_ayt_avino_malkeno_" + ".mp3"));
                     audio_index++;
-                    stopRed(byteArrayOutputStream);
                 }
                 break;
             case "e_shachrit_yehi_shaem_no_tahanoon":
