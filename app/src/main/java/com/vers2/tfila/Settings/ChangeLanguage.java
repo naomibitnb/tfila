@@ -1,0 +1,50 @@
+package com.vers2.tfila.Settings;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+
+import com.vers2.tfila.ActivityAncester;
+import com.vers2.tfila.R;
+import com.vers2.tfila.tfilaApp;
+
+public class ChangeLanguage extends ActivityAncester {
+    tfilaApp app;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_change_language);
+        centerTitle();
+        setTitle(R.string.choose_language);
+
+
+        app = (tfilaApp) getApplication();
+
+        findViewById(R.id.engButton).setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+
+                app.info.sp.edit().putString("lng", "en").apply();
+                app.setLocale(ChangeLanguage.this);
+                Intent intent = new Intent(ChangeLanguage.this, SettingsMenu.class);
+                startActivity(intent);
+            }
+        });
+        findViewById(R.id.hebButton).setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+
+                app.info.sp.edit().putString("lng", "IL").apply();
+                app.setLocale(ChangeLanguage.this);
+                Intent intent = new Intent(ChangeLanguage.this, SettingsMenu.class);
+                startActivity(intent);
+
+            }
+        });
+    }
+
+    private void CheckIfLanguageDefined(){
+        if(app.info.sp.getString("lng", "").equals("")){
+
+        };
+    }
+}

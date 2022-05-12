@@ -1,0 +1,78 @@
+package com.vers2.tfila.Introduction;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+
+import com.vers2.tfila.R;
+
+
+public class FontSizeFrag extends BaseFrag {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+    }
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+                             Bundle savedInstanceState) {
+        return inflater.inflate(R.layout.fragment_font_size, container, false);
+    }
+
+
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        view.findViewById(R.id.button0).setOnClickListener(v -> {
+            int size = 20;
+            SharedPreferences.Editor editor = app.info.sp.edit();
+            editor.putInt("text_size", 20);
+            editor.apply();
+            next();
+        });
+        view.findViewById(R.id.button1).setOnClickListener(v -> {
+            int size = 30;
+            SharedPreferences.Editor editor = app.info.sp.edit();
+            editor.putInt("text_size", 30);
+            editor.apply();
+            next();
+        });
+        view.findViewById(R.id.button2).setOnClickListener(v -> {
+            int size = 40;
+            SharedPreferences.Editor editor = app.info.sp.edit();
+            editor.putInt("text_size", 40);
+            editor.apply();
+            next();
+
+        });
+        view.findViewById(R.id.button3).setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                int size = 55;
+                SharedPreferences.Editor editor = app.info.sp.edit();
+                editor.putInt("text_size", 55);
+                editor.apply();
+                next();
+            }
+        });
+    }
+
+    @Override
+    protected void next(){
+        addToProgressBar();
+        navController.navigate(R.id.action_fontSizeFrag_to_chooseNoosach);
+    }
+
+}
