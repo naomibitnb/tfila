@@ -13,27 +13,15 @@ import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
 
-import com.vers1.tfila.Ashkenaz.AshkenazArvitSound;
-import com.vers1.tfila.Ashkenaz.AshkenazMinchaSound;
-import com.vers1.tfila.Ashkenaz.AshkenazShachrit;
-import com.vers1.tfila.EdotMizrach.EdotMizrachArvit;
-import com.vers1.tfila.EdotMizrach.EdotMizrachMincha;
-import com.vers1.tfila.EdotMizrach.EdotMizrachShachrit;
-import com.vers1.tfila.Morocco.MarocoArvit;
-import com.vers1.tfila.Morocco.MarocoMincha;
-import com.vers1.tfila.Morocco.MarocoShachrit;
+
 import com.vers1.tfila.SerializableClasses.DatesFromTable;
 import com.vers1.tfila.SerializableClasses.MinyanYahidSound;
 import com.vers1.tfila.Settings.SettingsMenu;
-import com.vers1.tfila.Sfard.SfardArvit;
-import com.vers1.tfila.Sfard.SfardMincha;
-import com.vers1.tfila.Sfard.SfardShachrit;
-import com.vers1.tfila.ChooseMinyanYahid;
+
 import com.vers1.tfila.enums.HebrewMonths;
 import com.vers1.tfila.enums.SpecialDays;
 
 import java.io.BufferedReader;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -94,7 +82,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         setContentView(R.layout.activity_opening_menu);
         centerTitle();
         setTitle(getResources().getString(R.string.app_name));
-        this.date_str = ChangeDates.chosen_date;
+        date_str = ChangeDates.chosen_date;
         update_date_after_midnight_before_sunrise(app);
 
 //        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
@@ -107,7 +95,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         }
         Date secondDate = null;
         try {
-            secondDate = sdf.parse(this.date_str);
+            secondDate = sdf.parse(date_str);
         } catch (ParseException e) {
             e.printStackTrace();
         }
@@ -119,7 +107,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         f.setTime(firstDate);
         String[] strDays = new String[]{"sunday", "monday", "tuesday", "wednesday",
                 "thursday", "friday", "saturday"};
-        ChangeDates.dayOfWeek = strDays[c.get(c.DAY_OF_WEEK) - 1];
+        ChangeDates.dayOfWeek = strDays[c.get(Calendar.DAY_OF_WEEK) - 1];
         assert firstDate != null;
 //                long diffInMillies =
 //                        Math.abs(secondDate.getTime() - firstDate.getTime());
@@ -165,8 +153,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         hebrew_month_enum = ChangeDates.monthStringToEnum(hebrew_month);
         hebrew_date = Integer.parseInt(tokens[2]);
         kriat_hatora = tokens.length <= 6 ? "" : tokens[6];
-        aseret_yemei_tshova = this.hebrew_month_enum.equals(HebrewMonths.TISHREY) && this.hebrew_date
-                <= 10 && this.hebrew_date >= 1;
+        aseret_yemei_tshova = hebrew_month_enum.equals(HebrewMonths.TISHREY) && hebrew_date
+                <= 10 && hebrew_date >= 1;
         rosh_hodesh =
                 hebrew_date == 30 || hebrew_date == 1;
         sfirat_haomer = check_sfirat_haomer(hebrew_date);
@@ -239,11 +227,11 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 String next_day_no_tachanoon = next_day_tokens[4].equals("") ?
                         this.no_tahanoon(next_day_month_enum,
                                 Integer.parseInt(next_day_tokens[2]), next_day_special_day) : next_day_tokens[4];
-                this.mincha_no_tachanoon = this.no_tachanoon;
+                mincha_no_tachanoon = no_tachanoon;
                 if (mincha_no_tachanoon.equals("")) {
-                    this.mincha_no_tachanoon = next_day_no_tachanoon;
+                    mincha_no_tachanoon = next_day_no_tachanoon;
                     if (next_day_special_day.equals(SpecialDays.EREV_ROSH_HASHANA) || next_day_special_day.equals(SpecialDays.EREV_YOM_KIPPUR) || next_day_special_day.equals(SpecialDays.PESSACH_SHENI)) {
-                        this.mincha_no_tachanoon = "";
+                        mincha_no_tachanoon = "";
                     }
                 }
 
@@ -301,37 +289,34 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
 
         shortcut.setText("תפילת " + currentTfila + "\n" + " נוסח " + noosach.replace('_', ' '));
-        shortcut.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String className = ChooseMinyanYahid.getClassName(noosach, currentTfila);
-                datesFromTable.wich_tfila = wich_tfila;
-                Intent intent = null;
-                try {
-                    intent = new Intent(OpeningMenu.this,
-                            Class.forName(className));
-                } catch (ClassNotFoundException e) {
-                    e.printStackTrace();
-                }
-
-                switch (tfilaType) {
-                    case "יחיד":
-                        intent.putExtra("minyanYahidSound", new MinyanYahidSound(false, true ,false));
-                        break;
-                    case "השמעה":
-                        intent.putExtra("minyanYahidSound", new MinyanYahidSound(false, true ,true));
-                        break;
-                    case "מניין":
-                        intent.putExtra("minyanYahidSound", new MinyanYahidSound(true, false ,false));
-                }
-                intent.putExtra("datesFromTable", datesFromTable);
-                startActivity(intent);
-
+        shortcut.setOnClickListener(view -> {
+            String className = ChooseMinyanYahid.getClassName(noosach, currentTfila);
+            datesFromTable.wich_tfila = wich_tfila;
+            Intent intent = null;
+            try {
+                intent = new Intent(OpeningMenu.this,
+                        Class.forName(className));
+            } catch (ClassNotFoundException e) {
+                e.printStackTrace();
             }
+
+            switch (tfilaType) {
+                case "יחיד":
+                    intent.putExtra("minyanYahidSound", new MinyanYahidSound(false, true ,false));
+                    break;
+                case "השמעה":
+                    intent.putExtra("minyanYahidSound", new MinyanYahidSound(false, true ,true));
+                    break;
+                case "מניין":
+                    intent.putExtra("minyanYahidSound", new MinyanYahidSound(true, false ,false));
+            }
+            intent.putExtra("datesFromTable", datesFromTable);
+            startActivity(intent);
+
         });
-        this.mashiv_haroach = check_mashiv_harooah();
-        this.arvit_tal_matar = check_arvit_tal_umatar();
-        this.tal_matar = check_tal_matar();
+        mashiv_haroach = check_mashiv_harooah();
+        arvit_tal_matar = check_arvit_tal_umatar();
+        tal_matar = check_tal_matar();
 
         datesFromTable = new DatesFromTable(
                 wich_tfila,
@@ -623,9 +608,9 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 "אחד " :
                 sfirat_haomer_s + " ימים ") :
                 "היום " + sfirat_haomer_s + (sfirat_haomer < 11 ? " ימים " : "") +
-                        " שהם " + "שבוע אחד " + (yamim_s != "" ? (yamim == 1 ? "ויום אחד" : "ו" + yamim_s + " ימים") : "")) :
+                        " שהם " + "שבוע אחד " + (!yamim_s.equals("") ? (yamim == 1 ? "ויום אחד" : "ו" + yamim_s + " ימים") : "")) :
                 "היום " + sfirat_haomer_s +
-                        " שהם " + shavoot_s + " שבועות " + (yamim_s != "" ? (yamim == 1 ? "ויום אחד" : "ו" + yamim_s + " ימים") : "");
+                        " שהם " + shavoot_s + " שבועות " + (!yamim_s.equals("") ? (yamim == 1 ? "ויום אחד" : "ו" + yamim_s + " ימים") : "");
         return all_together;
 
 
@@ -728,16 +713,14 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void update_date_after_midnight_before_sunrise(tfilaApp app){
-        if(app.info.zmanim.getAlot_hashachar_hour()>(LocalTime.now(TimeZone.getDefault().toZoneId()).getHour()){
+        if(app.info.zmanim.getAlot_hashachar_hour()>(LocalTime.now(TimeZone.getDefault().toZoneId()).getHour())){
             Date dt = new Date();
             Calendar c = Calendar.getInstance();
             c.setTime(dt);
             c.add(Calendar.DATE, -1);
             dt = c.getTime();
 
-            this.date_str = new SimpleDateFormat("dd/MM/yy").format(dt);
+            date_str = new SimpleDateFormat("dd/MM/yy").format(dt);
         }
     }
-
-
 }
