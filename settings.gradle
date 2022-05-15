@@ -1,2 +1,4 @@
 include ':app'
+include ':ittai'
+include ':ziv'
 rootProject.name = "tfila"

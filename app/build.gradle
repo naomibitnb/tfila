@@ -8,8 +8,8 @@ android {
         applicationId 'com.vers2.tfila'
         minSdkVersion 23
         targetSdkVersion 30
-        versionCode 15
-        versionName "2.1"
+        versionCode 1
+        versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -24,6 +24,8 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
+    assetPacks = [":ittai", ":ziv"]
 }
 
 dependencies {
@@ -48,6 +50,10 @@ dependencies {
     def nav_version = "2.3.5"
     implementation "androidx.navigation:navigation-fragment:$nav_version"
     implementation "androidx.navigation:navigation-ui:$nav_version"
+
+
+    implementation "com.google.android.play:asset-delivery:2.0.0"
+
 
 
 }
