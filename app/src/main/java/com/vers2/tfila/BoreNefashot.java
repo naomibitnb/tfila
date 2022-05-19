@@ -2,12 +2,15 @@
 package com.vers2.tfila;
 
         import android.annotation.SuppressLint;
+        import android.content.Context;
+        import android.content.pm.PackageManager;
         import android.os.Bundle;
         import android.view.View;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
 
         import java.io.ByteArrayOutputStream;
+        import java.io.File;
         import java.io.IOException;
         import java.util.ArrayList;
 
@@ -46,8 +49,10 @@ public class BoreNefashot extends TfilaText{
         this.fillText(R.raw.bore_nefashot, byteArrayOutputStream, ll);
         //audio_id_list.add(R.raw.bore_nefashot_);
         try {
-            audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"bore_nefashot_"+".mp3"));
-        } catch (IOException e) {
+            Context context = createPackageContext("com.example.app", 0);
+//            audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "shir_hamalot_" + ".mp3"));
+
+        } catch (IOException | PackageManager.NameNotFoundException e) {
             e.printStackTrace();
         }
 //        //audio_id_list.add(R.raw.bore_nefashot_);

@@ -2,6 +2,7 @@ package com.vers2.tfila;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.AssetFileDescriptor;
 import android.media.MediaPlayer;
@@ -12,10 +13,12 @@ import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.text.Html;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -28,6 +31,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 
 import java.io.ByteArrayOutputStream;
+import java.io.FileDescriptor;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -36,6 +40,8 @@ import java.util.List;
 
 import static java.lang.Character.isDigit;
 
+import com.google.android.material.snackbar.Snackbar;
+import com.google.android.play.core.assetpacks.AssetPackManagerFactory;
 import com.vers2.tfila.SerializableClasses.DatesFromTable;
 import com.vers2.tfila.SerializableClasses.MinyanYahidSound;
 
@@ -51,7 +57,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     protected static List<String> text_views_title_list = new ArrayList<>();
     protected static List<TextView> text_views_list = new ArrayList<>();
     protected static List<TextView> text_views_list_titles_views = new ArrayList<>();
-    protected static List<Integer> audio_id_list = new ArrayList<>();
+    protected static List<FileDescriptor> audio_id_list = new ArrayList<>();
     protected static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
     protected String hazan = "ittai";
     protected LinearLayout rl;
@@ -101,7 +107,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         rl = findViewById(R.id.tl);
         setLayoutVisibilty();
         app = (tfilaApp) getApplication();
-
+        Log.i("ASSET_FOLDER_PATH", AssetPackManagerFactory.getInstance(getApplicationContext()).getPackLocation(hazan).assetsPath());
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
 //        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -123,12 +129,29 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
             tv.setText(title);
         }
         centerTitle();
-
-
     }
 
 
     public void play(final View v){
+
+        if(app.info.sp.getString(hazan+ app.versionCode,"false").equals("false")){
+            Snackbar snackbar = Snackbar
+                    .make(this.getWindow().getDecorView(), "לא הורדו קבצי השמעה מתאימים", Snackbar.LENGTH_INDEFINITE)
+                    .setAction("להורדה לחץ כאן", v1 -> {
+                        Log.i("Pressed", "!!!");
+                        Intent intent = new Intent(TfilaShared.this,
+                                DownloadAudio.class);
+                        startActivity(intent);
+                    });
+            View view = snackbar.getView();
+            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams)view.getLayoutParams();
+            params.gravity = Gravity.BOTTOM;
+            params.setMargins(0, 0, 0, 150);
+            view.setLayoutParams(params);
+            snackbar.show();
+        }
+
+
         tfilaApp app = (tfilaApp) getApplicationContext();
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
         vw = v;
@@ -803,6 +826,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         actionBar.setDisplayShowTitleEnabled(false);
         actionBar.setCustomView(v);
     }
+
 }
 
 

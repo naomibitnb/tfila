@@ -37,6 +37,10 @@
 
             android:screenOrientation="portrait" />
         <activity
+            android:name="com.vers2.tfila.DownloadAudio"
+            android:exported="true"
+            android:screenOrientation="portrait" />
+        <activity
             android:name="com.vers2.tfila.Settings.ChangeLanguage"
             android:exported="true"
             android:screenOrientation="portrait"  />

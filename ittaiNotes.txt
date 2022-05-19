@@ -26,3 +26,8 @@ moosaf needs to be split to smaller files and seperate for yahid and tsiboor (in
 add ותערב
 
 make birkat cohanim text file and add to all files
+
+
+java -jar bundletool-all-1.10.0.jar build-apks --bundle=app/build/outputs/bundle/debug/app-debug.aab --output=output.apks --local-testing
+
+java -jar bundletool-all-1.10.0.jar install-apks --apks=output.apks

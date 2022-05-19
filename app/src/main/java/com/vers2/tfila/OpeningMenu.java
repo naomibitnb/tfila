@@ -67,16 +67,19 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static String wich_purim = "purim_non_yerushalaim";
 
     DatesFromTable datesFromTable;
+    private tfilaApp app;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        tfilaApp app = (tfilaApp) getApplicationContext();
+        app = (tfilaApp) getApplicationContext();
         app.location.locationRequest(this);
         app.setLocale(this);
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
+
+        checkForDownloads();
 
         setContentView(R.layout.activity_opening_menu);
         centerTitle();
@@ -720,6 +723,33 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             dt = c.getTime();
 
             date_str = new SimpleDateFormat("dd/MM/yy").format(dt);
+        }
+    }
+
+    private void checkForDownloads(){
+        if(app.info.sp.getString("visited_download_audio", "false").equals("true")){
+            return;
+        }
+
+
+            String noosach = app.info.sp.getString("shortcut_noosach", "מרוקו");
+        switch (noosach){
+            case "אשכנז":
+            case "ספרד":
+                if(app.info.sp.getString("ittai"+ app.versionCode, "false").equals("false")){
+                    Intent intent = new Intent(this, DownloadAudio.class);
+                    startActivity(intent);
+                    this.finish();
+                }
+                break;
+            case "עדות_המזרח":
+            case "מרוקו":
+                if(app.info.sp.getString("ziv"+ app.versionCode, "false").equals("false")){
+                    Intent intent = new Intent(this, DownloadAudio.class);
+                    startActivity(intent);
+                    this.finish();
+                }
+                    break;
         }
     }
 }
