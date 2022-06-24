@@ -17,7 +17,7 @@ public class ChooseMinyanYahid extends ActivityAncester {
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         centerTitle();
-        setTitle(datesFromTable.wich_nosach+" "+ datesFromTable.wich_tfila);
+        setTitle(datesFromTable.wich_nosach + " " + datesFromTable.wich_tfila);
         String className = getClassName(datesFromTable.wich_nosach, datesFromTable.wich_tfila);
 
         intent = null;
@@ -31,23 +31,23 @@ public class ChooseMinyanYahid extends ActivityAncester {
 
 
         findViewById(R.id.השמעה).setOnClickListener(v -> {
-            StartActivityCaller(new MinyanYahidSound(false, true ,true));
+            StartActivityCaller(new MinyanYahidSound(false, true, true));
         });
         findViewById(R.id.מניין).setOnClickListener(v -> {
-            StartActivityCaller(new MinyanYahidSound(true, false ,false));
+            StartActivityCaller(new MinyanYahidSound(true, false, false));
         });
         findViewById(R.id.יחיד).setOnClickListener(v -> {
-            StartActivityCaller(new MinyanYahidSound(false, true ,false));
+            StartActivityCaller(new MinyanYahidSound(false, true, false));
         });
     }
 
-    private void StartActivityCaller(MinyanYahidSound minyanYahidSound){
+    private void StartActivityCaller(MinyanYahidSound minyanYahidSound) {
         intent.putExtra("minyanYahidSound", minyanYahidSound);
         startActivity(intent);
     }
 
-    public static String getClassName(String noosach, String tfila){
-        switch (tfila){
+    public static String getClassName(String noosach, String tfila) {
+        switch (tfila) {
             case "שחרית":
                 OpeningMenu.wich_tfila = "שחרית";
                 break;
@@ -59,7 +59,7 @@ public class ChooseMinyanYahid extends ActivityAncester {
                 break;
         }
 
-        switch(noosach){
+        switch (noosach) {
             case "אשכנז":
                 switch (tfila) {
                     case "שחרית":
@@ -79,6 +79,15 @@ public class ChooseMinyanYahid extends ActivityAncester {
                         return "com.vers2.tfila.Sfard.SfardArvit";
                 }
             case "עדות המזרח":
+                switch (tfila) {
+                    case "שחרית":
+                        return "com.vers2.tfila.EdotMizrach.EdotMizrachShachrit";
+                    case "מנחה":
+                        return "com.vers2.tfila.EdotMizrach.EdotMizrachMincha";
+                    case "ערבית":
+                        return "com.vers2.tfila.EdotMizrach.EdotMizrachArvit";
+                }
+            case "עדות_המזרח":
                 switch (tfila) {
                     case "שחרית":
                         return "com.vers2.tfila.EdotMizrach.EdotMizrachShachrit";

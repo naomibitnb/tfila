@@ -22,6 +22,8 @@ public class SfardShachrit extends TfilaText {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        assetPath = app.info.sp.getString("ittai_asset_path", "");
+
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
         ll = new LinearLayout(this);

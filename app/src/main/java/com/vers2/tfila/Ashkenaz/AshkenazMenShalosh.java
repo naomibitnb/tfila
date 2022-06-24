@@ -23,6 +23,9 @@ public class AshkenazMenShalosh extends TfilaText {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        hazan = "ittai";
+        assetPath = app.info.sp.getString("ittai_asset_path", "");
+
         text_views_title_list = new ArrayList<>();
         text_views_list_titles_views = new ArrayList<>();
         text_views_list = new ArrayList<>();

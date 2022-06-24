@@ -20,6 +20,33 @@ tools:context=".Settings.SettingsMenu">
             tools:layout_editor_absoluteY="0dp">
 
             <Button
+                android:id="@+id/button6"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/בחר_נוסח"/>
+
+            <Button
+                android:id="@+id/button4"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/partial_tfila"/>
+
+            <Button
+                android:id="@+id/language"
+                style="@style/FontTheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/background"
+                android:textColor="@color/textColor"
+                android:text="@string/choose_language"/>
+
+            <Button
                 android:id="@+id/button1"
                 style="@style/FontTheme"
                 android:layout_width="match_parent"
@@ -44,14 +71,7 @@ tools:context=".Settings.SettingsMenu">
                 android:background="@color/background"
                 android:textColor="@color/textColor"
                 android:text="@string/which_purim"/>
-            <Button
-                android:id="@+id/button4"
-                style="@style/FontTheme"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/background"
-                android:textColor="@color/textColor"
-                android:text="@string/partial_tfila"/>
+
             <Button
                 android:id="@+id/button5"
                 style="@style/FontTheme"
@@ -60,22 +80,8 @@ tools:context=".Settings.SettingsMenu">
                 android:background="@color/background"
                 android:textColor="@color/textColor"
                 android:text="@string/set_date"/>
-            <Button
-                android:id="@+id/button6"
-                style="@style/FontTheme"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/background"
-                android:textColor="@color/textColor"
-                android:text="@string/בחר_נוסח"/>
-            <Button
-                android:id="@+id/language"
-                style="@style/FontTheme"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/background"
-                android:textColor="@color/textColor"
-                android:text="@string/choose_language"/>
+
+
             <Button
                 android:id="@+id/times"
                 style="@style/FontTheme"

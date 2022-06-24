@@ -23,6 +23,7 @@ public class AshkenazMinchaSound extends TfilaText {
         super.onCreate(savedInstanceState);
 
         hazan = "ittai";
+        assetPath = app.info.sp.getString("ittai_asset_path", "");
 
         audio_index_jump_list = new ArrayList<>();
         sv = new ScrollView(this);
