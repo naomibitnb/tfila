@@ -4,7 +4,9 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
+import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.Toast;
 
 import com.google.android.play.core.assetpacks.AssetPackLocation;
@@ -30,6 +32,8 @@ public class DownloadAudio extends ActivityAncester{
     List<String> assetPackList;
 //    PackageManager manager = this.getPackageManager();
     tfilaApp app;
+    Button downloadBtn;
+    Button skipBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +46,36 @@ public class DownloadAudio extends ActivityAncester{
 
         ashkenaz_sfard_checkbox = findViewById(R.id.ashkenaz_sfard);
         em_moroco_checkbox = findViewById(R.id.em_moroco);
+        downloadBtn = findViewById(R.id.accept_button);
+        skipBtn = findViewById(R.id.skip_btn);
+
+
+        ashkenaz_sfard_checkbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if(isChecked){
+                    downloadBtn.setEnabled(true);
+                }
+                else{
+                    if (!em_moroco_checkbox.isChecked()){
+                        downloadBtn.setEnabled(false);
+                    }
+                }
+            }
+        });
+        em_moroco_checkbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if(isChecked){
+                    downloadBtn.setEnabled(true);
+                }
+                else{
+                    if (!ashkenaz_sfard_checkbox.isChecked()){
+                        downloadBtn.setEnabled(false);
+                    }
+                }
+            }
+        });
 
         if(savedInstanceState!= null){
             ashkenaz_sfard_checkbox.setChecked(savedInstanceState.getBoolean("a_s_checked", false));
@@ -49,9 +83,18 @@ public class DownloadAudio extends ActivityAncester{
         }
 
 
-        findViewById(R.id.accept_button).setOnClickListener(v -> {
+        downloadBtn.setOnClickListener(v -> {
             app.info.sp.edit().putString("visited_download_audio", "true").apply();
             downloadAudio();
+            skipBtn.setEnabled(false);
+        });
+
+        skipBtn.setOnClickListener(v -> {
+            app.info.sp.edit().putString("visited_download_audio", "true").apply();
+            downloadAudio();
+            Intent intent = new Intent(DownloadAudio.this, OpeningMenu.class);
+            startActivity(intent);
+            this.finish();
         });
 
         assetPackStateUpdateListenerIttai = defineAssetPackStateUpdateListener("ittai");

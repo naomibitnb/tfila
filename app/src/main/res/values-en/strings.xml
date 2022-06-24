@@ -77,4 +77,5 @@
     <string name="about_word">ABOUT</string>
     <string name="just_font_size">FONT SIZE</string>
     <string name="just_sound_speed">SOUND SPEED</string>
+    <string name="skip">SKIP</string>
 </resources>

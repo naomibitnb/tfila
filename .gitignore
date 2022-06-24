@@ -13,3 +13,4 @@
 /release
 .externalNativeBuild
 .cxx
+/output.apks

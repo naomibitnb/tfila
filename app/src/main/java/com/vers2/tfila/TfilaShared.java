@@ -59,6 +59,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     protected static List<TextView> text_views_list_titles_views = new ArrayList<>();
     protected static List<FileDescriptor> audio_id_list = new ArrayList<>();
     protected static List<AssetFileDescriptor> audio_id_list2 = new ArrayList<>();
+    protected static List<String> audio_paths_list = new ArrayList<>();
     protected String hazan = "ittai";
     protected LinearLayout rl;
 
@@ -107,16 +108,17 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         rl = findViewById(R.id.tl);
         setLayoutVisibilty();
         app = (tfilaApp) getApplication();
-        Log.i("ASSET_FOLDER_PATH", AssetPackManagerFactory.getInstance(getApplicationContext()).getPackLocation(hazan).assetsPath());
+//        Log.i("ASSET_FOLDER_PATH", AssetPackManagerFactory.getInstance(getApplicationContext()).getPackLocation(hazan).assetsPath());
         powerManager = (PowerManager)this.getSystemService(Context.POWER_SERVICE);
 //        wakeLock = powerManager.newWakeLock(PowerManager.FULL_WAKE_LOCK, "My Lock");
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         text_views_title_list.clear();
         text_views_list_titles_views.clear();
         text_views_list.clear();
-        audio_id_list.clear();
-        audio_id_list2.clear();
+//        audio_id_list.clear();
+//        audio_id_list2.clear();
         audio_index_jump_list.clear();
+        audio_paths_list.clear();
         if(datesFromTable.wich_tfila.equals("ערבית") ||
                 (datesFromTable.wich_tfila.equals("ברכות")&& !app.info.zmanim.is_before_shkia())){
             setTitle(nextDayTitle);
@@ -171,10 +173,10 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
     private void initPlayer(){
         if (player == null) {
-            AssetFileDescriptor afd = audio_id_list2.get(getCurrent_audio_index_live_data().getValue());
+            String path = audio_paths_list.get(getCurrent_audio_index_live_data().getValue());
             player = new MediaPlayer();
             try{
-                player.setDataSource(afd.getFileDescriptor(),afd.getStartOffset(),afd.getLength());
+                player.setDataSource(path);
                 player.prepare();
                 player.setPlaybackParams(player.getPlaybackParams().setSpeed(app.info.sp.getFloat("speed", 1.0f)));
 
@@ -227,7 +229,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
             player.release();
             player = null;
 
-            if (getCurrent_audio_index_live_data().getValue()!= null && getCurrent_audio_index_live_data().getValue()+1 < (audio_id_list2.size()-1))//to check
+            if (getCurrent_audio_index_live_data().getValue()!= null && getCurrent_audio_index_live_data().getValue()+1 < (audio_paths_list.size()-1))//to check
             {
                 getCurrent_audio_index_live_data().setValue(getCurrent_audio_index_live_data().getValue()+1);;
                 while(text_views_list.get(IDitemSelected).getText().length()==0){
@@ -250,7 +252,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         Log.i("PRESSED", "NEXT");
         if(player==null) initPlayer();
         if(getCurrent_audio_index_live_data()== null ) return;
-        if (+1 < (audio_id_list2.size()-1)){
+        if (+1 < (audio_paths_list.size()-1)){
             player.release();
             player = null;
             if(getCurrent_audio_index_live_data().getValue()==0){
@@ -294,7 +296,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         Button nextButton =findViewById(R.id.next);
         Button prevButton = findViewById(R.id.previous);
 
-        nextButton.setEnabled(getCurrent_audio_index_live_data().getValue() + 1 != (audio_id_list2.size() - 2));
+        nextButton.setEnabled(getCurrent_audio_index_live_data().getValue() + 1 != (audio_paths_list.size() - 2));
         prevButton.setEnabled(getCurrent_audio_index_live_data().getValue() != 0);
         nextButton.setOnClickListener(v -> next(vw));
         prevButton.setOnClickListener(v -> previous(vw));
@@ -806,7 +808,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         final Observer<Integer> nameObserver = new Observer<Integer>() {
             @Override
             public void onChanged(@Nullable final Integer newValue) {
-                findViewById(R.id.next).setEnabled(newValue != (audio_id_list2.size() - 2));
+                findViewById(R.id.next).setEnabled(newValue != (audio_paths_list.size() - 2));
                 findViewById(R.id.previous).setEnabled(newValue != 0);
             }
         };

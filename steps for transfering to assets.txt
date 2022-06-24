@@ -2,4 +2,4 @@
 2. push birkot hashahar.
 3. update default hazan.
 3. add something along this to all cases:
-       audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_arvit_shma_3_"+".mp3"));
+       audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/"+"a_arvit_shma_3_"+".mp3");

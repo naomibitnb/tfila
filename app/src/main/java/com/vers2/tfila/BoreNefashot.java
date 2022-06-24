@@ -47,15 +47,9 @@ public class BoreNefashot extends TfilaText{
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.bore_nefashot, byteArrayOutputStream, ll);
-        //audio_id_list.add(R.raw.bore_nefashot_);
-        try {
-            Context context = createPackageContext("com.example.app", 0);
-//            audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "shir_hamalot_" + ".mp3"));
+        audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/ittai/bore_nefashot_.mp3");
+//        audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_amida_3_kaitz_" + ".mp3");
 
-        } catch (IOException | PackageManager.NameNotFoundException e) {
-            e.printStackTrace();
-        }
-//        //audio_id_list.add(R.raw.bore_nefashot_);
         findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {
 
             public void onClick(View v) {

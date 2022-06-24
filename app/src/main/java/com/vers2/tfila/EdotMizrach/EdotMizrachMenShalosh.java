@@ -32,11 +32,7 @@ public class EdotMizrachMenShalosh extends TfilaText {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         initNextPrevCallbacks();
         this.fillText(R.raw.e_men_shalosh, byteArrayOutputStream, ll);
-        try {
-            audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "blank_" + ".mp3");
         findViewById(R.id.Play).setOnClickListener(v -> {
             findViewById(R.id.Play).setVisibility(View.GONE);
             findViewById(R.id.Pause).setVisibility(View.VISIBLE);

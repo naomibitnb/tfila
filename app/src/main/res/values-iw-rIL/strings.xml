@@ -77,4 +77,5 @@
     <string name="about_word">אודות</string>
     <string name="just_font_size">גודל כתב</string>
     <string name="just_sound_speed">מהירות השמעה</string>
+    <string name="skip">דלג</string>
 </resources>

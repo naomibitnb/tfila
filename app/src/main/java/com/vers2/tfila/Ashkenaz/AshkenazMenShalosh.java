@@ -38,11 +38,7 @@ public class AshkenazMenShalosh extends TfilaText {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.a_men_shalosh, byteArrayOutputStream, ll);
         initNextPrevCallbacks();
-        try {
-            audio_id_list2.add(this.getAssets().openFd(hazan + "/" + "blank_" + ".mp3"));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        audio_paths_list.add(this.getFilesDir().getPath()+"assetpacks/"+hazan+"/2/2/assets/"+hazan + "/" + "blank_" + ".mp3");
         findViewById(R.id.Play).setOnClickListener(v -> {
             findViewById(R.id.Play).setVisibility(View.GONE);
             findViewById(R.id.Pause).setVisibility(View.VISIBLE);
@@ -89,7 +85,7 @@ public class AshkenazMenShalosh extends TfilaText {
                     fillText(R.raw.a_men_shalosh_rosh_hodesh, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
                     //audio_id_list.add(R.raw.a_men_shalosh_rosh_hodesh_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_rosh_hodesh_"+".mp3"));
+                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/"+"a_men_shalosh_rosh_hodesh_"+".mp3");
                     audio_index++;
                 }
                 break;
@@ -100,7 +96,7 @@ public class AshkenazMenShalosh extends TfilaText {
                     fillText(R.raw.a_men_shalosh_pessach, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
                     //audio_id_list.add(R.raw.a_men_shalosh_pessach_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_pessach_"+".mp3"));
+                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/"+"a_men_shalosh_pessach_"+".mp3");
                     audio_index++;
                 }
                 break;
@@ -111,7 +107,7 @@ public class AshkenazMenShalosh extends TfilaText {
                             byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
                     //audio_id_list.add(R.raw.a_men_shalosh_sukkot_);
-                    audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_sukkot_"+".mp3"));
+                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/"+"a_men_shalosh_sukkot_"+".mp3");
                     audio_index++;
                 }
                 break;
@@ -119,14 +115,14 @@ public class AshkenazMenShalosh extends TfilaText {
                     fillText(R.raw.a_men_shalosh_1,
                             byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.a_men_shalosh_1_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_1_"+".mp3"));
+                audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/"+"a_men_shalosh_1_"+".mp3");
                 audio_index++;
                 break;
             case "a_men_shalosh_2":
                 fillText(R.raw.a_men_shalosh_2,
                         byteArrayOutputStream, ll);
                 //audio_id_list.add(R.raw.a_men_shalosh_2_);
-                audio_id_list2.add(this.getAssets().openFd(hazan+"/"+"a_men_shalosh_2_"+".mp3"));
+                audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/"+"a_men_shalosh_2_"+".mp3");
                 audio_index++;
                 break;
             default:
