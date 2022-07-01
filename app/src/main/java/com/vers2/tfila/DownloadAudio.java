@@ -173,10 +173,10 @@ public class DownloadAudio extends ActivityAncester{
 
     private void downloadAudio(){
         if(ashkenaz_sfard_checkbox.isChecked()){
-            if(app.info.sp.getString("ittai"+ app.versionCode,"false").equals("false")) registerListener("ittai");
+            registerListener("ittai");
         }
         if(em_moroco_checkbox.isChecked()){
-            if(app.info.sp.getString("ziv"+ app.versionCode,"false").equals("false")) registerListener("ziv");
+            registerListener("ziv");
         }
 
     }
