@@ -78,4 +78,9 @@
     <string name="just_font_size">FONT SIZE</string>
     <string name="just_sound_speed">SOUND SPEED</string>
     <string name="skip">SKIP</string>
+    <string name="missing_sound_file">Missing Sound File</string>
+    <string name="to_download_press_here">To Download, Press Here</string>
+    <string name="choose_noosach_to_download">Choose Noosachim for audio download.</string>
+    <string name="internet_to_download">Download requires an interenet connection.</string>
+    <string name="download_audio">DOWNLOAD AUDIO</string>
 </resources>

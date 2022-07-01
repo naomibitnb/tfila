@@ -179,10 +179,6 @@ public class DownloadAudio extends ActivityAncester{
             if(app.info.sp.getString("ziv"+ app.versionCode,"false").equals("false")) registerListener("ziv");
         }
 
-//        Intent intent = new Intent(this, OpeningMenu.class);
-//
-//        startActivity(intent);
-//        finish();
     }
 
     private void registerListener(String assetName){
@@ -254,7 +250,7 @@ public class DownloadAudio extends ActivityAncester{
                     Log.i("ASSET_PACK_STATUS", "COMPLETED");
                     Log.i("ASSET_FOLDER_PATH", getAbsoluteAssetPath(assetName));
                     app.info.sp.edit().putString(assetName+ app.versionCode, "true").apply();
-                    app.info.sp.edit().putString("ittai_asset_path", getAbsoluteAssetPath("ittai")).apply();
+//                    app.info.sp.edit().putString("ittai_asset_path", getAbsoluteAssetPath("ittai")).apply();
 
                     Intent intent = new Intent(DownloadAudio.this, OpeningMenu.class);
                     startActivity(intent);

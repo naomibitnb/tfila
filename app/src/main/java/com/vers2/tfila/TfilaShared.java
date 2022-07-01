@@ -32,6 +32,7 @@ import androidx.lifecycle.Observer;
 
 import java.io.ByteArrayOutputStream;
 import java.io.FileDescriptor;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -136,22 +137,22 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
     public void play(final View v){
 
-        if(app.info.sp.getString(hazan+ app.versionCode,"false").equals("false")){
-            Snackbar snackbar = Snackbar
-                    .make(this.getWindow().getDecorView(), "לא הורדו קבצי השמעה מתאימים", Snackbar.LENGTH_INDEFINITE)
-                    .setAction("להורדה לחץ כאן", v1 -> {
-                        Log.i("Pressed", "!!!");
-                        Intent intent = new Intent(TfilaShared.this,
-                                DownloadAudio.class);
-                        startActivity(intent);
-                    });
-            View view = snackbar.getView();
-            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams)view.getLayoutParams();
-            params.gravity = Gravity.BOTTOM;
-            params.setMargins(0, 0, 0, 150);
-            view.setLayoutParams(params);
-            snackbar.show();
-        }
+//        if(app.info.sp.getString(hazan+ app.versionCode,"false").equals("false")){
+//            Snackbar snackbar = Snackbar
+//                    .make(this.getWindow().getDecorView(), "לא הורדו קבצי השמעה מתאימים", Snackbar.LENGTH_INDEFINITE)
+//                    .setAction("להורדה לחץ כאן", v1 -> {
+//                        Log.i("Pressed", "!!!");
+//                        Intent intent = new Intent(TfilaShared.this,
+//                                DownloadAudio.class);
+//                        startActivity(intent);
+//                    });
+//            View view = snackbar.getView();
+//            FrameLayout.LayoutParams params = (FrameLayout.LayoutParams)view.getLayoutParams();
+//            params.gravity = Gravity.BOTTOM;
+//            params.setMargins(0, 0, 0, 150);
+//            view.setLayoutParams(params);
+//            snackbar.show();
+//        }
 
 
         tfilaApp app = (tfilaApp) getApplicationContext();
@@ -190,7 +191,22 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
                         }
                     }
                 });
-            }catch (Exception e){
+            }catch (FileNotFoundException e){
+                Snackbar snackbar = Snackbar
+                        .make(this.getWindow().getDecorView(), R.string.missing_sound_file, Snackbar.LENGTH_INDEFINITE)
+                        .setAction(R.string.to_download_press_here, v1 -> {
+                            Log.i("Pressed", "!!!");
+                            Intent intent = new Intent(TfilaShared.this,
+                                    DownloadAudio.class);
+                            startActivity(intent);
+                        });
+                View view = snackbar.getView();
+                FrameLayout.LayoutParams params = (FrameLayout.LayoutParams)view.getLayoutParams();
+                params.gravity = Gravity.BOTTOM;
+                params.setMargins(0, 0, 0, 150);
+                view.setLayoutParams(params);
+                snackbar.show();
+            } catch (IOException e) {
                 e.printStackTrace();
             }
         }

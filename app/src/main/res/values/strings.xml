@@ -93,5 +93,10 @@
     <string name="just_sound_speed">מהירות השמעה</string>
     <string name="אודות">אודות</string>
     <string name="skip">דלג</string>
+    <string name="missing_sound_file">חסר קובץ שמע מתאים</string>
+    <string name="to_download_press_here">להורדה לחץ כאן</string>
+    <string name="choose_noosach_to_download">סמן נוסחים בהם תרצה להוריד למכשיר הקלטות של התפילות.</string>
+    <string name="internet_to_download">לביצוע ההורדה נדרש חיבור לאינטנרט. מומלץ חיבור שאינו בתשלום</string>
+    <string name="download_audio">הורדת שמע</string>
 
 </resources>

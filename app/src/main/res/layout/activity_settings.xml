@@ -91,7 +91,7 @@ tools:context=".Settings.SettingsMenu">
                 android:layout_height="wrap_content"
                 android:background="@color/background"
                 android:textColor="@color/textColor"
-                android:text="download audio" />
+                android:text="@string/download_audio" />
 
 
         </LinearLayout>
