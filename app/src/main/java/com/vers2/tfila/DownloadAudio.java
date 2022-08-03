@@ -248,7 +248,7 @@ public class DownloadAudio extends ActivityAncester{
                     // Asset pack is ready to use.
                     // initFastFollow() or initOnDemand()
                     Log.i("ASSET_PACK_STATUS", "COMPLETED");
-                    Log.i("ASSET_FOLDER_PATH", getAbsoluteAssetPath(assetName));
+//                    Log.i("ASSET_FOLDER_PATH", getAbsoluteAssetPath(assetName));
                     app.info.sp.edit().putString(assetName+ app.versionCode, "true").apply();
 //                    app.info.sp.edit().putString("ittai_asset_path", getAbsoluteAssetPath("ittai")).apply();
 

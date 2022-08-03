@@ -30,7 +30,7 @@ public class BoreNefashot extends TfilaText{
         ;
 
         hazan = "ittai";
-
+        setAssetPath();
 
         text_views_title_list = new ArrayList<>();
         text_views_list_titles_views = new ArrayList<>();
@@ -47,7 +47,7 @@ public class BoreNefashot extends TfilaText{
         rl.addView(sv);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.bore_nefashot, byteArrayOutputStream, ll);
-        audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/ittai/bore_nefashot_.mp3");
+        audio_paths_list.add("bore_nefashot_.mp3");
 //        audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_amida_3_kaitz_" + ".mp3");
 
         findViewById(R.id.Play).setOnClickListener(new View.OnClickListener() {

@@ -31,6 +31,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Observer;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.FileDescriptor;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -88,6 +89,8 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
     protected int audio_index = 0;
 
+    protected String assetPath;
+
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @SuppressLint("InvalidWakeLockTag")
@@ -132,6 +135,20 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
             tv.setText(title);
         }
         centerTitle();
+
+    }
+
+    protected void setAssetPath(){
+        File file = new File(this.getFilesDir().getPath()+"/assetpacks/"+hazan);
+        File[] files = file.listFiles();
+        if(files!=null && files.length>0){
+            file = files[0];
+        }
+        files = file.listFiles();
+        if(files!=null && files.length>0){
+            file = files[0];
+        }
+        assetPath =  file.getPath()+"/assets/"+hazan+"/";
     }
 
 
@@ -174,21 +191,18 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
     private void initPlayer(){
         if (player == null) {
-            String path = audio_paths_list.get(getCurrent_audio_index_live_data().getValue());
+            String path = assetPath+audio_paths_list.get(getCurrent_audio_index_live_data().getValue());
             player = new MediaPlayer();
             try{
                 player.setDataSource(path);
                 player.prepare();
                 player.setPlaybackParams(player.getPlaybackParams().setSpeed(app.info.sp.getFloat("speed", 1.0f)));
 
-                player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-                    @Override
-                    public void onCompletion(MediaPlayer mp) {
-                        try {
-                            stopPlayer(vw);
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
+                player.setOnCompletionListener(mp -> {
+                    try {
+                        stopPlayer(vw);
+                    } catch (IOException e) {
+                        e.printStackTrace();
                     }
                 });
             }catch (FileNotFoundException e){
