@@ -115,7 +115,7 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 //                        Math.abs(secondDate.getTime() - firstDate.getTime());
 //                final long diff = TimeUnit.DAYS.convert(diffInMillies, TimeUnit.MILLISECONDS);
         final int diff = ChangeDates.daysBetween(f, c);
-        InputStream is = getResources().openRawResource(R.raw.dates_added);
+        InputStream is = getResources().openRawResource(R.raw.dates_added2);
         BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
         String line = "";
         int line_index = 0;

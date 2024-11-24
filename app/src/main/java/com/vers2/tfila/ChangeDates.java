@@ -78,7 +78,7 @@ public class ChangeDates extends ActivityAncester {
             ChangeDates.dayOfWeek = strDays[c.get(Calendar.DAY_OF_WEEK)-1];
 
             final int diff = daysBetween(f,c);
-            InputStream is = getResources().openRawResource(R.raw.dates_added);
+            InputStream is = getResources().openRawResource(R.raw.dates_added2);
             BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
             String line;
             int line_index = 0;
@@ -235,7 +235,7 @@ public class ChangeDates extends ActivityAncester {
         switch (month) {
             case "elul": return HebrewMonths.ELUL;
             case "tishrei": return HebrewMonths.TISHREY;
-            case "heshvan": return HebrewMonths.HESHVAN;
+            case "hesvan": return HebrewMonths.HESHVAN;
             case "kislev": return HebrewMonths.KISLEV;
             case "tevet": return HebrewMonths.TEVET;
             case "shvat": return HebrewMonths.SHVAT;

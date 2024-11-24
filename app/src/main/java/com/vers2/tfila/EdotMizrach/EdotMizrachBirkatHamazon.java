@@ -24,6 +24,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
         super.onCreate(savedInstanceState);
 
         hazan = "ziv";
+        setAssetPath();
 
         sv = new ScrollView(this);
         sv.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.MATCH_PARENT));
@@ -37,7 +38,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         this.fillText(R.raw.e_birkat_hamazon, byteArrayOutputStream, ll);
         initNextPrevCallbacks();
-        audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "blank_" + ".mp3");
+        audio_paths_list.add("blank_" + ".mp3");
         findViewById(R.id.Play).setOnClickListener(v -> {
             findViewById(R.id.Play).setVisibility(View.GONE);
             findViewById(R.id.Pause).setVisibility(View.VISIBLE);
@@ -72,7 +73,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
                     if (datesFromTable.next_day_special_day.equals(SpecialDays.CHANUKA) && (!datesFromTable.special_day.equals(SpecialDays.CHANUKA))) {
                         fillText(R.raw.special_day_from_dark, byteArrayOutputStream, ll);
                     }
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_shachrit_chanoka_al_hanisim_" + ".mp3");
+                    audio_paths_list.add("e_shachrit_chanoka_al_hanisim_" + ".mp3");
                     audio_index++;
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_chanoka_al_hanisim, byteArrayOutputStream, ll);
@@ -87,7 +88,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
                     if (datesFromTable.next_day_special_day.equals(SpecialDays.PURIM) && (!datesFromTable.special_day.equals(SpecialDays.PURIM))) {
                         fillText(R.raw.special_day_from_dark, byteArrayOutputStream, ll);
                     }
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_shachrit_purim_al_hanisim_" + ".mp3");
+                    audio_paths_list.add("e_shachrit_purim_al_hanisim_" + ".mp3");
                     audio_index++;
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_purim_al_hanisim, byteArrayOutputStream, ll);
@@ -108,7 +109,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
                         }
                     }
                     startRed(byteArrayOutputStream);
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_shachrit_rosh_hodesh_yale_veyavo_" + ".mp3");
+                    audio_paths_list.add("e_shachrit_rosh_hodesh_yale_veyavo_" + ".mp3");
                     audio_index++;
                     fillText(R.raw.e_shachrit_rosh_hodesh_yale_veyavo, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
@@ -116,7 +117,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
                 break;
             case "e_shachrit_hol_hamoed_pesach_yale_veyavo":
                 if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH)) {
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_shachrit_hol_hamoed_pesach_yale_veyavo_" + ".mp3");
+                    audio_paths_list.add("e_shachrit_hol_hamoed_pesach_yale_veyavo_" + ".mp3");
                     audio_index++;
                     startRed(byteArrayOutputStream);
                     fillText(R.raw.e_shachrit_hol_hamoed_pesach_yale_veyavo, byteArrayOutputStream, ll);
@@ -126,7 +127,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
             case "e_shachrit_hol_hamoed_sukkot_yale_veyavo":
                 if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     startRed(byteArrayOutputStream);
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_shachrit_hol_hamoed_sukkot_yale_veyavo_" + ".mp3");
+                    audio_paths_list.add("e_shachrit_hol_hamoed_sukkot_yale_veyavo_" + ".mp3");
                     audio_index++;
                     fillText(R.raw.e_shachrit_hol_hamoed_sukkot_yale_veyavo,
                             byteArrayOutputStream, ll);
@@ -147,7 +148,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
                         }
                     }
                     startRed(byteArrayOutputStream);
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "a_rosh_hodesh_harachaman_" + ".mp3");
+                    audio_paths_list.add("a_rosh_hodesh_harachaman_" + ".mp3");
                     audio_index++;
                     fillText(R.raw.a_rosh_hodesh_harachaman, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
@@ -156,7 +157,7 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
             case "e_sukkot_harachaman":
                 if (datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
                     startRed(byteArrayOutputStream);
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_sukkot_harachaman_" + ".mp3");
+                    audio_paths_list.add("e_sukkot_harachaman_" + ".mp3");
                     audio_index++;
                     fillText(R.raw.e_sukkot_harachaman, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);
@@ -189,45 +190,45 @@ public class EdotMizrachBirkatHamazon extends TfilaText {
                 }
             case "e_magdil":
                 if (!(datesFromTable.rosh_hodesh || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT))) {
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_magdil_" + ".mp3");
+                    audio_paths_list.add("e_magdil_" + ".mp3");
                     audio_index++;
                     fillText(R.raw.a_magdil, byteArrayOutputStream, ll);
                 }
                 break;
             case "e_migdol"://the night before dont suits
                 if (datesFromTable.rosh_hodesh || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_PESSACH) || datesFromTable.special_day.equals(SpecialDays.HOL_HAMOED_SUCCOT)) {
-                    audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_migdol_" + ".mp3");
+                    audio_paths_list.add("e_migdol_" + ".mp3");
                     audio_index++;
                     fillText(R.raw.a_yesh_mosaf_migdol, byteArrayOutputStream, ll);
                 }
                 break;
             case "e_zimoon":
-                audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "blank_" + ".mp3");
+                audio_paths_list.add("blank_" + ".mp3");
                 audio_index++;
                 fillText(R.raw.e_zimoon, byteArrayOutputStream, ll);
                 break;
             case "e_birkat_hamazon_1":
-                audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_birkat_hamazon_1_" + ".mp3");
+                audio_paths_list.add("e_birkat_hamazon_1_" + ".mp3");
                 audio_index++;
                 fillText(R.raw.e_birkat_hamazon_1, byteArrayOutputStream, ll);
                 break;
             case "e_birkat_hamazon_2":
-                audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_birkat_hamazon_2_" + ".mp3");
+                audio_paths_list.add("e_birkat_hamazon_2_" + ".mp3");
                 audio_index++;
                 fillText(R.raw.e_birkat_hamazon_2, byteArrayOutputStream, ll);
                 break;
             case "e_birkat_hamazon_3":
-                audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_birkat_hamazon_3_" + ".mp3");
+                audio_paths_list.add("e_birkat_hamazon_3_" + ".mp3");
                 audio_index++;
                 fillText(R.raw.e_birkat_hamazon_3, byteArrayOutputStream, ll);
                 break;
             case "e_birkat_hamazon_4":
-                audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_birkat_hamazon_4_" + ".mp3");
+                audio_paths_list.add("e_birkat_hamazon_4_" + ".mp3");
                 audio_index++;
                 fillText(R.raw.e_birkat_hamazon_4, byteArrayOutputStream, ll);
                 break;
             case "e_birkat_hamazon_5":
-                audio_paths_list.add(this.getFilesDir().getPath()+"/assetpacks/"+hazan+"/2/2/assets/"+hazan+"/" + "e_birkat_hamazon_5_" + ".mp3");
+                audio_paths_list.add("e_birkat_hamazon_5_" + ".mp3");
                 audio_index++;
                 fillText(R.raw.e_birkat_hamazon_5, byteArrayOutputStream, ll);
                 break;

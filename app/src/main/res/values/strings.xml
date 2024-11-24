@@ -59,7 +59,7 @@
     <string name="צור_קשר">צור קשר</string>
     <string name="צור_קשר_תוכן">בהערות על הסידור או בבקשות לשינויים ניתן לפנות אלינו במייל: kol.tfila@gmail.com</string>
     <string name="intro_explanation">ברוכים הבאים, בגלל שזו הכניסה הראשונה לאפליקציה נרצה להגדיר העדפות שלך. בפעמים הבאות תגיע ישירות למסך הראשי.</string>
-    <string name="המשך">המשך</string>
+    <string name="continue_str">המשך</string>
     <string name="האם_השמעה">האם אתה זקוק להקראת התפילה?</string>
     <string name="no">לא</string>
     <string name="yes">כן</string>
@@ -98,5 +98,10 @@
     <string name="choose_noosach_to_download">סמן נוסחים בהם תרצה להוריד למכשיר הקלטות של התפילות.</string>
     <string name="internet_to_download">לביצוע ההורדה נדרש חיבור לאינטנרט. מומלץ חיבור שאינו בתשלום</string>
     <string name="download_audio">הורדת שמע</string>
+    <string name="downloading">בהורדה…</string>
+    <string name="download">הורד</string>
+    <string name="המשך">המשך</string>
+    <string name="em_and_m">עדות המזרח ומרוקו</string>
+    <string name="a_and_s">אשכנז וספרד</string>
 
 </resources>

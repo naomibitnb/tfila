@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
@@ -22,8 +23,8 @@ import java.util.Collections;
 import java.util.List;
 
 public class DownloadAudio extends ActivityAncester{
-    CheckBox ashkenaz_sfard_checkbox;
-    CheckBox em_moroco_checkbox;
+    Button aDownloadBtn;
+    Button emDownloadBtn;
     AssetPackManager assetPackManager;
     AssetPackStateUpdateListener assetPackStateUpdateListenerIttai;
     AssetPackStateUpdateListener assetPackStateUpdateListenerZiv;
@@ -32,66 +33,39 @@ public class DownloadAudio extends ActivityAncester{
     List<String> assetPackList;
 //    PackageManager manager = this.getPackageManager();
     tfilaApp app;
-    Button downloadBtn;
     Button skipBtn;
+    private View mLoading;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_download_audio);
+        mLoading = findViewById(R.id.loading_screen);
+        aDownloadBtn = findViewById(R.id.a_download_btn);
+        emDownloadBtn = findViewById(R.id.em_download_btn);
+        skipBtn = findViewById(R.id.skip_btn);
+
         app = (tfilaApp) getApplicationContext();
 
         assetPackManager = AssetPackManagerFactory.getInstance(getApplicationContext());
         assetPackList = new ArrayList<>();
 
-        ashkenaz_sfard_checkbox = findViewById(R.id.ashkenaz_sfard);
-        em_moroco_checkbox = findViewById(R.id.em_moroco);
-        downloadBtn = findViewById(R.id.accept_button);
         skipBtn = findViewById(R.id.skip_btn);
 
 
-        ashkenaz_sfard_checkbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if(isChecked){
-                    downloadBtn.setEnabled(true);
-                }
-                else{
-                    if (!em_moroco_checkbox.isChecked()){
-                        downloadBtn.setEnabled(false);
-                    }
-                }
-            }
-        });
-        em_moroco_checkbox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                if(isChecked){
-                    downloadBtn.setEnabled(true);
-                }
-                else{
-                    if (!ashkenaz_sfard_checkbox.isChecked()){
-                        downloadBtn.setEnabled(false);
-                    }
-                }
-            }
-        });
+        aDownloadBtn.setOnClickListener(v -> downloadAudio("ittai"));
+        emDownloadBtn.setOnClickListener(v -> downloadAudio("ziv"));
 
-        if(savedInstanceState!= null){
-            ashkenaz_sfard_checkbox.setChecked(savedInstanceState.getBoolean("a_s_checked", false));
-            em_moroco_checkbox.setChecked(savedInstanceState.getBoolean("a_s_checked", false));
+        if(app.info.sp.getString("ittai"+ app.versionCode, "false").equals("true")){
+            aDownloadBtn.setEnabled(false);
+        }
+        if(app.info.sp.getString("ziv"+ app.versionCode, "false").equals("true")){
+            emDownloadBtn.setEnabled(false);
         }
 
 
-        downloadBtn.setOnClickListener(v -> {
-            app.info.sp.edit().putString("visited_download_audio", "true").apply();
-            downloadAudio();
-            skipBtn.setEnabled(false);
-        });
-
         skipBtn.setOnClickListener(v -> {
             app.info.sp.edit().putString("visited_download_audio", "true").apply();
-            downloadAudio();
             Intent intent = new Intent(DownloadAudio.this, OpeningMenu.class);
             startActivity(intent);
             this.finish();
@@ -171,14 +145,8 @@ public class DownloadAudio extends ActivityAncester{
 
     }
 
-    private void downloadAudio(){
-        if(ashkenaz_sfard_checkbox.isChecked()){
-            registerListener("ittai");
-        }
-        if(em_moroco_checkbox.isChecked()){
-            registerListener("ziv");
-        }
-
+    private void downloadAudio(String hazan){
+            registerListener(hazan);
     }
 
     private void registerListener(String assetName){
@@ -236,6 +204,7 @@ public class DownloadAudio extends ActivityAncester{
                     long downloaded = state.bytesDownloaded();
                     long totalSize = state.totalBytesToDownload();
                     double percent = 100.0 * downloaded / totalSize;
+                    showLoading();
 
                     Log.i("ASSET_PACK_STATUS", "DOWNLOADING: PercentDone=" + String.format("%.2f", percent));
                     break;
@@ -249,13 +218,11 @@ public class DownloadAudio extends ActivityAncester{
                     // initFastFollow() or initOnDemand()
                     Log.i("ASSET_PACK_STATUS", "COMPLETED");
 //                    Log.i("ASSET_FOLDER_PATH", getAbsoluteAssetPath(assetName));
+
+                    hideLoading();
                     app.info.sp.edit().putString(assetName+ app.versionCode, "true").apply();
 //                    app.info.sp.edit().putString("ittai_asset_path", getAbsoluteAssetPath("ittai")).apply();
-
-                    Intent intent = new Intent(DownloadAudio.this, OpeningMenu.class);
-                    startActivity(intent);
-                    this.finish();
-                    break;
+                    skipBtn.setText(getText(R.string.continue_str));
                 case AssetPackStatus.CANCELED:
                     // Request canceled. Notify user.
                     Log.i("ASSET_PACK_STATUS", "CANCELED");
@@ -283,5 +250,21 @@ public class DownloadAudio extends ActivityAncester{
                     break;
             }
         };
+    }
+
+    private void showLoading()
+    {
+        if (mLoading != null)
+        {
+            mLoading.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void hideLoading()
+    {
+        if (mLoading != null)
+        {
+            mLoading.setVisibility(View.GONE);
+        }
     }
  }

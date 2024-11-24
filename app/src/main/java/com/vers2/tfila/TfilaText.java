@@ -145,15 +145,14 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
 
     @Override
     public boolean onContextItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case R.id.option_1:
-                Toast.makeText(this, "Option 1 selected", Toast.LENGTH_SHORT).show();
-                return true;
-            case R.id.option_2:
-                Toast.makeText(this, "Option 2 selected", Toast.LENGTH_SHORT).show();
-                return true;
-            default:
-                return super.onContextItemSelected(item);
+        if(item.getItemId() == R.id.option_1){
+            Toast.makeText(this, "Option 1 selected", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if(item.getItemId() == R.id.option_2){
+            Toast.makeText(this, "Option Option selected", Toast.LENGTH_SHORT).show();
+            return true;
+        } else {
+            return super.onContextItemSelected(item);
         }
     }
 

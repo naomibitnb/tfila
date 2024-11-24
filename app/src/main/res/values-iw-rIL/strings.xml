@@ -83,4 +83,9 @@
     <string name="choose_noosach_to_download">סמן נוסחים בהם תרצה להוריד למכשיר הקלטות של התפילות.</string>
     <string name="internet_to_download">לביצוע ההורדה נדרש חיבור לאינטנרט. מומלץ חיבור שאינו בתשלום</string>
     <string name="download_audio">הורדת שמע</string>
+    <string name="downloading">בהורדה…</string>
+    <string name="download">הורד</string>
+    <string name="continue_str">המשך</string>
+    <string name="em_and_m">עדות המזרח ומרוקו</string>
+    <string name="a_and_s">אשכנז וספרד</string>
 </resources>
