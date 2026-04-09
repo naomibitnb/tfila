@@ -1,5 +1,5 @@
 
-package com.vers2.tfila.Ashkenaz;
+package com.vers2.tfilati.Ashkenaz;
 
 import android.annotation.SuppressLint;
 import android.os.Build;
@@ -10,9 +10,9 @@ import android.widget.ScrollView;
 
 import androidx.annotation.RequiresApi;
 
-import com.vers2.tfila.R;
-import com.vers2.tfila.TfilaText;
-import com.vers2.tfila.enums.SpecialDays;
+import com.vers2.tfilati.R;
+import com.vers2.tfilati.TfilaText;
+import com.vers2.tfilati.enums.SpecialDays;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

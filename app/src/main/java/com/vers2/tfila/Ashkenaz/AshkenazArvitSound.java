@@ -1,5 +1,5 @@
 
-package com.vers2.tfila.Ashkenaz;
+package com.vers2.tfilati.Ashkenaz;
 
         import android.annotation.SuppressLint;
         import android.os.Bundle;
@@ -7,11 +7,11 @@ package com.vers2.tfila.Ashkenaz;
         import android.widget.LinearLayout;
         import android.widget.ScrollView;
 
-        import com.vers2.tfila.OpeningMenu;
-        import com.vers2.tfila.R;
-        import com.vers2.tfila.TfilaText;
-        import com.vers2.tfila.enums.HebrewMonths;
-        import com.vers2.tfila.enums.SpecialDays;
+        import com.vers2.tfilati.OpeningMenu;
+        import com.vers2.tfilati.R;
+        import com.vers2.tfilati.TfilaText;
+        import com.vers2.tfilati.enums.HebrewMonths;
+        import com.vers2.tfilati.enums.SpecialDays;
 
         import java.io.ByteArrayOutputStream;
         import java.io.IOException;

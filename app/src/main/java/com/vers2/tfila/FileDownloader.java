@@ -1,10 +1,10 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 import android.content.Context;
 
 import androidx.annotation.Nullable;
 
-import com.vers2.tfila.enums.Noosach;
+import com.vers2.tfilati.enums.Noosach;
 
 import java.io.File;
 

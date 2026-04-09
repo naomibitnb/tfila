@@ -1,8 +1,8 @@
-package com.vers2.tfila.Sfard;
+package com.vers2.tfilati.Sfard;
 
 import android.os.Bundle;
 
-import com.vers2.tfila.ChooseWhichTfila;
+import com.vers2.tfilati.ChooseWhichTfila;
 
 public class Sfard extends ChooseWhichTfila {
 

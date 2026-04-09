@@ -1,8 +1,8 @@
-package com.vers2.tfila.Ashkenaz;
+package com.vers2.tfilati.Ashkenaz;
 
 import android.os.Bundle;
 
-import com.vers2.tfila.ChooseWhichTfila;
+import com.vers2.tfilati.ChooseWhichTfila;
 
 public class Ashkenaz extends ChooseWhichTfila {
 

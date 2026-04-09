@@ -1,10 +1,10 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 import android.content.Intent;
 import android.os.Bundle;
 
-import com.vers2.tfila.SerializableClasses.DatesFromTable;
-import com.vers2.tfila.SerializableClasses.MinyanYahidSound;
+import com.vers2.tfilati.SerializableClasses.DatesFromTable;
+import com.vers2.tfilati.SerializableClasses.MinyanYahidSound;
 
 public class ChooseMinyanYahid extends ActivityAncester {
     private Intent intent;
@@ -63,38 +63,38 @@ public class ChooseMinyanYahid extends ActivityAncester {
             case "אשכנז":
                 switch (tfila) {
                     case "שחרית":
-                        return "com.vers2.tfila.Ashkenaz.AshkenazShachrit";
+                        return "com.vers2.tfilati.Ashkenaz.AshkenazShachrit";
                     case "מנחה":
-                        return "com.vers2.tfila.Ashkenaz.AshkenazMinchaSound";
+                        return "com.vers2.tfilati.Ashkenaz.AshkenazMinchaSound";
                     case "ערבית":
-                        return "com.vers2.tfila.Ashkenaz.AshkenazArvitSound";
+                        return "com.vers2.tfilati.Ashkenaz.AshkenazArvitSound";
                 }
             case "ספרד":
                 switch (tfila) {
                     case "שחרית":
-                        return "com.vers2.tfila.Sfard.SfardShachrit";
+                        return "com.vers2.tfilati.Sfard.SfardShachrit";
                     case "מנחה":
-                        return "com.vers2.tfila.Sfard.SfardMincha";
+                        return "com.vers2.tfilati.Sfard.SfardMincha";
                     case "ערבית":
-                        return "com.vers2.tfila.Sfard.SfardArvit";
+                        return "com.vers2.tfilati.Sfard.SfardArvit";
                 }
             case "עדות המזרח":
                 switch (tfila) {
                     case "שחרית":
-                        return "com.vers2.tfila.EdotMizrach.EdotMizrachShachrit";
+                        return "com.vers2.tfilati.EdotMizrach.EdotMizrachShachrit";
                     case "מנחה":
-                        return "com.vers2.tfila.EdotMizrach.EdotMizrachMincha";
+                        return "com.vers2.tfilati.EdotMizrach.EdotMizrachMincha";
                     case "ערבית":
-                        return "com.vers2.tfila.EdotMizrach.EdotMizrachArvit";
+                        return "com.vers2.tfilati.EdotMizrach.EdotMizrachArvit";
                 }
             case "מרוקו":
                 switch (tfila) {
                     case "שחרית":
-                        return "com.vers2.tfila.Morocco.MarocoShachrit";
+                        return "com.vers2.tfilati.Morocco.MarocoShachrit";
                     case "מנחה":
-                        return "com.vers2.tfila.Morocco.MarocoMincha";
+                        return "com.vers2.tfilati.Morocco.MarocoMincha";
                     case "ערבית":
-                        return "com.vers2.tfila.Morocco.MarocoArvit";
+                        return "com.vers2.tfilati.Morocco.MarocoArvit";
                 }
         }
         return "";

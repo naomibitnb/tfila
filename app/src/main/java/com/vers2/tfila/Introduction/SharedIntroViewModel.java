@@ -1,4 +1,4 @@
-package com.vers2.tfila.Introduction;
+package com.vers2.tfilati.Introduction;
 
 import android.app.Application;
 
@@ -6,7 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.MutableLiveData;
 
-import com.vers2.tfila.tfilaApp;
+import com.vers2.tfilati.tfilaApp;
 
 public class SharedIntroViewModel extends AndroidViewModel {
     tfilaApp app;

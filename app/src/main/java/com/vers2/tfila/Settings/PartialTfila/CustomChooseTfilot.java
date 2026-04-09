@@ -1,4 +1,4 @@
-package com.vers2.tfila.Settings.PartialTfila;
+package com.vers2.tfilati.Settings.PartialTfila;
 
 import static java.lang.Character.isDigit;
 
@@ -13,11 +13,11 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
-import com.vers2.tfila.ActivityAncester;
+import com.vers2.tfilati.ActivityAncester;
 
-import com.vers2.tfila.OpeningMenu;
-import com.vers2.tfila.R;
-import com.vers2.tfila.tfilaApp;
+import com.vers2.tfilati.OpeningMenu;
+import com.vers2.tfilati.R;
+import com.vers2.tfilati.tfilaApp;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

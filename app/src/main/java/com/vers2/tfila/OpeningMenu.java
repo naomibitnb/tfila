@@ -1,4 +1,4 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 import android.content.Context;
 import android.content.Intent;
@@ -13,12 +13,12 @@ import android.widget.Toast;
 import androidx.annotation.RequiresApi;
 
 
-import com.vers2.tfila.SerializableClasses.DatesFromTable;
-import com.vers2.tfila.SerializableClasses.MinyanYahidSound;
-import com.vers2.tfila.Settings.SettingsMenu;
+import com.vers2.tfilati.SerializableClasses.DatesFromTable;
+import com.vers2.tfilati.SerializableClasses.MinyanYahidSound;
+import com.vers2.tfilati.Settings.SettingsMenu;
 
-import com.vers2.tfila.enums.HebrewMonths;
-import com.vers2.tfila.enums.SpecialDays;
+import com.vers2.tfilati.enums.HebrewMonths;
+import com.vers2.tfilati.enums.SpecialDays;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -299,8 +299,10 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 intent = new Intent(OpeningMenu.this,
                         Class.forName(className));
             } catch (ClassNotFoundException e) {
-                e.printStackTrace();
+                Toast.makeText(OpeningMenu.this, "Try again soon ", Toast.LENGTH_SHORT).show();
             }
+
+            if(intent == null) return;
 
             switch (tfilaType) {
                 case "יחיד":

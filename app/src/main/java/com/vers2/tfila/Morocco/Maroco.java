@@ -1,8 +1,8 @@
-package com.vers2.tfila.Morocco;
+package com.vers2.tfilati.Morocco;
 
         import android.os.Bundle;
 
-        import com.vers2.tfila.ChooseWhichTfila;
+        import com.vers2.tfilati.ChooseWhichTfila;
 
 public class Maroco extends ChooseWhichTfila {
 

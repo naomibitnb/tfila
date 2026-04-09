@@ -1,4 +1,4 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;

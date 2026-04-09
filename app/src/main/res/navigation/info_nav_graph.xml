@@ -8,7 +8,7 @@
 
     <fragment
         android:id="@+id/languageFrag"
-        android:name="com.vers2.tfila.Introduction.LanguageFrag"
+        android:name="com.vers2.tfilati.Introduction.LanguageFrag"
         android:label="fragment_language"
         tools:layout="@layout/fragment_language" >
         <action
@@ -21,7 +21,7 @@
     </fragment>
     <fragment
         android:id="@+id/fontSizeFrag"
-        android:name="com.vers2.tfila.Introduction.FontSizeFrag"
+        android:name="com.vers2.tfilati.Introduction.FontSizeFrag"
         android:label="fragment_font_size"
         tools:layout="@layout/fragment_font_size" >
         <action
@@ -34,12 +34,12 @@
     </fragment>
     <fragment
         android:id="@+id/soundSpeedFrag"
-        android:name="com.vers2.tfila.Introduction.SoundSpeedFrag"
+        android:name="com.vers2.tfilati.Introduction.SoundSpeedFrag"
         android:label="fragment_sound_speed"
         tools:layout="@layout/fragment_sound_speed" />
     <fragment
         android:id="@+id/locationPermission"
-        android:name="com.vers2.tfila.Introduction.LocationPermission"
+        android:name="com.vers2.tfilati.Introduction.LocationPermission"
         android:label="fragment_location_permission"
         tools:layout="@layout/fragment_location_permission" >
         <action
@@ -52,7 +52,7 @@
     </fragment>
     <fragment
         android:id="@+id/chooseNoosach"
-        android:name="com.vers2.tfila.Introduction.ChooseNoosach"
+        android:name="com.vers2.tfilati.Introduction.ChooseNoosach"
         android:label="fragment_choose_noosach"
         tools:layout="@layout/fragment_choose_noosach" >
         <action
@@ -65,7 +65,7 @@
     </fragment>
     <fragment
         android:id="@+id/chooseTfilaTypeFrag"
-        android:name="com.vers2.tfila.Introduction.ChooseTfilaTypeFrag"
+        android:name="com.vers2.tfilati.Introduction.ChooseTfilaTypeFrag"
         android:label="fragment_choose_tfila_type"
         tools:layout="@layout/fragment_choose_tfila_type" >
         <action
@@ -78,7 +78,7 @@
     </fragment>
     <fragment
         android:id="@+id/introExplanationFrag"
-        android:name="com.vers2.tfila.Introduction.IntroExplanationFrag"
+        android:name="com.vers2.tfilati.Introduction.IntroExplanationFrag"
         android:label="fragment_intro_explanation"
         tools:layout="@layout/fragment_intro_explanation" >
         <action

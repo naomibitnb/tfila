@@ -1,16 +1,16 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
         import android.content.Intent;
         import android.os.Bundle;
         import android.view.View;
         import android.widget.Toast;
 
-        import com.vers2.tfila.Ashkenaz.AshkenazBirkatHamazon;
-        import com.vers2.tfila.Ashkenaz.AshkenazMenShalosh;
-        import com.vers2.tfila.EdotMizrach.EdotMizrachBirkatHamazon;
-        import com.vers2.tfila.EdotMizrach.EdotMizrachMenShalosh;
-        import com.vers2.tfila.SerializableClasses.DatesFromTable;
-        import com.vers2.tfila.SerializableClasses.MinyanYahidSound;
+        import com.vers2.tfilati.Ashkenaz.AshkenazBirkatHamazon;
+        import com.vers2.tfilati.Ashkenaz.AshkenazMenShalosh;
+        import com.vers2.tfilati.EdotMizrach.EdotMizrachBirkatHamazon;
+        import com.vers2.tfilati.EdotMizrach.EdotMizrachMenShalosh;
+        import com.vers2.tfilati.SerializableClasses.DatesFromTable;
+        import com.vers2.tfilati.SerializableClasses.MinyanYahidSound;
 
 public class ChooseBrachot extends ActivityAncester {
 

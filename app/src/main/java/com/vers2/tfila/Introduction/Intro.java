@@ -1,4 +1,4 @@
-package com.vers2.tfila.Introduction;
+package com.vers2.tfilati.Introduction;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentContainerView;
@@ -9,11 +9,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.PersistableBundle;
 
-import com.vers2.tfila.ActivityAncesterDiffActionBar;
+import com.vers2.tfilati.ActivityAncesterDiffActionBar;
 
-import com.vers2.tfila.OpeningMenu;
-import com.vers2.tfila.R;
-import com.vers2.tfila.tfilaApp;
+import com.vers2.tfilati.OpeningMenu;
+import com.vers2.tfilati.R;
+import com.vers2.tfilati.tfilaApp;
 
 public class Intro extends ActivityAncesterDiffActionBar {
     FragmentManager supportFragManager;

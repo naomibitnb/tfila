@@ -1,16 +1,16 @@
-package com.vers2.tfila.Settings;
+package com.vers2.tfilati.Settings;
 import android.content.Intent;
 import android.os.Bundle;
 
 
-import com.vers2.tfila.ActivityAncester;
-import com.vers2.tfila.ChangeDates;
+import com.vers2.tfilati.ActivityAncester;
+import com.vers2.tfilati.ChangeDates;
 
-import com.vers2.tfila.DownloadAudio;
-import com.vers2.tfila.Settings.PartialTfila.PartialTfilaChooseNoosach;
-import com.vers2.tfila.R;
-import com.vers2.tfila.ShortcutDefinition;
-import com.vers2.tfila.ZmanimScreen;
+import com.vers2.tfilati.DownloadAudio;
+import com.vers2.tfilati.Settings.PartialTfila.PartialTfilaChooseNoosach;
+import com.vers2.tfilati.R;
+import com.vers2.tfilati.ShortcutDefinition;
+import com.vers2.tfilati.ZmanimScreen;
 
 public class SettingsMenu extends ActivityAncester {
 

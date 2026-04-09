@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.vers2.tfila">
+    package="com.vers2.tfilati">
 
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
-        android:name="com.vers2.tfila.tfilaApp"
+        android:name="com.vers2.tfilati.tfilaApp"
         android:allowBackup="true"
         android:icon="@drawable/icon"
         android:label="@string/app_name"
@@ -15,7 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
-            android:name="com.vers2.tfila.Introduction.SplashScreen"
+            android:name="com.vers2.tfilati.Introduction.SplashScreen"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -24,157 +24,157 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.vers2.tfila.ContactUsScreen"
+            android:name="com.vers2.tfilati.ContactUsScreen"
             android:exported="true" />
         <activity
-            android:name="com.vers2.tfila.Introduction.Intro"
+            android:name="com.vers2.tfilati.Introduction.Intro"
             android:exported="true">
 
         </activity>
         <activity
-            android:name="com.vers2.tfila.ZmanimScreen"
+            android:name="com.vers2.tfilati.ZmanimScreen"
             android:exported="true"
 
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.DownloadAudio"
+            android:name="com.vers2.tfilati.DownloadAudio"
             android:exported="true"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Settings.ChangeLanguage"
+            android:name="com.vers2.tfilati.Settings.ChangeLanguage"
             android:exported="true"
             android:screenOrientation="portrait"  />
         <activity
-            android:name="com.vers2.tfila.ShortcutDefinition"
+            android:name="com.vers2.tfilati.ShortcutDefinition"
             android:exported="true"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.ActivityAncester"
+            android:name="com.vers2.tfilati.ActivityAncester"
             android:exported="true"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Settings.PartialTfila.CustomChooseTfilot"
+            android:name="com.vers2.tfilati.Settings.PartialTfila.CustomChooseTfilot"
             android:exported="true"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Settings.ChoosePurim"
-            android:parentActivityName="com.vers2.tfila.Settings.SettingsMenu"
+            android:name="com.vers2.tfilati.Settings.ChoosePurim"
+            android:parentActivityName="com.vers2.tfilati.Settings.SettingsMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.BoreNefashot"
-            android:parentActivityName="com.vers2.tfila.ChooseBrachot"
+            android:name="com.vers2.tfilati.BoreNefashot"
+            android:parentActivityName="com.vers2.tfilati.ChooseBrachot"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.EdotMizrach.EdotMizrachMenShalosh"
-            android:parentActivityName="com.vers2.tfila.ChooseBrachot"
+            android:name="com.vers2.tfilati.EdotMizrach.EdotMizrachMenShalosh"
+            android:parentActivityName="com.vers2.tfilati.ChooseBrachot"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Ashkenaz.AshkenazMenShalosh"
-            android:parentActivityName="com.vers2.tfila.ChooseBrachot"
+            android:name="com.vers2.tfilati.Ashkenaz.AshkenazMenShalosh"
+            android:parentActivityName="com.vers2.tfilati.ChooseBrachot"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.EdotMizrach.EdotMizrachBirkatHamazon"
-            android:parentActivityName="com.vers2.tfila.ChooseBrachot"
+            android:name="com.vers2.tfilati.EdotMizrach.EdotMizrachBirkatHamazon"
+            android:parentActivityName="com.vers2.tfilati.ChooseBrachot"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Ashkenaz.AshkenazBirkatHamazon"
-            android:parentActivityName="com.vers2.tfila.ChooseBrachot"
+            android:name="com.vers2.tfilati.Ashkenaz.AshkenazBirkatHamazon"
+            android:parentActivityName="com.vers2.tfilati.ChooseBrachot"
             android:screenOrientation="portrait" />
-        <activity android:name="com.vers2.tfila.ChooseBrachot" />
+        <activity android:name="com.vers2.tfilati.ChooseBrachot" />
         <activity
-            android:name="com.vers2.tfila.Settings.ControlLettersSize"
-            android:parentActivityName="com.vers2.tfila.Settings.SettingsMenu"
-            android:screenOrientation="portrait" />
-        <activity
-            android:name="com.vers2.tfila.Settings.ControlSound"
-            android:parentActivityName="com.vers2.tfila.Settings.SettingsMenu"
+            android:name="com.vers2.tfilati.Settings.ControlLettersSize"
+            android:parentActivityName="com.vers2.tfilati.Settings.SettingsMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Morocco.MarocoArvit"
+            android:name="com.vers2.tfilati.Settings.ControlSound"
+            android:parentActivityName="com.vers2.tfilati.Settings.SettingsMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Morocco.MarocoMincha"
+            android:name="com.vers2.tfilati.Morocco.MarocoArvit"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Morocco.MarocoShachrit"
+            android:name="com.vers2.tfilati.Morocco.MarocoMincha"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Morocco.Maroco"
-            android:parentActivityName="com.vers2.tfila.NosachMenu"
+            android:name="com.vers2.tfilati.Morocco.MarocoShachrit"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.EdotMizrach.EdotMizrachArvit"
+            android:name="com.vers2.tfilati.Morocco.Maroco"
+            android:parentActivityName="com.vers2.tfilati.NosachMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.EdotMizrach.EdotMizrachMincha"
+            android:name="com.vers2.tfilati.EdotMizrach.EdotMizrachArvit"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Ashkenaz.AshkenazArvitSound"
+            android:name="com.vers2.tfilati.EdotMizrach.EdotMizrachMincha"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Ashkenaz.AshkenazMinchaSound"
+            android:name="com.vers2.tfilati.Ashkenaz.AshkenazArvitSound"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Ashkenaz.AshkenazShachrit"
+            android:name="com.vers2.tfilati.Ashkenaz.AshkenazMinchaSound"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.EdotMizrach.EdotMizrach"
-            android:parentActivityName="com.vers2.tfila.NosachMenu"
+            android:name="com.vers2.tfilati.Ashkenaz.AshkenazShachrit"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.EdotMizrach.EdotMizrachShachrit"
+            android:name="com.vers2.tfilati.EdotMizrach.EdotMizrach"
+            android:parentActivityName="com.vers2.tfilati.NosachMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Sfard.SfardArvit"
+            android:name="com.vers2.tfilati.EdotMizrach.EdotMizrachShachrit"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Sfard.SfardMincha"
+            android:name="com.vers2.tfilati.Sfard.SfardArvit"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Sfard.SfardShachrit"
+            android:name="com.vers2.tfilati.Sfard.SfardMincha"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.ChooseMinyanYahid"
+            android:name="com.vers2.tfilati.Sfard.SfardShachrit"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.MainActivity"
+            android:name="com.vers2.tfilati.ChooseMinyanYahid"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Settings.SettingsMenu"
-            android:parentActivityName="com.vers2.tfila.OpeningMenu"
+            android:name="com.vers2.tfilati.MainActivity"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.About"
-            android:parentActivityName="com.vers2.tfila.OpeningMenu"
+            android:name="com.vers2.tfilati.Settings.SettingsMenu"
+            android:parentActivityName="com.vers2.tfilati.OpeningMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.TfilaText"
+            android:name="com.vers2.tfilati.About"
+            android:parentActivityName="com.vers2.tfilati.OpeningMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Ashkenaz.Ashkenaz"
-            android:parentActivityName="com.vers2.tfila.NosachMenu"
+            android:name="com.vers2.tfilati.TfilaText"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.ChangeDates"
-            android:parentActivityName="com.vers2.tfila.OpeningMenu"
+            android:name="com.vers2.tfilati.Ashkenaz.Ashkenaz"
+            android:parentActivityName="com.vers2.tfilati.NosachMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Sfard.Sfard"
-            android:parentActivityName="com.vers2.tfila.NosachMenu" />
-        <activity
-            android:name="com.vers2.tfila.NosachMenu"
-            android:parentActivityName="com.vers2.tfila.OpeningMenu"
+            android:name="com.vers2.tfilati.ChangeDates"
+            android:parentActivityName="com.vers2.tfilati.OpeningMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.OpeningMenu"
+            android:name="com.vers2.tfilati.Sfard.Sfard"
+            android:parentActivityName="com.vers2.tfilati.NosachMenu" />
+        <activity
+            android:name="com.vers2.tfilati.NosachMenu"
+            android:parentActivityName="com.vers2.tfilati.OpeningMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Settings.PartialTfila.PartialTfilaChooseNoosach"
-            android:parentActivityName="com.vers2.tfila.Settings.SettingsMenu"
+            android:name="com.vers2.tfilati.OpeningMenu"
             android:screenOrientation="portrait" />
         <activity
-            android:name="com.vers2.tfila.Settings.PartialTfila.PartialTfilaChooseTfila"
-            android:parentActivityName="com.vers2.tfila.Settings.PartialTfila.PartialTfilaChooseNoosach"
+            android:name="com.vers2.tfilati.Settings.PartialTfila.PartialTfilaChooseNoosach"
+            android:parentActivityName="com.vers2.tfilati.Settings.SettingsMenu"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name="com.vers2.tfilati.Settings.PartialTfila.PartialTfilaChooseTfila"
+            android:parentActivityName="com.vers2.tfilati.Settings.PartialTfila.PartialTfilaChooseNoosach"
             android:screenOrientation="portrait" />
     </application>
 

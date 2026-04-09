@@ -8,7 +8,7 @@ android:layout_width="match_parent"
 android:layout_height="wrap_content"
 android:gravity="center"
 android:orientation="vertical"
-tools:context="com.vers2.tfila.BoreNefashot">
+tools:context="com.vers2.tfilati.BoreNefashot">
 
 <RelativeLayout
     android:id="@+id/sound_lauout"

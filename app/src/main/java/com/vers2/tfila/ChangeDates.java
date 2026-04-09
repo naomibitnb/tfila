@@ -1,4 +1,4 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 
 import android.app.Activity;
@@ -11,8 +11,8 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.CalendarView;
-import com.vers2.tfila.enums.HebrewMonths;
-import com.vers2.tfila.enums.SpecialDays;
+import com.vers2.tfilati.enums.HebrewMonths;
+import com.vers2.tfilati.enums.SpecialDays;
 
 import java.io.BufferedReader;
 import java.io.IOException;

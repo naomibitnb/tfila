@@ -1,14 +1,14 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
-import com.vers2.tfila.Ashkenaz.Ashkenaz;
-import com.vers2.tfila.EdotMizrach.EdotMizrach;
-import com.vers2.tfila.Morocco.Maroco;
-import com.vers2.tfila.SerializableClasses.DatesFromTable;
-import com.vers2.tfila.Sfard.Sfard;
+import com.vers2.tfilati.Ashkenaz.Ashkenaz;
+import com.vers2.tfilati.EdotMizrach.EdotMizrach;
+import com.vers2.tfilati.Morocco.Maroco;
+import com.vers2.tfilati.SerializableClasses.DatesFromTable;
+import com.vers2.tfilati.Sfard.Sfard;
 
 public class NosachMenu extends ActivityAncester {
 

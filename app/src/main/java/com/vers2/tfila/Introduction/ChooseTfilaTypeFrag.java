@@ -1,4 +1,4 @@
-package com.vers2.tfila.Introduction;
+package com.vers2.tfilati.Introduction;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,8 +11,8 @@ import android.view.View;
 import android.view.ViewGroup;
 
 
-import com.vers2.tfila.OpeningMenu;
-import com.vers2.tfila.R;
+import com.vers2.tfilati.OpeningMenu;
+import com.vers2.tfilati.R;
 
 public class ChooseTfilaTypeFrag extends BaseFrag {
 

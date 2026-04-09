@@ -1,4 +1,4 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
@@ -44,8 +44,8 @@ import static java.lang.Character.isDigit;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.play.core.assetpacks.AssetPackManagerFactory;
-import com.vers2.tfila.SerializableClasses.DatesFromTable;
-import com.vers2.tfila.SerializableClasses.MinyanYahidSound;
+import com.vers2.tfilati.SerializableClasses.DatesFromTable;
+import com.vers2.tfilati.SerializableClasses.MinyanYahidSound;
 
 public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 

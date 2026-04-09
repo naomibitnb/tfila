@@ -1,9 +1,9 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 import android.content.Intent;
 import android.os.Bundle;
 
-import com.vers2.tfila.SerializableClasses.DatesFromTable;
+import com.vers2.tfilati.SerializableClasses.DatesFromTable;
 
 public abstract class ChooseWhichTfila extends ActivityAncester{
     protected Intent intent;

@@ -1,4 +1,4 @@
-package com.vers2.tfila.Introduction;
+package com.vers2.tfilati.Introduction;
 
 import android.Manifest;
 import android.content.pm.PackageManager;
@@ -12,7 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.vers2.tfila.R;
+import com.vers2.tfilati.R;
 
 
 public class IntroExplanationFrag extends BaseFrag {

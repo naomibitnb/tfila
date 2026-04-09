@@ -1,4 +1,4 @@
-package com.vers2.tfila.Settings;
+package com.vers2.tfilati.Settings;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -6,11 +6,11 @@ import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.view.View;
 
-import com.vers2.tfila.ActivityAncester;
+import com.vers2.tfilati.ActivityAncester;
 
-import com.vers2.tfila.OpeningMenu;
-import com.vers2.tfila.R;
-import com.vers2.tfila.tfilaApp;
+import com.vers2.tfilati.OpeningMenu;
+import com.vers2.tfilati.R;
+import com.vers2.tfilati.tfilaApp;
 
 public class ControlLettersSize extends ActivityAncester {
 //     ADDED BY ITTAI

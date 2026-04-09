@@ -1,4 +1,4 @@
-package com.vers2.tfila.SerializableClasses;
+package com.vers2.tfilati.SerializableClasses;
 
 import java.io.Serializable;
 

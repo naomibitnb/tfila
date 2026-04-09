@@ -1,7 +1,7 @@
-package com.vers2.tfila.SerializableClasses;
+package com.vers2.tfilati.SerializableClasses;
 
-import com.vers2.tfila.enums.HebrewMonths;
-import com.vers2.tfila.enums.SpecialDays;
+import com.vers2.tfilati.enums.HebrewMonths;
+import com.vers2.tfilati.enums.SpecialDays;
 
 import java.io.Serializable;
 import java.util.Date;

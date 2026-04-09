@@ -1,4 +1,4 @@
-package com.vers2.tfila.Introduction;
+package com.vers2.tfilati.Introduction;
 
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -13,8 +13,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 
-import com.vers2.tfila.R;
-import com.vers2.tfila.tfilaApp;
+import com.vers2.tfilati.R;
+import com.vers2.tfilati.tfilaApp;
 
 import java.util.Objects;
 

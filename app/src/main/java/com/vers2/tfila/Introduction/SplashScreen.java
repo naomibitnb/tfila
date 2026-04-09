@@ -1,4 +1,4 @@
-package com.vers2.tfila.Introduction;
+package com.vers2.tfilati.Introduction;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -8,9 +8,9 @@ import android.view.Window;
 import android.view.WindowManager;
 
 
-import com.vers2.tfila.OpeningMenu;
-import com.vers2.tfila.R;
-import com.vers2.tfila.tfilaApp;
+import com.vers2.tfilati.OpeningMenu;
+import com.vers2.tfilati.R;
+import com.vers2.tfilati.tfilaApp;
 
 public class SplashScreen extends Activity {
     tfilaApp app;

@@ -1,4 +1,4 @@
-package com.vers2.tfila.Settings;
+package com.vers2.tfilati.Settings;
 
 import androidx.annotation.NonNull;
 
@@ -10,11 +10,11 @@ import android.preference.PreferenceManager;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 
-import com.vers2.tfila.ActivityAncester;
+import com.vers2.tfilati.ActivityAncester;
 
-import com.vers2.tfila.OpeningMenu;
-import com.vers2.tfila.R;
-import com.vers2.tfila.tfilaApp;
+import com.vers2.tfilati.OpeningMenu;
+import com.vers2.tfilati.R;
+import com.vers2.tfilati.tfilaApp;
 
 import java.util.Objects;
 

@@ -1,4 +1,4 @@
-package com.vers2.tfila.Settings.PartialTfila;
+package com.vers2.tfilati.Settings.PartialTfila;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -6,10 +6,10 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
-import com.vers2.tfila.ActivityAncester;
+import com.vers2.tfilati.ActivityAncester;
 
-import com.vers2.tfila.OpeningMenu;
-import com.vers2.tfila.R;
+import com.vers2.tfilati.OpeningMenu;
+import com.vers2.tfilati.R;
 
 public class PartialTfilaChooseTfila  extends ActivityAncester {
     String noosach;

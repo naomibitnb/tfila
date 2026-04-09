@@ -1,7 +1,8 @@
-package com.vers2.tfila;
+package com.vers2.tfilati;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.media.PlaybackParams;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.ContextMenu;
@@ -163,19 +164,52 @@ public abstract class TfilaText extends TfilaShared  implements SettingsDialogFr
     }
 
     @Override
-    public void onDialogPlusAudioClick(DialogFragment dialog){
-        if(((SettingsDialogFragment) dialog).currentSoundSpeed <= 3.f)((SettingsDialogFragment) dialog).currentSoundSpeed += 0.1f;
-        if(player==null) app.info.sp.edit().putFloat("speed", ((SettingsDialogFragment) dialog).currentSoundSpeed);
-        else player.setPlaybackParams(player.getPlaybackParams().setSpeed(((SettingsDialogFragment) dialog).currentSoundSpeed));
+    public void onDialogPlusAudioClick(DialogFragment dialog) {
+        // Cast the dialog to the appropriate type
+        SettingsDialogFragment settingsDialog = (SettingsDialogFragment) dialog;
 
+        // Increment the current sound speed, but cap it at 3.0f
+        if (settingsDialog.currentSoundSpeed <= 3.0f) {
+            settingsDialog.currentSoundSpeed += 0.1f;
+        }
+
+        if (player == null) {
+            // Save the new speed to shared preferences if the player is null
+            app.info.sp.edit().putFloat("speed", settingsDialog.currentSoundSpeed).apply();
+        } else {
+            try {
+                // Ensure MediaPlayer is in a valid state before modifying playback parameters
+                PlaybackParams params = player.getPlaybackParams().setSpeed(settingsDialog.currentSoundSpeed);
+                player.setPlaybackParams(params);
+            } catch (IllegalStateException e) {
+            }
+        }
     }
+
     @Override
-    public void onDialogMinusAudioClick(DialogFragment dialog){
-        if(((SettingsDialogFragment) dialog).currentSoundSpeed >= 0.1f)((SettingsDialogFragment) dialog).currentSoundSpeed -= 0.1f;
-        if(player==null) app.info.sp.edit().putFloat("speed", ((SettingsDialogFragment) dialog).currentSoundSpeed);
-        else player.setPlaybackParams(player.getPlaybackParams().setSpeed(((SettingsDialogFragment) dialog).currentSoundSpeed));
+    public void onDialogMinusAudioClick(DialogFragment dialog) {
+        SettingsDialogFragment settingsDialog = (SettingsDialogFragment) dialog;
 
+        if (settingsDialog.currentSoundSpeed >= 0.1f) {
+            settingsDialog.currentSoundSpeed -= 0.1f;
+        }
+
+        if (player == null) {
+            // Save the speed to shared preferences if the player is not initialized
+            app.info.sp.edit().putFloat("speed", settingsDialog.currentSoundSpeed).apply();
+        } else {
+            try {
+                // Ensure the player is in a valid state before setting playback parameters
+                if (player.isPlaying()) {
+                    player.setPlaybackParams(
+                            player.getPlaybackParams().setSpeed(settingsDialog.currentSoundSpeed)
+                    );
+                }
+            } catch (IllegalStateException e) {
+            }
+        }
     }
+
     @Override
     public void onDialogPlusTextClick(DialogFragment dialog){
 //        double scrollViewHeight = sv.getChildAt(0).getBottom() - sv.getHeight();

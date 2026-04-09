@@ -1,8 +1,8 @@
-package com.vers2.tfila.EdotMizrach;
+package com.vers2.tfilati.EdotMizrach;
 
         import android.os.Bundle;
 
-        import com.vers2.tfila.ChooseWhichTfila;
+        import com.vers2.tfilati.ChooseWhichTfila;
 
 public class EdotMizrach extends ChooseWhichTfila {
     @Override

@@ -1,4 +1,4 @@
-package com.vers2.tfila.enums;
+package com.vers2.tfilati.enums;
 
 public enum SpecialDays {
     CHANUKA,
