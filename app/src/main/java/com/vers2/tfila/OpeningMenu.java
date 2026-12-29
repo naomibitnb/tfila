@@ -8,6 +8,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.widget.Button;
+import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -67,6 +68,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
     public static Boolean rosh_hodesh;
     public static String mincha_no_tachanoon;
     public static String wich_purim = "purim_non_yerushalaim";
+    /** True on the days when the choice of Purim changes the prayers: 13, 14 and 15 Adar. */
+    public static boolean purim_days = false;
 
     DatesFromTable datesFromTable;
     private tfilaApp app;
@@ -200,6 +203,9 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
         special_day_hebrew = get_hebrew_special_day(special_day);
         no_tachanoon = this.no_tahanoon(hebrew_month_enum, hebrew_date, special_day);
+        wich_purim = sp.getString("Purim", "purim_non_yerushalaim");
+        purim_days = special_day.equals(SpecialDays.PURIM_NON_YERUSHALAYIM)
+                || special_day.equals(SpecialDays.PURIM_YERUSHALAYIM);
         if (special_day.equals(SpecialDays.PURIM_NON_YERUSHALAYIM)) {
             if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
                 special_day = SpecialDays.PURIM;
@@ -229,6 +235,11 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                                 Integer.parseInt(next_day_tokens[2])) :
                         next_day_tokens[3];
                 next_day_special_day = ChangeDates.SpecialDayStringToEnum(next_day_special_day_string);
+                if (next_day_special_day.equals(SpecialDays.PURIM_NON_YERUSHALAYIM)
+                        || next_day_special_day.equals(SpecialDays.PURIM_YERUSHALAYIM)) {
+                    // Tonight's arvit already belongs to Purim.
+                    purim_days = true;
+                }
                 if (next_day_special_day.equals(SpecialDays.PURIM_NON_YERUSHALAYIM)) {
                     if (sp.getString("Purim", "purim_non_yerushalaim").equals("purim_non_yerushalaim")) {
                         next_day_special_day = SpecialDays.PURIM;
@@ -285,6 +296,12 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             Intent intent = new Intent(OpeningMenu.this, About.class);
             intent.putExtra("datesFromTable", datesFromTable);
             startActivity(intent);
+        });
+        TextView backToToday = findViewById(R.id.back_to_today);
+        backToToday.setVisibility(ChangeDates.user_chose_date ? View.VISIBLE : View.GONE);
+        backToToday.setOnClickListener(v -> {
+            ChangeDates.user_chose_date = false;
+            recreate();
         });
         Button shortcut = findViewById(R.id.button5);
 
@@ -354,23 +371,72 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 sfirat_haomer_s,
                 sfirat_haomer_e, special_day, special_day_hebrew, next_day_special_day, next_day_special_day_hebrew, next_day_month_enum, next_day_day, no_tachanoon, kriat_hatora, aseret_yemei_tshova, yom_tov, shmini_acheret, seven_cheshvan, tal_matar, arvit_tal_matar, mashiv_haroach, rosh_hodesh, mincha_no_tachanoon, wich_purim
         );
+        askWhichPurimIfNeeded(sp);
 
     }
 
-    private void showDateOutOfRange() {
-        new AlertDialog.Builder(this)
-                .setMessage(R.string.date_out_of_range)
+    /**
+     * On Purim the user is asked which Purim they keep this year, once a year:
+     * nobody knows in advance where they will be.
+     */
+    private void askWhichPurimIfNeeded(SharedPreferences sp) {
+        if (!purim_days) {
+            return;
+        }
+        // Purim is always in February or March, so the civil year names it.
+        // Two digits: today's date is written "27" and a chosen date "2027".
+        final String year = date_str.substring(date_str.length() - 2);
+        if (year.equals(sp.getString("purim_asked_year", ""))) {
+            return;
+        }
+        // A layout of our own, so the question and the note are centred.
+        View content = getLayoutInflater().inflate(R.layout.dialog_purim, null);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(content)
                 .setCancelable(false)
-                .setPositiveButton(R.string.accept, (dialog, which) -> {
-                    if (ChangeDates.user_chose_date) {
-                        // Back to today's date.
-                        ChangeDates.user_chose_date = false;
-                        recreate();
-                    } else {
-                        finish();
-                    }
-                })
-                .show();
+                .create();
+        content.findViewById(R.id.purim_out_of_jerusalem).setOnClickListener(v -> {
+            dialog.dismiss();
+            savePurim(sp, "purim_non_yerushalaim", year);
+        });
+        content.findViewById(R.id.purim_jerusalem).setOnClickListener(v -> {
+            dialog.dismiss();
+            savePurim(sp, "purim_yerushalaim", year);
+        });
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(R.drawable.dialog_background);
+        }
+        dialog.show();
+    }
+
+    private void savePurim(SharedPreferences sp, String purim, String year) {
+        sp.edit().putString("Purim", purim).putString("purim_asked_year", year).apply();
+        wich_purim = purim;
+        // Build the day again with the answer.
+        recreate();
+    }
+
+    private void showDateOutOfRange() {
+        View content = getLayoutInflater().inflate(R.layout.dialog_message, null);
+        ((TextView) content.findViewById(R.id.dialog_message_text)).setText(R.string.date_out_of_range);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(content)
+                .setCancelable(false)
+                .create();
+        content.findViewById(R.id.dialog_message_button).setOnClickListener(v -> {
+            dialog.dismiss();
+            if (ChangeDates.user_chose_date) {
+                // Back to today's date.
+                ChangeDates.user_chose_date = false;
+                recreate();
+            } else {
+                finish();
+            }
+        });
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(R.drawable.dialog_background);
+        }
+        dialog.show();
     }
 
     private void refreshIfLocationChanged() {

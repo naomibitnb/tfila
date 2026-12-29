@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Asked on Purim over the opening screen: which Purim the user keeps this year. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingRight="22dp"
+    android:paddingTop="26dp"
+    android:paddingBottom="22dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/which_purim_this_year"
+        android:textColor="#000000"
+        android:textSize="21sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="@string/purim_can_be_changed"
+        android:textColor="#757575"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/purim_out_of_jerusalem"
+        style="@style/SmallerFontTheme"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="22dp"
+        android:background="@drawable/dialog_button"
+        android:stateListAnimator="@null"
+        android:text="@string/out_of_jeruslaem_purim"
+        android:textColor="@color/textColor" />
+
+    <Button
+        android:id="@+id/purim_jerusalem"
+        style="@style/SmallerFontTheme"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/dialog_button"
+        android:stateListAnimator="@null"
+        android:text="@string/Jerusalem_purim"
+        android:textColor="@color/textColor" />
+</LinearLayout>

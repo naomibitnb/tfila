@@ -27,6 +27,9 @@
     <string name="choose_date">CHOOSE DATE</string>
     <string name="you_chose">"You Chose "</string>
     <string name="press_to_accept">Press To Accept</string>
+    <string name="which_purim_this_year">Which Purim are you celebrating this year?</string>
+    <string name="purim_can_be_changed">You can change this in the settings.</string>
+    <string name="back_to_today">Back to today\'s date</string>
     <string name="date_out_of_range">This date is not in the calendar of the app. Please update the app or choose another date.</string>
     <string name="accept">ACCEPT</string>
     <string name="השמעה">SOUND</string>

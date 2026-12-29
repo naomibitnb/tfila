@@ -1,10 +1,12 @@
 package com.vers2.tfilati.Settings;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 
 import com.vers2.tfilati.ActivityAncester;
 import com.vers2.tfilati.ChangeDates;
+import com.vers2.tfilati.OpeningMenu;
 
 import com.vers2.tfilati.DownloadAudio;
 import com.vers2.tfilati.Settings.PartialTfila.PartialTfilaChooseNoosach;
@@ -30,6 +32,8 @@ public class SettingsMenu extends ActivityAncester {
             Intent intent = new Intent(SettingsMenu.this, ControlLettersSize.class);
             startActivity(intent);
         });
+        // The choice of Purim is asked on Purim itself; it can be changed here on those days only.
+        findViewById(R.id.button3).setVisibility(OpeningMenu.purim_days ? View.VISIBLE : View.GONE);
         findViewById(R.id.button3).setOnClickListener(v -> {
             Intent intent = new Intent(SettingsMenu.this, ChoosePurim.class);
             startActivity(intent);
