@@ -71,13 +71,9 @@ public class Zmanim {
     }
 
     private int[] setAfterShaaZmanit(double after) {
-        int hour = (int) (this.sunrise_hour + (this.zmanit_hour * after / 60));
-        int minute = (int) (this.sunrise_minute + ((this.zmanit_hour * after) % 60));
-        if (minute > 60) {
-            ++hour;
-            minute -= 60;
-        }
-        return new int[]{hour, minute};
+        // zmanit_hour is the length of a shaa zmanit in minutes.
+        int minutes = (int) (this.sunrise_hour * 60 + this.sunrise_minute + this.zmanit_hour * after);
+        return new int[]{minutes / 60, minutes % 60};
     }
 
 
@@ -115,10 +111,11 @@ public class Zmanim {
         }
     }
 
-    private void setAlotHashachar(){ // doesn't seem to be accurate
+    private void setAlotHashachar(){
+        // 72 seasonal minutes before sunrise.
         double fraction = this.zmanit_hour / 60;
         double shaa_minutes = 72*fraction;
-        double alot_minutes = this.sunrise_hour*60+this.sunset_minute - shaa_minutes;
+        double alot_minutes = this.sunrise_hour*60+this.sunrise_minute - shaa_minutes;
         this.alot_hashachar_hour = (int) (alot_minutes/60);
         this.alot_hashachar_minute = (int) (alot_minutes%60);
     }

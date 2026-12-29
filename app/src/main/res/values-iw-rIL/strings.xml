@@ -27,6 +27,7 @@
     <string name="choose_date">בחר תאריך</string>
     <string name="you_chose">"בחרת ב "</string>
     <string name="press_to_accept">לחץ לאישור</string>
+    <string name="date_out_of_range">התאריך אינו נמצא בלוח השנה של האפליקציה. יש לעדכן את האפליקציה או לבחור תאריך אחר.</string>
     <string name="accept">אישור</string>
     <string name="השמעה">השמעה</string>
     <string name="noosach">נוסח</string>
@@ -44,7 +45,7 @@
     <string name="choose_sound_speed">בחר מהירות השמעה</string>
     <string name="daily_times">זמני היום</string>
     <string name="צור_קשר">צור קשר</string>
-    <string name="צור_קשר_תוכן">בהערות על הסידור או בבקשות לשינויים ניתן לפנות אלינו במייל: kol.tfila@gmail.com</string>
+    <string name="צור_קשר_תוכן">בהערות על הסידור או בבקשות לשינויים ניתן לפנות אלינו במייל: kol.tefila@gmail.com</string>
     <string name="intro_explanation">ברוכים הבאים, בגלל שזו הכניסה הראשונה לאפליקציה נרצה להגדיר העדפות שלך. בפעמים הבאות תגיע ישירות למסך הראשי.</string>
     <string name="המשך">המשך</string>
     <string name="בחר_סוג_תפילה">בחר סוג תפילה שתרצה בקיצור דרך</string>

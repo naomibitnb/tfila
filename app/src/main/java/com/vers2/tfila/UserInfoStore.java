@@ -10,7 +10,7 @@ import androidx.annotation.RequiresApi;
 import org.shredzone.commons.suncalc.SunTimes;
 
 import java.time.ZoneId;
-import java.util.Date;
+import java.util.Calendar;
 import java.util.TimeZone;
 
 public class UserInfoStore {
@@ -41,17 +41,29 @@ public class UserInfoStore {
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     public void CalcSunriseSunset(){
-        Date date = new Date();
-        final ZoneId ALERT_TZ = TimeZone.getDefault().toZoneId();
-
-
-        SunTimes times = SunTimes.compute()
-                .on(date)       // set a date
-                .at(app.location.getLatitude(), app.location.getLongitude())   // set a location
-                .timezone(ALERT_TZ)
-                .execute();     // get the results
+        SunTimes times = sunTimes(app.location.getLatitude(), app.location.getLongitude());
+        if (times.getRise() == null || times.getSet() == null) {
+            // No sunrise or sunset today at this place (far north or south): use the default place.
+            times = sunTimes(Location.DEFAULT_LATITUDE, Location.DEFAULT_LONGITUDE);
+        }
         zmanim.SetZmanim(times.getRise(), times.getSet());
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    private SunTimes sunTimes(double latitude, double longitude){
+        // SunTimes looks for the first sunrise and sunset after the given moment,
+        // so start from the beginning of today to get today's times.
+        Calendar startOfDay = Calendar.getInstance();
+        startOfDay.set(Calendar.HOUR_OF_DAY, 0);
+        startOfDay.set(Calendar.MINUTE, 0);
+        startOfDay.set(Calendar.SECOND, 0);
+        startOfDay.set(Calendar.MILLISECOND, 0);
+        final ZoneId ALERT_TZ = TimeZone.getDefault().toZoneId();
+        return SunTimes.compute()
+                .on(startOfDay.getTime())       // set a date
+                .at(latitude, longitude)   // set a location
+                .timezone(ALERT_TZ)
+                .execute();     // get the results
+    }
 
 }

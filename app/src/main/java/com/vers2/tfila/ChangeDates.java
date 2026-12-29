@@ -28,6 +28,8 @@ import java.util.Locale;
 public class ChangeDates extends ActivityAncester {
     @SuppressLint("SimpleDateFormat")
     static String chosen_date=new SimpleDateFormat("dd/MM/yy").format(new Date());
+    /** True once the user picked a date here; until then the app follows today's date. */
+    static boolean user_chose_date = false;
     static String chosen_date_hebrew;
     @SuppressLint("SimpleDateFormat")
     static String dayOfWeek =
@@ -91,7 +93,12 @@ public class ChangeDates extends ActivityAncester {
                     e.printStackTrace();
                 }
             }
-            assert line != null;
+            if (line == null) {
+                // The date is before or after the days listed in dates_added2.csv.
+                ishor.setVisibility(View.GONE);
+                ((TextView) findViewById(R.id.your_choise_is)).setText(getString(R.string.date_out_of_range));
+                return;
+            }
             String[] tokens = line.split(",");
             String hebrew_month_chosen = tokens[1];
             final String hebrew_month_chosen_hebrew = month_english_to_hebrew(monthStringToEnum(hebrew_month_chosen));
@@ -103,6 +110,7 @@ public class ChangeDates extends ActivityAncester {
             final int finalMonth = month;
             findViewById(R.id.ishor).setOnClickListener(v -> {
                 chosen_date = dayOfMonth + "/" + finalMonth + "/" + year;
+                user_chose_date = true;
                 chosen_date_hebrew = hebrew_month_chosen_hebrew +" "+ the_num_hebrew;
                 Intent intent = new Intent(ChangeDates.this, OpeningMenu.class);
                 startActivity(intent);
@@ -286,6 +294,7 @@ public class ChangeDates extends ActivityAncester {
             case "erevYomKipor":
                 return SpecialDays.EREV_YOM_KIPPUR;
             case "yom kippur":
+            case "yom kipur": // spelling used in dates_added2.csv
                 return SpecialDays.YOM_KIPPUR;
             case "erev sukkot":
                 return SpecialDays.EREV_SUKKOT;
@@ -302,6 +311,7 @@ public class ChangeDates extends ActivityAncester {
             case "chanoka":
                 return SpecialDays.CHANUKA;
             case "asara betevet":
+            case "asara": // spelling used in dates_added2.csv
                 return SpecialDays.ASARA_BETEVET;
             case "to beshvat":
                 return SpecialDays.TU_BESHVAT;
@@ -341,6 +351,7 @@ public class ChangeDates extends ActivityAncester {
             case "erev shavoot":
                 return SpecialDays.EREV_SHAVUOT;
             case "shavuot":
+            case "shavoot": // spelling used by OpeningMenu.speical_day
                 return SpecialDays.SHAVUOT;
             case "isrochag shavoot":
                 return SpecialDays.ISROO_CHAG_SHAVUOT;

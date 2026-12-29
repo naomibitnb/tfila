@@ -27,6 +27,7 @@
     <string name="choose_date">CHOOSE DATE</string>
     <string name="you_chose">"You Chose "</string>
     <string name="press_to_accept">Press To Accept</string>
+    <string name="date_out_of_range">This date is not in the calendar of the app. Please update the app or choose another date.</string>
     <string name="accept">ACCEPT</string>
     <string name="השמעה">SOUND</string>
     <string name="tfila_type">Tfila Type</string>
@@ -44,7 +45,7 @@
     <string name="choose_sound_speed">Choose Sound Speed</string>
     <string name="daily_times">DAILY TIMES</string>
     <string name="צור_קשר">Contact Us</string>
-    <string name="צור_קשר_תוכן">Please send comments and requests to our email address: kol.tfila@gmail.com</string>
+    <string name="צור_קשר_תוכן">Please send comments and requests to our email address: kol.tefila@gmail.com</string>
     <string name="intro_explanation">Welcome! In the next few screens we will define some of your preferences. After defining them, entering the app will lead you straight to the main menu. Preferences can later be changed from within the app.</string>
     <string name="המשך">continue</string>
     <string name="האם_השמעה">Do you need the tfila to be read aloud?</string>
@@ -52,8 +53,8 @@
     <string name="no">No</string>
     <string name="בחר_נוסח">CHOOSE YOUR NOOSACH</string>
     <string name="sound_settings">SOUND SETTINGS</string>
-    <string name="tfila_with_sound">תפילה עם השמעה</string>
-    <string name="tfila_without_sound">תפילה ללא השמעה</string>
+    <string name="tfila_with_sound">Tfila with sound</string>
+    <string name="tfila_without_sound">Tfila without sound</string>
     <string name="about" translatable="false">"This siddur is special in its ability to read aloud the tfila for those with trouble seeing or reading. The siddur includes tfilot in noosach Moroco, Edot Hamizrach, Sfard and Ashkenaz. We hope to add more noosachim in the future. The siddur also includes halachic daily time calculations based on the devices location. We tried to be as accurate as possible with the tifla noosach and we used many different siddurim and widely accepted halachic psikot. For our sources please change to Hebrew and open the about page. This siddur was developed in memory of my late mother Mazal Bitton z\"l who passed away b' iyar 2020. We hope this siddur will be helpful to many people and especially to those with difficulty reading or seeing. For comments or requests please contact our email:  "</string>
     <string name="בחר_סוג_תפילה">Choose Shortcut Tfila</string>
     <string name="אני_רוצה_שהקיצור_דרך">I would like the shortcut tfila to be:</string>

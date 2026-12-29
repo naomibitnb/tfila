@@ -3,6 +3,7 @@ package com.vers2.tfilati;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
@@ -11,6 +12,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.RequiresApi;
+import androidx.appcompat.app.AlertDialog;
 
 
 import com.vers2.tfilati.SerializableClasses.DatesFromTable;
@@ -68,6 +70,8 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
     DatesFromTable datesFromTable;
     private tfilaApp app;
+    private float shownLatitude;
+    private float shownLongitude;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
     @Override
@@ -76,6 +80,10 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
 
         app = (tfilaApp) getApplicationContext();
         app.location.locationRequest(this);
+        shownLatitude = app.location.getLatitude();
+        shownLongitude = app.location.getLongitude();
+        // The app can stay in memory for days: work out the times of day for today.
+        app.info.CalcSunriseSunset();
         app.setLocale(this);
         final SharedPreferences sp = PreferenceManager.getDefaultSharedPreferences(app);
 
@@ -84,8 +92,15 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
         setContentView(R.layout.activity_opening_menu);
         centerTitle();
         setTitle(getResources().getString(R.string.app_name));
+        if (!ChangeDates.user_chose_date) {
+            // Follow the calendar; the stored date may be from the day the app was started.
+            ChangeDates.chosen_date = new SimpleDateFormat("dd/MM/yy").format(new Date());
+        }
         date_str = ChangeDates.chosen_date;
-        update_date_after_midnight_before_sunrise(app);
+        if (!ChangeDates.user_chose_date) {
+            // Before dawn it is still "yesterday", but not for a date the user picked.
+            update_date_after_midnight_before_sunrise(app);
+        }
 
 //        String year =  new SimpleDateFormat("yy").format(sdf.parse());//if he changed year here
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yy", Locale.ENGLISH);
@@ -148,6 +163,11 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
             } catch (IOException e) {
                 e.printStackTrace();
             }
+        }
+        if (line == null) {
+            // The date is before or after the days listed in dates_added2.csv.
+            showDateOutOfRange();
+            return;
         }
         String[] tokens = line.split(",");
         day_of_week = tokens[5].toLowerCase();
@@ -335,6 +355,51 @@ public class OpeningMenu extends ActivityAncesterDiffActionBar {
                 sfirat_haomer_e, special_day, special_day_hebrew, next_day_special_day, next_day_special_day_hebrew, next_day_month_enum, next_day_day, no_tachanoon, kriat_hatora, aseret_yemei_tshova, yom_tov, shmini_acheret, seven_cheshvan, tal_matar, arvit_tal_matar, mashiv_haroach, rosh_hodesh, mincha_no_tachanoon, wich_purim
         );
 
+    }
+
+    private void showDateOutOfRange() {
+        new AlertDialog.Builder(this)
+                .setMessage(R.string.date_out_of_range)
+                .setCancelable(false)
+                .setPositiveButton(R.string.accept, (dialog, which) -> {
+                    if (ChangeDates.user_chose_date) {
+                        // Back to today's date.
+                        ChangeDates.user_chose_date = false;
+                        recreate();
+                    } else {
+                        finish();
+                    }
+                })
+                .show();
+    }
+
+    private void refreshIfLocationChanged() {
+        if (app.location.getLatitude() != shownLatitude || app.location.getLongitude() != shownLongitude) {
+            // The times of day and the shortcut on this screen were made for another place.
+            recreate();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        app.location.onLocationChanged = this::refreshIfLocationChanged;
+        refreshIfLocationChanged();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        app.location.onLocationChanged = null;
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            // The user has just allowed location: ask for it now, not only at the next launch.
+            app.location.locationRequest(this);
+        }
     }
 
     public String MessageReminder() {

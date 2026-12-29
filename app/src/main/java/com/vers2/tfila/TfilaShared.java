@@ -177,7 +177,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         vw = v;
 //        wakeLock.acquire();
 
-        initPlayer();
+        if (!initPlayer()) return;
         player.start();
         findViewById(R.id.Play).setVisibility(View.GONE);
         findViewById(R.id.Pause).setVisibility(View.VISIBLE);
@@ -189,8 +189,45 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
         }
     }
 
-    private void initPlayer(){
+    /**
+     * A few recordings were never added to the voice packs. When the pack itself is on the
+     * phone such a recording is passed over instead of offering a download that cannot help.
+     */
+    private boolean isRecordingMissingFromInstalledPack(int index){
+        return assetPath != null
+                && index >= 0 && index < audio_paths_list.size()
+                && new File(assetPath + "blank_.mp3").exists()
+                && !new File(assetPath + audio_paths_list.get(index)).exists();
+    }
+
+    /** Scrolls on to the text of the next recording (the same step as in stopPlayer and next). */
+    private void scrollToNextRecordingText(){
+        while(IDitemSelected < text_views_list.size() - 1 && text_views_list.get(IDitemSelected).getText().length()==0){
+            ++IDitemSelected;
+        }
+        if (IDitemSelected < text_views_list.size() - 1) {
+            sv.smoothScrollTo(0, (int) text_views_list.get(++IDitemSelected).getY());
+        }
+    }
+
+    /** Prepares the player for the current recording. False when there is nothing to play. */
+    private boolean initPlayer(){
         if (player == null) {
+            int index = getCurrent_audio_index_live_data().getValue();
+            // The last entry of audio_paths_list only marks the end.
+            while (isRecordingMissingFromInstalledPack(index) && index + 1 < audio_paths_list.size() - 1) {
+                ++index;
+                getCurrent_audio_index_live_data().setValue(index);
+                scrollToNextRecordingText();
+            }
+            if (isRecordingMissingFromInstalledPack(index)) {
+                // The last recording is the missing one: the prayer is over.
+                getCurrent_audio_index_live_data().setValue(0);
+                IDitemSelected = 0;
+                findViewById(R.id.Pause).setVisibility(View.GONE);
+                findViewById(R.id.Play).setVisibility(View.VISIBLE);
+                return false;
+            }
             String path = assetPath+audio_paths_list.get(getCurrent_audio_index_live_data().getValue());
             player = new MediaPlayer();
             try{
@@ -224,6 +261,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
                 e.printStackTrace();
             }
         }
+        return true;
     }
 
     public void pause(View v) {
@@ -280,7 +318,7 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
 
     private void next(View v){
         Log.i("PRESSED", "NEXT");
-        if(player==null) initPlayer();
+        if(player==null && !initPlayer()) return;
         if(getCurrent_audio_index_live_data()== null ) return;
         if (+1 < (audio_paths_list.size()-1)){
             player.release();
@@ -301,21 +339,25 @@ public abstract class TfilaShared extends ActivityAncesterDiffActionBar  {
     }
 
     private void previous(View v){
-        if(player==null) initPlayer();
+        if(player==null && !initPlayer()) return;
         if(getCurrent_audio_index_live_data()== null ) return;
 
         if (getCurrent_audio_index_live_data().getValue()-1 >=0){
             player.release();
             player = null;
-            getCurrent_audio_index_live_data().setValue(getCurrent_audio_index_live_data().getValue()-1);
-            while(text_views_list.get(--IDitemSelected).getText().length()==0);
-            if(text_views_list.get(IDitemSelected-1).getText().length() == 0){
-                sv.smoothScrollTo(0, (int) text_views_list.get(--IDitemSelected).getY());
-            }
-            else{
-                sv.smoothScrollTo(0, (int) text_views_list.get(IDitemSelected).getY());
+            do {
+                getCurrent_audio_index_live_data().setValue(getCurrent_audio_index_live_data().getValue()-1);
+                while(text_views_list.get(--IDitemSelected).getText().length()==0);
+                if(text_views_list.get(IDitemSelected-1).getText().length() == 0){
+                    sv.smoothScrollTo(0, (int) text_views_list.get(--IDitemSelected).getY());
+                }
+                else{
+                    sv.smoothScrollTo(0, (int) text_views_list.get(IDitemSelected).getY());
 
-            }
+                }
+                // A recording that is missing from the pack is passed over in this direction too.
+            } while (getCurrent_audio_index_live_data().getValue() > 0
+                    && isRecordingMissingFromInstalledPack(getCurrent_audio_index_live_data().getValue()));
             play(v);
 
 
