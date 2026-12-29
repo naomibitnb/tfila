@@ -411,7 +411,7 @@ public class MarocoArvit extends TfilaText {
             case "arvit_mizmorim_leil_yom_hazmaut":
                 if (datesFromTable.next_day_special_day.equals(SpecialDays.YOM_HAATZMAUT)||datesFromTable.next_day_special_day.equals(SpecialDays.YOM_YERUSHALAYIM)) {
                     fillText(R.raw.arvit_mizmorim_leil_yom_hazmaut, byteArrayOutputStream, ll);
-                    audio_paths_list.add("arvit_mizmorim_leil_yom_hazmaut"+".mp3");
+                    audio_paths_list.add("arvit_mizmorim_leil_yom_hazmaut_"+".mp3");
                     audio_index++;
                 }
                 break;
