@@ -515,6 +515,7 @@ public class EdotMizrachMincha extends TfilaText {
                 if (datesFromTable.special_day.equals(SpecialDays.TISHA_BAV)) {
                     startRed(byteArrayOutputStream);
                     audio_paths_list.add("blank_" + ".mp3");
+                    audio_index += 1;
                     fillText(R.raw.em_talit_tfilin_tisha_bav_mincha, byteArrayOutputStream, ll);
                     stopRed(byteArrayOutputStream);                }
                 break;

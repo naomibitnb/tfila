@@ -90,14 +90,16 @@ public class ChooseBrachot extends ActivityAncester {
                     case "עדות המזרח": {
                         Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
                         intent.putExtra("datesFromTable", datesFromTable);
-                        intent.putExtra("minyanYahidSound", minyanYahidSound);
+                        // No recording of this blessing yet in this version: text only.
+                        intent.putExtra("minyanYahidSound", new MinyanYahidSound(false, true, false));
                         startActivity(intent);
                         break;
                     }
                     case "מרוקו": {
                         Intent intent = new Intent(ChooseBrachot.this, EdotMizrachMenShalosh.class);
                         intent.putExtra("datesFromTable", datesFromTable);
-                        intent.putExtra("minyanYahidSound", minyanYahidSound);
+                        // No recording of this blessing yet in this version: text only.
+                        intent.putExtra("minyanYahidSound", new MinyanYahidSound(false, true, false));
                         startActivity(intent);
                         break;
                     }
