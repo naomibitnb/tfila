@@ -3,6 +3,9 @@ package com.vers2.tfilati;
 import android.app.Activity;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +13,7 @@ import android.widget.Toolbar;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatTextView;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -69,8 +73,27 @@ public abstract class ActivityAncesterDiffActionBar extends AppCompatActivity {
         ViewCompat.setOnApplyWindowInsetsListener(content, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            paintStatusBarStrip(bars.top);
             return insets;
         });
+    }
+
+    private Drawable windowBackground;
+
+    /**
+     * On Android 15+ the status bar is transparent, so the strip behind it showed the white
+     * window background with white icons on it. Paint that strip in the dark colour the status
+     * bar had on older Android versions, and leave the rest of the window background as it was.
+     */
+    private void paintStatusBarStrip(int height) {
+        View decor = getWindow().getDecorView();
+        if (windowBackground == null) windowBackground = decor.getBackground();
+        if (windowBackground == null) return;
+        LayerDrawable layers = new LayerDrawable(new Drawable[]{
+                new ColorDrawable(ContextCompat.getColor(this, R.color.colorPrimaryDark)),
+                windowBackground});
+        layers.setLayerInset(1, 0, height, 0, 0);
+        decor.setBackground(layers);
     }
 
     public void setLocale(Activity activity) {
