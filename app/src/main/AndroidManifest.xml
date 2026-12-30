@@ -148,6 +148,10 @@
             android:parentActivityName="com.vers2.tfilati.OpeningMenu"
             android:screenOrientation="portrait" />
         <activity
+            android:name="com.vers2.tfilati.ZivChen"
+            android:parentActivityName="com.vers2.tfilati.About"
+            android:screenOrientation="portrait" />
+        <activity
             android:name="com.vers2.tfilati.TfilaText"
             android:screenOrientation="portrait" />
         <activity
