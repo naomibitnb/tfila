@@ -78,6 +78,7 @@
     <string name="hatsot">חצות היום -</string>
     <string name="sunset">שקיעה -</string>
     <string name="tset_hakochavim">צאת הכוכבים -</string>
+    <string name="zmanim_note">ייתכנו הבדלים של כמה דקות בין הזמנים שבאפליקציה לבין המנהג המקומי, בגלל שיטות חישוב שונות.</string>
     <string name="about_word">אודות</string>
     <string name="just_font_size">גודל כתב</string>
     <string name="just_sound_speed">מהירות השמעה</string>

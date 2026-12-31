@@ -96,7 +96,12 @@ public class Zmanim {
     }
 
     private void setMinchaGdola() {
+        // Half an hour after hazot: a seasonal half hour or 30 minutes, whichever is later.
         int[] arr = setAfterShaaZmanit(6.5);
+        int fixed = (int) (this.sunrise_hour * 60 + this.sunrise_minute + this.zmanit_hour * 6) + 30;
+        if (fixed > arr[0] * 60 + arr[1]) {
+            arr = new int[]{fixed / 60, fixed % 60};
+        }
         this.minha_gdola_hour = arr[0];
         this.minha_gdola_minute = arr[1];
     }
